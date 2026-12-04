@@ -1,0 +1,732 @@
+
+const P = [
+  ["p","You're scrolling on the internet and you see these people making a f*ckton of money. Hundreds of thousands of dollars a month, like it's nothing.","你刷着手机上网，看到有些人赚得盆满钵满——一个月轻松入账几十万美元，跟玩儿似的。",""],
+  ["p","You hear them say, \"Yeah 30K? I make that in a day.\" And you're thinking to yourself: what the f*ck are you talking about? That's a real thing?","你听见他们轻描淡写地说：“三万美金？我一天就赚到了。”你心里直犯嘀咕：这到底是在说什么鬼话？世上真有这种事？",""],
+  ["p","What the f*ck are they doing differently? How the heck are these people just able to make whatever amount of money they make? Versus me over here slaving away, trying to work so damn hard just to make a couple grand?","他们到底做对了什么？这些人凭什么想赚多少就能赚多少？反观我自己，在这儿拼死拼活、累得像条狗，才勉强挣个几千块？",""],
+  ["p","This happens to us because right now making money is a conscious effort. You're having to be disciplined. You're having to show up every single day. You're needing to work for every dollar.","我们之所以会有这种落差，是因为眼下赚钱对你来说还是一件需要刻意死撑的事。你得强迫自己自律，得每天雷打不动地硬着头皮上，每一块钱都得靠自己实打实地拼命换回来。",""],
+  ["p","And then you see some kid that's making way more money than your parents, way more money than you ever found possible, and your ego gets attacked. That's why most people write it off as a scam, or daddy's money, or some nepo baby bullsh*t. At the end of the day, that's just cope.","紧接着，你看到某个毛头小子赚的钱远超你父母，甚至远远突破了你对赚钱上限的想象，你的自尊心瞬间就被刺痛了。正因如此，大多数人会一口咬定那是骗局，是家里给的钱，或是靠拼爹走后门的鬼话。说到底，那不过是自我安慰罢了。",""],
+  ["p","I used to think that way. You could tell that money was just effortless for them. And I wanted to be like that.","我以前也是这么想的。你一眼就能看出来，赚钱对他们而言简直不费吹灰之力。而我也想活成那样。",""],
+  ["cap","Everything around you that you call life was made up by people that were no smarter than you.","你身边一切被你称作“生活”的东西，都是由并不比你聪明的人创造出来的。",""],
+  ["cap","– Steve Jobs, 1994","——史蒂夫·乔布斯，1994 年",""],
+  ["p","It's crazy to say now that money has become effortless for me too. Now, I'm not some Jeff Bezos, Elon Musk type of thing where I'm talking billions of dollars. But I'm 27, I've made over $10 million online, and I've had multiple days where I've made over $100,000 in a single day. And I can tell you it feels like you're literally not doing sh*t to be able to make that money.","现在说起来甚至有点不可思议，赚钱对我来说也变得毫不费力了。当然，我可不是杰夫·贝佐斯或埃隆·马斯克那种张口就是几十亿美元的量级。但我今年 27 岁，已经在互联网上赚了超过 1000 万美元，而且不止一次单日进账突破 10 万美元。我可以很诚实地告诉你，拿到这笔钱的时候，感觉简直像自己压根没费什么劲。",""],
+  ["p","That's what I call unconsciously rich.","我把这种状态称为“无意识致富”。",""],
+  ["p","Becoming unconsciously rich is the same as embodying the identity of a rich person. You don't even try. You don't even think. You just show up and do the things, without even having to think or try, that make you even more money. You show up as a person who checks the numbers on one thing, ignores everything else, and gets on one phone call and you’re printing doctor salaries monthly.","实现无意识致富，本质上就是把富人的身份彻底活成自己。你甚至不必刻意使劲，也不必绞尽脑汁。你只是照常生活，顺理成章、不假思索地做着那些会让你赚更多钱的事。你每天只盯着一项核心数据，其余杂事一概不理，打一通电话，每个月进账就抵得上医生的年薪。",""],
+  ["p","At this point it's easier for me to make money than it is for me not to make money. I don't even know how not to make money anymore. I would have to be drunk every single day for 6 months on her*in under a bridge to not make six figures in a month.","到了现在这个阶段，对我来说，赚钱比不赚钱还容易。我甚至已经不知道怎么才能不赚钱了。恐怕除非我连续六个月天天烂醉、躺在桥洞底下吸海*因，否则我一个月怎么着也能赚到六位数。",""],
+  ["p","And when you get to that point, that's when you're truly free. One of the most common questions I get is, \"What do you do for a living?\" I don't do anything. I live for a living.","等走到那一步，你才算真正自由。别人最常问我的问题之一就是：“你是干哪行的？”我什么都不干，我以生活为业。",""],
+  ["p","A rich person is a culmination of three things:","一个真正的富人，是三种特质的集大成者：",""],
+  ["li","An opportunist.","一个敏锐的机会捕手。",""],
+  ["li","Somebody competent.","一个具备真本事的人。",""],
+  ["li","Somebody who is purpose driven.","一个由目标驱动的人。",""],
+  ["p","Once you develop yourself in these three categories, you make sh*tloads of money unconsciously and you print millions of dollars without it being an active effort in your body. So that way you can just live your life, travel, go wherever.","一旦你在这三个维度上把自己打磨到位，你就能在不知不觉中赚得盆满钵满，数百万美元源源不断地进账，身体里甚至感受不到任何紧绷和吃力。如此一来，你就能随心所欲地过日子、四处旅行、想去哪儿就去哪儿。",""],
+  ["p","Right now I'm in Italy overlooking the sea. I live out of a suitcase and I don't feel like I work a day in my life anymore. Two months ago I had my record revenue month in business, and I've been traveling full time for the past year and a half. I don't have a home base. And yet I keep making more money, because I'm constantly developing in these three categories, which doesn't require you to be in a physical location.","此刻我正身处意大利，面朝大海。我拎着一只行李箱四海为家，早就感觉不到自己还在工作了。两个月前，我的生意刚创下月营收历史新高，而过去一年半里我一直在全职旅行，连个固定居所都没有。可我的收入却越来越高，因为我始终在这三个维度上精进自己——而这根本不需要你被拴在某个固定的地方。",""],
+  ["p","Turn off your dopamine receptors and lock the f*ck in. Because inside of here I'm going to give you the sauce.","现在，收起你那套追求廉价多巴胺的毛病，彻底专注起来。因为接下来，我要把真正的核心秘诀全盘托出。",""],
+  ["p","If you just trust the experience of this article, your life will change. You will see differences in your life. You will be living a better life.","只要你愿意静下心来、信任这篇文章里的实战经验，你的人生就会迎来转折。你会亲眼看到生活的变化，也终将过上更好的日子。",""],
+  ["p","Fair warning: I'm going to be a little on your ass about things in this article because I believe in the power of calling someone’s bs out.","提前打个预防针：这篇文章里我的话会说得有点狠、不太留情面，因为我坚信，当面戳穿一个人的借口与自欺，才真正有力量。",""],
+  ["p","Before we get into how to get rich (or what a rich person does differently) you have to understand the system we’re told make money on is fundamentally broken.","在探讨如何致富（或者说富人究竟做对了什么）之前，你必须先认清一个事实：从小别人教我们用来赚钱的那套体系，从根子上就是坏的。",""],
+  ["cap","Every unsuccessful person I know believes the game is rigged. Every successful person knows the game is rigged and learns how to play.","我认识的每个失败者，都觉得这场游戏被人动了手脚；而每个成功者，也都清楚游戏被人动了手脚，但他们学会了怎么玩转它。",""],
+  ["cap","– Justin Welsh","——贾斯汀·韦尔什（Justin Welsh）",""],
+  ["p","The mental models that you're currently operating on are built to f*ck you over and keep you stuck. This keeps a lot of people confused, so let's break it all down.","你眼下赖以运转的那套心智模型，生来就是为了坑你、把你死死困在原地的。很多人对此一头雾水，今天我们就把它彻底拆解清楚。",""],
+  ["h","I - Why most getting rich advice is bullsh*t","一、为什么大多数致富建议都是扯淡",""],
+  ["p","A lot of it is focused around slow rich activities. Slow rich is a polite way of saying old (someone had to say it).","大多数建议都在教你“慢慢变富”。可所谓“慢慢变富”，不过是“慢慢变老”的委婉说法罢了（总得有人把大实话说出来）。",""],
+  ["p","\"If you put $500 a month into the S&P 500 for the next 40 years, you're going to be a millionaire.\" Yeah, that's technically true. But you also have to account for inflation. And then you also ask yourself, what the hell are you doing with your life in the meantime? Sacrificing your life for 40 years so that way you can finally enjoy your money once you're 65 years old?","“未来 40 年，只要你每个月往标普 500 指数里定投 500 美元，你就能成为百万富翁。”没错，理论上确实成立。可你还得把通货膨胀算进去。更重要的是，你得问问自己：在这漫长的 40 年里，你的人生到底在干什么？牺牲整整 40 年的青春，就为了熬到 65 岁终于能花上自己的钱？",""],
+  ["p","That sounds awful. That sounds lame. I want to be rich now! I want to do stuff now! I want to make money now!","这听起来糟透了，也太窝囊了。我现在就要变富！我现在就要去体验人生！我现在就要赚钱！",""],
+  ["p","The other advice everybody has is work your way up the corporate ladder. You technically are going to make more money, especially if you work in a career for 20 years. Maybe you can get to the point where you're making $500,000 a year because you're a senior executive or something. But that is just selling your soul, kissing ass, and doing what you have to do to barely get by for years and years. If you're going to do it, you might as well just go get an investment banking job. At least you're going to get paid a lot.","另一种满大街都是的建议，是在职场阶梯上一步步往上爬。从理论上讲，你确实能赚得越来越多，尤其是熬上 20 年之后，说不定能混成公司高管，年薪拿到 50 万美元。可那代价是出卖灵魂、阿谀奉承，年复一年地忍气吞声、勉强熬日子。真要吃这份苦，你还不如干脆去投行——至少给的钱多得多。",""],
+  ["p","And the last one is they always tell you to manifest yourself rich. Well I could just say \"I'm going to get rich, I'm going to get rich, I'm going to get rich\" all day and nothing would f*cking change in my life.","最后一种建议更离谱，他们整天教你靠“吸引力显化”变富。可我就算从早到晚默念“我要暴富、我要暴富、我要暴富”，我的生活照样不会有半点改变。",""],
+  ["p","Instead you have to understand how people are actually getting rich in the modern day and age.","与其信这些，你不如搞清楚：在当今这个时代，真正变富的人到底是怎么做到的。",""],
+  ["p","They're building a cash flowing business. They have high income skill sets that allow them to build a business, or spawn money out of thin air.","他们在打造能持续产生现金流的生意。他们手握高收入技能，既能靠它把一门生意做起来，也能像变魔术一样凭空把钱生出来。",""],
+  ["p","So if you want to get rich, you have to be in a better vehicle. You have to be in something that will actually allow you to make the amount of money you want to make. The issue with most people is they're stuck in a career that will take them forever to ever get rich. In order to get rich before you're old, you must find ways of making money a lot faster.","所以，想变富，你必须换一个更好的财富载体——你得置身于一门真正能让你赚到目标金额的生意里。大多数人的问题在于，他们困在了一份穷极一生都未必能致富的职业里。要想在老去之前实现财富自由，你必须找到快得多的赚钱方式。",""],
+  ["p","What are these opportunities? YouTube (which by the way is how I made my first million dollars). Being a social media influencer (on camera or not). Having a marketing agency. Affiliate marketing, where you're selling somebody else's product and getting a cut. Day trading or crypto. I'm not saying this is the best way of getting rich, because you're dependent on the markets. But it's a way to get to the point where you spawn money out of thin air. And building a boring business. Landscaping is a huge one. I have many friends (surprisingly) that make multiple millions of dollars a year with a landscaping business, and they're just really good at landscaping. Now, it took them seven years to get to that point, but it's still significantly faster than 40.","这样的机会有哪些？做 YouTube（顺便一提，我的第一桶 100 万美元就是这么赚到的）；做社交媒体博主（露不露脸都行）；开一家营销代理公司；做联盟营销，帮别人卖货从中抽成；做日内交易或加密货币——我并不是说这是最好的致富途径，毕竟它高度依赖市场行情，但它确实能让你达到“凭空生钱”的境界；还有，做一门看似无聊的传统生意。园林绿化就是个绝佳的例子。说出来你可能不信，我身边有不少朋友靠做园林绿化一年赚好几百万美元，秘诀无非是把这一行做精做透。诚然，他们花了七年才走到今天，但比起熬上四十年，这已经快太多了。",""],
+  ["cap","You're not going to get rich renting out your time.","靠出租自己的时间，你永远不可能变富。",""],
+  ["cap","– Naval Ravikant","——纳瓦尔·拉维坎特（Naval Ravikant）",""],
+  ["p","Nobody gets unconsciously rich renting out their time.","从没有人靠出租时间，实现过无意识致富。",""],
+  ["p","You need to be in control of your money through the skill sets that you have.","你必须凭借自己掌握的过硬技能，把赚钱的主动权牢牢握在自己手里。",""],
+  ["p","Stop saying \"I'm being realistic.\" Say \"I'm in the wrong vehicle.\"","别再说“我这是活得现实”，要说“是我上错车了”。",""],
+  ["h","II - Why 100 reps beat a four-year degree","二、为什么 100 次实战远胜四年大学学位",""],
+  ["p","The better you get at being a YouTuber, the more views you're going to get. The more views you get, the more money you're going to make. The more money you make, the better videos you can make. And the better videos you make, the more views you get. It becomes this constant feedback cycle.","你做 YouTube 越熟练，播放量就越高；播放量越高，赚的钱就越多；赚的钱越多，你就能做出更精良的视频；视频越精良，播放量又会进一步攀升。这就形成了一个不断自我强化的正向反馈闭环。",""],
+  ["p","The beauty of these businesses is you get a very fast feedback cycle on whether or not what you're doing is working. That's why most jobs just pay you a 9 to 5 wage. The business owner is getting the feedback cycle. The market's getting the feedback cycle. You're renting out your time.","这类生意最迷人的地方，在于你做的事情管不管用，很快就能拿到市场反馈。反观大多数朝九晚五的打工，只给你发一份固定死工资——真正拿到反馈闭环的是老板，是市场，而你只是在按小时出租时间罢了。",""],
+  ["p","So you have inputs, and then you have outputs. You want to close the gap of getting outputs as fast as possible. This is what is known as feedback. Once you see the outputs, you are now getting feedback. And the more feedback you get, the faster you're going to learn and the better you're going to become at the things you do. What we call the thing in between the inputs and the outputs is your process. Your system.","你有投入，就会有产出。你要做的，就是把从投入到看见产出的间隔压缩到最短——这就是所谓的“反馈”。只要看到产出，你就拿到了反馈；反馈越多，你学得就越快，手上的活儿也就越精。而在投入与产出之间运转的那个东西，就是你的流程，你的系统。",""],
+  ["cap","You do not rise to the level of your goals. You fall to the level of your systems.","你不会上升到目标的高度，只会落回系统的水平。",""],
+  ["cap","– James Clear, Atomic Habits","——詹姆斯·克利尔（James Clear），《原子习惯》",""],
+  ["p","I could write 100 of these articles in the next two or three months and have more evidence, more experience of marketing, than someone would have from a four-year college degree.","只要在接下来两三个月里写出 100 篇这样的文章，我积累的营销实战样本与一手经验，就会超过一个人读完四年大学学位所学到的一切。",""],
+  ["p","The feedback loop is so damn slow going to school. When you put something out, you get immediate feedback. I get to see what the comments are saying. I get to see what the views are saying. I get to see the engagement curve, when you guys fall off and when you want to watch a moment over and over again.","在学校里读书，反馈闭环慢得要命。可一旦你把作品发到网上，反馈立竿见影：我能立刻看到评论区在讨论什么，看到播放量表现如何，甚至能看到观众留存曲线——清清楚楚知道大家在哪一秒划走了，又在哪一帧忍不住反复回看。",""],
+  ["p","These opportunities allow you to fulfill that feedback loop significantly faster, so you get way more repetitions than the average person. And when you get more repetitions than the average person, you start to be able to make more money.","这些机会能让你以快得多的速度跑完反馈闭环，从而积累远超常人的实战次数。当你的有效迭代远远甩开普通人时，赚钱自然水到渠成。",""],
+  ["p","You have to view success as the ability to understand data points and recognize the patterns. If I had a graph of a bunch of random dots, it just looks like a bunch of random dots. But if the x-axis is the money you made and the y-axis is the video you made, and you do lots of data points, you can see the videos you put the most amount of time into. The videos you put the most thought into. The more refined, developed ideas. The ones you copied and emulated from other people's success. And you're thinking to yourself: oh wow, they get results like this. So if I want a result like that, I need to make more videos that are over here.","你必须把成功看作一种能力：读懂数据点，并从中识别规律。如果给你一张散落着一堆杂乱圆点的图表，看起来不过是毫无章法的噪点。但如果横轴代表赚到的钱、纵轴代表你拍的视频，当你积累了足够多的数据点，规律就会浮出水面——你会一眼看出，那些倾注了最多时间与心血的视频、那些反复打磨成熟的选题、那些借鉴模仿他人成功案例的作品，都集中在哪个区域。这时你就会恍然大悟：“哇，原来这类视频能跑出这么好的结果！那想拿到同样的成绩，我就得多做落在这个区间的视频。”",""],
+  ["p","The way you do that is through pattern recognition. The way you get pattern recognition is through looking at lots of data points and getting lots of feedback. And that's why people are getting so rich. With the internet you can look at so many data points so quickly. It gets to a point where you're not even thinking about how much money you're making. That's the unconscious part.","背后的核心正是模式识别。而练就模式识别能力的唯一办法，就是见识海量数据点、获取高频反馈。这正是如今许多人暴富的底层逻辑：借助互联网，你能在极短时间内接触到海量样本。练到炉火纯青时，你甚至压根不用去算计能赚多少钱——这就是“无意识”的奥秘所在。",""],
+  ["p","Reps = data points = pattern = money.","实战次数 = 数据点 = 规律 = 财富。",""],
+  ["p","For the entirety of this week, here's what I want you to do: anytime you pull your card out and buy something, ask yourself how they got you to buy it. Was it the quality? Was it convenient? Did it give you an identity? Every time you buy is a chance to see how they took your money, and how you can replicate it.","这一整周，我想让你做一个练习：每当你掏出银行卡买单时，都问自己一句——对方到底是怎么说服我掏钱的？是因为品质过硬？是因为图省事？还是因为它给了我某种身份认同？每一次消费，都是一次绝佳的拆解机会，让你看透别人如何赚走你的钱，以及你该如何复制这套打法。",""],
+  ["p","So that's the opportunist. You need to jump on things. You need to see the things that can actually change your life and be somebody who jumps on these vehicles, rather than staying stagnant and comfortable in your current reality.","以上说的，就是“机会捕手”这一环。你得果断出手，敏锐识别那些真正能改写命运的机会，成为纵身跃上财富快车的人，而不是窝在眼前的舒适区里停滞不前。",""],
+  ["p","The vehicle I picked was YouTube. I keep the list of 300 six-figure channels where nobody's on camera. Same list I used to build mine. It's free for anyone on my letter: subscribe here and the list is yours.","我当年选中的载体是 YouTube。我手里至今留着一份 300 个六位数收入的不露脸频道清单，我自己就是照着这份清单把频道做起来的。所有订阅我邮件通讯的读者都可以免费领取：点击这里订阅，清单直接归你。",""],
+  ["h","III - Getting rich is a skill issue","三、致富说到底是个技能问题",""],
+  ["p","Next, you need to become competent. The way you become competent is to master the skill sets that allow you to make money. To become unconsciously good at making money, you must become a master of money. So you have to understand the four levels of money mastery.","接下来，你得练出真本事。练出真本事的途径，是掌握那些真正能帮你变现的核心技能。想做到不假思索就能赚钱，你就必须成为驾驭金钱的大师。为此，你得先搞懂“金钱精通”的四个阶段。",""],
+  ["p","I call it your stupidity graph.","我管它叫“愚蠢曲线”。",""],
+  ["cap","Ignorance more frequently begets confidence than does knowledge.","无知往往比知识更容易催生自信。",""],
+  ["cap","– Charles Darwin, The Descent of Man","——查尔斯·达尔文，《人类的由来》",""],
+  ["p","I hate to break it to you, but you suck at making money if you're reading this. (Unless you're one of the successful people who read these too.)","很抱歉要戳破现实，但既然你正在读这篇文章，大概率说明你目前赚钱的本事烂透了。（当然，除非你本身就是那批也会读我文章的成功人士。）",""],
+  ["p","Right now you're at level one. At level one, you don't know that you don't know how to make money. You're unconsciously incompetent. You must get out of this place as fast as humanly possible and start to move into level two.","眼下你正处在第一阶段。在这个阶段，你压根不知道自己其实不会赚钱——也就是“不知自己不会”（无意识无能）。你必须以最快的速度逃离这个阶段，迈向第二阶段。",""],
+  ["p","Because once you're in level two, now you know that you suck at making money. Nothing changes. You've just become conscious. You have reached a level of awareness.","因为一旦进入第二阶段，你就终于意识到自己赚钱有多差劲了。此时现实里什么都还没改变，你只是清醒了过来，达到了某种觉察的层次。",""],
+  ["p","And this is the hardest phase for most people. Most people realize they suck at making money, so they give up altogether and stay stuck at level one, rather than confronting the truth. They'd rather stay in this delusional state because it's better for their ego.","对大多数人来说，这才是最难熬的关卡。一旦发现自己赚钱很烂，很多人干脆直接躺平放弃，缩回第一阶段，绝不愿直面真相。他们宁可沉溺在自欺欺人的幻觉里，因为那样自尊心好受得多。",""],
+  ["p","The reason the graph is drawn like this is because the y-axis is your ego. As soon as you find out that you suck at making money, it sucks. But then what happens is you realize you can actually finally get better.","这条曲线之所以画成这副模样，是因为纵轴代表你的自尊心。当你猛然惊觉自己根本不会赚钱时，那种挫败感糟透了。可紧接着，转机就来了：你会意识到，自己终于可以真正开始变强了。",""],
+  ["p","So you read a bunch of my letters, you watch a bunch of other people's videos about how to make money, and eventually you reach level three, which is consciously competent. And then your real goal is level four, where you are unconsciously competent. Unconsciously good at making money.","于是你开始大量阅读我的专栏来信，刷各种关于赚钱的干货视频，最终跨入第三阶段——“刻意才能做好”（有意识胜任）。而你真正的终极目标是第四阶段：“不假思索就能做好”（无意识胜任），也就是把赚钱变成一种本能。",""],
+  ["p","So you start off unconsciously bad at making money. Then consciously bad at making money. Then consciously good at making money. Then unconsciously good at making money.","所以你的进阶路径是这样的：先是不知自己不会赚钱，接着是知道自己不会赚钱，然后是刻意去学就能赚到钱，最后是不假思索就能轻松赚钱。",""],
+  ["p","Stop saying \"I'm not a money person.\" Say \"I'm at level two.\"","别再说“我天生不是搞钱的料”，要说“我现在正处在第二阶段”。",""],
+  ["p","So how do you go through these stages? All of getting rich comes down to skill sets. The more skilled you are at the tasks it takes to get rich, the more money you will make.","那么，究竟该如何跨越这些阶段？致富的一切，归根结底都是技能。你在那些决定财富的实战技能上越娴熟，赚到的钱就越多。",""],
+  ["p","Getting rich is a skill issue.","致富，本质上就是个技能问题。",""],
+  ["p","I'm not pulling this out of my ass. I can teach this because of the amount of data points I've had. Over 4,000 videos in the past few years, seeing what goes viral and what doesn't. Through that, I've developed a lot of different skill sets.","这话绝不是我拍脑袋胡诌的。我之所以有底气讲这些，靠的是实打实的海量样本——过去几年我发了超过 4000 条视频，亲眼验证过哪些能爆、哪些会凉。正是在这个过程中，我锤炼出了一整套多元技能。",""],
+  ["p","Copywriting is one of the skill sets I'm using with you right here. Packaging, knowing how to title the letter and the thumbnail for it. Teaching. Some of you are going to love my teaching style. Some of you are going to be like, \"dude, what the hell is this? This is a box of rocks.\" Sales. There's a lot of sales and influence going on inside this letter right now. I am selling my idea to you about what it means to get rich, and that's a skill set I learned after doing thousands of sales calls, recording thousands of videos, and the 20,000 posts I've done on social media. And management, running a team, which is what allows me to make all the money.","文案写作，就是我此刻正在对你施展的技能之一；包装能力，懂得如何给文章起标题、配封面图；教学能力——你们当中有人会爱上我的讲述风格，也有人会吐槽：“哥们，这写的都是什么鬼？简直一团废话。”还有销售能力——就在这封来信里，其实处处暗藏着说服与影响力。我正在把我对“致富真相”的理念卖给你，而这套本事，是我打过几千通销售电话、录过几千条视频、在社交媒体上发过两万条帖子之后才练出来的。最后是管理能力，带领一支团队——而这正是让我赚到所有这些钱的关键所在。",""],
+  ["p","Some of these I've deliberately gone after. For copywriting, I have watched hundreds if not thousands of videos, and read a lot of the top copywriting books. For packaging, another hundred videos, and then I've uploaded over 4,000 YouTube videos across my different channels. Teaching, from lots and lots of reps. Sales, again, lots and lots of reps. Managing, from having to fire so many people, hire so many people, and rebuild my company from the ground up many, many times.","这些技能里，有不少是我刻意死磕出来的。为了学文案，我刷过少说几百、甚至上千条教学视频，读遍了顶级文案经典；为了练包装，又刷了一百多条视频，并在旗下各个 YouTube 频道上传了超过 4000 条作品；教学靠的是海量重复实战；销售同样是靠一次次实战磨出来的；至于管理，则是靠不断招人、不得不裁掉无数人，以及一次又一次把公司从零推倒重建换来的。",""],
+  ["p","You can acquire these through trial and error, and I'm a big believer in personal failure and trial and error. You can also actively seek the knowledge.","这些本事你可以靠亲身试错去攒——我本人就非常推崇在失败和试错中成长；但与此同时，你也可以主动去学现成的知识。",""],
+  ["p","One thing I love doing is buying courses and hiring mentors. I know, crazy, right? I will go and find courses and mentors that have the skill sets I'm looking for. I bought one called “writing with flair” on Udemy. It was like a hundred bucks, and it was one of the best courses I've ever gone through. A former editor at the Wall Street Journal broke down how one actually writes. I've bought courses on how to make videos. On how to coach people. On how to sell. On how to have better relationships. I have invested at least half a million dollars myself into different courses, so that way I can learn how to make the money I've shown you in here.","我特别爱干的一件事，就是买课、请导师。听起来挺疯狂的，对吧？只要是我需要的技能，我就会去找掌握这门手艺的课程和导师。我在 Udemy 上买过一门叫《写出彩》（Writing with Flair）的课，不过一百美元左右，却是我上过最值的好课之一——主讲人是前《华尔街日报》编辑，把真正写好文章的门道拆得清清楚楚。我还买过视频制作课、辅导他人的课、销售课，甚至经营亲密关系的课。为了学会赚到我在这篇文章里展示的那些钱，我自己光在各类课程上就砸了至少 50 万美元。",""],
+  ["p","So that is really how you get unconsciously good at making money. You do lots of reps, and then you immerse yourself in the world of knowledge acquisition.","所以，要想真正练到不假思索就能赚钱，方法无非两条：一方面海量实战，另一方面让自己彻底沉浸在持续汲取知识的世界里。",""],
+  ["p","And study others. Study other people that are doing what you want to do.","还要向他人偷师——去深度研究那些已经做成你想做之事的人。",""],
+  ["p","If you want to get fit and jacked, don't take fitness advice from somebody who's fat. You take fitness advice from people that are jacked and have the body and the health that you want. If you want relationship advice, you don't take it from somebody who's gone through five divorces. You take it from somebody who's been in a relationship for 40 years and really understands relationships. You don't take money advice from somebody who's never taken risks in their life. I love my parents. But they're not going to be the best people when it comes to business advice. Who to hire in my company, who to keep, what videos to make.","想练出强壮结实的肌肉，别去听胖子的健身建议，要向那些已经练出你理想身材与健康体魄的人请教；想听感情建议，别去找离过五次婚的人，要去问那些携手走过 40 年、真正懂得经营伴侣关系的人；同理，也千万别向一辈子没冒过险的人请教怎么赚钱。我深爱我的父母，但在做生意这件事上——公司该招谁、该留谁、下一条视频拍什么——他们绝不会是最合适的参谋。",""],
+  ["p","So you need to seek out mentors. Seek out people that you can study on how they think about the world and how they act. So that way you yourself can become one of those people. It's only through mirroring and studying and copying other people that you can finally do it.","因此，你要主动寻找导师，去研究他们看待世界的视角与行事逻辑，直到自己也蜕变成他们那样的人。唯有通过效仿、拆解和复制高手的路径，你才能最终修成正果。",""],
+  ["h","IV - Personality LARPing","四、人格真人角色扮演（Personality LARPing）",""],
+  ["p","Which brings me to my next point, and I love this concept. I invented it with my team. It's called Personality LARPing.","这正好引出我的下一个观点，我特别喜欢这个概念——这是我和团队一起起的名字，叫做“人格真人角色扮演”（Personality LARPing）。",""],
+  ["p","You want to live-action roleplay the reality you want to live. If you want to be somebody who's a badass who's making a ton of money and traveling the world, then start roleplaying it. Start acting as if you're that person. You need to start pretending that you're that rich dude that's able to travel the world and do whatever he wants every single day.","意思就是，在现实生活中亲身演绎你渴望的人生。如果你想成为一个厉害非凡、日进斗金、周游世界的人，现在就开始扮演他，从言行举止上把自己当成他。你得开始假装自己就是那个自由富足的家伙——每天环游世界，想做什么就做什么。",""],
+  ["p","This is also known as the alter ego. There's a guy that wrote a good book about this, The Alter Ego Effect by Todd Herman. What you're doing is wearing a mask. You're pretending to be the superhero. You're pretending to be this badass business guy in your day to day life.","这个概念也被称为“第二人格”（Alter Ego）。托德·赫尔曼（Todd Herman）就写过一本很棒的书，叫《第二人格效应》（The Alter Ego Effect）。你所做的，本质上是戴上一副面具：在日常生活中，假装自己是超级英雄，假装自己就是那个雷厉风行的商业狠人。",""],
+  ["p","It sounds corny. But what that does, neurologically and scientifically, is it actually gets you to start acting different. It starts to give you different personality traits. Because your personal reality is just the reality you've created based off your habits and your behaviors and the way you've identified yourself.","这听起来或许有点中二，甚至有点土。但从神经科学和心理学角度来看，它真的会促使你的行为发生实质性改变，让你长出全新的人格特质。因为你的个人现实，本就是由你的习惯、行为以及你对自我的身份认同一点点塑造出来的。",""],
+  ["p","There's fifty years of psychology behind that. Daryl Bem called it self-perception theory in 1972: you decide who you are by watching what you do. Your brain watches you skip the gym three days in a row and files you under \"not a gym person.\" The costume isn't fake. The costume is the only evidence your brain has.","背后有整整五十年的心理学研究作为支撑。早在 1972 年，达里尔·贝姆（Daryl Bem）就提出了“自我知觉理论”：你是通过观察自己的所作所为，来判断自己究竟是谁的。你的大脑看到你连续三天翘掉健身房，就会顺手给你贴上“不是爱健身的人”的标签。所以，那套戏服绝非虚伪——它是大脑用来定义你时，手里仅有的证据。",""],
+  ["cap","We are what we pretend to be, so we must be careful about what we pretend to be.","我们会变成自己假装成为的那种人，因此必须审慎选择自己假装的样子。",""],
+  ["cap","– Kurt Vonnegut, Mother Night","——库尔特·冯内古特（Kurt Vonnegut），《母亲之夜》",""],
+  ["p","So you need to ask yourself: who is the person I need to become?","所以你必须扪心自问：我究竟需要成为一个怎样的人？",""],
+  ["p","I gave you the skill sets. I gave you the opportunities. So now the question is, why don't you take advantage of the opportunities? It's because you're not somebody who identifies as somebody who is successful. And because you don't identify as somebody who's successful, you're never going to actually make the change.","技能清单我已经交给你了，机会我也指给你看了。那么问题来了：你为什么还是不去把握这些机会？原因在于，你骨子里并没有把自己认同为一个成功者。而只要你不认同自己是成功者，你就永远不会真正迈出改变的那一步。",""],
+  ["p","It all comes down to your identity.","归根结底，一切都取决于你的身份认同。",""],
+  ["cap","For as he thinketh in his heart, so is he.","因为他心怎样思量，他为人就是怎样。",""],
+  ["cap","– Proverbs 23:7","——《箴言》23:7",""],
+  ["p","Once you have the identity, you then have the beliefs of the person who is rich. And then you start doing and acting like that person. You do the actions of the person that is rich.","一旦确立了这种身份，你自然会拥有富人的信念；紧接着，你就会开始像那个人一样思考与处事，自然而然地做出富人会做的行动。",""],
+  ["p","A lot of people, they're seeking the actions. They're looking at what rich people do and constantly trying to figure out what activities they need to do in order to get rich. Which is actually backwards. Instead, they need to focus on becoming the rich person first, then what that person believes, and then from those beliefs and that identity you come up with your own actions.","很多人的路子正好走反了。他们整天盯着富人的表面动作，绞尽脑汁琢磨自己该照搬哪些行为才能变富。其实顺序应该颠倒过来：先专注于成为那个富人，再吸收他的底层信念，最后让属于你自己的行动，从这份身份与信念中自然生长出来。",""],
+  ["p","Because it's very easy to hear \"oh rich people read and learn all the time,\" and go read and learn a bunch of sh*t that isn't going to change your life.","否则，你很容易一听说“富人都在不停地读书学习”，就跑去啃一堆根本改写不了你命运的无用知识。",""],
+  ["p","Identity, then beliefs, then actions.","先立身份，再塑信念，最后才是行动。",""],
+  ["p","So you need to start acting as if you are somebody who's successful. You need to wear the mask. You need to pretend that you are somebody who is successful. So much so that it just becomes your new norm. Because once you've pretended to be somebody for long enough, your brain starts to rewire and you start to act completely differently. That's where it goes unconscious. You're not acting anymore. You just are.","所以，从现在起就按成功者的标准行事吧。戴上那副面具，假装自己已经是个成功人士，一直演到它彻底变成你的新常态。只要演得够久，你的大脑就会重塑神经回路，你的举手投足也会判若两人。就在那一刻，它沉入了你的潜意识——你不再是在演戏，你本来就是那样的人。",""],
+  ["p","You don't become rich and then start acting rich. You act rich, and then you become it.","你不是先变富，才活出富人的样子；而是先活出富人的样子，才真正变富。",""],
+  ["h","V - Disappear and lock in for six months","五、消失六个月，闭关死磕",""],
+  ["p","So how does this actually work? You change your environment.","那么，具体该怎么落地？答案是：彻底改变你的环境。",""],
+  ["p","Some of you are reading this thinking, I already knew that. But if you actually knew it, you wouldn't still be in the same room, would you?","有些人读到这儿可能会撇嘴：“道理我都懂。”可如果你真懂，此刻又怎么会还窝在原来的那个房间里呢？",""],
+  ["p","Your environment is everything when it comes to who you are. Reading this right now on your phone or your computer, you're reminded of this version of yourself, because you've looked at this device so many times. If you look around your room, all these things reinforce who you are right now. It's not until you change your environment (until you shift the location you're in) that you finally start to see the world differently, rebuild new habits, and completely change the person you are.","说到塑造“你是谁”，环境就是一切。此刻你捧着手机或盯着电脑读这篇文章，这些看过成千上万次的设备，都在潜移默化地提醒你维持现在的模样。环顾你的房间，屋里的一切都在不断加固你当下的身份。唯有换掉环境、彻底离开你所处的物理空间，你才能真正用全新的眼光看世界，重建新习惯，实现脱胎换骨的蜕变。",""],
+  ["p","Because right now (especially if you live in your hometown) the parents around you remind you of who you are. Your friends remind you of who you are. The color of the walls, the smell in the air, reminds you of who you are.","因为在眼下的环境里——尤其是如果你还住在老家——身边的父母在提醒你从前是谁，朋友在提醒你从前是谁，甚至墙壁的颜色、空气里的气味，都在无声地把你拉回旧的自己。",""],
+  ["p","All of it votes for the old version of you.","周围的一切，都在为那个旧版本的你投赞成票。",""],
+  ["p","There's a study on this. Wendy Wood had people log their days and found about 45% of what they did was repeated in the same place, almost every day. Nearly half your life is a rerun.","这件事有科学研究为证。心理学家温迪·伍德（Wendy Wood）曾让受试者记录自己的日常行为，结果发现，人们每天做的事情里，约有 45% 是在同一个地点、几乎天天重复的。也就是说，你近一半的人生，不过是在循环重播。",""],
+  ["p","So you have to move. You have to change your location. If I were to project one lifestyle change onto people that allows them to genuinely get rich, it's move out of your parents' house. Because when you don't, you're constantly reminded of who you already were in the past.","所以，你必须搬走，必须换个地方生活。如果只能向所有人强推一条真正能助你致富的生活改变，那就是：搬出父母家。只要你不搬出去，你就会时时刻刻被提醒着过去的那个自己。",""],
+  ["cap","The fastest way to become the person you want to be is to put yourself in a situation where you have no choice but to become them.","成为你想成为的那个人，最快的捷径，是把自己放进一个退无可退、除了蜕变别无选择的处境里。",""],
+  ["cap","– Alex Hormozi","——亚历克斯·霍尔莫齐（Alex Hormozi）",""],
+  ["p","I moved 20 times by the time I turned 20. I hated the town I lived in when I went to high school, in Colorado, so I went to college in Idaho, where I knew nobody. Which is great, because it was a new start. A new life. I didn't necessarily align with all the people in Idaho, and I had a tough time staying there for a long time. But it allowed me to rewire myself because I didn't have friends holding me to who I was. I didn't have my parents reminding me of my childhood and who I used to be.","我在 20 岁之前就搬过 20 次家。我讨厌高中时住的科罗拉多小镇，于是独自去了举目无亲的爱达荷州读大学。那感觉棒极了——意味着全新的开始、全新的人生。尽管我并不一定和当地所有人都合得来，在那里长住也不容易，但它给了我重塑自我的空间：身边没有老朋友把我钉死在过去的标签里，也没有父母成天提醒我小时候是什么样子。",""],
+  ["p","Then eventually I moved to Scottsdale, Arizona, where I was surrounded by a bunch of entrepreneurs. Then I moved to Orange County, California, and lived there for five years. A house with other entrepreneurs, all building and trying to do different stuff. That completely rewired who I was.","后来我搬到亚利桑那州的斯科茨代尔，身边围绕着一群创业者；再后来又搬到加州橙县住了五年，和几位创业者合住一栋房子，大家各自折腾、探索不同的事业。那段经历彻底重塑了我是谁。",""],
+  ["p","Then once I made enough money and my lease was up in California, I decided: you know what, I'm just going to go travel the world and live out of my suitcase. So the last year and a half, I've literally changed my environment every single week, because I believe in this part so much. It allowed me to turbocharge the change in my life, because I'm no longer tied to a very specific person. And in this process I've 3x'd the amount of money I make, just by constantly traveling and constantly changing my environment. I'm not anchored to any belief pattern or place.","等攒够了钱、加州的租约又刚好到期，我干脆下了个决定：不如拎着行李箱去环游世界吧。因为我太笃信环境的力量了，过去一年半里，我几乎每周都在换新环境。这就像给人生蜕变装上了涡轮增压，因为我不再被捆绑在某个固化的人设上。就在不断旅行、不断切换环境的过程中，我的收入翻了整整三倍——我不再被任何既有的信念框架或固定地点锚定。",""],
+  ["p","Even when I did stay in a place for a certain amount of time, I would leave and go to a mastermind event, go meet other people that are building stuff. They would help rewire and shift my beliefs and help me see the world in a completely different way.","即便在某个地方停留一段时间，我也会抽身出门，去参加创业者私董会聚会，结识其他正在干一番事业的人。他们总能打破并重塑我的认知，让我以截然不同的视角重新审视这个世界。",""],
+  ["p","Two psychologists at the University of Bath tested this. The nudge worked on people who had moved house in the last three months, and did nothing for people who hadn't. Call it the 90-day window. Use it.","英国巴斯大学的两位心理学家曾做过实验验证：行为干预对过去三个月内刚搬过家的人立竿见影，对没搬家的人却毫无作用。不妨称之为“90 天窗口期”——抓住它，用起来。",""],
+  ["p","So it's just this: you need to disappear and lock in for six months, and you will completely change your life.","归根结底就一句话：消失六个月，闭关死磕，你就能彻底改写自己的人生。",""],
+  ["p","Because your current friends, your current environment, they're going to hold you back. They have a certain perspective of you that they are going to reinforce. If you stay where you are, good luck trying to get rich. This is the full send advice I have. If you're a half-sender who's wanting to make a ton of money and get rich, good luck trying to do that. You must remove yourself from all other people.","因为你现在的朋友和所处的环境，只会拖你的后腿。他们心里早给你贴好了固定标签，并且会不断强化这种印象。如果你还赖在原地不动，想变富？那祝你好运吧。这是我能给你的“全力以赴版”实战忠告。如果你只肯半吊子地试试水，却做梦都想发大财，那也只能祝你好运了。你必须把自己从原有的社交圈里彻底抽离出来。",""],
+  ["p","Is it lonely? Yeah, it's super lonely. But it's for a time. It's for a period of your life. It's for a season. It's hard to wrap your head around changing your life forever. But if you think, okay, for the next six months I'm going through a season of leveling myself up. Of becoming somebody who's unconsciously competent and able to make a ton of money. That sounds a lot more feasible and realistic to your brain. \"Oh I'm just doing this for a few months.\"","这会很孤独吗？是的，孤独透顶。但这只是暂时的，只是人生中的一个阶段、一段闭关期。让大脑一下子接受“从此彻底改变余生”太难了；可如果你换种想法：“好，接下来这六个月，就是我的闭关升级期，我要把自己练成不假思索就能赚大钱的高手。”对大脑而言，这就可行得多、现实得多——“哦，原来我只要先坚持几个月就行。”",""],
+  ["p","And you won't be doing it alone. Build a new friend group on the internet, people locking in for the same season as you. You could probably meet them in the comments of this letter (drop “locking in” down there so they can find you).","而且，你也不会孤军奋战。你可以在互联网上组建一个新的同路人圈子，找那些和你处在同一个闭关期、同样在死磕的伙伴。说不定就在这篇文章的评论区里，你就能遇到他们（在底下留一句“locking in”，方便他们找到你）。",""],
+  ["p","Stop saying \"it'll happen when things settle down.\" Say \"I'm locking in for a season.\" Say it to your friends, exactly like that. Then go.","别再说“等一切安顿下来就会水到渠成”，要说“我要闭关死磕一阵子”。就拿这句原话告诉你的朋友，然后头也不回地出发。",""],
+  ["p","When you physically remove yourself from this environment, it's so much easier to lock in. To stop doing drugs, to stop smoking weed, to stop watching porn, to stop doomscrolling on your phone and wasting immense amounts of time. It's only when you disappear for a season that you can completely rewire your brain. You build the habits that are actually going to get you rich, instead of what you've been doing all along.","当你在物理空间上彻底离开旧环境，全心投入就会变得容易得多——戒掉毒品、戒掉大麻、戒掉色情内容，戒掉捧着手机漫无目的地刷屏、白白虚度大把光阴。只有当你消失闭关一阵子，才能彻底重塑大脑回路，建立起真正能带你致富的好习惯，而不是继续沿袭过去那套老路。",""],
+  ["h","VI - What do you actually want?","六、你到底想要什么？",""],
+  ["p","So the activity for this is to ask yourself: what is it that you want out of life? What do you want? What is your dream life?","这一步的练习很简单，问问你自己：你到底想从人生中得到什么？你真正渴望的是什么？你梦想中的生活究竟长什么样？",""],
+  ["p","Because when you can start really visualizing your dream life, it starts to click inside your head. \"Sh*t if I was living like this, how would I act?\" And then you can bring that future into your current reality bit by bit, until it just becomes who you are.","因为当你真正开始在脑海里把理想生活勾勒得清晰可见时，思维就会突然开窍：“好家伙，我要是真过上这种日子，每天会怎么行事？”紧接着，你就能把那个未来的画面一点一滴地搬进当下的现实，直到它彻底成为你本人。",""],
+  ["p","Where do you live? Are you still living in the current zip code you live in now? Are you still living in the same house? Probably not. Think no limits. Anything is possible.","你住在哪里？还会住在现在这个邮编区吗？还会住在同一栋房子里吗？大概率不会。放开想象，别给自己设限——一切皆有可能。",""],
+  ["p","What car do you drive? Are you driving a Honda Civic? A G-Wagon? A Lambo? Cars aren't everything. But it helps you understand something tangible. For me, I travel. I have a sports car, but I don't even have time to drive it because I'm never home.","你开什么车？本田思域？奔驰大 G？还是兰博基尼？车当然不是人生的全部，但它能帮你把目标具象化。拿我自己来说，我最爱的是旅行——我买了辆跑车，却压根没空开，因为我常年不在家。",""],
+  ["p","What's your daily routine? Are you up in the morning grinding it out the first part of the day? Then you go to the gym, because you're somebody who really values the gym. Then lunch at a restaurant, a cappuccino, salsa dancing at 3pm? What are you doing in your day-to-day life?","你的日常作息是怎样的？是不是一早起床，趁上午精力最足先把核心工作狠狠干完？然后去健身房，因为你打心底里看重身材与健康？接着在餐厅享用午餐，喝一杯卡布奇诺，下午三点去跳萨尔萨舞？你的每一天究竟是怎么过的？",""],
+  ["p","For me today I woke up, got breakfast overlooking the sea here in Italy. Then I came down and wrote for an hour or two, made some content for a couple hours, went and got lunch, and went snorkeling. I was swimming with the fishes for a little bit, suntanned on the beach, came back, recorded a video. I'm about to go to dinner in town. Who knows where the rest of the night takes me. I usually wake up, eat breakfast, work a little bit, do some fun, and eat some really nice food at nice restaurants. I like novelty. I like being places I've never been to before.","拿我今天来说：醒来后，在意大利这边面朝大海吃了顿早餐；接着下楼写作一两个小时，又花两小时做了点内容；吃完午饭去浮潜，跟鱼群游了一会儿，在沙滩上晒了晒太阳，回来又录了条视频。待会儿我准备去镇上吃晚饭，至于后半夜会去哪儿，谁知道呢。我平日里大抵如此：起床、吃早饭、干一会儿活、玩一会儿，再挑家好餐厅大快朵颐。我迷恋新鲜感，喜欢去自己从未踏足过的地方。",""],
+  ["p","What does your daily routine look like? Genuinely, what does it look like?","你的日常作息长什么样？说真的，你打心底里希望它是什么样？",""],
+  ["p","What does your spouse look like? What do they think of you? Who are your friends? What do your friends do? For me, a lot of my friends are entrepreneurs, business owners. They live very similar lives to mine.","你的伴侣是什么样的人？对方怎么看待你？你的朋友是谁？他们都在做什么？对我而言，身边的朋友大多是创业者和企业主，他们过着和我极为相似的生活。",""],
+  ["p","Do you travel? Where do you travel? How do you travel? That's a good one. A lot of people want to go to Hawaii. But do you want to go to Hawaii and sit next to the bathroom with the screaming kid, because that's all you could afford for a plane ticket? Or do you want to fly first class and stay at the five-star hotel with all the crazy amenities? Are you traveling for a few days, or a whole ass month? I was just in Monaco for two weeks because I enjoyed it. I was supposed to stay there for a couple days and I was like, you know what, I'm going to stay here for a couple weeks. One day I said I'm going to go to Saint-Tropez, so we drove an hour, rented a convertible, and did that for a little bit. Just being able to jump and do whatever it is that you want.","你旅行吗？去哪里？以什么方式去？这是个直击灵魂的问题。很多人都想去夏威夷。可你是想买张最便宜的机票，一路挤在卫生间旁、听着旁边小孩撕心裂肺地哭闹飞去夏威夷？还是想坐着头等舱、住进设施一应俱全的顶级五星级酒店？你是匆匆玩上几天，还是潇洒地住上整整一个月？前阵子我刚在摩纳哥待了两周，纯粹是因为喜欢那儿。本来只打算停两天，后来心血来潮，干脆改成了住两周。有天我突然想去圣特罗佩，于是我们开了一小时车过去，租了辆敞篷车兜风撒欢。真正爽的，就是这种说走就走、想干嘛就干嘛的底气。",""],
+  ["p","The reason we do all this is so you can develop the identity of the person you want to become. Because if you can't visualize who the person is that you want to become, good luck trying to get rich. Let alone unconsciously.","我们费这么大劲去描绘这些细节，就是为了帮你塑造出理想自我的身份认同。因为如果你连自己想成为谁都想象不出来，想变富就只能碰运气了——更别提实现无意识致富。",""],
+  ["cap","When a man does not know what harbour he is making for, no wind is the right wind.","一个人若不知道自己要驶向哪座港口，那么任何方向的风都不会是顺风。",""],
+  ["cap","– Seneca, Letters to Lucilius","——塞涅卡，《致卢齐利乌斯的信》",""],
+  ["p","Stop saying \"I don't know what I want.\" Say \"I haven't drawn the day yet.\"","别再说“我不知道自己想要什么”，要说“我还没把理想的那一天画出来”。",""],
+  ["h3","The paradox: you've been larping this whole time","真正的悖论：其实你一直在演戏",""],
+  ["p","All of this advice on success really comes down to: who are you? Who are you becoming? Who's the person you want to be? Because once you understand that, now it's just showing up as that person every single day. What are their activities? What are their behaviors? Once you have the behaviors and the beliefs, then you just take the actions.","世上所有关于成功的建议，说到底都指向三个问题：你是谁？你正在变成谁？你究竟想成为谁？一旦想透了这一点，剩下的就只是每天以那个人的身份投入生活。他每天干什么？举止如何？当你具备了他的行为模式和信念，行动便水到渠成。",""],
+  ["p","That's the whole thing. That genuinely is it. Then it's just doing it for a long enough time period that you brainwash yourself into becoming this new person, until you are unconsciously competent at the things you do.","秘诀全在这里，真的就这么简单。接下来只需要坚持足够长的时间，彻底“洗脑”自己、活成这个全新的人，直到你在所做的一切上都练到无意识胜任的境界。",""],
+  ["p","And here's the part that should sting. You already are.","而接下来这句话，可能会刺痛你：其实，你早就练成了。",""],
+  ["p","You've been roleplaying a character for years. The broke one. The one who's \"not a money person.\" That character has a costume (the room), a script (your friends), and a routine (the phone). You perform him every single day without thinking about it.","你已经扮演某个角色整整很多年了——那个囊中羞涩的角色，那个“天生不是搞钱的料”的角色。这个角色有专属戏服（你的房间），有固定剧本（你的朋友），还有一套雷打不动的日常排演（你手里的手机）。你每天都在不假思索地演绎着他。",""],
+  ["p","You're already unconsciously competent. At being them.","你早就练到了无意识胜任——只不过，是在扮演那个角色这件事上。",""],
+  ["cap","Until you make the unconscious conscious, it will direct your life and you will call it fate.","除非你将潜意识转化为意识，否则它将主导你的人生，而你会称之为命运。",""],
+  ["cap","– attributed to Carl Jung","——据传出自卡尔·荣格",""],
+  ["p","So the delusion isn't the problem. The direction is. You've been delusional about your limits. Be delusional about your ceiling instead.","所以，妄想本身并不是问题，方向才是。你过去一直在对自己的局限深信不疑，现在，不如转而对自己的上限狂妄一点。",""],
+  ["p","At first it's going to feel weird. You're going to feel like you're acting. You're going to feel like you're pretending. But eventually you get to the stage where you're unconsciously good at making money. And when you're unconsciously good at making money, you're living your best life. I can't paint this picture enough. It feels so good. You just show up and live your life, and you just are. You just exist, and you get to live your best life, making whatever amount of money you could possibly think.","一开始你肯定会觉得浑身别扭，觉得自己在演戏、在硬装。但终有一天，你会跨入“不假思索就能赚钱”的境界。而一旦到了那个阶段，你就真正活出了人生的最佳状态。这幅画面我怎么夸都不为过——那种感觉实在太爽了。你只需坦然生活，做最本真的自己；仅仅是存在本身，你就能过上最棒的日子，赚到你所能想象的任何数目的财富。",""],
+  ["p","It's not easy. But it is simple.","这并不容易，但其实很简单。",""],
+  ["p","Decide who you want to be. Become good at becoming the rich person. Get to the point where you're unconsciously just doing the things that make you a f*ck ton of money without even having to think about it.","决定你想成为谁，把“活成富人”练成拿手好戏，直到有一天，你连想都不用想，举手投足间做的事就能为你赚来滚滚巨款。",""],
+  ["p","I believe in you.","我相信你。",""],
+  ["p","Lock in.","全情投入，死磕到底。",""],
+  ["p","Let's get you lowkey rich.","让我们一起，低调变富。",""],
+  ["p","Every week I write one letter like this. The stuff I actually did, not the stuff that sounds good. They go out to my list first, and X might not show you the next one. If you want it in your inbox, it's free: join the letter here.","我每周都会写一封这样的长信——只讲我亲身实践过的东西，不写那些听着好听的漂亮话。它们会第一时间发给订阅名单里的读者，而 X 的算法未必会把下一封推给你。如果你想直接收到邮箱里，完全免费：点击这里订阅。",""],
+  ["p","Talk soon.","下次聊。",""],
+  ["p","– Devon","——Devon",""],
+  ["p","P.S. If you want the vehicle I picked, done for you, I put the whole YouTube system in a free training: watch it here. It's the same thing I'd walk you through on a call.","附：如果你想直接拿走我选中的那套现成财富载体，我已经把整套 YouTube 变现系统做成了一节免费培训课：点击这里观看。里面讲的，和我一对一通话带你走一遍的内容一模一样。",""]
+];
+const G = {
+  "ability": "\u0259\u02C8b\u026Al\u0259ti|n.|\u80FD\u529B",
+  "account": "\u0259\u02C8ka\u028Ant|v./n.|\u628A\u2026\u2026\u8BA1\u7B97\u5728\u5185\uFF1B\u8D26\u6237",
+  "acquire": "\u0259\u02C8kwa\u026A\u0259r|v.|\u83B7\u5F97\uFF1B\u4E60\u5F97",
+  "acquisition": "\u02CC\xE6kw\u0259\u02C8z\u026A\u0283n|n.|\u83B7\u53D6\uFF1B\u4E60\u5F97",
+  "acting": "\u02C8\xE6kt\u026A\u014B|n.|\u6F14\u620F\uFF1B\u8868\u6F14",
+  "action": "\u02C8\xE6k\u0283n|n.|\u884C\u52A8",
+  "actively": "\u02C8\xE6kt\u026Avli|adv.|\u4E3B\u52A8\u5730",
+  "activity": "\xE6k\u02C8t\u026Av\u0259ti|n.|\u6D3B\u52A8",
+  "advantage": "\u0259d\u02C8v\xE6nt\u026Ad\u0292|n.|\u4F18\u52BF\uFF1B\u5229\u7528\uFF08take advantage of\uFF09",
+  "advice": "\u0259d\u02C8va\u026As|n.|\u5EFA\u8BAE",
+  "affiliate": "\u0259\u02C8f\u026Ali\u0259t|adj./n.|\u8054\u76DF\u7684\uFF1B\u9644\u5C5E\u673A\u6784",
+  "afford": "\u0259\u02C8f\u0254rd|v.|\u8D1F\u62C5\u5F97\u8D77",
+  "agency": "\u02C8e\u026Ad\u0292\u0259nsi|n.|\u4EE3\u7406\u516C\u53F8\uFF1B\u673A\u6784",
+  "align": "\u0259\u02C8la\u026An|v.|\u4E0E\u2026\u2026\u4E00\u81F4\uFF1B\u5BF9\u9F50",
+  "alter": "\u02C8\u0254lt\u0259r|n./v.|\u7B2C\u4E8C\u4EBA\u683C\uFF08alter ego\uFF09\uFF1B\u6539\u53D8",
+  "altogether": "\u02CC\u0254lt\u0259\u02C8\u0261e\xF0\u0259r|adv.|\u5B8C\u5168\uFF1B\u603B\u5171",
+  "amenities": "\u0259\u02C8men\u0259tiz|n.|\u4FBF\u5229\u8BBE\u65BD\uFF1B\u914D\u5957\u670D\u52A1",
+  "anchored": "\u02C8\xE6\u014Bk\u0259rd|adj.|\u88AB\u951A\u5B9A\u7684\uFF1B\u53D7\u7F1A\u7684",
+  "anytime": "\u02C8enita\u026Am|adv.|\u5728\u4EFB\u4F55\u65F6\u5019",
+  "atomic": "\u0259\u02C8t\u0251m\u026Ak|adj.|\u539F\u5B50\u7684",
+  "attack": "\u0259\u02C8t\xE6k|v.|\u653B\u51FB\uFF1B\u51B2\u51FB",
+  "attributed": "\u0259\u02C8tr\u026Abj\u0259t\u0259d|adj.|\u88AB\u5F52\u5C5E\u4E8E\u2026\u2026\u7684",
+  "average": "\u02C8\xE6v\u0259r\u026Ad\u0292|adj./n.|\u666E\u901A\u7684\uFF1B\u5E73\u5747",
+  "awareness": "\u0259\u02C8wern\u0259s|n.|\u89C9\u5BDF\uFF1B\u610F\u8BC6",
+  "awful": "\u02C8\u0254fl|adj.|\u7CDF\u7CD5\u7684\uFF1B\u53EF\u6015\u7684",
+  "backwards": "\u02C8b\xE6kw\u0259rdz|adv.|\u53CD\u5411\u5730\uFF1B\u5012\u7740",
+  "badass": "\u02C8b\xE6d\xE6s|n./adj.|\u72E0\u89D2\u8272\uFF1B\u5F88\u5389\u5BB3\u7684",
+  "banking": "\u02C8b\xE6\u014Bk\u026A\u014B|n.|\u94F6\u884C\u4E1A",
+  "barely": "\u02C8berli|adv.|\u52C9\u5F3A\uFF1B\u51E0\u4E4E\u4E0D",
+  "beauty": "\u02C8bjuti|n.|\u7F8E\u5999\u4E4B\u5904\uFF1B\u7F8E",
+  "beget": "b\u026A\u02C8\u0261et|v.|\u5F15\u53D1\uFF1B\u4EA7\u751F",
+  "behavior": "b\u026A\u02C8he\u026Avj\u0259r|n.|\u884C\u4E3A",
+  "belief": "b\u026A\u02C8lif|n.|\u4FE1\u5FF5",
+  "believer": "b\u026A\u02C8liv\u0259r|n.|\u4FE1\u5949\u8005",
+  "billion": "\u02C8b\u026Alj\u0259n|n.|\u5341\u4EBF",
+  "boring": "\u02C8b\u0254r\u026A\u014B|adj.|\u65E0\u804A\u7684",
+  "brainwash": "\u02C8bre\u026Anw\u0251\u0283|v.|\u6D17\u8111",
+  "broke": "bro\u028Ak|adj.|\u8EAB\u65E0\u5206\u6587\u7684",
+  "broken": "\u02C8bro\u028Ak\u0259n|adj.|\u574F\u6389\u7684\uFF1B\u51FA\u95EE\u9898\u7684",
+  "bunch": "b\u028Cnt\u0283|n.|\u4E00\u5806\uFF1B\u4E00\u7FA4",
+  "business": "\u02C8b\u026Azn\u0259s|n.|\u751F\u610F\uFF1B\u4F01\u4E1A",
+  "camera": "\u02C8k\xE6m\u0259r\u0259|n.|\u955C\u5934\uFF1B\u6444\u50CF\u673A",
+  "cappuccino": "\u02CCk\xE6p\u0259\u02C8t\u0283ino\u028A|n.|\u5361\u5E03\u5947\u8BFA",
+  "career": "k\u0259\u02C8r\u026Ar|n.|\u804C\u4E1A\uFF1B\u4E8B\u4E1A",
+  "careful": "\u02C8kerfl|adj.|\u5C0F\u5FC3\u7684",
+  "category": "\u02C8k\xE6t\u0259\u0261\u0254ri|n.|\u7C7B\u522B\uFF1B\u65B9\u9762",
+  "ceiling": "\u02C8sil\u026A\u014B|n.|\u4E0A\u9650\uFF1B\u5929\u82B1\u677F",
+  "chance": "t\u0283\xE6ns|n.|\u673A\u4F1A",
+  "channel": "\u02C8t\u0283\xE6nl|n.|\u9891\u9053",
+  "character": "\u02C8k\xE6r\u0259kt\u0259r|n.|\u89D2\u8272\uFF1B\u6027\u683C",
+  "childhood": "\u02C8t\u0283a\u026Aldh\u028Ad|n.|\u7AE5\u5E74",
+  "choice": "t\u0283\u0254\u026As|n.|\u9009\u62E9",
+  "click": "kl\u026Ak|v.|\u7A81\u7136\u660E\u767D\uFF1B\u54AC\u5408\u4E0A",
+  "close": "klo\u028Az|v.|\u7F29\u5C0F\uFF08\u5DEE\u8DDD\uFF09\uFF1B\u5173\u95ED",
+  "coach": "ko\u028At\u0283|v./n.|\u8F85\u5BFC\uFF1B\u6559\u7EC3",
+  "college": "\u02C8k\u0251l\u026Ad\u0292|n.|\u5927\u5B66\uFF1B\u5B66\u9662",
+  "comfortable": "\u02C8k\u028Cmft\u0259bl|adj.|\u8212\u670D\u7684\uFF1B\u5B89\u9038\u7684",
+  "comment": "\u02C8k\u0251ment|n.|\u8BC4\u8BBA",
+  "common": "\u02C8k\u0251m\u0259n|adj.|\u5E38\u89C1\u7684\uFF1B\u5171\u540C\u7684",
+  "company": "\u02C8k\u028Cmp\u0259ni|n.|\u516C\u53F8",
+  "competent": "\u02C8k\u0251mp\u026At\u0259nt|adj.|\u6709\u80FD\u529B\u7684\uFF1B\u80DC\u4EFB\u7684",
+  "completely": "k\u0259m\u02C8plitli|adv.|\u5F7B\u5E95\u5730",
+  "concept": "\u02C8k\u0251nsept|n.|\u6982\u5FF5",
+  "confidence": "\u02C8k\u0251nf\u026Ad\u0259ns|n.|\u81EA\u4FE1",
+  "confront": "k\u0259n\u02C8fr\u028Cnt|v.|\u9762\u5BF9\uFF1B\u6B63\u89C6",
+  "confused": "k\u0259n\u02C8fjuzd|adj.|\u56F0\u60D1\u7684",
+  "conscious": "\u02C8k\u0251n\u0283\u0259s|adj.|\u6709\u610F\u8BC6\u7684\uFF1B\u523B\u610F\u7684",
+  "consciously": "\u02C8k\u0251n\u0283\u0259sli|adv.|\u6709\u610F\u8BC6\u5730",
+  "constant": "\u02C8k\u0251nst\u0259nt|adj.|\u6301\u7EED\u4E0D\u65AD\u7684",
+  "constantly": "\u02C8k\u0251nst\u0259ntli|adv.|\u4E0D\u65AD\u5730",
+  "content": "\u02C8k\u0251ntent|n.|\u5185\u5BB9",
+  "control": "k\u0259n\u02C8tro\u028Al|n./v.|\u638C\u63A7\uFF1B\u63A7\u5236",
+  "convenient": "k\u0259n\u02C8vinj\u0259nt|adj.|\u65B9\u4FBF\u7684",
+  "convertible": "k\u0259n\u02C8v\u025Crt\u0259bl|n.|\u655E\u7BF7\u8F66",
+  "cope": "ko\u028Ap|n./v.|\u81EA\u6211\u5B89\u6170\uFF08\u4FDA\uFF09\uFF1B\u5E94\u4ED8",
+  "copy": "\u02C8k\u0251pi|v.|\u590D\u5236",
+  "copywriting": "\u02C8k\u0251pir\u028C\u026At\u026A\u014B|n.|\u6587\u6848\u5199\u4F5C",
+  "corny": "\u02C8k\u0254rni|adj.|\u8001\u5957\u7684\uFF1B\u571F\u7684",
+  "corporate": "\u02C8k\u0254rp\u0259r\u0259t|adj.|\u516C\u53F8\u7684\uFF1B\u4F01\u4E1A\u7684",
+  "costume": "\u02C8k\u0251stum|n.|\u884C\u5934\uFF1B\u88C5\u626E",
+  "course": "k\u0254rs|n.|\u8BFE\u7A0B",
+  "crazy": "\u02C8kre\u026Azi|adj.|\u75AF\u72C2\u7684\uFF1B\u4E0D\u53EF\u601D\u8BAE\u7684",
+  "create": "kri\u02C8e\u026At|v.|\u521B\u9020",
+  "crypto": "\u02C8kr\u026Apto\u028A|n.|\u52A0\u5BC6\u8D27\u5E01",
+  "culmination": "\u02CCk\u028Clm\u0259\u02C8ne\u026A\u0283n|n.|\u6700\u7EC8\u7ED3\u679C\uFF1B\u9876\u70B9",
+  "current": "\u02C8k\u025Cr\u0259nt|adj.|\u5F53\u524D\u7684",
+  "currently": "\u02C8k\u025Cr\u0259ntli|adv.|\u76EE\u524D",
+  "curve": "k\u025Crv|n.|\u66F2\u7EBF",
+  "cycle": "\u02C8sa\u026Akl|n.|\u5FAA\u73AF\uFF1B\u5468\u671F",
+  "daily": "\u02C8de\u026Ali|adj.|\u65E5\u5E38\u7684",
+  "dancing": "\u02C8d\xE6ns\u026A\u014B|n.|\u8DF3\u821E",
+  "degree": "d\u026A\u02C8\u0261ri|n.|\u5B66\u4F4D\uFF1B\u7A0B\u5EA6",
+  "deliberately": "d\u026A\u02C8l\u026Ab\u0259r\u0259tli|adv.|\u523B\u610F\u5730",
+  "delusion": "d\u026A\u02C8lu\u0292n|n.|\u5984\u60F3\uFF1B\u9519\u89C9",
+  "delusional": "d\u026A\u02C8lu\u0292\u0259nl|adj.|\u5984\u60F3\u7684\uFF1B\u81EA\u6211\u6B3A\u9A97\u7684",
+  "dependent": "d\u026A\u02C8pend\u0259nt|adj.|\u4F9D\u8D56\u7684",
+  "descent": "d\u026A\u02C8sent|n.|\u7531\u6765\uFF1B\u4E0B\u964D",
+  "develop": "d\u026A\u02C8vel\u0259p|v.|\u53D1\u5C55\uFF1B\u57F9\u517B",
+  "device": "d\u026A\u02C8va\u026As|n.|\u8BBE\u5907",
+  "difference": "\u02C8d\u026Afr\u0259ns|n.|\u5DEE\u522B",
+  "differently": "\u02C8d\u026Afr\u0259ntli|adv.|\u4EE5\u4E0D\u540C\u7684\u65B9\u5F0F",
+  "direct": "d\u0259\u02C8rekt|v.|\u4E3B\u5BFC\uFF1B\u6307\u5F15",
+  "direction": "d\u0259\u02C8rek\u0283n|n.|\u65B9\u5411",
+  "disappear": "\u02CCd\u026As\u0259\u02C8p\u026Ar|v.|\u6D88\u5931",
+  "disciplined": "\u02C8d\u026As\u0259pl\u026And|adj.|\u81EA\u5F8B\u7684",
+  "divorce": "d\u026A\u02C8v\u0254rs|n.|\u79BB\u5A5A",
+  "doctor": "\u02C8d\u0251kt\u0259r|n.|\u533B\u751F",
+  "doomscrolling": "\u02C8dumskro\u028Al\u026A\u014B|n.|\u4E0D\u505C\u5237\u4EE4\u4EBA\u7126\u8651\u7684\u5185\u5BB9",
+  "dopamine": "\u02C8do\u028Ap\u0259min|n.|\u591A\u5DF4\u80FA",
+  "drawn": "dr\u0254n|adj.|\u88AB\u753B\u6210\u7684",
+  "dream": "drim|n.|\u68A6\u60F3",
+  "driven": "\u02C8dr\u026Av\u0259n|adj.|\u53D7\u2026\u2026\u9A71\u52A8\u7684",
+  "drug": "dr\u028C\u0261|n.|\u6BD2\u54C1\uFF1B\u836F\u7269",
+  "drunk": "dr\u028C\u014Bk|adj.|\u559D\u9189\u7684",
+  "editor": "\u02C8ed\u026At\u0259r|n.|\u7F16\u8F91",
+  "effect": "\u026A\u02C8fekt|n.|\u6548\u5E94\uFF1B\u6548\u679C",
+  "effort": "\u02C8ef\u0259rt|n.|\u52AA\u529B",
+  "effortless": "\u02C8ef\u0259rtl\u0259s|adj.|\u6BEB\u4E0D\u8D39\u529B\u7684",
+  "ego": "\u02C8i\u0261o\u028A|n.|\u81EA\u6211",
+  "embody": "\u026Am\u02C8b\u0251di|v.|\u4F53\u73B0\uFF1B\u6D3B\u6210",
+  "emulate": "\u02C8emj\u0259le\u026At|v.|\u6A21\u4EFF\uFF1B\u6548\u6CD5",
+  "engagement": "\u026An\u02C8\u0261e\u026Ad\u0292m\u0259nt|n.|\u4E92\u52A8\uFF1B\u53C2\u4E0E\u5EA6",
+  "enjoy": "\u026An\u02C8d\u0292\u0254\u026A|v.|\u4EAB\u53D7",
+  "entirety": "\u026An\u02C8ta\u026A\u0259r\u0259ti|n.|\u5168\u90E8\uFF1B\u6574\u4E2A",
+  "entrepreneur": "\u02CC\u0251ntr\u0259pr\u0259\u02C8n\u025Cr|n.|\u521B\u4E1A\u8005",
+  "environment": "\u026An\u02C8va\u026Ar\u0259nm\u0259nt|n.|\u73AF\u5883",
+  "error": "\u02C8er\u0259r|n.|\u9519\u8BEF",
+  "especially": "\u026A\u02C8spe\u0283\u0259li|adv.|\u5C24\u5176",
+  "event": "\u026A\u02C8vent|n.|\u6D3B\u52A8\uFF1B\u4E8B\u4EF6",
+  "eventually": "\u026A\u02C8vent\u0283u\u0259li|adv.|\u6700\u7EC8",
+  "evidence": "\u02C8ev\u026Ad\u0259ns|n.|\u8BC1\u636E",
+  "exactly": "\u026A\u0261\u02C8z\xE6ktli|adv.|\u6070\u597D\uFF1B\u7CBE\u786E\u5730",
+  "executive": "\u026A\u0261\u02C8zekj\u0259t\u026Av|n.|\u9AD8\u7BA1",
+  "exist": "\u026A\u0261\u02C8z\u026Ast|v.|\u5B58\u5728",
+  "experience": "\u026Ak\u02C8sp\u026Ari\u0259ns|n.|\u7ECF\u5386\uFF1B\u7ECF\u9A8C",
+  "failure": "\u02C8fe\u026Alj\u0259r|n.|\u5931\u8D25",
+  "feasible": "\u02C8fiz\u0259bl|adj.|\u53EF\u884C\u7684",
+  "feedback": "\u02C8fidb\xE6k|n.|\u53CD\u9988",
+  "figure": "\u02C8f\u026A\u0261j\u0259r|n.|\u6570\u5B57",
+  "file": "fa\u026Al|v.|\u5F52\u6863",
+  "finally": "\u02C8fa\u026An\u0259li|adv.|\u7EC8\u4E8E",
+  "fitness": "\u02C8f\u026Atn\u0259s|n.|\u5065\u8EAB\uFF1B\u5065\u5EB7\u72B6\u51B5",
+  "five-star": "\u02C8fa\u026Av st\u0251r|adj.|\u4E94\u661F\u7EA7\u7684",
+  "flair": "fler|n.|\u624D\u534E\uFF1B\u6587\u91C7",
+  "flowing": "\u02C8flo\u028A\u026A\u014B|adj.|\u6301\u7EED\u6D41\u52A8\u7684",
+  "focus": "\u02C8fo\u028Ak\u0259s|v./n.|\u4E13\u6CE8",
+  "forever": "f\u0259r\u02C8ev\u0259r|adv.|\u6C38\u8FDC",
+  "former": "\u02C8f\u0254rm\u0259r|adj.|\u524D\u4EFB\u7684\uFF1B\u4ECE\u524D\u7684",
+  "four-year": "\u02C8f\u0254r j\u026Ar|adj.|\u56DB\u5E74\u7684",
+  "frequently": "\u02C8frikw\u0259ntli|adv.|\u5E38\u5E38",
+  "fulfill": "f\u028Al\u02C8f\u026Al|v.|\u5B8C\u6210\uFF1B\u5B9E\u73B0",
+  "fundamentally": "\u02CCf\u028Cnd\u0259\u02C8ment\u0259li|adv.|\u4ECE\u6839\u672C\u4E0A",
+  "future": "\u02C8fjut\u0283\u0259r|n.|\u672A\u6765",
+  "genuinely": "\u02C8d\u0292enju\u026Anli|adv.|\u771F\u6B63\u5730",
+  "goal": "\u0261o\u028Al|n.|\u76EE\u6807",
+  "graph": "\u0261r\xE6f|n.|\u56FE\u8868",
+  "grinding": "\u02C8\u0261ra\u026And\u026A\u014B|n.|\u57CB\u5934\u82E6\u5E72",
+  "ground": "\u0261ra\u028And|n.|\u6839\u57FA\uFF1B\u5730\u9762\uFF08from the ground up \u4ECE\u96F6\uFF09",
+  "group": "\u0261rup|n.|\u7FA4\u4F53\uFF1B\u5708\u5B50",
+  "habit": "\u02C8h\xE6b\u026At|n.|\u4E60\u60EF",
+  "half-sender": "h\xE6f \u02C8send\u0259r|n.|\u53EA\u80AF\u534A\u5FC3\u534A\u610F\u7684\u4EBA",
+  "harbour": "\u02C8h\u0251rb\u0259r|n.|\u6E2F\u53E3\uFF08\u82F1\u5F0F\u62FC\u5199\uFF09",
+  "hardest": "\u02C8h\u0251rd\u026Ast|adj.|\u6700\u96BE\u7684",
+  "health": "hel\u03B8|n.|\u5065\u5EB7",
+  "heart": "h\u0251rt|n.|\u5185\u5FC3\uFF1B\u5FC3\u810F",
+  "hiring": "\u02C8ha\u026A\u0259r\u026A\u014B|n.|\u62DB\u8058",
+  "hometown": "\u02C8ho\u028Amta\u028An|n.|\u5BB6\u4E61",
+  "hotel": "ho\u028A\u02C8tel|n.|\u9152\u5E97",
+  "humanly": "\u02C8hjum\u0259nli|adv.|\u5C31\u4EBA\u529B\u6240\u53CA",
+  "identify": "a\u026A\u02C8dent\u026Afa\u026A|v.|\u8BA4\u540C\uFF1B\u8BC6\u522B",
+  "identity": "a\u026A\u02C8dent\u0259ti|n.|\u8EAB\u4EFD\u8BA4\u540C",
+  "ignorance": "\u02C8\u026A\u0261n\u0259r\u0259ns|n.|\u65E0\u77E5",
+  "ignore": "\u026A\u0261\u02C8n\u0254r|v.|\u5FFD\u89C6",
+  "immediate": "\u026A\u02C8midi\u0259t|adj.|\u7ACB\u5373\u7684",
+  "immense": "\u026A\u02C8mens|adj.|\u5DE8\u5927\u7684",
+  "immerse": "\u026A\u02C8m\u025Crs|v.|\u4F7F\u6C89\u6D78",
+  "inbox": "\u02C8\u026Anb\u0251ks|n.|\u6536\u4EF6\u7BB1",
+  "income": "\u02C8\u026Ank\u028Cm|n.|\u6536\u5165",
+  "incompetent": "\u026An\u02C8k\u0251mp\u026At\u0259nt|adj.|\u65E0\u80FD\u7684\uFF1B\u4E0D\u80DC\u4EFB\u7684",
+  "inflation": "\u026An\u02C8fle\u026A\u0283n|n.|\u901A\u8D27\u81A8\u80C0",
+  "influence": "\u02C8\u026Anflu\u0259ns|n./v.|\u5F71\u54CD",
+  "influencer": "\u02C8\u026Anflu\u0259ns\u0259r|n.|\u7F51\u7EA2\uFF1B\u6709\u5F71\u54CD\u529B\u7684\u4EBA",
+  "input": "\u02C8\u026Anp\u028At|n.|\u8F93\u5165",
+  "instead": "\u026An\u02C8sted|adv.|\u76F8\u53CD\uFF1B\u800C\u662F",
+  "internet": "\u02C8\u026Ant\u0259rnet|n.|\u4E92\u8054\u7F51",
+  "invent": "\u026An\u02C8vent|v.|\u53D1\u660E",
+  "invest": "\u026An\u02C8vest|v.|\u6295\u5165\uFF1B\u6295\u8D44",
+  "investment": "\u026An\u02C8vestm\u0259nt|n.|\u6295\u8D44",
+  "issue": "\u02C8\u026A\u0283u|n.|\u95EE\u9898",
+  "jacked": "d\u0292\xE6kt|adj.|\u808C\u8089\u53D1\u8FBE\u7684",
+  "journal": "\u02C8d\u0292\u025Crnl|n.|\u65E5\u62A5\uFF1B\u671F\u520A",
+  "knowledge": "\u02C8n\u0251l\u026Ad\u0292|n.|\u77E5\u8BC6",
+  "ladder": "\u02C8l\xE6d\u0259r|n.|\u9636\u68AF\uFF1B\u68AF\u5B50",
+  "landscaping": "\u02C8l\xE6ndske\u026Ap\u026A\u014B|n.|\u56ED\u6797\u7EFF\u5316",
+  "larping": "\u02C8l\u0251rp\u026A\u014B|n.|\u771F\u4EBA\u89D2\u8272\u626E\u6F14",
+  "lease": "lis|n.|\u79DF\u7EA6",
+  "letter": "\u02C8let\u0259r|n.|\u901A\u8BAF\uFF1B\u4FE1",
+  "level": "\u02C8levl|n.|\u5C42\u6B21\uFF1B\u6C34\u5E73",
+  "leveling": "\u02C8levl\u026A\u014B|n.|\u5347\u7EA7\uFF1B\u63D0\u5347",
+  "lifestyle": "\u02C8la\u026Afsta\u026Al|n.|\u751F\u6D3B\u65B9\u5F0F",
+  "limit": "\u02C8l\u026Am\u026At|n.|\u9650\u5EA6\uFF1B\u9650\u5236",
+  "live-action": "\u02CCla\u026Av \u02C8\xE6k\u0283n|adj.|\u771F\u4EBA\u5B9E\u5883\u7684",
+  "location": "lo\u028A\u02C8ke\u026A\u0283n|n.|\u5730\u70B9",
+  "locking": "\u02C8l\u0251k\u026A\u014B|n.|\u6C89\u4E0B\u5FC3\u6765\u6B7B\u78D5\uFF08lock in\uFF09",
+  "lonely": "\u02C8lo\u028Anli|adj.|\u5B64\u72EC\u7684",
+  "lowkey": "\u02C8lo\u028Aki|adj./adv.|\u4E0D\u58F0\u5F20\u7684\uFF1B\u4F4E\u8C03\u5730",
+  "management": "\u02C8m\xE6n\u026Ad\u0292m\u0259nt|n.|\u7BA1\u7406",
+  "managing": "\u02C8m\xE6n\u026Ad\u0292\u026A\u014B|n.|\u7BA1\u7406\u5DE5\u4F5C",
+  "manifest": "\u02C8m\xE6n\u026Afest|v.|\u7528\u663E\u5316\u6CD5\u53EC\u5524\uFF1B\u8868\u660E",
+  "market": "\u02C8m\u0251rk\u026At|n.|\u5E02\u573A",
+  "marketing": "\u02C8m\u0251rk\u0259t\u026A\u014B|n.|\u8425\u9500",
+  "master": "\u02C8m\xE6st\u0259r|n./v.|\u5927\u5E08\uFF1B\u638C\u63E1",
+  "mastermind": "\u02C8m\xE6st\u0259rma\u026And|n.|\u9AD8\u624B\u5BC6\u96C6\u4F1A\uFF1B\u7B56\u5212\u8005",
+  "mastery": "\u02C8m\xE6st\u0259ri|n.|\u7CBE\u901A",
+  "meantime": "\u02C8menta\u026Am|n.|\u4E0E\u6B64\u540C\u65F6\u7684\u90A3\u6BB5\u65F6\u95F4",
+  "media": "\u02C8midi\u0259|n.|\u5A92\u4F53",
+  "mental": "\u02C8mentl|adj.|\u5FC3\u667A\u7684\uFF1B\u5FC3\u7406\u7684",
+  "mentor": "\u02C8ment\u0254r|n.|\u5BFC\u5E08",
+  "million": "\u02C8m\u026Alj\u0259n|n.|\u767E\u4E07",
+  "millionaire": "\u02CCm\u026Alj\u0259\u02C8ner|n.|\u767E\u4E07\u5BCC\u7FC1",
+  "mirroring": "\u02C8m\u026Ar\u0259r\u026A\u014B|n.|\u955C\u50CF\u5B66\u4E60\uFF1B\u6A21\u4EFF",
+  "model": "\u02C8m\u0251dl|n.|\u6A21\u578B\uFF1B\u6A21\u5F0F",
+  "modern": "\u02C8m\u0251d\u0259rn|adj.|\u73B0\u4EE3\u7684",
+  "moment": "\u02C8mo\u028Am\u0259nt|n.|\u7247\u523B\uFF1B\u77AC\u95F4",
+  "monthly": "\u02C8m\u028Cn\u03B8li|adv./adj.|\u6BCF\u6708\u5730\uFF1B\u6BCF\u6708\u7684",
+  "multiple": "\u02C8m\u028Clt\u026Apl|adj.|\u591A\u6B21\u7684\uFF1B\u591A\u4E2A\u7684",
+  "nearly": "\u02C8n\u026Arli|adv.|\u5C06\u8FD1",
+  "necessarily": "\u02CCnes\u0259\u02C8ser\u0259li|adv.|\u5FC5\u7136\u5730",
+  "neurologically": "\u02CCn\u028Ar\u0259\u02C8l\u0251d\u0292\u026Akli|adv.|\u5728\u795E\u7ECF\u5C42\u9762\u4E0A",
+  "novelty": "\u02C8n\u0251vlti|n.|\u65B0\u9C9C\u611F",
+  "nudge": "n\u028Cd\u0292|n.|\u63A8\u529B\uFF1B\u8F7B\u63A8",
+  "number": "\u02C8n\u028Cmb\u0259r|n.|\u6570\u5B57",
+  "online": "\u02C8\u0254nla\u026An|adv./adj.|\u5728\u7F51\u4E0A\uFF1B\u7EBF\u4E0A\u7684",
+  "operating": "\u02C8\u0251p\u0259re\u026At\u026A\u014B|v.|\u8FD0\u8F6C\uFF1B\u64CD\u4F5C",
+  "opportunist": "\u02CC\u0251p\u0259r\u02C8tun\u026Ast|n.|\u673A\u4F1A\u4E3B\u4E49\u8005",
+  "opportunity": "\u02CC\u0251p\u0259r\u02C8tun\u0259ti|n.|\u673A\u4F1A",
+  "output": "\u02C8a\u028Atp\u028At|n.|\u8F93\u51FA",
+  "overlooking": "\u02CCo\u028Av\u0259r\u02C8l\u028Ak\u026A\u014B|v.|\u4FEF\u77B0",
+  "owner": "\u02C8o\u028An\u0259r|n.|\u6240\u6709\u8005\uFF1B\u8001\u677F",
+  "packaging": "\u02C8p\xE6k\u026Ad\u0292\u026A\u014B|n.|\u5305\u88C5\uFF08\u6807\u9898\u3001\u5C01\u9762\u7B49\u5448\u73B0\uFF09",
+  "paint": "pe\u026Ant|v.|\u63CF\u7ED8",
+  "paradox": "\u02C8p\xE6r\u0259d\u0251ks|n.|\u6096\u8BBA",
+  "pattern": "\u02C8p\xE6t\u0259rn|n.|\u6A21\u5F0F",
+  "perform": "p\u0259r\u02C8f\u0254rm|v.|\u6F14\u51FA\uFF1B\u8868\u73B0",
+  "period": "\u02C8p\u026Ari\u0259d|n.|\u9636\u6BB5\uFF1B\u65F6\u671F",
+  "personal": "\u02C8p\u025Crs\u0259nl|adj.|\u4E2A\u4EBA\u7684",
+  "personality": "\u02CCp\u025Crs\u0259\u02C8n\xE6l\u0259ti|n.|\u4EBA\u683C\uFF1B\u4E2A\u6027",
+  "perspective": "p\u0259r\u02C8spekt\u026Av|n.|\u770B\u6CD5\uFF1B\u89C6\u89D2",
+  "phase": "fe\u026Az|n.|\u9636\u6BB5",
+  "physical": "\u02C8f\u026Az\u026Akl|adj.|\u5B9E\u4F53\u7684\uFF1B\u8EAB\u4F53\u4E0A\u7684",
+  "physically": "\u02C8f\u026Az\u026Akli|adv.|\u4ECE\u8EAB\u4F53\u4E0A\uFF1B\u5B9E\u4F53\u5730",
+  "picture": "\u02C8p\u026Akt\u0283\u0259r|n.|\u753B\u9762\uFF1B\u56FE\u666F",
+  "polite": "p\u0259\u02C8la\u026At|adj.|\u5BA2\u6C14\u7684",
+  "possible": "\u02C8p\u0251s\u0259bl|adj.|\u53EF\u80FD\u7684",
+  "possibly": "\u02C8p\u0251s\u0259bli|adv.|\u53EF\u80FD\u5730",
+  "post": "po\u028Ast|n.|\u5E16\u5B50",
+  "power": "\u02C8pa\u028A\u0259r|n.|\u529B\u91CF",
+  "pretend": "pr\u026A\u02C8tend|v.|\u5047\u88C5",
+  "print": "pr\u026Ant|v.|\u5370\u51FA\uFF1B\u6253\u5370",
+  "problem": "\u02C8pr\u0251bl\u0259m|n.|\u95EE\u9898",
+  "process": "\u02C8pr\u0251ses|n.|\u8FC7\u7A0B\uFF1B\u6D41\u7A0B",
+  "product": "\u02C8pr\u0251d\u028Ckt|n.|\u4EA7\u54C1",
+  "project": "pr\u0259\u02C8d\u0292ekt|v.|\u6295\u5C04",
+  "psychologist": "sa\u026A\u02C8k\u0251l\u0259d\u0292\u026Ast|n.|\u5FC3\u7406\u5B66\u5BB6",
+  "psychology": "sa\u026A\u02C8k\u0251l\u0259d\u0292i|n.|\u5FC3\u7406\u5B66",
+  "pull": "p\u028Al|v.|\u638F\u51FA\uFF1B\u62C9\u53D6\uFF08pulling this out \u778E\u7F16\uFF09",
+  "purpose": "\u02C8p\u025Crp\u0259s|n.|\u76EE\u7684",
+  "quality": "\u02C8kw\u0251l\u0259ti|n.|\u54C1\u8D28",
+  "question": "\u02C8kwest\u0283\u0259n|n.|\u95EE\u9898",
+  "quickly": "\u02C8kw\u026Akli|adv.|\u8FC5\u901F\u5730",
+  "random": "\u02C8r\xE6nd\u0259m|adj.|\u968F\u673A\u7684",
+  "reach": "rit\u0283|v.|\u8FBE\u5230",
+  "realistic": "\u02CCri\u0259\u02C8l\u026Ast\u026Ak|adj.|\u73B0\u5B9E\u7684",
+  "reality": "ri\u02C8\xE6l\u0259ti|n.|\u73B0\u5B9E",
+  "realize": "\u02C8ri\u0259la\u026Az|v.|\u610F\u8BC6\u5230\uFF1B\u660E\u767D",
+  "reason": "\u02C8rizn|n.|\u539F\u56E0",
+  "rebuild": "\u02CCri\u02C8b\u026Ald|v.|\u91CD\u5EFA",
+  "receptor": "r\u026A\u02C8sept\u0259r|n.|\u53D7\u4F53",
+  "recognition": "\u02CCrek\u0259\u0261\u02C8n\u026A\u0283n|n.|\u8BC6\u522B",
+  "recognize": "\u02C8rek\u0259\u0261na\u026Az|v.|\u8BA4\u51FA\uFF1B\u8BC6\u522B",
+  "record": "\u02C8rek\u0259rd|n.|\u6700\u9AD8\u7EAA\u5F55",
+  "recorded": "r\u026A\u02C8k\u0254rd\u0259d|v.|\u5F55\u5236\u4E86",
+  "recording": "r\u026A\u02C8k\u0254rd\u026A\u014B|v.|\u5F55\u5236",
+  "refined": "r\u026A\u02C8fa\u026And|adj.|\u7CBE\u70BC\u7684",
+  "reinforce": "\u02CCri\u026An\u02C8f\u0254rs|v.|\u5F3A\u5316",
+  "relationship": "r\u026A\u02C8le\u026A\u0283n\u0283\u026Ap|n.|\u4EBA\u9645\u5173\u7CFB\uFF1B\u5173\u7CFB",
+  "remind": "r\u026A\u02C8ma\u026And|v.|\u63D0\u9192",
+  "remove": "r\u026A\u02C8muv|v.|\u62BD\u79BB\uFF1B\u9664\u53BB",
+  "rent": "rent|v.|\u79DF\uFF1B\u51FA\u79DF",
+  "repeated": "r\u026A\u02C8pit\u0259d|adj.|\u91CD\u590D\u7684",
+  "repetition": "\u02CCrep\u0259\u02C8t\u026A\u0283n|n.|\u91CD\u590D",
+  "replicate": "\u02C8repl\u026Ake\u026At|v.|\u590D\u5236",
+  "require": "r\u026A\u02C8kwa\u026A\u0259r|v.|\u9700\u8981\uFF1B\u8981\u6C42",
+  "rerun": "\u02C8rir\u028Cn|n.|\u91CD\u64AD",
+  "restaurant": "\u02C8restr\u0251nt|n.|\u9910\u5385",
+  "result": "r\u026A\u02C8z\u028Clt|n.|\u7ED3\u679C",
+  "revenue": "\u02C8rev\u0259nu|n.|\u8425\u4E1A\u6536\u5165",
+  "rewire": "\u02CCri\u02C8wa\u026A\u0259r|v.|\u91CD\u65B0\u63A5\u7EBF\uFF1B\u6539\u5199",
+  "rigged": "r\u026A\u0261d|adj.|\u88AB\u64CD\u7EB5\u7684",
+  "risk": "r\u026Ask|n.|\u98CE\u9669",
+  "roleplay": "\u02C8ro\u028Alple\u026A|v.|\u89D2\u8272\u626E\u6F14",
+  "roleplaying": "\u02C8ro\u028Alple\u026A\u026A\u014B|n./v.|\u89D2\u8272\u626E\u6F14",
+  "routine": "ru\u02C8tin|n.|\u65E5\u5E38\u4F5C\u606F\uFF1B\u56FA\u5B9A\u6D41\u7A0B",
+  "running": "\u02C8r\u028Cn\u026A\u014B|v.|\u638C\u7BA1\uFF1B\u7ECF\u8425",
+  "sacrificing": "\u02C8s\xE6kr\u026Afa\u026As\u026A\u014B|v.|\u727A\u7272",
+  "salary": "\u02C8s\xE6l\u0259ri|n.|\u85AA\u8D44",
+  "sales": "se\u026Alz|n.|\u9500\u552E",
+  "sauce": "s\u0254s|n.|\u5E72\u8D27\uFF1B\u79D8\u8BC0\uFF08\u4FDA\uFF09",
+  "scam": "sk\xE6m|n.|\u9A97\u5C40",
+  "scientifically": "\u02CCsa\u026A\u0259n\u02C8t\u026Af\u026Akli|adv.|\u5728\u79D1\u5B66\u5C42\u9762\u4E0A",
+  "screaming": "\u02C8skrim\u026A\u014B|adj.|\u54ED\u95F9\u7684\uFF1B\u5C16\u53EB\u7684",
+  "script": "skr\u026Apt|n.|\u5267\u672C",
+  "scrolling": "\u02C8skro\u028Al\u026A\u014B|v.|\u6ED1\u52A8\u6D4F\u89C8",
+  "season": "\u02C8sizn|n.|\u4E00\u4E2A\u5B63\u8282\uFF1B\u4E00\u6BB5\u65F6\u95F4",
+  "seeking": "\u02C8sik\u026A\u014B|v.|\u5BFB\u6C42",
+  "self-perception": "\u02CCself p\u0259r\u02C8sep\u0283n|n.|\u81EA\u6211\u77E5\u89C9",
+  "selling": "\u02C8sel\u026A\u014B|v.|\u9500\u552E\uFF1B\u63A8\u9500",
+  "senior": "\u02C8sinj\u0259r|adj.|\u8D44\u6DF1\u7684",
+  "settle": "\u02C8setl|v.|\u5B89\u5B9A\u4E0B\u6765",
+  "shift": "\u0283\u026Aft|v./n.|\u8F6C\u53D8",
+  "significantly": "s\u026A\u0261\u02C8n\u026Af\u026Ak\u0259ntli|adv.|\u663E\u8457\u5730",
+  "similar": "\u02C8s\u026Am\u0259l\u0259r|adj.|\u76F8\u4F3C\u7684",
+  "simple": "\u02C8s\u026Ampl|adj.|\u7B80\u5355\u7684",
+  "single": "\u02C8s\u026A\u014B\u0261l|adj.|\u5355\u4E00\u7684\uFF1B\u4EC5\u4E00\u4E2A\u7684",
+  "situation": "\u02CCs\u026At\u0283u\u02C8e\u026A\u0283n|n.|\u5904\u5883\uFF1B\u60C5\u51B5",
+  "six-figure": "s\u026Aks \u02C8f\u026A\u0261j\u0259r|adj.|\u516D\u4F4D\u6570\u7684",
+  "skill": "sk\u026Al|n.|\u6280\u80FD",
+  "skilled": "sk\u026Ald|adj.|\u719F\u7EC3\u7684",
+  "slaving": "\u02C8sle\u026Av\u026A\u014B|v.|\u50CF\u5974\u96B6\u4E00\u6837\u82E6\u5E72",
+  "smarter": "\u02C8sm\u0251rt\u0259r|adj.|\u66F4\u806A\u660E\u7684",
+  "smell": "smel|n.|\u6C14\u5473",
+  "smoking": "\u02C8smo\u028Ak\u026A\u014B|v.|\u62BD\uFF08\u70DF\u3001\u5927\u9EBB\u7B49\uFF09",
+  "snorkeling": "\u02C8sn\u0254rk\u0259l\u026A\u014B|n.|\u6D6E\u6F5C",
+  "social": "\u02C8so\u028A\u0283l|adj.|\u793E\u4EA4\u7684\uFF1B\u793E\u4F1A\u7684",
+  "spawn": "sp\u0254n|v.|\u51ED\u7A7A\u4EA7\u751F\uFF1B\u5B75\u51FA",
+  "specific": "sp\u0259\u02C8s\u026Af\u026Ak|adj.|\u7279\u5B9A\u7684",
+  "sports": "sp\u0254rts|adj.|\u8FD0\u52A8\u578B\u7684",
+  "spouse": "spa\u028As|n.|\u914D\u5076\uFF1B\u4F34\u4FA3",
+  "stage": "ste\u026Ad\u0292|n.|\u9636\u6BB5",
+  "stagnant": "\u02C8st\xE6\u0261n\u0259nt|adj.|\u505C\u6EDE\u7684",
+  "state": "ste\u026At|n.|\u72B6\u6001",
+  "sting": "st\u026A\u014B|v.|\u523A\u75DB",
+  "stuck": "st\u028Ck|adj.|\u5361\u4F4F\u7684",
+  "study": "\u02C8st\u028Cdi|v.|\u7814\u7A76",
+  "stupidity": "stu\u02C8p\u026Ad\u0259ti|n.|\u611A\u8822",
+  "style": "sta\u026Al|n.|\u98CE\u683C",
+  "subscribe": "s\u0259b\u02C8skra\u026Ab|v.|\u8BA2\u9605",
+  "success": "s\u0259k\u02C8ses|n.|\u6210\u529F",
+  "successful": "s\u0259k\u02C8sesfl|adj.|\u6210\u529F\u7684",
+  "suitcase": "\u02C8sutke\u026As|n.|\u884C\u674E\u7BB1",
+  "suntanned": "\u02C8s\u028Cnt\xE6nd|adj.|\u6652\u9ED1\u7684",
+  "superhero": "\u02C8sup\u0259rh\u026Aro\u028A|n.|\u8D85\u7EA7\u82F1\u96C4",
+  "supposed": "s\u0259\u02C8po\u028Azd|adj.|\u672C\u6765\u6253\u7B97\u7684",
+  "surprisingly": "s\u0259r\u02C8pra\u026Az\u026A\u014Bli|adv.|\u51FA\u4EBA\u610F\u6599\u5730",
+  "surrounded": "s\u0259\u02C8ra\u028And\u0259d|adj.|\u88AB\u56F4\u7ED5\u7684",
+  "swimming": "\u02C8sw\u026Am\u026A\u014B|n.|\u6E38\u6CF3",
+  "system": "\u02C8s\u026Ast\u0259m|n.|\u7CFB\u7EDF\uFF1B\u4F53\u7CFB",
+  "tangible": "\u02C8t\xE6nd\u0292\u0259bl|adj.|\u5177\u4F53\u7684\uFF1B\u53EF\u89E6\u6478\u7684",
+  "task": "t\xE6sk|n.|\u4E8B\u52A1\uFF1B\u4EFB\u52A1",
+  "teach": "tit\u0283|v.|\u6559",
+  "teaching": "\u02C8tit\u0283\u026A\u014B|n.|\u6559\u5B66",
+  "technically": "\u02C8tekn\u026Akli|adv.|\u4ECE\u6280\u672F\u4E0A\u8BB2",
+  "tested": "\u02C8test\u0259d|v.|\u9A8C\u8BC1\u4E86",
+  "theory": "\u02C8\u03B8\u026Ari|n.|\u7406\u8BBA",
+  "thinketh": "\u02C8\u03B8\u026A\u014Bk\u0259\u03B8|v.|\u601D\u91CF\uFF08\u53E4\u82F1\u8BED think \u7684\u7B2C\u4E09\u4EBA\u79F0\u5355\u6570\uFF09",
+  "thousand": "\u02C8\u03B8a\u028Aznd|n.|\u5343",
+  "thumbnail": "\u02C8\u03B8\u028Cmne\u026Al|n.|\u7F29\u7565\u56FE",
+  "ticket": "\u02C8t\u026Ak\u026At|n.|\u7968",
+  "title": "\u02C8ta\u026Atl|v./n.|\u8D77\u6807\u9898\uFF1B\u6807\u9898",
+  "tough": "t\u028Cf|adj.|\u8270\u96BE\u7684",
+  "trading": "\u02C8tre\u026Ad\u026A\u014B|n.|\u4EA4\u6613",
+  "training": "\u02C8tre\u026An\u026A\u014B|n.|\u8BAD\u7EC3\u8BFE\uFF1B\u57F9\u8BAD",
+  "trait": "tre\u026At|n.|\u7279\u8D28",
+  "travel": "\u02C8tr\xE6vl|v./n.|\u65C5\u884C",
+  "trial": "\u02C8tra\u026A\u0259l|n.|\u8BD5\u9A8C\uFF08trial and error \u8BD5\u9519\uFF09",
+  "truly": "\u02C8truli|adv.|\u771F\u6B63\u5730",
+  "trust": "tr\u028Cst|v.|\u4FE1\u4EFB",
+  "truth": "tru\u03B8|n.|\u771F\u76F8",
+  "turbocharge": "\u02C8t\u025Crbo\u028At\u0283\u0251rd\u0292|v.|\u7ED9\u2026\u2026\u52A0\u6DA1\u8F6E\uFF1B\u5927\u5E45\u52A0\u901F",
+  "unconscious": "\u028Cn\u02C8k\u0251n\u0283\u0259s|adj.|\u65E0\u610F\u8BC6\u7684",
+  "unconsciously": "\u028Cn\u02C8k\u0251n\u0283\u0259sli|adv.|\u65E0\u610F\u8BC6\u5730",
+  "understand": "\u02CC\u028Cnd\u0259r\u02C8st\xE6nd|v.|\u7406\u89E3",
+  "unsuccessful": "\u02CC\u028Cns\u0259k\u02C8sesfl|adj.|\u4E0D\u6210\u529F\u7684",
+  "uploaded": "\u028Cp\u02C8lo\u028Ad\u0259d|v.|\u4E0A\u4F20\u4E86",
+  "usually": "\u02C8ju\u0292u\u0259li|adv.|\u901A\u5E38",
+  "value": "\u02C8v\xE6lju|v.|\u770B\u91CD",
+  "vehicle": "\u02C8vi\u026Akl|n.|\u8F7D\u5177\uFF1B\u9014\u5F84",
+  "version": "\u02C8v\u025Cr\u0292n|n.|\u7248\u672C",
+  "versus": "\u02C8v\u025Crs\u0259s|prep.|\u76F8\u5BF9\u4E8E\uFF1B\u5BF9",
+  "view": "vju|n.|\u64AD\u653E\u91CF\uFF1B\u770B\u6CD5",
+  "viral": "\u02C8va\u026Ar\u0259l|adj.|\u7206\u706B\u7684\uFF1B\u75C5\u6BD2\u5F0F\u4F20\u64AD\u7684",
+  "visualize": "\u02C8v\u026A\u0292u\u0259la\u026Az|v.|\u5728\u8111\u4E2D\u60F3\u8C61\uFF1B\u53EF\u89C6\u5316",
+  "vote": "vo\u028At|v.|\u6295\u7968\u652F\u6301",
+  "warning": "\u02C8w\u0254rn\u026A\u014B|n.|\u63D0\u9192\uFF1B\u8B66\u544A",
+  "wasting": "\u02C8we\u026Ast\u026A\u014B|v.|\u6D6A\u8D39",
+  "wearing": "\u02C8wer\u026A\u014B|v.|\u6234\u7740\uFF1B\u7A7F\u7740",
+  "weird": "w\u026Ard|adj.|\u5947\u602A\u7684",
+  "wherever": "wer\u02C8ev\u0259r|adv.|\u65E0\u8BBA\u4F55\u5904",
+  "window": "\u02C8w\u026Ando\u028A|n.|\u7A97\u53E3\uFF1B\u65F6\u673A",
+  "world": "w\u025Crld|n.|\u4E16\u754C",
+  "x-axis": "\u02C8eks \u02CC\xE6ks\u026As|n.|\u6A2A\u8F74",
+  "y-axis": "\u02C8wa\u026A \u02CC\xE6ks\u026As|n.|\u7EB5\u8F74"
+};
+const IRR = { wrote: "write", written: "write", ran: "run", saw: "see", fell: "fall", gotten: "get", spent: "spend", caught: "catch", built: "build", thought: "think", broken: "break", felt: "feel", kept: "keep", held: "hold", made: "make", came: "come", went: "go", took: "take", gave: "give", knew: "know", told: "tell", became: "become", began: "begin", brought: "bring", bought: "buy", chose: "choose", did: "do", drew: "draw", driven: "drive", drove: "drive", eaten: "eat", ate: "eat", forgotten: "forget", forgot: "forget", grew: "grow", grown: "grow", heard: "hear", hidden: "hide", hid: "hide", hit: "hit", left: "leave", lost: "lose", meant: "mean", met: "meet", paid: "pay", put: "put", sold: "sell", sent: "send", shown: "show", sat: "sit", spoken: "speak", spoke: "speak", stood: "stand", stolen: "steal", stuck: "stick", swum: "swim", taught: "teach", thrown: "throw", understood: "understand", worn: "wear", won: "win", withdrawn: "withdraw" };
+function parse(v) {
+  const [ipa, pos, zh] = v.split("|");
+  return { ipa, pos, zh };
+}
+function lookup(raw) {
+  const w = raw.toLowerCase().replace(/[’']s$/, "");
+  const has = (k) => {
+    if (G[k]) return k;
+    const u = k.toUpperCase();
+    if (G[u]) return u;
+    return null;
+  };
+  if (has(w)) return has(w);
+  if (IRR[w] && has(IRR[w])) return has(IRR[w]);
+  const cands = [];
+  if (w.endsWith("ies")) cands.push(w.slice(0, -3) + "y");
+  if (w.endsWith("ied")) cands.push(w.slice(0, -3) + "y");
+  if (w.endsWith("es")) cands.push(w.slice(0, -2));
+  if (w.endsWith("s")) cands.push(w.slice(0, -1));
+  if (w.endsWith("ed")) {
+    cands.push(w.slice(0, -2), w.slice(0, -1));
+    if (/(.)\1ed$/.test(w)) cands.push(w.slice(0, -3));
+  }
+  if (w.endsWith("ing")) {
+    cands.push(w.slice(0, -3), w.slice(0, -3) + "e");
+    if (/(.)\1ing$/.test(w)) cands.push(w.slice(0, -4));
+  }
+  if (w.endsWith("ly")) cands.push(w.slice(0, -2));
+  if (w.endsWith("ment")) cands.push(w.slice(0, -4));
+  if (w.endsWith("tion")) cands.push(w.slice(0, -4) + "e", w.slice(0, -4));
+  for (const c of cands) if (has(c)) return has(c);
+  return null;
+}
+function canSpeak() {
+  return typeof window !== "undefined" && !!window.speechSynthesis;
+}
+function pickVoice(s) {
+  const voices = s.getVoices();
+  return voices.find((x) => x.lang === "en-US") || voices.find((x) => x.lang.startsWith("en"));
+}
+function speak(t) {
+  if (!canSpeak()) return false;
+  try {
+    const s = window.speechSynthesis;
+    s.resume();
+    const u = new SpeechSynthesisUtterance(t);
+    u.lang = "en-US";
+    u.rate = 0.9;
+    u.volume = 1;
+    const v = pickVoice(s);
+    if (v) u.voice = v;
+    if (s.speaking || s.pending) s.cancel();
+    s.speak(u);
+    s.resume();
+    return true;
+  } catch {
+    return false;
+  }
+}
+function Page() {
+  const [view, setView] = useState("both");
+  const [hl, setHl] = useState(true);
+  const [fs, setFs] = useState(19);
+  const [mode, setMode] = useState("auto");
+  const [ttsUnavailable, setTtsUnavailable] = useState(false);
+  const hostTheme = useGrokTheme();
+  const sysDark = hostTheme?.kind === "dark";
+  const dark = mode === "dark" || mode === "auto" && sysDark;
+  const C = dark ? {
+    bg: "#121417",
+    text: "#e8eaed",
+    sub: "#b4bac2",
+    muted: "#9aa0a6",
+    zh: "#c9d4e0",
+    line: "#2a2e34",
+    bar: "rgba(18,20,23,0.96)",
+    btnBg: "#22262c",
+    btnBd: "#3a3f47",
+    card: "#1b1e23",
+    hlText: "#ffd666",
+    hlBg: "rgba(255,200,60,0.18)",
+    hlLine: "#ffc53d",
+    pos: "#ffb74d",
+    link: "#8ab4f8",
+    sheet: "#1f2328",
+    accent: "#8ab4f8",
+    accentText: "#0b1a33"
+  } : {
+    bg: "#ffffff",
+    text: "#1f2328",
+    sub: "#555",
+    muted: "#6b7280",
+    zh: "#33465a",
+    line: "#eef0f2",
+    bar: "rgba(250,250,250,0.97)",
+    btnBg: "#ffffff",
+    btnBd: "#cfd4da",
+    card: "#ffffff",
+    hlText: "#5c3d00",
+    hlBg: "#fff1b8",
+    hlLine: "#d4a106",
+    pos: "#a05a00",
+    link: "#1a5fd0",
+    sheet: "#ffffff",
+    accent: "#1a73e8",
+    accentText: "#ffffff"
+  };
+  const [pop, setPop] = useState(null);
+  const showEn = view !== "zh";
+  const showZh = view !== "en";
+  useEffect(() => {
+    if (!canSpeak()) {
+      setTtsUnavailable(true);
+      return;
+    }
+    const s = window.speechSynthesis;
+    const refresh = () => {
+      s.getVoices();
+    };
+    refresh();
+    s.addEventListener("voiceschanged", refresh);
+    return () => s.removeEventListener("voiceschanged", refresh);
+  }, []);
+  const play = (t) => {
+    if (!speak(t)) setTtsUnavailable(true);
+  };
+  const used = useMemo(() => {
+    const m = /* @__PURE__ */ new Map();
+    P.forEach(([k, en]) => {
+      if (k === "img") return;
+      en.split(/([A-Za-z]+(?:-[A-Za-z]+)*|[A-Za-z][A-Za-z’']*)/).forEach((t) => {
+        if (t.length >= 2) {
+          const key = lookup(t);
+          if (key) m.set(key, (m.get(key) || 0) + 1);
+        }
+      });
+    });
+    return Array.from(m.keys()).sort((a, b) => a.toLowerCase().localeCompare(b.toLowerCase()));
+  }, []);
+  const renderEn = (en, row) => en.split(/([A-Za-z]+(?:-[A-Za-z]+)*|[A-Za-z][A-Za-z’']*)/).map((tok, i) => {
+    const k = tok.length >= 2 && /[A-Za-z]/.test(tok) ? lookup(tok) : null;
+    if (!k) return /* @__PURE__ */ React.createElement("span", { key: i }, tok);
+    return /* @__PURE__ */ React.createElement("span", { key: i, onClick: () => {
+      setPop({ word: tok.replace(/[’']s$/, ""), key: k, row });
+      play(k);
+    }, style: hl ? { cursor: "pointer", color: C.hlText, background: C.hlBg, borderBottom: "2px solid " + C.hlLine, borderRadius: 3, padding: "0 2px", fontWeight: dark ? 500 : 400 } : { cursor: "pointer", borderBottom: "1px dashed " + C.hlLine } }, tok);
+  });
+  const box = { margin: 0, padding: "16px max(14px, calc((100% - 1072px) / 2)) 48px", boxSizing: "border-box", width: "100%", fontFamily: '-apple-system, "PingFang SC", "Microsoft YaHei", sans-serif', color: C.text, background: C.bg, overflowX: "hidden", overflowWrap: "anywhere", WebkitTextSizeAdjust: "100%", lineHeight: 1.75, fontSize: fs, colorScheme: dark ? "dark" : "light" };
+  const btn = { padding: "6px 12px", borderRadius: 8, border: "1px solid " + C.btnBd, background: C.btnBg, color: C.text, cursor: "pointer", fontSize: 14 };
+  const seg = (m, label) => /* @__PURE__ */ React.createElement("button", { key: m, style: { ...btn, borderRadius: 0, margin: 0, background: mode === m ? C.accent : C.btnBg, color: mode === m ? C.accentText : C.text, fontWeight: mode === m ? 700 : 400 }, onClick: () => setMode(m) }, label);
+  const viewSeg = (m, label) => /* @__PURE__ */ React.createElement("button", { key: m, style: { ...btn, borderRadius: 0, margin: 0, background: view === m ? C.accent : C.btnBg, color: view === m ? C.accentText : C.text, fontWeight: view === m ? 700 : 400 }, onClick: () => {
+    setView(m);
+    if (m === "zh") setPop(null);
+  } }, label);
+  return /* @__PURE__ */ React.createElement("div", { style: box }, /* @__PURE__ */ React.createElement("style", null, `.row{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:10px 0;border-bottom:1px solid ${C.line}}.row.one{grid-template-columns:1fr}@media(max-width:720px){.row{grid-template-columns:1fr;gap:4px}}.fig{width:100%;margin:8px 0 4px;border-radius:10px;overflow:hidden;border:1px solid ${C.line}}`), showZh && /* @__PURE__ */ React.createElement("h1", { style: { fontSize: fs + 7, margin: "8px 0 4px", color: C.text, lineHeight: 1.3 } }, "\u4E00\u65E6\u660E\u767D\u81F4\u5BCC\u662F\u4E00\u9879\u6280\u80FD\u95EE\u9898\uFF0C\u6574\u4E2A\u4EBA\u751F\u90FD\u4F1A\u6539\u53D8"), showEn && /* @__PURE__ */ React.createElement("div", { style: { fontSize: view === "en" ? fs + 7 : fs + 1, fontWeight: view === "en" ? 700 : void 0, margin: view === "en" ? "8px 0 4px" : void 0, color: view === "en" ? C.text : C.sub, lineHeight: view === "en" ? 1.3 : void 0 } }, "Your Entire Life Changes When You Realize Getting Rich Is A Skill Issue"), /* @__PURE__ */ React.createElement("div", { style: { fontSize: 14, color: C.muted, margin: "6px 0 10px" } }, "\u4F5C\u8005\uFF1ADevon Canup\uFF08@devoncnp\uFF09 \xB7 \u53D1\u5E03\u4E8E 2026\u5E7410\u67081\u65E5 01:15\uFF08\u5317\u4EAC\u65F6\u95F4\uFF0CUTC+8\uFF09 \xB7 ", /* @__PURE__ */ React.createElement("a", { style: { color: C.link }, href: "https://x.com/devoncnp/status/2105345806870126935", target: "_blank", rel: "noreferrer" }, "\u67E5\u770B X \u539F\u6587")), /* @__PURE__ */ React.createElement("div", { style: { fontSize: 13, color: C.muted, margin: "0 0 12px" } }, "\u5168\u6587\u53D6\u81EA X \u63A5\u53E3\u7684 article.plain_text\uFF08\u7EA6 5,666 \u8BCD\uFF0C153 \u6BB5\uFF09\u3002\u6587\u4E2D\u914D\u56FE\u9664\u5C01\u9762\u5916\uFF0C\u56E0\u7EAF\u6587\u672C\u6CA1\u6709\u56FE\u4F4D\u4FE1\u606F\uFF0C\u672A\u6309\u539F\u6587\u63D2\u5165\uFF1B\u5492\u9A82\u5904\u6309\u539F\u6587\u63A9\u9970\u5199\u6CD5\u5FE0\u5B9E\u4FDD\u7559\uFF0C\u672A\u4F5C\u5220\u6539\u3002\u539F\u6587\u4E2A\u522B\u53E5\u5B50\u7591\u4F3C\u7F3A\u8BCD\uFF08\u5982 \u201Cthe system we\u2019re told make money on\u201D\uFF09\uFF0C\u8BD1\u6587\u6309\u53EF\u89C1\u6587\u672C\u7406\u89E3\uFF0C\u672A\u64C5\u81EA\u8865\u5168\u82F1\u6587\u3002\u7EAF\u6587\u672C\u672A\u4FDD\u7559\u8D85\u94FE\u63A5\u4F4D\u7F6E\uFF0C\u539F\u6587 entities \u4E2D\u7684\u94FE\u63A5\u4E3A\uFF1A", /* @__PURE__ */ React.createElement("a", { style: { color: C.link }, href: "https://letters.devoncanup.com/subscribe", target: "_blank", rel: "noreferrer" }, "letters.devoncanup.com/subscribe"), "\uFF1B", /* @__PURE__ */ React.createElement("a", { style: { color: C.link }, href: "https://www.thefacelesscreator.com/faceless-workshop?sl=xarticle", target: "_blank", rel: "noreferrer" }, "thefacelesscreator.com/faceless-workshop"), "\uFF1B", /* @__PURE__ */ React.createElement("a", { style: { color: C.link }, href: "https://www.udemy.com/course/writing-with-flair-how-to-become-an-exceptional-writer/", target: "_blank", rel: "noreferrer" }, "Udemy: Writing With Flair"), "\u3002"), /* @__PURE__ */ React.createElement("div", { style: { background: C.bar, borderBottom: "1px solid " + C.line, padding: "8px 0", display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" } }, /* @__PURE__ */ React.createElement("span", { style: { display: "inline-flex", flexWrap: "wrap", borderRadius: 8, overflow: "hidden", border: "1px solid " + C.btnBd } }, seg("light", "\u6D45\u8272"), seg("dark", "\u6DF1\u8272"), seg("auto", "\u8DDF\u968F\u7CFB\u7EDF")), /* @__PURE__ */ React.createElement("span", { style: { display: "inline-flex", flexWrap: "wrap", borderRadius: 8, overflow: "hidden", border: "1px solid " + C.btnBd } }, viewSeg("both", "\u4E2D\u82F1\u5BF9\u7167"), viewSeg("en", "\u9690\u85CF\u4E2D\u6587"), viewSeg("zh", "\u9690\u85CF\u82F1\u6587")), /* @__PURE__ */ React.createElement("button", { style: btn, onClick: () => setFs(Math.max(14, fs - 1)) }, "A\u2212"), /* @__PURE__ */ React.createElement("span", { style: { fontSize: 14 } }, "\u5B57\u53F7 ", fs), /* @__PURE__ */ React.createElement("button", { style: btn, onClick: () => setFs(Math.min(28, fs + 1)) }, "A+"), /* @__PURE__ */ React.createElement("button", { style: btn, onClick: () => setHl(!hl) }, hl ? "\u5173\u95ED\u9AD8\u4EAE" : "\u5F00\u542F\u9AD8\u4EAE"), /* @__PURE__ */ React.createElement("a", { style: { ...btn, textDecoration: "none" }, href: "#vocab" }, "\u8BCD\u6C47\u8868\uFF08", used.length, "\uFF09"), showEn && /* @__PURE__ */ React.createElement("span", { style: { fontSize: 13, color: C.muted } }, "\u70B9\u51FB\u9AD8\u4EAE\u5355\u8BCD\u67E5\u770B\u97F3\u6807\u3001\u8BCD\u6027\u3001\u91CA\u4E49\u5E76\u6717\u8BFB")), /* @__PURE__ */ React.createElement("div", { className: "fig", style: { marginTop: 14 } }, /* @__PURE__ */ React.createElement(Image, { src: "asset:cover.jpg", alt: "\u6587\u7AE0\u5C01\u9762\uFF1AYour Entire Life Changes When You Realize Getting Rich Is A Skill Issue", fit: "contain", width: "100%", ratio: "1200/480" })), P.map(([kind, en, zh, extra], i) => {
+    if (kind === "img") {
+      return /* @__PURE__ */ React.createElement("div", { key: "p-" + i }, /* @__PURE__ */ React.createElement("div", { className: "fig" }, /* @__PURE__ */ React.createElement(Image, { src: en, alt: zh, fit: "contain", width: "100%", ratio: extra })));
+    }
+    const st = kind === "h" ? { fontWeight: 700, fontSize: fs + 3, marginTop: 16 } : kind === "h3" ? { fontWeight: 700, fontSize: fs + 2, marginTop: 12 } : kind === "lead" ? { fontWeight: 600 } : kind === "li" ? { paddingLeft: 8 } : kind === "cap" ? { fontStyle: "italic", color: C.sub, fontSize: fs - 2, textAlign: "center" } : {};
+    return /* @__PURE__ */ React.createElement("div", { key: "p-" + i }, /* @__PURE__ */ React.createElement("div", { className: "row" + (showEn && showZh ? "" : " one"), style: st }, showEn && /* @__PURE__ */ React.createElement("div", null, kind === "li" ? /* @__PURE__ */ React.createElement("span", { style: { color: C.muted } }, "\u2022 ") : null, renderEn(en, i)), showZh && /* @__PURE__ */ React.createElement("div", { style: { color: C.zh } }, kind === "li" ? "\u2022 " : "", zh)), showEn && pop && pop.row === i && (() => {
+      const d = parse(G[pop.key]);
+      return /* @__PURE__ */ React.createElement("div", { style: { background: C.sheet, color: C.text, border: "1px solid " + C.btnBd, borderRadius: 12, padding: 14, margin: "6px 0 10px", fontSize: 16 } }, /* @__PURE__ */ React.createElement("div", { style: { fontSize: 22, fontWeight: 700, color: dark ? C.hlText : C.text } }, pop.key, pop.word.toLowerCase() !== pop.key.toLowerCase() && /* @__PURE__ */ React.createElement("span", { style: { fontSize: 14, color: C.muted, fontWeight: 400 } }, "\uFF08\u539F\u6587\uFF1A", pop.word, "\uFF09")), /* @__PURE__ */ React.createElement("div", { style: { color: C.sub, margin: "4px 0" } }, "\u7F8E\u5F0F\u97F3\u6807 /", d.ipa, "/"), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("span", { style: { color: C.pos, marginRight: 6 } }, d.pos), d.zh), ttsUnavailable && /* @__PURE__ */ React.createElement("div", { style: { color: C.pos, marginTop: 8, fontSize: 14 } }, "\u5F53\u524D\u73AF\u5883\u65E0\u6CD5\u64AD\u653E\u8BFB\u97F3\u3002\u53EF\u5728\u624B\u673A\u6D4F\u89C8\u5668\u4E2D\u6253\u5F00\u672C\u9875\u518D\u8BD5\u3002"), /* @__PURE__ */ React.createElement("div", { style: { display: "flex", gap: 8, marginTop: 10, flexWrap: "wrap" } }, /* @__PURE__ */ React.createElement("button", { style: { ...btn, background: C.accent, color: C.accentText, border: "none", fontWeight: 600 }, onClick: () => play(pop.key) }, "\u{1F50A} \u64AD\u653E\u8BFB\u97F3"), /* @__PURE__ */ React.createElement("button", { style: btn, onClick: () => play(pop.word) }, "\u6717\u8BFB\u539F\u8BCD\u5F62"), /* @__PURE__ */ React.createElement("button", { style: btn, onClick: () => setPop(null) }, "\u5173\u95ED")));
+    })());
+  }), /* @__PURE__ */ React.createElement("h2", { id: "vocab", style: { marginTop: 30, color: C.text, fontSize: fs + 5 } }, "\u8BCD\u6C47\u8868\uFF08\u5171 ", used.length, " \u8BCD\uFF09"), /* @__PURE__ */ React.createElement("div", { style: { display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(250px,1fr))", gap: 8 } }, used.map((k) => {
+    const d = parse(G[k]);
+    return /* @__PURE__ */ React.createElement("div", { key: k, style: { border: "1px solid " + C.line, background: C.card, color: C.text, borderRadius: 8, padding: "6px 10px", fontSize: 14 } }, /* @__PURE__ */ React.createElement("b", { style: { color: dark ? C.hlText : C.text } }, k), " ", /* @__PURE__ */ React.createElement("span", { style: { color: C.muted } }, "/", d.ipa, "/"), " ", /* @__PURE__ */ React.createElement("button", { style: { ...btn, padding: "0 6px", fontSize: 12 }, onClick: () => play(k) }, "\u{1F50A}"), /* @__PURE__ */ React.createElement("br", null), /* @__PURE__ */ React.createElement("span", { style: { color: C.pos } }, d.pos), " ", d.zh);
+  })));
+}
+export {
+  Page as default
+};
