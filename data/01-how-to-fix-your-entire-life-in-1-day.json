@@ -1500,5 +1500,6 @@
     "pounds": "",
     "strengthen": ""
   },
-  "IRR": {}
+  "IRR": {},
+  "audioDir": "assets/audio/01"
 }

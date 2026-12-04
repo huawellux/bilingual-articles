@@ -20,6 +20,26 @@ const path = require("path");
 const rootDir = path.resolve(__dirname, "..");
 const dataDir = path.join(rootDir, "data");
 
+// Auto-load local .env.local (ignored by git) without printing secret values
+function loadLocalEnv() {
+  const envPath = path.join(rootDir, ".env.local");
+  if (!fs.existsSync(envPath)) return;
+  const lines = fs.readFileSync(envPath, "utf8").split(/\r?\n/);
+  for (const raw of lines) {
+    const line = raw.trim();
+    if (!line || line.startsWith("#")) continue;
+    const eq = line.indexOf("=");
+    if (eq <= 0) continue;
+    const k = line.slice(0, eq).trim();
+    let v = line.slice(eq + 1).trim();
+    if ((v.startsWith('"') && v.endsWith('"')) || (v.startsWith("'") && v.endsWith("'"))) {
+      v = v.slice(1, -1);
+    }
+    if (k && v && !process.env[k]) process.env[k] = v;
+  }
+}
+loadLocalEnv();
+
 const args = process.argv.slice(2);
 const isDryRun = args.includes("--dry-run");
 const isForce = args.includes("--force");
@@ -95,15 +115,24 @@ async function runTasks(tasks) {
   let done = 0;
   let skipped = 0;
   let totalBytes = 0;
-  for (const t of tasks) {
-    const r = await synthesizeMp3(t);
-    done++;
-    if (r.skipped) skipped++;
-    totalBytes += r.bytes;
-    if (done % 10 === 0 || done === tasks.length) {
-      console.log(`Progress: ${done}/${tasks.length} (skipped: ${skipped}, size so far: ${(totalBytes / 1048576).toFixed(2)} MB)`);
+  const concurrency = Math.max(1, Number(process.env.OPENAI_CONCURRENCY || 4));
+  let cursor = 0;
+
+  async function worker() {
+    while (cursor < tasks.length) {
+      const idx = cursor++;
+      const t = tasks[idx];
+      const r = await synthesizeMp3(t);
+      done++;
+      if (r.skipped) skipped++;
+      totalBytes += r.bytes;
+      if (done % 15 === 0 || done === tasks.length) {
+        console.log(`Progress: ${done}/${tasks.length} (skipped: ${skipped}, size so far: ${(totalBytes / 1048576).toFixed(2)} MB)`);
+      }
     }
   }
+
+  await Promise.all(Array.from({ length: Math.min(concurrency, tasks.length) }, () => worker()));
   console.log("All audio files generated successfully!");
 }
 
