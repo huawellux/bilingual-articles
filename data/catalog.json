@@ -1,0 +1,74 @@
+[
+  {
+    "num": "01",
+    "slug": "how-to-fix-your-entire-life-in-1-day",
+    "file": "01-how-to-fix-your-entire-life-in-1-day.html",
+    "dataFile": "01-how-to-fix-your-entire-life-in-1-day.json"
+  },
+  {
+    "num": "02",
+    "slug": "claude-code-review",
+    "file": "02-claude-code-review.html",
+    "dataFile": "02-claude-code-review.json"
+  },
+  {
+    "num": "03",
+    "slug": "narrative-psychology",
+    "file": "03-narrative-psychology.html",
+    "dataFile": "03-narrative-psychology.json"
+  },
+  {
+    "num": "04",
+    "slug": "something-big-is-happening",
+    "file": "04-something-big-is-happening.html",
+    "dataFile": "04-something-big-is-happening.json"
+  },
+  {
+    "num": "05",
+    "slug": "assume-entropy",
+    "file": "05-assume-entropy.html",
+    "dataFile": "05-assume-entropy.json"
+  },
+  {
+    "num": "06",
+    "slug": "how-smart-people-win-next-decade",
+    "file": "06-how-smart-people-win-next-decade.html",
+    "dataFile": "06-how-smart-people-win-next-decade.json"
+  },
+  {
+    "num": "07",
+    "slug": "agi-made-of-children",
+    "file": "07-agi-made-of-children.html",
+    "dataFile": "07-agi-made-of-children.json"
+  },
+  {
+    "num": "08",
+    "slug": "ai-management-after-prompt-skill",
+    "file": "08-ai-management-after-prompt-skill.html",
+    "dataFile": "08-ai-management-after-prompt-skill.json"
+  },
+  {
+    "num": "09",
+    "slug": "ambition-is-agent-bottleneck",
+    "file": "09-ambition-is-agent-bottleneck.html",
+    "dataFile": "09-ambition-is-agent-bottleneck.json"
+  },
+  {
+    "num": "10",
+    "slug": "critical-thinking-with-agents",
+    "file": "10-critical-thinking-with-agents.html",
+    "dataFile": "10-critical-thinking-with-agents.json"
+  },
+  {
+    "num": "11",
+    "slug": "multiple-interests-next-2-3-years",
+    "file": "11-multiple-interests-next-2-3-years.html",
+    "dataFile": "11-multiple-interests-next-2-3-years.json"
+  },
+  {
+    "num": "12",
+    "slug": "getting-rich-is-a-skill",
+    "file": "12-getting-rich-is-a-skill.html",
+    "dataFile": "12-getting-rich-is-a-skill.json"
+  }
+]

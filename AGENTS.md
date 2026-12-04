@@ -1,0 +1,25 @@
+# 项目上下文：中英对照精选深度长文阅读站（bilingual-articles）
+
+本仓库托管于 GitHub Pages：
+- **线上网址**：`https://huawellux.github.io/bilingual-articles/`
+- **GitHub 仓库**：`huawellux/bilingual-articles`（`main` 分支根目录直接发布）
+- **本地路径**：`/Users/leo/bilingual-articles`
+- **项目目标**：面向英语基础一般及初中生以上学习者，通过高质量中英对照深度长文、盲读训练、整段变速跟读、任意词真人美音、全站生词本与闪卡测验，持续扩大英文阅读量、提升真实英语能力。
+
+## 目录结构
+- `data/catalog.json`：全站文章顺序清单（每新增一篇在此追加一条）。
+- `data/<NN>-<slug>.json`：每篇文章的单一数据源（含元信息、`P` 段落数组、`G` 核心词汇表、`IRR` 不规则动词表、`cover` 封面配置）。
+- `assets/reader.css` & `assets/reader.js`：全站共享阅读器样式与交互引擎（章节快速导航、盲读点看、整段朗读/循环跟读/全文连播、任意词真人美音+查词、全站生词本与闪卡自测、阅读打卡看板）。
+- `assets/<NN>/`：各篇文章的封面图及内文插图。
+- `scripts/build-site.js`：一键读取 `data/catalog.json` 并重新生成全部 `<NN>-<slug>.html` 与 `index.html`，自动更新前后篇链接与全站总词数。
+
+## 新增一篇文章的标准流程（必须严格遵守）
+1. **获取原文与配图**：若用户提供 `*.pages.grok.bot` 链接，需从 shell 页面提取 `iframe src`，带 `Sec-Fetch-Dest: iframe` 请求 frame HTML 并解压 `window.__sharedCanvasPayload.appJsB64`；若有 `PENDING` 图片资源，带 `?rev=<REVISION>&v=<version>` 下载到 `assets/<NN>/`。若用户提供普通文章链接或纯英文/中英文本，则整理为标准段落并生成 `G` 核心词汇表（格式 `"ipa|pos|zh"`）。
+2. **中文译文“信、达、雅”逐段精修**：
+   - 严禁修改、增删英文原文；
+   - 彻底消除欧化长定语、被动直译、机翻腔与 `【注：……】` 校勘方括号；
+   - 绝不在字符串中混入 Markdown 符号（`**`、`##`）；
+   - 精修完成后做一轮信度自查，杜绝误译与过度增饰。
+3. **写入数据源**：创建 `data/<NN>-<slug>.json`（`P` 每项格式 `["p"|"h"|"h3"|"lead"|"li"|"cap"|"img", enOrAssetPath, zh]`），并在 `data/catalog.json` 末尾追加记录；同时产出对应的 `<NN>-<slug>.md` 审阅稿。
+4. **一键构建与校验**：在仓库根目录执行 `node scripts/build-site.js`，确保语法校验与字数统计全部通过。
+5. **发布上线**：执行 `git add . && git commit -m "Add article <NN>: <标题>" && git push`，约 15–30 秒后线上站点自动更新。
