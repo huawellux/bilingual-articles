@@ -13,7 +13,7 @@
 - `assets/<NN>/`：各篇文章的封面图及内文插图。
 - `scripts/build-site.js`：一键读取 `data/catalog.json` 与 `data/kids-stories.json`，重新生成全部 `<NN>-<slug>.html`、`index.html`、`kids.html` 与全站共享词库 `assets/shared-dict.js`。
 - `data/kids-stories.json` & `assets/kids.css` / `assets/kids.js`：专为 5–6 岁儿童打造的亲子同主题 6 句童话馆（与成人馆一一呼应，带听音找图游戏、贴纸墙与家长伴读小抄）。
-- `scripts/generate-openai-audio.js` & `scripts/generate-kids-illustrations.js`：本机调用环境变量 `OPENAI_API_KEY`（绝不提交密钥）预生成高质量静态 MP3 与童书水彩插画。
+- `scripts/generate-openai-audio.js` & `scripts/generate-kids-illustrations.js`：本机读取 `.env.local` 中的 `OPENAI_API_KEY`（已被 `.gitignore` 忽略，绝不提交密钥）预生成高质量静态 MP3（默认模型 `gpt-4o-mini-tts`）与童书水彩插画（默认模型 `gpt-image-2.6-sunburst`，快速草图可用 `gpt-image-2.6-flare`）。
 
 ## 新增一篇文章的标准流程（必须严格遵守）
 1. **获取原文与配图**：

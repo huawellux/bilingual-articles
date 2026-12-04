@@ -9,7 +9,7 @@
  *
  * Optional env vars:
  *   OPENAI_BASE_URL     default: https://api.openai.com/v1
- *   OPENAI_IMAGE_MODEL  default: gpt-image-1
+ *   OPENAI_IMAGE_MODEL  default: gpt-image-2.6-sunburst (or gpt-image-2.6-flare for fast drafts)
  *   OPENAI_IMAGE_QUAL   default: medium (low | medium | high)
  */
 
@@ -58,7 +58,7 @@ if (!doAll && !targetNum && !isDryRun) {
 
 const apiKey = process.env.OPENAI_API_KEY || "";
 const baseUrl = (process.env.OPENAI_BASE_URL || "https://api.openai.com/v1").replace(/\/$/, "");
-const model = process.env.OPENAI_IMAGE_MODEL || "gpt-image-2";
+const model = process.env.OPENAI_IMAGE_MODEL || "gpt-image-2.6-sunburst";
 const quality = process.env.OPENAI_IMAGE_QUAL || "medium";
 const size = process.env.OPENAI_IMAGE_SIZE || "1536x1024";
 
