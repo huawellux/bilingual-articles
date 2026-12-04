@@ -14,7 +14,10 @@
 - `scripts/build-site.js`：一键读取 `data/catalog.json` 并重新生成全部 `<NN>-<slug>.html` 与 `index.html`，自动更新前后篇链接与全站总词数。
 
 ## 新增一篇文章的标准流程（必须严格遵守）
-1. **获取原文与配图**：若用户提供 `*.pages.grok.bot` 链接，需从 shell 页面提取 `iframe src`，带 `Sec-Fetch-Dest: iframe` 请求 frame HTML 并解压 `window.__sharedCanvasPayload.appJsB64`；若有 `PENDING` 图片资源，带 `?rev=<REVISION>&v=<version>` 下载到 `assets/<NN>/`。若用户提供普通文章链接或纯英文/中英文本，则整理为标准段落并生成 `G` 核心词汇表（格式 `"ipa|pos|zh"`）。
+1. **获取原文与配图**：
+   - **常见方式（英文 + 配图 Markdown 文件）**：读取用户提供的 `.md` 文件，保留英文原文结构（标题 `#`/`##`/`###`、列表、引用、正文），将其中的本地/远程配图统一复制到 `assets/<NN>/`（封面图命名为 `cover.<ext>` 或正文图按顺序命名），并在 `P` 数组中转为 `["img", "assets/<NN>/xxx", "中文图片说明"]`。
+   - **若提供 `*.pages.grok.bot` 链接**：从 shell 页面提取 `iframe src`，带 `Sec-Fetch-Dest: iframe` 请求 frame HTML 并解压 `window.__sharedCanvasPayload.appJsB64`；若有 `PENDING` 图片资源，带 `?rev=<REVISION>&v=<version>` 下载到 `assets/<NN>/`。
+   - **若提供普通文章链接或纯英文文本**：整理为标准段落，并为其生成核心词汇表 `G`（格式 `"美式音标|词性|中文释义"`，约 100–350 词，覆盖初中生及英语基础一般者易卡壳的高频实用词与核心难词）。
 2. **中文译文“信、达、雅”逐段精修**：
    - 严禁修改、增删英文原文；
    - 彻底消除欧化长定语、被动直译、机翻腔与 `【注：……】` 校勘方括号；

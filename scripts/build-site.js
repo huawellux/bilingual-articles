@@ -227,7 +227,16 @@ function buildIndexHtml(allData) {
     }
 
     const vocabModal = S.createVocabModalController(getTheme, () => render());
-    window.addEventListener("keydown", (e) => { if (e.key === "Escape" && vocabModal.isOpen()) vocabModal.close(); });
+    const profileModal = S.createProfileModalController(getTheme, () => render());
+    let reportCopied = false;
+    let reportTimer = 0;
+
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        if (profileModal.isOpen()) profileModal.close();
+        else if (vocabModal.isOpen()) vocabModal.close();
+      }
+    });
 
     function el(tag, attrs, ...children) {
       const n = document.createElement(tag);
@@ -251,10 +260,17 @@ function buildIndexHtml(allData) {
       document.body.style.background = C.bg;
       document.body.style.color = C.text;
 
+      const prof = S.getActiveProfile();
       const readMap = S.loadReadMap();
       const finishedCards = CARDS.filter((c) => !!readMap[c.file]);
       const readWords = finishedCards.reduce((sum, c) => sum + c.wordCount, 0);
       const readPct = CARDS.length ? Math.round((finishedCards.length / CARDS.length) * 100) : 0;
+
+      const timeStats = S.loadTimeStats();
+      const todayKey = S.getDateKey();
+      const todaySec = Number(timeStats.byDate[todayKey]) || 0;
+      const totalSec = Number(timeStats.totalSeconds) || 0;
+      const streakDays = S.getStreakDays(timeStats);
 
       const vocabBook = S.loadVocabBook();
       const masteredCount = vocabBook.filter((x) => x.mastered).length;
@@ -262,6 +278,7 @@ function buildIndexHtml(allData) {
       const root = document.getElementById("root");
       root.innerHTML = "";
 
+      const btnStyle = { border: "1px solid " + C.btnBd, background: C.btnBg, color: C.text };
       const makeSeg = (m, label) => el("button", {
         type: "button",
         className: "btn",
@@ -276,7 +293,7 @@ function buildIndexHtml(allData) {
           "div",
           null,
           el("h1", null, "精选深度长文 · 中英对照英语精读站"),
-          el("p", { style: { color: C.sub } }, "共 " + CARDS.length + " 篇 · 约 " + TOTAL_WORDS_ALL.toLocaleString() + " 英文词 · 支持盲读点看、整段变速跟读、任意词真人美音、全站生词本与闪卡自测")
+          el("p", { style: { color: C.sub } }, "共 " + CARDS.length + " 篇 · 约 " + TOTAL_WORDS_ALL.toLocaleString() + " 英文词 · 支持盲读点看、整段变速跟读、任意词真人美音、学习计时与闪卡自测")
         ),
         el(
           "div",
@@ -284,9 +301,37 @@ function buildIndexHtml(allData) {
           el("button", {
             type: "button",
             className: "btn",
+            style: { ...btnStyle, fontWeight: "600", padding: "7px 12px" },
+            onClick: () => profileModal.open(),
+            title: "切换学习者档案或用同步码跨设备迁移进度"
+          }, "👤 " + prof.name + " · 同步"),
+          el("button", {
+            type: "button",
+            className: "btn",
+            style: reportCopied
+              ? { background: "#16a34a", color: "#fff", border: "none", fontWeight: "700", padding: "7px 12px" }
+              : { ...btnStyle, padding: "7px 12px" },
+            onClick: () => {
+              const report = S.buildStudyReport(CARDS);
+              S.copyText(report).then((ok) => {
+                if (ok) {
+                  reportCopied = true;
+                  clearTimeout(reportTimer);
+                  reportTimer = setTimeout(() => { reportCopied = false; render(); }, 2200);
+                  render();
+                } else {
+                  alert(report);
+                }
+              });
+            },
+            title: "复制今日精读战报，方便发微信群互相打卡监督"
+          }, reportCopied ? "✓ 已复制战报" : "📋 复制学习战报"),
+          el("button", {
+            type: "button",
+            className: "btn",
             style: { background: C.accent, color: C.accentText, border: "none", fontWeight: "700", padding: "7px 14px" },
             onClick: () => vocabModal.open(vocabBook.length ? "quiz" : "list")
-          }, "⭐ 生词本 / 闪卡测验 (" + vocabBook.length + ")"),
+          }, "⭐ 生词本 / 闪卡 (" + vocabBook.length + ")"),
           el(
             "div",
             { className: "seg-group", style: { border: "1px solid " + C.btnBd } },
@@ -297,10 +342,17 @@ function buildIndexHtml(allData) {
         )
       );
 
-      // Personal Learning Dashboard
+      // Personal Learning Dashboard (4 cards)
       const dash = el(
         "section",
         { className: "dash", "aria-label": "个人学习进度看板" },
+        el(
+          "div",
+          { className: "stat-card", style: { background: C.card, border: "1px solid " + C.line } },
+          el("div", { className: "stat-label", style: { color: C.muted } }, "⏱️ 今日阅读时长"),
+          el("div", { className: "stat-val", style: { color: C.accent } }, S.formatDuration(todaySec, true)),
+          el("div", { className: "stat-sub", style: { color: C.sub } }, "累计 " + S.formatDuration(totalSec, true) + " · 🔥 连续 " + streakDays + " 天")
+        ),
         el(
           "div",
           { className: "stat-card", style: { background: C.card, border: "1px solid " + C.line } },
@@ -314,7 +366,7 @@ function buildIndexHtml(allData) {
           "div",
           { className: "stat-card", style: { background: C.card, border: "1px solid " + C.line } },
           el("div", { className: "stat-label", style: { color: C.muted } }, "🔤 累计精读英文词数"),
-          el("div", { className: "stat-val", style: { color: C.accent } }, readWords.toLocaleString() + " 词"),
+          el("div", { className: "stat-val", style: { color: C.text } }, readWords.toLocaleString() + " 词"),
           el("div", { className: "stat-sub", style: { color: C.sub } }, "全站总词量约 " + TOTAL_WORDS_ALL.toLocaleString() + " 词")
         ),
         el(
@@ -331,6 +383,7 @@ function buildIndexHtml(allData) {
         { className: "grid" },
         CARDS.map((c) => {
           const done = !!readMap[c.file];
+          const spentSec = Number(timeStats.byArticle[c.file]) || 0;
           return el(
             "a",
             { className: "card", href: c.file, style: { background: C.card, border: "1px solid " + (done ? "#16a34a" : C.line), color: C.text } },
@@ -355,7 +408,9 @@ function buildIndexHtml(allData) {
               ),
               el("h2", { className: "title-zh" }, c.titleZh),
               el("div", { className: "title-en", style: { color: C.sub } }, c.titleEn),
-              el("div", { className: "author", style: { color: C.muted } }, "作者：" + c.author + " · " + c.chapters + " 章"),
+              el("div", { className: "author", style: { color: C.muted } },
+                "作者：" + c.author + " · " + c.chapters + " 章" + (spentSec > 0 ? " · 已读 " + S.formatDuration(spentSec, true) : "")
+              ),
               c.previewChapters.length > 0 &&
                 el(
                   "div",
