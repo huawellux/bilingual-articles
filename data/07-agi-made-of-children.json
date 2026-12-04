@@ -1456,5 +1456,6 @@
     "worn": "wear",
     "won": "win",
     "withdrawn": "withdraw"
-  }
+  },
+  "audioDir": "assets/audio/07"
 }

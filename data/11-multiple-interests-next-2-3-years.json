@@ -1919,5 +1919,6 @@
     "taken": "take",
     "chosen": "choose",
     "sought": "seek"
-  }
+  },
+  "audioDir": "assets/audio/11"
 }

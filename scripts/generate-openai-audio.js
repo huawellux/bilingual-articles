@@ -81,23 +81,38 @@ async function synthesizeMp3({ text, outPath, voice, instructions }) {
     body.instructions = instructions;
   }
 
-  const res = await fetch(`${baseUrl}/audio/speech`, {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${apiKey}`,
-      "Content-Type": "application/json"
-    },
-    body: JSON.stringify(body)
-  });
+  let lastErr;
+  for (let attempt = 1; attempt <= 4; attempt++) {
+    try {
+      const res = await fetch(`${baseUrl}/audio/speech`, {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${apiKey}`,
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(body)
+      });
 
-  if (!res.ok) {
-    const errText = await res.text().catch(() => "");
-    throw new Error(`OpenAI TTS HTTP ${res.status}: ${errText.slice(0, 300)}`);
+      if (!res.ok) {
+        const errText = await res.text().catch(() => "");
+        if ((res.status === 429 || res.status >= 500) && attempt < 4) {
+          await new Promise((r) => setTimeout(r, 1500 * attempt));
+          continue;
+        }
+        throw new Error(`OpenAI TTS HTTP ${res.status}: ${errText.slice(0, 300)}`);
+      }
+
+      const buf = Buffer.from(await res.arrayBuffer());
+      fs.writeFileSync(outPath, buf);
+      return { skipped: false, bytes: buf.length };
+    } catch (err) {
+      lastErr = err;
+      if (attempt < 4) {
+        await new Promise((r) => setTimeout(r, 1500 * attempt));
+      }
+    }
   }
-
-  const buf = Buffer.from(await res.arrayBuffer());
-  fs.writeFileSync(outPath, buf);
-  return { skipped: false, bytes: buf.length };
+  throw lastErr;
 }
 
 async function runTasks(tasks) {
@@ -115,7 +130,7 @@ async function runTasks(tasks) {
   let done = 0;
   let skipped = 0;
   let totalBytes = 0;
-  const concurrency = Math.max(1, Number(process.env.OPENAI_CONCURRENCY || 4));
+  const concurrency = Math.max(1, Number(process.env.OPENAI_CONCURRENCY || 6));
   let cursor = 0;
 
   async function worker() {

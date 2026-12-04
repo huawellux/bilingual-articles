@@ -1286,5 +1286,6 @@
     "built": "build",
     "thought": "think",
     "broken": "broken"
-  }
+  },
+  "audioDir": "assets/audio/02"
 }
