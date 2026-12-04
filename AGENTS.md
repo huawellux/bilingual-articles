@@ -11,7 +11,9 @@
 - `data/<NN>-<slug>.json`：每篇文章的单一数据源（含元信息、`P` 段落数组、`G` 核心词汇表、`IRR` 不规则动词表、`cover` 封面配置）。
 - `assets/reader.css` & `assets/reader.js`：全站共享阅读器样式与交互引擎（章节快速导航、盲读点看、整段朗读/循环跟读/全文连播、任意词真人美音+查词、全站生词本与闪卡自测、阅读打卡看板）。
 - `assets/<NN>/`：各篇文章的封面图及内文插图。
-- `scripts/build-site.js`：一键读取 `data/catalog.json` 并重新生成全部 `<NN>-<slug>.html` 与 `index.html`，自动更新前后篇链接与全站总词数。
+- `scripts/build-site.js`：一键读取 `data/catalog.json` 与 `data/kids-stories.json`，重新生成全部 `<NN>-<slug>.html`、`index.html`、`kids.html` 与全站共享词库 `assets/shared-dict.js`。
+- `data/kids-stories.json` & `assets/kids.css` / `assets/kids.js`：专为 5–6 岁儿童打造的亲子同主题 6 句童话馆（与成人馆一一呼应，带听音找图游戏、贴纸墙与家长伴读小抄）。
+- `scripts/generate-openai-audio.js` & `scripts/generate-kids-illustrations.js`：本机调用环境变量 `OPENAI_API_KEY`（绝不提交密钥）预生成高质量静态 MP3 与童书水彩插画。
 
 ## 新增一篇文章的标准流程（必须严格遵守）
 1. **获取原文与配图**：

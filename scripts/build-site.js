@@ -41,7 +41,7 @@ const sharedDictJs = "window.BILINGUAL_SHARED_DICT=" + safeJson(sharedDict) + ";
 fs.writeFileSync(path.join(rootDir, "assets/shared-dict.js"), sharedDictJs, "utf8");
 new Function(sharedDictJs);
 
-const ASSET_VER = "v=3";
+const ASSET_VER = "v=4";
 
 function buildArticleHtml(data, prevItem, nextItem, totalCount) {
   const navMeta = {
@@ -314,6 +314,12 @@ function buildIndexHtml(allData) {
         el(
           "div",
           { style: { display: "flex", gap: "8px", alignItems: "center", flexWrap: "wrap" } },
+          el("a", {
+            className: "btn",
+            href: "kids.html",
+            style: { background: "#fef3c7", color: "#92400e", border: "1px solid #f59e0b", fontWeight: "700", padding: "7px 13px" },
+            title: "进入专为 5–6 岁小朋友打造的亲子同主题英语童话馆"
+          }, "🧸 5–6 岁童话馆"),
           el("button", {
             type: "button",
             className: "btn",
@@ -475,6 +481,35 @@ const indexHtml = buildIndexHtml(loaded);
 const idxScripts = [...indexHtml.matchAll(/<script>([\s\S]*?)<\/script>/g)];
 idxScripts.forEach((m) => new Function(m[1]));
 fs.writeFileSync(path.join(rootDir, "index.html"), indexHtml, "utf8");
+
+// Build Kids 5-6yo Storybook Hall (kids.html)
+const kidsStoriesPath = path.join(dataDir, "kids-stories.json");
+if (fs.existsSync(kidsStoriesPath)) {
+  const kidsStories = JSON.parse(fs.readFileSync(kidsStoriesPath, "utf8"));
+  const kidsJs = fs.readFileSync(path.join(rootDir, "assets/kids.js"), "utf8");
+  new Function(kidsJs);
+  const kidsHtml = `<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>🧸 5–6 岁亲子英语童话馆（共 ${kidsStories.length} 篇）</title>
+  <link rel="stylesheet" href="assets/kids.css?${ASSET_VER}">
+</head>
+<body>
+  <div id="kids-root"></div>
+  <script src="assets/kids.js?${ASSET_VER}"></script>
+  <script>
+    window.initKidsHall(${safeJson(kidsStories)});
+  </script>
+</body>
+</html>
+`;
+  const kScripts = [...kidsHtml.matchAll(/<script>([\s\S]*?)<\/script>/g)];
+  kScripts.forEach((m) => new Function(m[1]));
+  fs.writeFileSync(path.join(rootDir, "kids.html"), kidsHtml, "utf8");
+  console.log(`Built kids.html (${kidsStories.length} companion stories, ${Buffer.byteLength(kidsHtml)} bytes)`);
+}
 
 console.log(`Built ${loaded.length} articles + index.html (total words: ${loaded.reduce((a, b) => a + b.wordCount, 0).toLocaleString()})`);
 console.table(summary);
