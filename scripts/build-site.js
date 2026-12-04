@@ -29,6 +29,20 @@ const loaded = catalog.map((entry) => {
   return obj;
 });
 
+// Build merged full-site Chinese dictionary (assets/shared-dict.js) so every article shares 1,600+ offline Chinese entries
+const sharedDict = {};
+for (const d of loaded) {
+  for (const [k, v] of Object.entries(d.G || {})) {
+    if (!v || !v.includes("|")) continue;
+    if (!sharedDict[k] || v.length > sharedDict[k].length) sharedDict[k] = v;
+  }
+}
+const sharedDictJs = "window.BILINGUAL_SHARED_DICT=" + safeJson(sharedDict) + ";\n";
+fs.writeFileSync(path.join(rootDir, "assets/shared-dict.js"), sharedDictJs, "utf8");
+new Function(sharedDictJs);
+
+const ASSET_VER = "v=3";
+
 function buildArticleHtml(data, prevItem, nextItem, totalCount) {
   const navMeta = {
     num: data.num,
@@ -40,6 +54,7 @@ function buildArticleHtml(data, prevItem, nextItem, totalCount) {
     metaAuthor: data.metaAuthor || "",
     origUrl: data.origUrl || "",
     linkText: data.linkText || "查看原文",
+    audioDir: data.audioDir || "",
     prev: prevItem ? { file: prevItem.file, num: prevItem.num, titleZh: prevItem.titleZh } : null,
     next: nextItem ? { file: nextItem.file, num: nextItem.num, titleZh: nextItem.titleZh } : null
   };
@@ -60,12 +75,13 @@ function buildArticleHtml(data, prevItem, nextItem, totalCount) {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <title>${data.num} · ${data.titleZh}（中英对照）</title>
-  <link rel="stylesheet" href="assets/reader.css">
+  <link rel="stylesheet" href="assets/reader.css?${ASSET_VER}">
 </head>
 <body>
   <div id="progress-bar"></div>
   <div id="app"></div>
-  <script src="assets/reader.js"></script>
+  <script src="assets/shared-dict.js?${ASSET_VER}"></script>
+  <script src="assets/reader.js?${ASSET_VER}"></script>
   <script>
     window.initBilingualReader(${safeJson(cfg)});
   </script>
@@ -102,7 +118,7 @@ function buildIndexHtml(allData) {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <title>中英对照精选深度长文 · 英语精读学习站（共 ${allData.length} 篇）</title>
-  <link rel="stylesheet" href="assets/reader.css">
+  <link rel="stylesheet" href="assets/reader.css?${ASSET_VER}">
   <style>
     .wrap { max-width: 1180px; margin: 0 auto; padding: 26px 18px 80px; }
     .hero {
@@ -200,7 +216,7 @@ function buildIndexHtml(allData) {
 </head>
 <body>
   <div id="root"></div>
-  <script src="assets/reader.js"></script>
+  <script src="assets/reader.js?${ASSET_VER}"></script>
   <script>
     const CARDS = ${safeJson(cards)};
     const TOTAL_WORDS_ALL = ${totalWordsAll};
