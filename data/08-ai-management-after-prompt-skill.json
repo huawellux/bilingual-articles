@@ -1686,5 +1686,202 @@
     "won": "win",
     "withdrawn": "withdraw"
   },
-  "audioDir": "assets/audio/08"
+  "audioDir": "assets/audio/08",
+  "PHRASES": [
+    {
+      "phrase": "in passing",
+      "zh": "随口提及",
+      "tip": "表示不经意间提到某事"
+    },
+    {
+      "phrase": "at the same time",
+      "zh": "同时",
+      "tip": "表示两个或多个事情同时发生"
+    },
+    {
+      "phrase": "in theory",
+      "zh": "理论上",
+      "tip": "表示在理论上是正确的，但不一定在实践中成立"
+    },
+    {
+      "phrase": "not to mention",
+      "zh": "更别说",
+      "tip": "用于引入更重要或更明显的例子"
+    },
+    {
+      "phrase": "turn into",
+      "zh": "转化为",
+      "tip": "表示将一种事物变成另一种事物"
+    },
+    {
+      "phrase": "keep in sync",
+      "zh": "保持同步",
+      "tip": "表示确保信息或状态一致"
+    },
+    {
+      "phrase": "call on",
+      "zh": "调用",
+      "tip": "表示请求或使用某种资源"
+    },
+    {
+      "phrase": "come into being",
+      "zh": "形成",
+      "tip": "表示某事物开始存在或出现"
+    },
+    {
+      "phrase": "make a decision",
+      "zh": "做出决定",
+      "tip": "表示选择一个行动方案"
+    },
+    {
+      "phrase": "take into account",
+      "zh": "考虑到",
+      "tip": "表示在做决定时考虑某些因素"
+    },
+    {
+      "phrase": "keep creating value",
+      "zh": "持续创造价值",
+      "tip": "表示不断产生有用的结果"
+    },
+    {
+      "phrase": "put to use",
+      "zh": "投入使用",
+      "tip": "表示开始使用某种资源或能力"
+    },
+    {
+      "phrase": "be suited to",
+      "zh": "适合于",
+      "tip": "表示某事物适合某种情况或用途"
+    },
+    {
+      "phrase": "come up with",
+      "zh": "想出",
+      "tip": "表示提出一个想法或解决方案"
+    },
+    {
+      "phrase": "become the least efficient link",
+      "zh": "成为效率最低的环节",
+      "tip": "表示在系统中效率最低的部分"
+    },
+    {
+      "phrase": "a set of",
+      "zh": "一组",
+      "tip": "表示多个相关的事物或元素"
+    },
+    {
+      "phrase": "the ability to",
+      "zh": "能力",
+      "tip": "表示做某事的能力或技能"
+    }
+  ],
+  "GRAMMAR": {
+    "1": {
+      "trunk": "I think we may have to learn AI management.",
+      "parts": [
+        "【主干】我认为我们可能需要学习 AI 管理学。",
+        "【从句】在未来的某个时刻，学习 AI 管理学将变得必要。"
+      ]
+    },
+    "6": {
+      "trunk": "I might not even know what to have them do.",
+      "parts": [
+        "【主干】我可能不知道该让他们做什么。",
+        "【从句】即使有 3000 个智能，我也不知道如何指挥。"
+      ]
+    },
+    "30": {
+      "trunk": "We now face a situation like this.",
+      "parts": [
+        "【主干】我们现在面临这样的处境。",
+        "【比喻】就像一个刚学会开车的人被告知要开飞机。"
+      ]
+    },
+    "40": {
+      "trunk": "Not to mention the dependencies among them.",
+      "parts": [
+        "【主干】更别提它们之间的依赖关系。",
+        "【列举】这还包括信息同步、资源竞争等问题。"
+      ]
+    },
+    "54": {
+      "trunk": "How much intelligence a person can command may have little to do with how many chat windows they can open.",
+      "parts": [
+        "【主干】一个人能指挥多少智能，可能与他能开多少个对话框无关。",
+        "【对比】这强调了能力与工具数量的关系。"
+      ]
+    },
+    "73": {
+      "trunk": "I can have them track tens of thousands of AI products.",
+      "parts": [
+        "【主干】我可以让他们追踪几万款 AI 产品。",
+        "【列举】这包括研究论文和开发工具等。"
+      ]
+    },
+    "87": {
+      "trunk": "The quality of the questions you set will determine the value of the intelligence.",
+      "parts": [
+        "【主干】你提出的问题质量将决定智能的价值。",
+        "【因果】出题水平直接影响智能的最终产出。"
+      ]
+    },
+    "109": {
+      "trunk": "Not every problem is suited to unlimited parallelism.",
+      "parts": [
+        "【主干】并非所有问题都适合无限并行处理。",
+        "【解释】有些问题有先后顺序或关键决策。"
+      ]
+    },
+    "138": {
+      "trunk": "An important human ability will be knowing what can serve as ground truth.",
+      "parts": [
+        "【主干】重要的人类能力是知道什么可以作为真值。",
+        "【解释】这涉及获取真值和推翻判断的能力。"
+      ]
+    },
+    "211": {
+      "trunk": "These fields studied how to organize large numbers of people.",
+      "parts": [
+        "【主干】这些领域研究如何组织大量人。",
+        "【列举】包括权力分配和约束等问题。"
+      ]
+    }
+  },
+  "QUIZ": [
+    {
+      "qEn": "What may we need to learn in the future according to the article?",
+      "qZh": "根据文章，我们未来可能需要学习什么？",
+      "options": [
+        "AI management",
+        "Data analysis",
+        "Programming",
+        "Marketing"
+      ],
+      "answer": 0,
+      "explainZh": "文章提到未来我们可能需要学习 AI 管理学。"
+    },
+    {
+      "qEn": "What is a major challenge mentioned in managing 3,000 agents?",
+      "qZh": "管理 3000 个 Agent 的主要挑战是什么？",
+      "options": [
+        "Too many decisions",
+        "Lack of resources",
+        "Communication issues",
+        "Time management"
+      ],
+      "answer": 0,
+      "explainZh": "文章中提到需要做出很多决策，这是一个挑战。"
+    },
+    {
+      "qEn": "What does the article suggest about the relationship between intelligence and the number of chat windows?",
+      "qZh": "文章对智能与对话框数量的关系有什么看法？",
+      "options": [
+        "They are directly related",
+        "They are not related",
+        "More windows mean more intelligence",
+        "Less windows mean less intelligence"
+      ],
+      "answer": 1,
+      "explainZh": "文章指出，一个人能指挥的智能与对话框数量可能无关。"
+    }
+  ]
 }

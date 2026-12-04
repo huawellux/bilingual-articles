@@ -772,5 +772,216 @@
     "won": "win",
     "withdrawn": "withdraw"
   },
-  "audioDir": "assets/audio/09"
+  "audioDir": "assets/audio/09",
+  "PHRASES": [
+    {
+      "phrase": "holding yourself back",
+      "zh": "拖延自己",
+      "tip": "表示自我限制或阻碍"
+    },
+    {
+      "phrase": "overcome not just",
+      "zh": "不仅要克服",
+      "tip": "表示需要克服多个方面"
+    },
+    {
+      "phrase": "blocked by the need",
+      "zh": "被需求阻碍",
+      "tip": "指因需求而受限"
+    },
+    {
+      "phrase": "make decisions about",
+      "zh": "做出决策",
+      "tip": "表示进行决策的过程"
+    },
+    {
+      "phrase": "killed by it",
+      "zh": "被它扼杀",
+      "tip": "表示因某事而被迫放弃"
+    },
+    {
+      "phrase": "be more ambitious",
+      "zh": "更有野心",
+      "tip": "鼓励设定更高目标"
+    },
+    {
+      "phrase": "surprise you at",
+      "zh": "让你惊讶于",
+      "tip": "表示超出预期的表现"
+    },
+    {
+      "phrase": "reduce the cost",
+      "zh": "降低成本",
+      "tip": "指降低某种费用"
+    },
+    {
+      "phrase": "getting things right",
+      "zh": "做对事情",
+      "tip": "表示正确完成任务"
+    },
+    {
+      "phrase": "getting things wrong",
+      "zh": "做错事情",
+      "tip": "表示错误完成任务"
+    },
+    {
+      "phrase": "the cost of getting",
+      "zh": "做某事的成本",
+      "tip": "指完成某事的费用"
+    },
+    {
+      "phrase": "a prioritized list",
+      "zh": "优先级列表",
+      "tip": "指按重要性排序的清单"
+    },
+    {
+      "phrase": "the top left",
+      "zh": "左上角",
+      "tip": "指特定区域或位置"
+    },
+    {
+      "phrase": "the hardest version",
+      "zh": "最难的版本",
+      "tip": "指最具挑战性的选择"
+    },
+    {
+      "phrase": "skip rungs",
+      "zh": "跨级跳过",
+      "tip": "表示省略某些步骤"
+    },
+    {
+      "phrase": "a new bottleneck",
+      "zh": "新的瓶颈",
+      "tip": "指新的限制因素"
+    },
+    {
+      "phrase": "the next product",
+      "zh": "下一个产品",
+      "tip": "指未来的产品开发"
+    }
+  ],
+  "GRAMMAR": {
+    "0": {
+      "trunk": "You may be holding yourself back.",
+      "parts": [
+        "【主干】你可能在拖延自己。",
+        "【修饰】'holding yourself back' 是一个短语，表示自我限制。"
+      ]
+    },
+    "6": {
+      "trunk": "A 10% improvement is in the same framework, but a 10x is a different framework.",
+      "parts": [
+        "【主干】10%的改进在同一框架内，但10倍的改进在不同框架内。",
+        "【修饰】'in the same framework' 表示在相同的思维模式下。"
+      ]
+    },
+    "9": {
+      "trunk": "Your agent is only 'good for small stuff' because that's all you've asked it to do.",
+      "parts": [
+        "【主干】你的智能体只适合干小活，因为你只让它干小活。",
+        "【修饰】'good for small stuff' 是对智能体能力的限制。"
+      ]
+    },
+    "10": {
+      "trunk": "We tend to hobble our agents by being under ambitious.",
+      "parts": [
+        "【主干】我们往往通过设定低目标来限制智能体。",
+        "【修饰】'hobble' 表示限制或妨碍。"
+      ]
+    },
+    "11": {
+      "trunk": "Pretend your agent is a superintelligence.",
+      "parts": [
+        "【主干】假装你的智能体是超级智能。",
+        "【修饰】'pretend' 是指假装或设想。"
+      ]
+    },
+    "14": {
+      "trunk": "Any factor that reduces the cost of getting things right also reduces the cost of getting things wrong.",
+      "parts": [
+        "【主干】任何降低做对事情成本的因素，也会降低做错事情的成本。",
+        "【修饰】'reduces the cost' 表示降低费用。"
+      ]
+    },
+    "18": {
+      "trunk": "Many of the 'AI just produces slop' complaints I hear are from orgs who don't have a spec for what 'good' is.",
+      "parts": [
+        "【主干】我听到的许多抱怨来自没有明确标准的组织。",
+        "【修饰】'spec for what good is' 表示对好坏的标准定义。"
+      ]
+    },
+    "21": {
+      "trunk": "When I get asked how to be more ambitious, I ask the person to choose a multiplier.",
+      "parts": [
+        "【主干】当我被问如何更有野心时，我让对方选择一个倍数。",
+        "【修饰】'choose a multiplier' 是指选择一个倍数来设定目标。"
+      ]
+    },
+    "27": {
+      "trunk": "Start with the hardest version you can check.",
+      "parts": [
+        "【主干】从你能验证的最难版本开始。",
+        "【修饰】'hardest version' 指最具挑战性的选择。"
+      ]
+    },
+    "34": {
+      "trunk": "The Empire State Building took about thirteen months to build.",
+      "parts": [
+        "【主干】帝国大厦建造大约花了十三个月。",
+        "【修饰】'took about' 表示所需时间。"
+      ]
+    },
+    "41": {
+      "trunk": "The point isn't to ship 50 things for the sake of it.",
+      "parts": [
+        "【主干】重点不是为了数量而发50个变更。",
+        "【修饰】'for the sake of it' 表示为了数量而做。"
+      ]
+    },
+    "56": {
+      "trunk": "Being cheap to build means being cheap to know.",
+      "parts": [
+        "【主干】造得便宜意味着弄清楚真相也便宜。",
+        "【修饰】'cheap to know' 表示了解成本低。"
+      ]
+    }
+  },
+  "QUIZ": [
+    {
+      "qEn": "What does the author suggest about ambition?",
+      "qZh": "作者对野心有什么建议？",
+      "options": [
+        "A. Be less ambitious",
+        "B. Be more ambitious",
+        "C. Avoid ambition",
+        "D. Ambition is unnecessary"
+      ],
+      "answer": 1,
+      "explainZh": "作者鼓励设定更高的目标，认为野心是成功的关键。"
+    },
+    {
+      "qEn": "What is a common mistake teams make with their agents?",
+      "qZh": "团队在使用智能体时常犯的错误是什么？",
+      "options": [
+        "A. Asking for too much",
+        "B. Not asking enough",
+        "C. Ignoring the agent",
+        "D. Overworking the agent"
+      ],
+      "answer": 1,
+      "explainZh": "团队往往只给智能体小任务，限制了其能力的发挥。"
+    },
+    {
+      "qEn": "What does the author mean by 'killed by it'?",
+      "qZh": "作者所说的'被它扼杀'是什么意思？",
+      "options": [
+        "A. Stopping a project",
+        "B. Improving a project",
+        "C. Delaying a project",
+        "D. Ignoring a project"
+      ],
+      "answer": 0,
+      "explainZh": "指因需求或决策不当而放弃某个项目或想法。"
+    }
+  ]
 }

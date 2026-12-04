@@ -682,5 +682,236 @@
     "won": "win",
     "withdrawn": "withdraw"
   },
-  "audioDir": "assets/audio/10"
+  "audioDir": "assets/audio/10",
+  "PHRASES": [
+    {
+      "phrase": "back in the day",
+      "zh": "在过去",
+      "tip": "常用于回忆过去的情况或习惯"
+    },
+    {
+      "phrase": "critical thinking",
+      "zh": "批判性思维",
+      "tip": "分析和评估信息的能力"
+    },
+    {
+      "phrase": "take in different views",
+      "zh": "兼听不同观点",
+      "tip": "开放心态，接受多种看法"
+    },
+    {
+      "phrase": "run through agents",
+      "zh": "通过智能体流转",
+      "tip": "依赖智能体处理工作"
+    },
+    {
+      "phrase": "fully bought into",
+      "zh": "完全接受",
+      "tip": "完全认同某种观点或做法"
+    },
+    {
+      "phrase": "self-correct",
+      "zh": "自我纠偏",
+      "tip": "修正自己的错误或偏差"
+    },
+    {
+      "phrase": "cognitive offloading",
+      "zh": "认知卸载",
+      "tip": "将任务委派给AI，保留结果所有权"
+    },
+    {
+      "phrase": "cognitive surrender",
+      "zh": "认知投降",
+      "tip": "放弃对信息的检查与理解"
+    },
+    {
+      "phrase": "take the handoff",
+      "zh": "接手任务",
+      "tip": "在适当情况下转交工作"
+    },
+    {
+      "phrase": "keep the reasoning",
+      "zh": "保留推理过程",
+      "tip": "在重要决策中保持思考"
+    },
+    {
+      "phrase": "verify what it's doing",
+      "zh": "验证其所做的事情",
+      "tip": "确保AI的输出是正确的"
+    },
+    {
+      "phrase": "surrender verification",
+      "zh": "放弃验证",
+      "tip": "不再检查结果的准确性"
+    },
+    {
+      "phrase": "tangible output",
+      "zh": "实打实的产出",
+      "tip": "明确可见的工作成果"
+    },
+    {
+      "phrase": "guard your attention",
+      "zh": "守护你的注意力",
+      "tip": "集中精力关注重要事项"
+    },
+    {
+      "phrase": "orchestration tax",
+      "zh": "编排税",
+      "tip": "产出与个人标准之间的差距"
+    },
+    {
+      "phrase": "good prompting",
+      "zh": "优质提示",
+      "tip": "有效引导AI产生有用结果"
+    },
+    {
+      "phrase": "intent debt",
+      "zh": "意图债务",
+      "tip": "未明确表达的目标和约束"
+    }
+  ],
+  "GRAMMAR": {
+    "0": {
+      "trunk": "Critical thinking was taught as approaching new info with humble curiosity.",
+      "parts": [
+        "【主干】批判性思维被教导为以谦逊的好奇心接近新信息。",
+        "【从句】‘as’引导的从句说明了批判性思维的方式。",
+        "【修饰】‘with humble curiosity’修饰‘approaching’的方式。"
+      ]
+    },
+    "5": {
+      "trunk": "It's hard to self-correct for this because agentic workflows are pleasant.",
+      "parts": [
+        "【主干】自我纠正很困难，因为智能体工作流很愉快。",
+        "【原因】‘because’引导的从句解释了原因。",
+        "【修饰】‘pleasant’修饰‘agentic workflows’的特性。"
+      ]
+    },
+    "9": {
+      "trunk": "Cognitive surrender is a term coined by Steven Shaw and Gideon Nave.",
+      "parts": [
+        "【主干】认知投降是史蒂文·肖和吉迪恩·纳夫提出的术语。",
+        "【从句】‘coined by’引导的短语说明了术语的来源。",
+        "【修饰】‘by Steven Shaw and Gideon Nave’修饰‘coined’的执行者。"
+      ]
+    },
+    "10": {
+      "trunk": "Cognitive debt accumulates when you try to apply a mental model and it doesn't exist.",
+      "parts": [
+        "【主干】认知债务在你尝试应用心智模型时累积。",
+        "【条件】‘when’引导的从句说明了条件。",
+        "【修饰】‘it doesn’t exist’说明了心智模型的缺失。"
+      ]
+    },
+    "11": {
+      "trunk": "It's impossible to maintain the full mental model of a large modern codebase.",
+      "parts": [
+        "【主干】维持大型现代代码库的完整心智模型是不可能的。",
+        "【强调】‘impossible’强调了这一点。",
+        "【修饰】‘of a large modern codebase’修饰‘mental model’的范围。"
+      ]
+    },
+    "12": {
+      "trunk": "Feel free to delegate entirely where the stakes are low.",
+      "parts": [
+        "【主干】在风险低的情况下，可以完全委派。",
+        "【修饰】‘where the stakes are low’说明了条件。",
+        "【强调】‘feel free’表达了允许的语气。"
+      ]
+    },
+    "13": {
+      "trunk": "I delegated the decision to an AI because I didn't have time.",
+      "parts": [
+        "【主干】我把决定权交给了AI，因为我没有时间。",
+        "【原因】‘because’引导的从句解释了原因。",
+        "【修饰】‘to an AI’说明了委派的对象。"
+      ]
+    },
+    "15": {
+      "trunk": "I go back to a basic list of questions when I didn't know what I thought.",
+      "parts": [
+        "【主干】当我不清楚自己的想法时，我会回到基本问题清单。",
+        "【时间】‘when’引导的从句说明了时间。",
+        "【修饰】‘of questions’修饰‘list’的内容。"
+      ]
+    },
+    "23": {
+      "trunk": "I've been writing a lot about verification lately because the bottleneck has shifted.",
+      "parts": [
+        "【主干】我最近写了很多关于验证的文章，因为瓶颈已经转移。",
+        "【原因】‘because’引导的从句解释了原因。",
+        "【修饰】‘lately’修饰‘writing’的时间。"
+      ]
+    },
+    "27": {
+      "trunk": "The finish line for agent work should be something tangible.",
+      "parts": [
+        "【主干】智能体工作的终点应是实打实的产出。",
+        "【修饰】‘for agent work’说明了范围。",
+        "【强调】‘should be’表达了期望。"
+      ]
+    },
+    "37": {
+      "trunk": "Agents can also guard your attention.",
+      "parts": [
+        "【主干】智能体也可以保护你的注意力。",
+        "【修饰】‘also’表示附加信息。",
+        "【强调】‘guard’强调了保护的作用。"
+      ]
+    },
+    "42": {
+      "trunk": "An agent often won't stop you there.",
+      "parts": [
+        "【主干】智能体通常不会在此时阻止你。",
+        "【修饰】‘there’指代特定情境。",
+        "【强调】‘often’表示频率。"
+      ]
+    },
+    "45": {
+      "trunk": "You can have the agent help you with this too.",
+      "parts": [
+        "【主干】你也可以让智能体帮助你。",
+        "【修饰】‘with this too’说明了帮助的内容。",
+        "【强调】‘can’表示可能性。"
+      ]
+    }
+  },
+  "QUIZ": [
+    {
+      "qEn": "What does 'cognitive surrender' refer to?",
+      "qZh": "‘认知投降’指的是什么？",
+      "options": [
+        "A. Giving up on checking AI outputs",
+        "B. Delegating tasks to humans",
+        "C. Maintaining full control over tasks",
+        "D. Asking for more AI help"
+      ],
+      "answer": 0,
+      "explainZh": "认知投降是指放弃对信息的检查与理解。"
+    },
+    {
+      "qEn": "Why is it hard to maintain critical thinking with agentic workflows?",
+      "qZh": "为什么在智能体工作流中难以保持批判性思维？",
+      "options": [
+        "A. They are too complex",
+        "B. They are pleasant and easy",
+        "C. They require too much time",
+        "D. They are always correct"
+      ],
+      "answer": 1,
+      "explainZh": "智能体工作流的愉快体验使人放松警惕。"
+    },
+    {
+      "qEn": "What should you do when you can't explain an answer?",
+      "qZh": "当你无法解释一个答案时，你应该怎么做？",
+      "options": [
+        "A. Accept it as correct",
+        "B. Delegate it to someone else",
+        "C. Surrender ownership",
+        "D. Ask for clarification"
+      ],
+      "answer": 3,
+      "explainZh": "如果无法解释答案，应该寻求进一步的澄清。"
+    }
+  ]
 }

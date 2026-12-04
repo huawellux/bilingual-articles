@@ -1739,5 +1739,210 @@
     "won": "win",
     "withdrawn": "withdraw"
   },
-  "audioDir": "assets/audio/06"
+  "audioDir": "assets/audio/06",
+  "PHRASES": [
+    {
+      "phrase": "take over",
+      "zh": "接管",
+      "tip": "常用于描述某物或某人取代另一个"
+    },
+    {
+      "phrase": "get into",
+      "zh": "进入",
+      "tip": "用于表示开始参与某个领域或活动"
+    },
+    {
+      "phrase": "take advantage of",
+      "zh": "利用",
+      "tip": "表示善用某种机会或资源"
+    },
+    {
+      "phrase": "set their own goals",
+      "zh": "设定自己的目标",
+      "tip": "强调个人目标的重要性"
+    },
+    {
+      "phrase": "make progress",
+      "zh": "取得进展",
+      "tip": "常用于描述在某个领域的提升"
+    },
+    {
+      "phrase": "high agency",
+      "zh": "高主动性",
+      "tip": "指个人在行动和决策上的主动性"
+    },
+    {
+      "phrase": "dive into",
+      "zh": "深入",
+      "tip": "表示全心投入某个活动或领域"
+    },
+    {
+      "phrase": "keep going",
+      "zh": "继续前进",
+      "tip": "表示在面对困难时不放弃"
+    },
+    {
+      "phrase": "become unemployable",
+      "zh": "变得无法被雇佣",
+      "tip": "强调创造自己的工作"
+    },
+    {
+      "phrase": "build a personal brand",
+      "zh": "建立个人品牌",
+      "tip": "指展示个人价值和技能的过程"
+    },
+    {
+      "phrase": "turn into products",
+      "zh": "转化为产品",
+      "tip": "表示将想法或解决方案商品化"
+    },
+    {
+      "phrase": "generate interest",
+      "zh": "产生兴趣",
+      "tip": "用于吸引他人关注某事"
+    },
+    {
+      "phrase": "go viral",
+      "zh": "迅速传播",
+      "tip": "指内容在网络上广泛传播"
+    },
+    {
+      "phrase": "create content",
+      "zh": "创作内容",
+      "tip": "强调内容创作在吸引观众中的重要性"
+    },
+    {
+      "phrase": "solve problems",
+      "zh": "解决问题",
+      "tip": "强调能力在生活中的重要性"
+    },
+    {
+      "phrase": "focus on",
+      "zh": "专注于",
+      "tip": "表示将注意力集中在某事上"
+    },
+    {
+      "phrase": "make a decent living",
+      "zh": "过上体面的生活",
+      "tip": "指通过工作获得足够的收入"
+    }
+  ],
+  "GRAMMAR": {
+    "9": {
+      "trunk": "I don’t want to make this another post.",
+      "parts": [
+        "【主干】我不想把这篇写成另一篇文章。",
+        "【从句】where I’m telling you that AI is coming to take over your job，说明我不想讨论AI抢工作的问题。",
+        "【从句】or that you need to get into the AI space to make some quick cash，说明我不想劝你急于进入AI领域。"
+      ]
+    },
+    "12": {
+      "trunk": "I want to show you how to thrive in the post-AI world.",
+      "parts": [
+        "【主干】我想告诉你如何在后AI时代成功。",
+        "【从句】and take advantage of all the leverage you have now，说明要利用你现在拥有的所有杠杆。"
+      ]
+    },
+    "22": {
+      "trunk": "We’re now living in a time of rapid technological change.",
+      "parts": [
+        "【主干】我们正处于技术快速变化的时代。",
+        "【从句】We’ve never made as much progress in human civilization as we have in the past 4 years，强调过去四年人类文明的进步。"
+      ]
+    },
+    "31": {
+      "trunk": "AI will only get better at more skills.",
+      "parts": [
+        "【主干】AI在更多技能上会变得更好。",
+        "【从句】and work that took a team of 20 can now be done by one person，说明AI的能力提升使得工作效率大幅提高。"
+      ]
+    },
+    "37": {
+      "trunk": "It doesn’t matter if AI is getting smarter or not.",
+      "parts": [
+        "【主干】AI变得更聪明与否并不重要。",
+        "【从句】if the person who has never done anything with the knowledge they already had available at their fingertips，说明大多数人未能利用已有知识。"
+      ]
+    },
+    "42": {
+      "trunk": "Most billionaires reached their first billion in their 50s.",
+      "parts": [
+        "【主干】大多数亿万富翁在50多岁时才赚到第一个十亿美元。",
+        "【从句】Now we have people in their 20s who are billionaires，说明现在二十多岁的人也能成为亿万富翁。"
+      ]
+    },
+    "53": {
+      "trunk": "Most people don’t set their own goals.",
+      "parts": [
+        "【主干】大多数人不设定自己的目标。",
+        "【从句】Instead of fixing their own lives by improving how they think，说明他们不主动改善生活。"
+      ]
+    },
+    "60": {
+      "trunk": "It is your ability to identify problems.",
+      "parts": [
+        "【主干】这是你识别问题的能力。",
+        "【从句】And because of all the leverage we have now，说明现在的杠杆使得更多人成为创始人。"
+      ]
+    },
+    "69": {
+      "trunk": "The problems you solve in your own life can be turned into products.",
+      "parts": [
+        "【主干】你在生活中解决的问题可以转化为产品。",
+        "【从句】that people would be more than happy to pay for，说明这些产品会有人愿意付费。"
+      ]
+    },
+    "75": {
+      "trunk": "They have no problem getting attention.",
+      "parts": [
+        "【主干】他们轻松获得关注。",
+        "【从句】but they don’t know how to monetize their audience，说明他们不知道如何将关注转化为收入。"
+      ]
+    },
+    "120": {
+      "trunk": "To build a sustainable business, you need traffic.",
+      "parts": [
+        "【主干】要建立可持续的生意，你需要流量。",
+        "【从句】In the past, you paid TV and radio stations to get traffic，说明过去获取流量的方式。"
+      ]
+    }
+  },
+  "QUIZ": [
+    {
+      "qEn": "What is the main concern about AI mentioned in the article?",
+      "qZh": "文章中提到的关于AI的主要担忧是什么？",
+      "options": [
+        "A. AI will take over jobs",
+        "B. AI will improve skills",
+        "C. AI will create new jobs",
+        "D. AI will not affect anyone"
+      ],
+      "answer": 0,
+      "explainZh": "文章提到人们担心AI会抢走工作。"
+    },
+    {
+      "qEn": "What do most billionaires achieve according to the article?",
+      "qZh": "根据文章，大多数亿万富翁在什么情况下取得成功？",
+      "options": [
+        "A. In their 20s",
+        "B. In their 30s",
+        "C. In their 40s",
+        "D. In their 50s"
+      ],
+      "answer": 3,
+      "explainZh": "文章提到大多数亿万富翁在50多岁时才赚到第一个十亿美元。"
+    },
+    {
+      "qEn": "What is suggested as a way to become a founder?",
+      "qZh": "文章中建议的成为创始人的方法是什么？",
+      "options": [
+        "A. Start a personal brand",
+        "B. Join a big company",
+        "C. Avoid using AI",
+        "D. Focus on traditional jobs"
+      ],
+      "answer": 0,
+      "explainZh": "文章提到建立个人品牌是成为创始人的最快方式。"
+    }
+  ]
 }

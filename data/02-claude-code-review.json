@@ -1287,5 +1287,209 @@
     "thought": "think",
     "broken": "broken"
   },
-  "audioDir": "assets/audio/02"
+  "audioDir": "assets/audio/02",
+  "PHRASES": [
+    {
+      "phrase": "code review",
+      "zh": "代码审查",
+      "tip": "软件开发中的质量控制过程"
+    },
+    {
+      "phrase": "human time and attention",
+      "zh": "人的时间与注意力",
+      "tip": "强调人类在工作中的重要性"
+    },
+    {
+      "phrase": "pull requests",
+      "zh": "拉取请求",
+      "tip": "代码合并请求的标准术语"
+    },
+    {
+      "phrase": "automated checks",
+      "zh": "自动化检查",
+      "tip": "使用工具自动执行的检查"
+    },
+    {
+      "phrase": "risk level",
+      "zh": "风险等级",
+      "tip": "评估变更风险的标准"
+    },
+    {
+      "phrase": "rollback mechanism",
+      "zh": "回滚机制",
+      "tip": "用于撤销不良变更的系统"
+    },
+    {
+      "phrase": "best practices",
+      "zh": "最佳实践",
+      "tip": "行业内推荐的有效方法"
+    },
+    {
+      "phrase": "merge queue",
+      "zh": "合并队列",
+      "tip": "等待合并的代码请求列表"
+    },
+    {
+      "phrase": "security review",
+      "zh": "安全审查",
+      "tip": "确保代码安全性的检查"
+    },
+    {
+      "phrase": "findings are vetted",
+      "zh": "审查结果经过验证",
+      "tip": "确保审查结果的准确性"
+    },
+    {
+      "phrase": "detect and correct bugs",
+      "zh": "发现并修复错误",
+      "tip": "代码质量控制的核心目标"
+    },
+    {
+      "phrase": "high-level considerations",
+      "zh": "高层次的考虑",
+      "tip": "关注更复杂的问题"
+    },
+    {
+      "phrase": "automated security reviews",
+      "zh": "自动化安全审查",
+      "tip": "使用工具进行的安全检查"
+    },
+    {
+      "phrase": "human approval",
+      "zh": "人工批准",
+      "tip": "需要人类审核的过程"
+    },
+    {
+      "phrase": "feature flags",
+      "zh": "功能开关",
+      "tip": "控制功能发布的工具"
+    },
+    {
+      "phrase": "incident reviews",
+      "zh": "事件审查",
+      "tip": "对问题进行回顾的过程"
+    },
+    {
+      "phrase": "real bugs",
+      "zh": "真实的错误",
+      "tip": "需要解决的实际问题"
+    }
+  ],
+  "GRAMMAR": {
+    "0": {
+      "trunk": "We didn't stop doing code review.",
+      "parts": [
+        "【主干】我们没有停止代码审查。",
+        "【从句】而是把大部分工作自动化。"
+      ]
+    },
+    "2": {
+      "trunk": "We've automated the majority of reading.",
+      "parts": [
+        "【主干】我们把大部分阅读工作自动化了。",
+        "【修饰】并调优以节省人力时间和精力。"
+      ]
+    },
+    "11": {
+      "trunk": "We've integrated code review into the workflow.",
+      "parts": [
+        "【主干】我们将代码审查整合进工作流程。",
+        "【修饰】这更像是写作时的拼写检查。"
+      ]
+    },
+    "14": {
+      "trunk": "We want to reserve human time and attention.",
+      "parts": [
+        "【主干】我们希望把人的时间和注意力留给人类能处理的工作。",
+        "【修饰】其余部分交给自动化处理。"
+      ]
+    },
+    "24": {
+      "trunk": "Most of our review is done before we create a PR.",
+      "parts": [
+        "【主干】我们在创建 PR 之前完成大部分审查。",
+        "【修饰】我们要求 Claude 执行可运行的验证操作。"
+      ]
+    },
+    "31": {
+      "trunk": "Sometimes it's as simple as running a bash command.",
+      "parts": [
+        "【主干】有时只需运行一条 bash 命令。",
+        "【修饰】有时需要运行测试套件。"
+      ]
+    },
+    "57": {
+      "trunk": "All findings must be addressed.",
+      "parts": [
+        "【主干】所有审查意见都必须处理。",
+        "【修饰】要么修复，要么说明理由。"
+      ]
+    },
+    "62": {
+      "trunk": "Some changes are more risky than others.",
+      "parts": [
+        "【主干】有些变更比其他变更更有风险。",
+        "【修饰】因此需要不同级别的审查。"
+      ]
+    },
+    "68": {
+      "trunk": "The author of the change is responsible for it.",
+      "parts": [
+        "【主干】变更的作者对其负责。",
+        "【修饰】如果是智能体发起的 PR，操作者也算作审查人。"
+      ]
+    },
+    "73": {
+      "trunk": "Some bad merges will inevitably make it through.",
+      "parts": [
+        "【主干】有问题的合并难免会出现。",
+        "【修饰】这是我们的最后一道防线。"
+      ]
+    },
+    "80": {
+      "trunk": "The review process must converge.",
+      "parts": [
+        "【主干】审查流程必须收敛。",
+        "【修饰】否则智能体作者与审查者可能陷入循环。"
+      ]
+    }
+  },
+  "QUIZ": [
+    {
+      "qEn": "What is the main purpose of code review?",
+      "qZh": "代码审查的主要目的是什么？",
+      "options": [
+        "A. Detect and correct bugs",
+        "B. Increase code size",
+        "C. Reduce human effort",
+        "D. Automate all processes"
+      ],
+      "answer": 0,
+      "explainZh": "代码审查的主要目的是发现并修复错误。"
+    },
+    {
+      "qEn": "What does the term 'pull requests' refer to?",
+      "qZh": "‘拉取请求’指的是什么？",
+      "options": [
+        "A. Code merge requests",
+        "B. Code errors",
+        "C. Code reviews",
+        "D. Code comments"
+      ],
+      "answer": 0,
+      "explainZh": "拉取请求是代码合并请求的标准术语。"
+    },
+    {
+      "qEn": "Why is human time considered a dual-sided cost?",
+      "qZh": "为什么人的时间被视为双重成本？",
+      "options": [
+        "A. It includes review and fixing time",
+        "B. It is always expensive",
+        "C. It is not measurable",
+        "D. It is only for reviews"
+      ],
+      "answer": 0,
+      "explainZh": "人的时间包括审查和修复错误的时间。"
+    }
+  ]
 }

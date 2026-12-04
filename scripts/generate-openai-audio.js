@@ -1,26 +1,23 @@
 #!/usr/bin/env node
 /**
- * Pre-generate natural OpenAI TTS MP3 files locally (zero API key exposure in frontend!).
+ * 本地预生成 OpenAI 自然朗读 MP3（前端零 API Key 暴露），并自动使用 ffmpeg 压缩为 48kbps 单声道播客黄金码率。
  *
- * Usage:
- *   OPENAI_API_KEY="sk-..." node scripts/generate-openai-audio.js --kids --dry-run
- *   OPENAI_API_KEY="sk-..." node scripts/generate-openai-audio.js --kids
- *   OPENAI_API_KEY="sk-..." node scripts/generate-openai-audio.js --article 01
- *   OPENAI_API_KEY="sk-..." node scripts/generate-openai-audio.js --all
- *
- * Optional env vars:
- *   OPENAI_BASE_URL   Custom proxy / compatible base URL (default: https://api.openai.com/v1)
- *   OPENAI_TTS_MODEL  default: gpt-4o-mini-tts (fallback: tts-1)
- *   OPENAI_TTS_VOICE  default: coral (kids) / alloy or nova (adult)
+ * 用法：
+ *   node scripts/generate-openai-audio.js --kids [--dry-run]
+ *   node scripts/generate-openai-audio.js --kids-words [--dry-run]
+ *   node scripts/generate-openai-audio.js --article 01 [--dry-run]
+ *   node scripts/generate-openai-audio.js --all [--dry-run]
+ *   node scripts/generate-openai-audio.js --compress-existing
  */
 
 const fs = require("fs");
 const path = require("path");
+const { execFile } = require("child_process");
 
 const rootDir = path.resolve(__dirname, "..");
 const dataDir = path.join(rootDir, "data");
 
-// Auto-load local .env.local (ignored by git) without printing secret values
+// 自动读取本地 .env.local（已被 .gitignore 忽略，绝不打印密钥值）
 function loadLocalEnv() {
   const envPath = path.join(rootDir, ".env.local");
   if (!fs.existsSync(envPath)) return;
@@ -44,30 +41,118 @@ const args = process.argv.slice(2);
 const isDryRun = args.includes("--dry-run");
 const isForce = args.includes("--force");
 const doKids = args.includes("--kids");
+const doKidsWords = args.includes("--kids-words");
 const doAll = args.includes("--all");
+const doCompressExisting = args.includes("--compress-existing");
 const artFlagIdx = args.indexOf("--article");
 const targetArticle = artFlagIdx >= 0 ? String(args[artFlagIdx + 1] || "").padStart(2, "0") : null;
 
-if (!doKids && !doAll && !targetArticle) {
+if (!doKids && !doKidsWords && !doAll && !targetArticle && !doCompressExisting) {
   console.log("Usage:");
   console.log("  node scripts/generate-openai-audio.js --kids [--dry-run]");
+  console.log("  node scripts/generate-openai-audio.js --kids-words [--dry-run]");
   console.log("  node scripts/generate-openai-audio.js --article 01 [--dry-run]");
   console.log("  node scripts/generate-openai-audio.js --all [--dry-run]");
+  console.log("  node scripts/generate-openai-audio.js --compress-existing");
   process.exit(0);
 }
 
 const apiKey = process.env.OPENAI_API_KEY || "";
 const baseUrl = (process.env.OPENAI_BASE_URL || "https://api.openai.com/v1").replace(/\/$/, "");
 const model = process.env.OPENAI_TTS_MODEL || "gpt-4o-mini-tts";
+const targetBitrateKbps = Number(process.env.AUDIO_BITRATE_KBPS || 48);
 
-if (!isDryRun && !apiKey) {
-  console.error("ERROR: Please set OPENAI_API_KEY in your local environment before running.");
-  console.error('Example: OPENAI_API_KEY="sk-..." node scripts/generate-openai-audio.js --kids');
+function resolveFfmpegBin() {
+  const candidates = [
+    process.env.FFMPEG_BIN,
+    "/Users/leo/.local/bin/ffmpeg",
+    "/opt/homebrew/bin/ffmpeg",
+    "/usr/local/bin/ffmpeg",
+    "ffmpeg"
+  ].filter(Boolean);
+  for (const bin of candidates) {
+    if (bin === "ffmpeg" || fs.existsSync(bin)) return bin;
+  }
+  return null;
+}
+const ffmpegBin = resolveFfmpegBin();
+
+function transcodeTo48k(filePath) {
+  return new Promise((resolve) => {
+    if (!ffmpegBin || !fs.existsSync(filePath)) return resolve(false);
+    const tmpPath = filePath + ".tmp48.mp3";
+    execFile(
+      ffmpegBin,
+      ["-y", "-loglevel", "error", "-i", filePath, "-ac", "1", "-ar", "24000", "-b:a", `${targetBitrateKbps}k`, tmpPath],
+      (err) => {
+        if (err || !fs.existsSync(tmpPath)) {
+          try { if (fs.existsSync(tmpPath)) fs.unlinkSync(tmpPath); } catch {}
+          return resolve(false);
+        }
+        const origSize = fs.statSync(filePath).size;
+        const newSize = fs.statSync(tmpPath).size;
+        if (newSize > 256 && newSize < origSize * 0.92) {
+          fs.renameSync(tmpPath, filePath);
+          return resolve(true);
+        }
+        try { fs.unlinkSync(tmpPath); } catch {}
+        resolve(false);
+      }
+    );
+  });
+}
+
+async function compressExistingMp3Files() {
+  const audioRoot = path.join(rootDir, "assets/audio");
+  if (!fs.existsSync(audioRoot)) {
+    console.log("No assets/audio directory found.");
+    return;
+  }
+  const files = [];
+  function walk(dir) {
+    for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, ent.name);
+      if (ent.isDirectory()) walk(full);
+      else if (ent.isFile() && ent.name.endsWith(".mp3")) files.push(full);
+    }
+  }
+  walk(audioRoot);
+
+  let beforeBytes = 0;
+  for (const f of files) beforeBytes += fs.statSync(f).size;
+  console.log(`Found ${files.length} MP3 files (${(beforeBytes / 1048576).toFixed(2)} MB). Compressing to ${targetBitrateKbps}kbps mono...`);
+
+  let cursor = 0;
+  let done = 0;
+  let compressed = 0;
+  const concurrency = 8;
+
+  async function worker() {
+    while (cursor < files.length) {
+      const f = files[cursor++];
+      const ok = await transcodeTo48k(f);
+      if (ok) compressed++;
+      done++;
+      if (done % 200 === 0 || done === files.length) {
+        console.log(`Compressed progress: ${done}/${files.length} (re-encoded: ${compressed})`);
+      }
+    }
+  }
+  await Promise.all(Array.from({ length: Math.min(concurrency, files.length || 1) }, () => worker()));
+
+  let afterBytes = 0;
+  for (const f of files) afterBytes += fs.statSync(f).size;
+  const savedPct = beforeBytes ? (((beforeBytes - afterBytes) / beforeBytes) * 100).toFixed(1) : "0.0";
+  console.log(`Done! Audio size: ${(beforeBytes / 1048576).toFixed(2)} MB -> ${(afterBytes / 1048576).toFixed(2)} MB (saved ${savedPct}%)`);
+}
+
+if (!isDryRun && !doCompressExisting && !apiKey) {
+  console.error("ERROR: Please set OPENAI_API_KEY in .env.local or environment before running.");
   process.exit(1);
 }
 
 async function synthesizeMp3({ text, outPath, voice, instructions }) {
-  if (!isForce && fs.existsSync(outPath) && fs.statSync(outPath).size > 512) {
+  if (!isForce && fs.existsSync(outPath) && fs.statSync(outPath).size > 400) {
     return { skipped: true, bytes: fs.statSync(outPath).size };
   }
   fs.mkdirSync(path.dirname(outPath), { recursive: true });
@@ -104,7 +189,8 @@ async function synthesizeMp3({ text, outPath, voice, instructions }) {
 
       const buf = Buffer.from(await res.arrayBuffer());
       fs.writeFileSync(outPath, buf);
-      return { skipped: false, bytes: buf.length };
+      await transcodeTo48k(outPath);
+      return { skipped: false, bytes: fs.statSync(outPath).size };
     } catch (err) {
       lastErr = err;
       if (attempt < 4) {
@@ -117,11 +203,10 @@ async function synthesizeMp3({ text, outPath, voice, instructions }) {
 
 async function runTasks(tasks) {
   const totalChars = tasks.reduce((sum, t) => sum + t.text.length, 0);
-  // Reference estimate: tts-1 is ~$15 / 1M chars (~$0.015 per 1k chars); gpt-4o-mini-tts is similar/cheaper per minute
   const estUsd = (totalChars / 1000) * 0.015;
-  const estMb = (totalChars / 15) * (64000 / 8) / (1024 * 1024); // ~15 chars/sec at 64kbps
+  const estMb = (totalChars / 15) * ((targetBitrateKbps * 1000) / 8) / (1024 * 1024);
 
-  console.log(`Planned tasks: ${tasks.length} clips | Total chars: ${totalChars.toLocaleString()} | Est. cost: ~$${estUsd.toFixed(2)} | Est. size: ~${estMb.toFixed(1)} MB`);
+  console.log(`Planned tasks: ${tasks.length} clips | Total chars: ${totalChars.toLocaleString()} | Est. cost: ~$${estUsd.toFixed(2)} | Est. size (@${targetBitrateKbps}kbps): ~${estMb.toFixed(1)} MB`);
   if (isDryRun) {
     console.log("[DRY RUN] No API calls were made.");
     return;
@@ -147,11 +232,16 @@ async function runTasks(tasks) {
     }
   }
 
-  await Promise.all(Array.from({ length: Math.min(concurrency, tasks.length) }, () => worker()));
+  await Promise.all(Array.from({ length: Math.min(concurrency, tasks.length || 1) }, () => worker()));
   console.log("All audio files generated successfully!");
 }
 
 async function main() {
+  if (doCompressExisting) {
+    await compressExistingMp3Files();
+    return;
+  }
+
   const tasks = [];
 
   if (doKids) {
@@ -166,6 +256,56 @@ async function main() {
           voice,
           instructions
         });
+      });
+    }
+  }
+
+  if (doKids || doKidsWords) {
+    const stories = JSON.parse(fs.readFileSync(path.join(dataDir, "kids-stories.json"), "utf8"));
+    const voice = process.env.OPENAI_TTS_VOICE || "coral";
+    const wordInstructions = "Pronounce this single English word warmly, clearly, and slightly slowly with natural American pronunciation for a 5-year-old child.";
+    const seenWords = new Set();
+    for (const s of stories) {
+      for (const w of s.words || []) {
+        const clean = String(w.word || "").trim().toLowerCase();
+        if (!clean || seenWords.has(clean)) continue;
+        seenWords.add(clean);
+        tasks.push({
+          text: clean,
+          outPath: path.join(rootDir, "assets/audio/kids/words", `${clean}.mp3`),
+          voice,
+          instructions: wordInstructions
+        });
+      }
+      // 同时覆盖童话馆句子中的所有单词，让小朋友点任意词都是同一个幼师声音
+      for (const sent of s.sentences || []) {
+        const toks = String(sent.en || "").match(/[A-Za-z][A-Za-z’'-]*/g) || [];
+        for (const raw of toks) {
+          const clean = raw.replace(/[’']s$/i, "").toLowerCase();
+          if (!clean || seenWords.has(clean)) continue;
+          seenWords.add(clean);
+          tasks.push({
+            text: clean,
+            outPath: path.join(rootDir, "assets/audio/kids/words", `${clean}.mp3`),
+            voice,
+            instructions: wordInstructions
+          });
+        }
+      }
+    }
+    // 幼师互动表扬语音
+    const cheerInstructions = "Speak with warm excitement and encouragement like a cheerful kindergarten teacher praising a 5-year-old child.";
+    const sfxList = [
+      ["awesome", "Awesome! You got it!"],
+      ["sticker", "Yay! Great job! You unlocked a shiny new sticker!"],
+      ["try-again", "Almost! Listen one more time, you can do it!"]
+    ];
+    for (const [slug, phrase] of sfxList) {
+      tasks.push({
+        text: phrase,
+        outPath: path.join(rootDir, "assets/audio/kids/sfx", `${slug}.mp3`),
+        voice,
+        instructions: cheerInstructions
       });
     }
   }

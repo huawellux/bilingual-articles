@@ -1920,5 +1920,209 @@
     "chosen": "choose",
     "sought": "seek"
   },
-  "audioDir": "assets/audio/11"
+  "audioDir": "assets/audio/11",
+  "PHRASES": [
+    {
+      "phrase": "specializing in one skill",
+      "zh": "专精一项技能",
+      "tip": "强调单一技能的局限性"
+    },
+    {
+      "phrase": "mechanical living",
+      "zh": "机械麻木的生活",
+      "tip": "形容缺乏活力的生活方式"
+    },
+    {
+      "phrase": "siloed learning",
+      "zh": "画地为牢的学习",
+      "tip": "指狭隘的学习方式"
+    },
+    {
+      "phrase": "second renaissance",
+      "zh": "第二次文艺复兴",
+      "tip": "指新的创造力和思想复兴"
+    },
+    {
+      "phrase": "pick one thing",
+      "zh": "只选一件事",
+      "tip": "强调选择的局限性"
+    },
+    {
+      "phrase": "niche down",
+      "zh": "收窄定位",
+      "tip": "指专注于特定领域"
+    },
+    {
+      "phrase": "the missing piece",
+      "zh": "缺失的部分",
+      "tip": "指实现目标所需的关键要素"
+    },
+    {
+      "phrase": "a vessel",
+      "zh": "一个载体",
+      "tip": "指承载兴趣的工具或平台"
+    },
+    {
+      "phrase": "self-education",
+      "zh": "自我教育",
+      "tip": "强调自主学习的重要性"
+    },
+    {
+      "phrase": "self-sufficiency",
+      "zh": "自给自足",
+      "tip": "指独立自主的能力"
+    },
+    {
+      "phrase": "market value",
+      "zh": "市场价值",
+      "tip": "指产品或服务的经济价值"
+    },
+    {
+      "phrase": "capture and hold attention",
+      "zh": "捕获并留住注意力",
+      "tip": "强调吸引观众的重要性"
+    },
+    {
+      "phrase": "the American Dream",
+      "zh": "美国梦",
+      "tip": "指追求成功与幸福的理想"
+    },
+    {
+      "phrase": "distribution is now free",
+      "zh": "分发几乎零成本",
+      "tip": "强调社交媒体的影响力"
+    },
+    {
+      "phrase": "unique way of viewing the world",
+      "zh": "独特的世界观",
+      "tip": "指个人视角的独特性"
+    },
+    {
+      "phrase": "the limitation of being a specialist",
+      "zh": "专才的局限",
+      "tip": "强调单一专业的不足"
+    },
+    {
+      "phrase": "turn yourself into a business",
+      "zh": "把自己变成一门生意",
+      "tip": "指个人品牌化的过程"
+    }
+  ],
+  "GRAMMAR": {
+    "6": {
+      "trunk": "We don’t live in the Industrial Age anymore.",
+      "parts": [
+        "【主干】我们不再生活在工业时代。",
+        "【从句】'anymore' 表示不再，强调变化。"
+      ]
+    },
+    "10": {
+      "trunk": "If you’ve ever felt guilty for not being able to pick one thing, this is the greatest time to be alive.",
+      "parts": [
+        "【条件从句】'If you’ve ever felt guilty' 表示假设情况。",
+        "【主干】'this is the greatest time to be alive' 是主要观点。"
+      ]
+    },
+    "20": {
+      "trunk": "If you want to have specialized knowledge, then be dependent on schools for your education.",
+      "parts": [
+        "【条件从句】'If you want to have specialized knowledge' 表示条件。",
+        "【主干】'then be dependent on schools' 是结果。"
+      ]
+    },
+    "34": {
+      "trunk": "Most people pursue multiple interests as an escape from their work.",
+      "parts": [
+        "【主干】'Most people pursue multiple interests' 是主要句子。",
+        "【修饰】'as an escape from their work' 解释原因。"
+      ]
+    },
+    "37": {
+      "trunk": "They understand that ideas across domains complement each other.",
+      "parts": [
+        "【主干】'They understand' 是主要句子。",
+        "【从句】'that ideas across domains complement each other' 是宾语从句。"
+      ]
+    },
+    "42": {
+      "trunk": "A perspective that only you can see.",
+      "parts": [
+        "【主干】'A perspective' 是主语。",
+        "【修饰】'that only you can see' 是定语从句。"
+      ]
+    },
+    "47": {
+      "trunk": "From birth until now, you are cultivating a way of seeing things.",
+      "parts": [
+        "【时间状语】'From birth until now' 表示时间范围。",
+        "【主干】'you are cultivating a way of seeing things' 是主要句子。"
+      ]
+    },
+    "61": {
+      "trunk": "The printing press was the catalyst for a new type of person to emerge.",
+      "parts": [
+        "【主干】'The printing press was the catalyst' 是主要句子。",
+        "【修饰】'for a new type of person to emerge' 是介词短语。"
+      ]
+    },
+    "76": {
+      "trunk": "When anyone can write anything, which ones are going to win?",
+      "parts": [
+        "【时间状语】'When anyone can write anything' 是时间从句。",
+        "【主干】'which ones are going to win?' 是主要句子。"
+      ]
+    },
+    "104": {
+      "trunk": "The limitation here is the limitation of being a specialist.",
+      "parts": [
+        "【主干】'The limitation here is' 是主要句子。",
+        "【修饰】'the limitation of being a specialist' 是补充说明。"
+      ]
+    },
+    "111": {
+      "trunk": "First, when you take this path, you are also taking the first path.",
+      "parts": [
+        "【主干】'you are also taking the first path' 是主要句子。",
+        "【时间状语】'when you take this path' 是时间从句。"
+      ]
+    }
+  },
+  "QUIZ": [
+    {
+      "qEn": "What does the author suggest about specialization?",
+      "qZh": "作者对专业化有什么看法？",
+      "options": [
+        "A. It is essential for success.",
+        "B. It limits personal growth.",
+        "C. It guarantees job security.",
+        "D. It is outdated."
+      ],
+      "answer": 1,
+      "explainZh": "作者认为专业化限制了个人的成长和发展。"
+    },
+    {
+      "qEn": "What is the 'missing piece' mentioned in the article?",
+      "qZh": "文章中提到的“缺失的部分”是什么？",
+      "options": [
+        "A. A degree.",
+        "B. A vessel for interests.",
+        "C. A job.",
+        "D. A mentor."
+      ],
+      "answer": 1,
+      "explainZh": "缺失的部分是一个能够将兴趣转化为有意义工作的载体。"
+    },
+    {
+      "qEn": "How does the author view the role of self-education?",
+      "qZh": "作者如何看待自我教育的作用？",
+      "options": [
+        "A. It is unnecessary.",
+        "B. It is the foundation for success.",
+        "C. It is only for the talented.",
+        "D. It is outdated."
+      ],
+      "answer": 1,
+      "explainZh": "作者认为自我教育是成功的基础，强调自主学习的重要性。"
+    }
+  ]
 }

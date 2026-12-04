@@ -1501,5 +1501,228 @@
     "strengthen": ""
   },
   "IRR": {},
-  "audioDir": "assets/audio/01"
+  "audioDir": "assets/audio/01",
+  "PHRASES": [
+    {
+      "phrase": "go about",
+      "zh": "以某种方式进行",
+      "tip": "常用于描述做事的方式"
+    },
+    {
+      "phrase": "hold true",
+      "zh": "依然成立",
+      "tip": "用于强调某种观点的有效性"
+    },
+    {
+      "phrase": "set aside",
+      "zh": "留出时间",
+      "tip": "常用于安排时间或资源"
+    },
+    {
+      "phrase": "take the risk",
+      "zh": "冒险",
+      "tip": "用于描述承担风险的行为"
+    },
+    {
+      "phrase": "come back to",
+      "zh": "回到",
+      "tip": "表示重新关注某事"
+    },
+    {
+      "phrase": "dig deep",
+      "zh": "深入挖掘",
+      "tip": "用于强调深入分析或思考"
+    },
+    {
+      "phrase": "make sense of",
+      "zh": "理解",
+      "tip": "用于描述理解复杂事物的过程"
+    },
+    {
+      "phrase": "get stuck",
+      "zh": "陷入困境",
+      "tip": "常用于描述无法前进的状态"
+    },
+    {
+      "phrase": "take a step forward",
+      "zh": "向前迈出一步",
+      "tip": "用于描述积极行动"
+    },
+    {
+      "phrase": "feel threatened",
+      "zh": "感到受到威胁",
+      "tip": "用于描述情绪反应"
+    },
+    {
+      "phrase": "come to terms with",
+      "zh": "接受",
+      "tip": "用于描述接受现实或事实"
+    },
+    {
+      "phrase": "keep you out of",
+      "zh": "让你远离",
+      "tip": "用于描述避免某种状态"
+    },
+    {
+      "phrase": "turn into",
+      "zh": "变成",
+      "tip": "用于描述变化的过程"
+    },
+    {
+      "phrase": "take time",
+      "zh": "花时间",
+      "tip": "用于描述需要时间的活动"
+    },
+    {
+      "phrase": "find a reason",
+      "zh": "找到理由",
+      "tip": "用于描述寻找动机的过程"
+    },
+    {
+      "phrase": "make progress",
+      "zh": "取得进展",
+      "tip": "用于描述向目标前进的状态"
+    },
+    {
+      "phrase": "get what you want",
+      "zh": "得到你想要的",
+      "tip": "用于描述实现目标的过程"
+    }
+  ],
+  "GRAMMAR": {
+    "1": {
+      "trunk": "Most people go about changing their lives in the wrong way.",
+      "parts": [
+        "主干：大多数人以错误的方式改变生活。",
+        "从句：因为他们创造这些决议是因为其他人都在做。",
+        "修饰：‘在完全错误的方式’修饰‘改变生活’。"
+      ]
+    },
+    "4": {
+      "trunk": "I want to share 7 ideas you probably haven’t heard before.",
+      "parts": [
+        "主干：我想分享7个你可能没听过的想法。",
+        "修饰：‘关于行为改变、心理学和生产力’修饰‘想法’。",
+        "从句：‘无论你想创业、重塑身材’是条件状语从句。"
+      ]
+    },
+    "21": {
+      "trunk": "If you don’t adopt the lifestyle that led to you losing the weight, you will go straight back to where you started.",
+      "parts": [
+        "主干：如果你不采纳减肥所需的生活方式，你会回到原点。",
+        "从句：‘导致你减肥的生活方式’是修饰‘生活方式’的定语从句。",
+        "修饰：‘straight back to where you started’强调回到起点的状态。"
+      ]
+    },
+    "28": {
+      "trunk": "The first step to understanding the mind is to understand that all behavior is goal-oriented.",
+      "parts": [
+        "主干：理解心智的第一步是理解所有行为都是目标导向的。",
+        "修饰：‘目标导向的’修饰‘行为’。",
+        "从句：‘所有行为是目标导向的’是宾语从句。"
+      ]
+    },
+    "33": {
+      "trunk": "If you can’t stop procrastinating your work, you may justify it with the fact that you 'lack discipline.'",
+      "parts": [
+        "主干：如果你无法停止拖延工作，你可能会以‘缺乏自律’来为自己辩解。",
+        "从句：‘你无法停止拖延工作’是条件状语从句。",
+        "修饰：‘以缺乏自律来为自己辩解’是目的状语。"
+      ]
+    },
+    "58": {
+      "trunk": "You will feel threatened when someone challenges your beliefs.",
+      "parts": [
+        "主干：当有人质疑你的信念时，你会感到受到威胁。",
+        "从句：‘当有人质疑你的信念’是时间状语从句。",
+        "修饰：‘受到威胁’是描述情绪反应的状态。"
+      ]
+    },
+    "75": {
+      "trunk": "I would assume you hover between 4 and 8.",
+      "parts": [
+        "主干：我猜你在4到8之间徘徊。",
+        "修饰：‘在4到8之间’修饰‘徘徊’。",
+        "从句：‘更靠近8的人’是主语从句。"
+      ]
+    },
+    "106": {
+      "trunk": "I am not speaking from the typical lens of self-help.",
+      "parts": [
+        "主干：我不是从典型的自助角度来讲的。",
+        "修饰：‘从典型的自助角度’修饰‘讲’。",
+        "从句：‘我将继续重复’是时间状语从句。"
+      ]
+    },
+    "134": {
+      "trunk": "This will require one full day to complete.",
+      "parts": [
+        "主干：这需要一天的时间来完成。",
+        "修饰：‘一天的时间’修饰‘需要’。",
+        "从句：‘来完成’是目的状语。"
+      ]
+    },
+    "140": {
+      "trunk": "This protocol is structured so that it can be completed in one day.",
+      "parts": [
+        "主干：这个流程被设计成可以在一天内完成。",
+        "修饰：‘在一天内’修饰‘完成’。",
+        "从句：‘以便可以完成’是目的状语从句。"
+      ]
+    },
+    "151": {
+      "trunk": "If absolutely nothing changes for the next five years, describe an average Tuesday.",
+      "parts": [
+        "主干：如果未来五年没有任何变化，描述一个普通的星期二。",
+        "从句：‘如果未来五年没有任何变化’是条件状语从句。",
+        "修饰：‘普通的星期二’修饰‘描述’。"
+      ]
+    },
+    "186": {
+      "trunk": "These aren’t goals that you set for the sake of achievement.",
+      "parts": [
+        "主干：这些目标不是为了完成而设定的。",
+        "修饰：‘为了完成’修饰‘设定’。",
+        "从句：‘你设定的目标’是定语从句。"
+      ]
+    }
+  },
+  "QUIZ": [
+    {
+      "qEn": "What is the main reason people fail to change their lives?",
+      "qZh": "人们改变生活失败的主要原因是什么？",
+      "options": [
+        "They lack discipline.",
+        "They create superficial goals.",
+        "They don't want to change.",
+        "They don't have time."
+      ],
+      "answer": 1,
+      "explainZh": "人们往往设定表面目标，未能深入改变。"
+    },
+    {
+      "qEn": "What should you do to achieve a specific outcome in life?",
+      "qZh": "为了在生活中实现特定结果，你应该做什么？",
+      "options": [
+        "Adopt the right lifestyle.",
+        "Set unrealistic goals.",
+        "Follow others' paths.",
+        "Avoid risks."
+      ],
+      "answer": 0,
+      "explainZh": "必须采纳创造结果的生活方式。"
+    },
+    {
+      "qEn": "How does the author suggest we view goals?",
+      "qZh": "作者建议我们如何看待目标？",
+      "options": [
+        "As achievements.",
+        "As projections.",
+        "As obstacles.",
+        "As distractions."
+      ],
+      "answer": 1,
+      "explainZh": "目标应被视为未来的投射，而非单纯的成就。"
+    }
+  ]
 }

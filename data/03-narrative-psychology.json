@@ -590,5 +590,204 @@
     "won": "win",
     "withdrawn": "withdraw"
   },
-  "audioDir": "assets/audio/03"
+  "audioDir": "assets/audio/03",
+  "PHRASES": [
+    {
+      "phrase": "going viral",
+      "zh": "正在爆火",
+      "tip": "指内容迅速传播的状态"
+    },
+    {
+      "phrase": "stop scrolling",
+      "zh": "停止滑动",
+      "tip": "吸引观众注意力的第一步"
+    },
+    {
+      "phrase": "predictive processing",
+      "zh": "预测加工",
+      "tip": "大脑对未来事件的预测机制"
+    },
+    {
+      "phrase": "familiar setup",
+      "zh": "熟悉的设置",
+      "tip": "观众已知的情境或形式"
+    },
+    {
+      "phrase": "break the pattern",
+      "zh": "打破模式",
+      "tip": "引入意外元素以吸引注意"
+    },
+    {
+      "phrase": "narrative transportation",
+      "zh": "叙事传输",
+      "tip": "沉浸于故事中的心理状态"
+    },
+    {
+      "phrase": "authority shortcut",
+      "zh": "权威捷径",
+      "tip": "快速判断内容可信度的方式"
+    },
+    {
+      "phrase": "pay off",
+      "zh": "兑现",
+      "tip": "故事中细节的有效性"
+    },
+    {
+      "phrase": "social currency",
+      "zh": "社交货币",
+      "tip": "分享内容反映个人形象"
+    },
+    {
+      "phrase": "hook",
+      "zh": "钩子",
+      "tip": "吸引观众的开头部分"
+    },
+    {
+      "phrase": "emotional arcs",
+      "zh": "情感弧线",
+      "tip": "故事中情感发展的轨迹"
+    },
+    {
+      "phrase": "means-end chain theory",
+      "zh": "手段—目的链理论",
+      "tip": "解释消费动机的理论"
+    },
+    {
+      "phrase": "new information",
+      "zh": "新信息",
+      "tip": "推动故事发展的重要元素"
+    },
+    {
+      "phrase": "high-energy emotions",
+      "zh": "高能量情绪",
+      "tip": "引发分享的情感状态"
+    },
+    {
+      "phrase": "easy to retell",
+      "zh": "易于复述",
+      "tip": "便于分享的故事特征"
+    },
+    {
+      "phrase": "keep watching",
+      "zh": "继续观看",
+      "tip": "吸引观众持续关注的策略"
+    }
+  ],
+  "GRAMMAR": {
+    "2": {
+      "trunk": "I found a format that was already going viral.",
+      "parts": [
+        "【主干】我找到了一种正在爆火的形式。",
+        "【从句】that引导的从句修饰format，说明这个形式的特点。"
+      ]
+    },
+    "6": {
+      "trunk": "A video people can't stop watching has very little to do with how good it looks.",
+      "parts": [
+        "【主干】让人欲罢不能的视频与画面好不好看关系不大。",
+        "【从句】people can't stop watching修饰video，强调视频的吸引力。"
+      ]
+    },
+    "13": {
+      "trunk": "A lot of brands try to invent their own but original formats fail far more often.",
+      "parts": [
+        "【主干】很多品牌总想自创形式，但原创形式失败的概率高得多。",
+        "【从句】but连接两个对比的观点，强调原创形式的风险。"
+      ]
+    },
+    "17": {
+      "trunk": "Your brain is always predicting what comes next.",
+      "parts": [
+        "【主干】你的大脑无时无刻不在预测下一秒会发生什么。",
+        "【从句】what comes next是预测的内容，强调大脑的功能。"
+      ]
+    },
+    "22": {
+      "trunk": "Viewers had seen someone walk up to a chef before and enjoyed it.",
+      "parts": [
+        "【主干】观众以前见过上前找厨师的桥段，也爱看这一套。",
+        "【从句】and连接两个动作，说明观众的反应。"
+      ]
+    },
+    "31": {
+      "trunk": "The most common mistake is leading with the product in the hook.",
+      "parts": [
+        "【主干】最常见的错误是在开头钩子里直接推产品。",
+        "【从句】leading with the product修饰mistake，强调错误的原因。"
+      ]
+    },
+    "40": {
+      "trunk": "Social media is shallow, and I don't mean that as an insult.",
+      "parts": [
+        "【主干】社交媒体天生是浅层的，这么说并无贬义。",
+        "【从句】and连接两个观点，说明对社交媒体的看法。"
+      ]
+    },
+    "46": {
+      "trunk": "The psychologists studied this in 2000 and called it narrative transportation.",
+      "parts": [
+        "【主干】心理学家在2000年研究过这一现象，称之为“叙事传输”。",
+        "【从句】and连接两个动作，说明研究的结果。"
+      ]
+    },
+    "54": {
+      "trunk": "When you show something in a story, the viewer expects it to matter.",
+      "parts": [
+        "【主干】你在故事里亮出的每一样东西，观众都会期待它派上用场。",
+        "【从句】When引导的从句说明条件，强调观众的期待。"
+      ]
+    },
+    "66": {
+      "trunk": "The story has to be easy to retell in one sentence.",
+      "parts": [
+        "【主干】故事必须能用一句话讲清楚。",
+        "【从句】if引导的从句说明条件，强调分享的必要性。"
+      ]
+    },
+    "68": {
+      "trunk": "The ones people shared most triggered high-energy emotions.",
+      "parts": [
+        "【主干】转发量最高的，正是那些能触发高能量情绪的文章。",
+        "【从句】that引导的从句修饰ones，强调分享的特征。"
+      ]
+    }
+  },
+  "QUIZ": [
+    {
+      "qEn": "What is the main reason a video goes viral?",
+      "qZh": "视频爆火的主要原因是什么？",
+      "options": [
+        "A. It looks beautiful.",
+        "B. It tells a compelling story.",
+        "C. It has famous people.",
+        "D. It is very long."
+      ],
+      "answer": 1,
+      "explainZh": "视频的吸引力主要在于故事的内容，而非外观。"
+    },
+    {
+      "qEn": "What does 'narrative transportation' refer to?",
+      "qZh": "“叙事传输”指的是什么？",
+      "options": [
+        "A. Getting lost in a story.",
+        "B. Sharing a video.",
+        "C. Predicting the end.",
+        "D. Creating a new format."
+      ],
+      "answer": 0,
+      "explainZh": "指沉浸在故事中，容易认同其中观点。"
+    },
+    {
+      "qEn": "What is the 'authority shortcut'?",
+      "qZh": "什么是“权威捷径”？",
+      "options": [
+        "A. A way to judge videos quickly.",
+        "B. A type of video format.",
+        "C. A storytelling technique.",
+        "D. A social media trend."
+      ],
+      "answer": 0,
+      "explainZh": "是指快速判断内容可信度的一种方式，依赖于身份标签。"
+    }
+  ]
 }

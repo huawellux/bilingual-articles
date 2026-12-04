@@ -21,7 +21,7 @@ body {
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 10px;
   margin-bottom: 18px;
 }
 .k-pill {
@@ -37,9 +37,20 @@ body {
   background: #ffffff;
   color: #92400e;
   cursor: pointer;
+  font-family: inherit;
   transition: transform 120ms ease, box-shadow 120ms ease;
 }
 .k-pill:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(217, 119, 6, 0.14); }
+
+/* Kid Profile Switcher Bar */
+.k-profile-box {
+  background: #ffffff;
+  border: 2px solid #fde68a;
+  border-radius: 20px;
+  padding: 14px 18px;
+  margin-bottom: 16px;
+  box-shadow: 0 8px 22px rgba(180, 83, 9, 0.08);
+}
 
 /* Hero & Sticker Wall */
 .k-hero {
@@ -256,7 +267,7 @@ body {
   align-items: center;
   flex-wrap: wrap;
   gap: 10px;
-  padding: 10px 18px 22px;
+  padding: 10px 18px 12px;
 }
 .k-big-btn {
   border: none;
@@ -273,6 +284,25 @@ body {
 }
 .k-big-btn:active { transform: scale(0.96); }
 .k-big-btn:disabled { opacity: 0.4; cursor: default; }
+
+/* Kid Shadowing Voice Recorder Strip */
+.record-strip {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 10px 16px 20px;
+  border-top: 1.5px dashed #fef08a;
+  margin: 4px 18px 0;
+}
+.rec-pulse {
+  animation: pulseRec 1s ease-in-out infinite;
+}
+@keyframes pulseRec {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.45); }
+  50% { transform: scale(1.04); box-shadow: 0 0 0 8px rgba(220, 38, 38, 0); }
+}
 
 /* 4 Picture Word Cards */
 .pic-words-grid {
@@ -291,6 +321,7 @@ body {
   padding: 14px 10px;
   text-align: center;
   cursor: pointer;
+  font-family: inherit;
   transition: transform 120ms ease, border-color 120ms ease;
 }
 .pic-word-card:hover { transform: translateY(-2px); border-color: #f59e0b; }
@@ -347,10 +378,11 @@ body {
   border-radius: 22px;
   padding: 20px 12px;
   cursor: pointer;
+  font-family: inherit;
   transition: transform 120ms ease, border-color 120ms ease, background-color 120ms ease;
 }
 .game-choice:hover { transform: scale(1.03); border-color: #f59e0b; }
-.game-choice.right { background: #dcfce7; border-color: #22c55e; transform: scale(1.05); }
+.game-choice.right { background: #dcfce7; border-color: #22c5ce; border-color: #22c55e; transform: scale(1.05); }
 .game-choice.wrong { background: #fee2e2; border-color: #ef4444; animation: shake 0.35s ease; }
 @keyframes shake {
   0%, 100% { transform: translateX(0); }

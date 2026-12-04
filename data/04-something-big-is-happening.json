@@ -848,5 +848,220 @@
     "won": "win",
     "withdrawn": "withdraw"
   },
-  "audioDir": "assets/audio/04"
+  "audioDir": "assets/audio/04",
+  "PHRASES": [
+    {
+      "phrase": "paying close attention",
+      "zh": "格外留心",
+      "tip": "注意力集中时的状态"
+    },
+    {
+      "phrase": "stockpiling toilet paper",
+      "zh": "囤积卫生纸",
+      "tip": "指为未来储备物资"
+    },
+    {
+      "phrase": "the entire world changed",
+      "zh": "整个世界彻底变了样",
+      "tip": "形容重大变化发生"
+    },
+    {
+      "phrase": "shaking hands",
+      "zh": "握手",
+      "tip": "社交礼仪的一部分"
+    },
+    {
+      "phrase": "the future is being shaped",
+      "zh": "未来正在被塑造",
+      "tip": "指未来的发展方向"
+    },
+    {
+      "phrase": "a remarkably small number",
+      "zh": "极少数人",
+      "tip": "强调数量少的特性"
+    },
+    {
+      "phrase": "watching this unfold",
+      "zh": "旁观这一切",
+      "tip": "观察事情的发展"
+    },
+    {
+      "phrase": "sounding the alarm",
+      "zh": "拉响警报",
+      "tip": "发出警告或提醒"
+    },
+    {
+      "phrase": "a different thing entirely",
+      "zh": "完全是另一种东西",
+      "tip": "强调事物的本质变化"
+    },
+    {
+      "phrase": "the pace of improvement",
+      "zh": "进化速度",
+      "tip": "形容变化的速度"
+    },
+    {
+      "phrase": "significantly more capable",
+      "zh": "能力显著提升",
+      "tip": "强调能力的提高"
+    },
+    {
+      "phrase": "the gap between public perception",
+      "zh": "公众认知的鸿沟",
+      "tip": "指认知与现实的差距"
+    },
+    {
+      "phrase": "the underlying ability",
+      "zh": "底层的技术能力",
+      "tip": "指根本的能力或特性"
+    },
+    {
+      "phrase": "the most valuable person",
+      "zh": "最有价值的人",
+      "tip": "形容在特定情况下的重要性"
+    },
+    {
+      "phrase": "the standard playbook",
+      "zh": "标准剧本",
+      "tip": "常规做法或步骤"
+    },
+    {
+      "phrase": "the most important year",
+      "zh": "最关键的一年",
+      "tip": "强调时间的重要性"
+    },
+    {
+      "phrase": "the pace of change",
+      "zh": "变化的速度",
+      "tip": "形容事物变化的快慢"
+    }
+  ],
+  "GRAMMAR": {
+    "1": {
+      "trunk": "Most of us weren't paying close attention.",
+      "parts": [
+        "主干：我们大多数人没有留心。",
+        "weren't 是 were not 的缩写，表示过去的否定。",
+        "paying close attention 是一个动名词短语，表示专注于某事。"
+      ]
+    },
+    "4": {
+      "trunk": "The future is being shaped by a remarkably small number of people.",
+      "parts": [
+        "主干：未来正在被少数人塑造。",
+        "is being shaped 是被动语态，表示动作的承受者是未来。",
+        "remarkably small number 是形容词短语，强调数量少。"
+      ]
+    },
+    "7": {
+      "trunk": "The reason so many people in the industry are sounding the alarm right now is because this already happened to us.",
+      "parts": [
+        "主干：许多人在警告是因为这件事已经发生。",
+        "are sounding 是现在进行时，表示正在发生的动作。",
+        "this already happened 是过去完成时，强调事情的发生在现在之前。"
+      ]
+    },
+    "11": {
+      "trunk": "I'll tell the AI: 'I want to build this app.'",
+      "parts": [
+        "主干：我会告诉 AI：'我想做这个应用。'",
+        "I'll 是 I will 的缩写，表示将来的动作。",
+        "want to build 是动词不定式，表示想要做某事。"
+      ]
+    },
+    "18": {
+      "trunk": "The experience that tech workers have had over the past year is the experience everyone else is about to have.",
+      "parts": [
+        "主干：科技工作者过去一年的经历是其他人即将经历的。",
+        "that tech workers have had 是定语从句，修饰 experience。",
+        "is about to have 表示即将发生的动作。"
+      ]
+    },
+    "23": {
+      "trunk": "The models available today are unrecognizable from what existed even six months ago.",
+      "parts": [
+        "主干：今天可用的模型与六个月前的完全不同。",
+        "are unrecognizable 是现在时，表示状态。",
+        "what existed 是名词性从句，作为介词的宾语。"
+      ]
+    },
+    "25": {
+      "trunk": "I keep telling him to try using AI at his firm.",
+      "parts": [
+        "主干：我一直劝他在律所试试 AI。",
+        "keep telling 是现在进行时，表示持续的动作。",
+        "to try using 是不定式，表示目的。"
+      ]
+    },
+    "51": {
+      "trunk": "AI will eliminate 50% of entry-level white-collar jobs within one to five years.",
+      "parts": [
+        "主干：AI将在一到五年内淘汰50%的初级白领岗位。",
+        "will eliminate 是将来时，表示未来的动作。",
+        "within one to five years 是时间状语，表示时间范围。"
+      ]
+    },
+    "63": {
+      "trunk": "If your job happens on a screen, then AI is coming for significant parts of it.",
+      "parts": [
+        "主干：如果你的工作在屏幕上进行，AI将接管其中的重要部分。",
+        "happens on 是介词短语，表示工作发生的地方。",
+        "is coming for 是现在进行时，表示即将发生的动作。"
+      ]
+    },
+    "66": {
+      "trunk": "I'm writing this because I think the single biggest advantage you can have right now is simply being early.",
+      "parts": [
+        "主干：我写这些是因为我认为你现在最大的优势就是抢先一步。",
+        "think 是动词，后面跟宾语从句。",
+        "being early 是动名词短语，表示状态。"
+      ]
+    },
+    "72": {
+      "trunk": "If you believe, even partially, that the next few years could bring real disruption to your industry.",
+      "parts": [
+        "主干：如果你相信未来几年可能会对你的行业带来真正的冲击。",
+        "could bring 是情态动词，表示可能发生的动作。",
+        "even partially 是副词短语，表示程度。"
+      ]
+    }
+  },
+  "QUIZ": [
+    {
+      "qEn": "What did the author notice about the stock market during the early days of the virus?",
+      "qZh": "作者在病毒初期注意到股市的什么情况？",
+      "options": [
+        "A. It was doing poorly.",
+        "B. It was doing great.",
+        "C. It was unpredictable.",
+        "D. It was closed."
+      ],
+      "answer": 1,
+      "explainZh": "作者提到股市在那段时间表现很好。"
+    },
+    {
+      "qEn": "What is the main concern about AI according to the author?",
+      "qZh": "根据作者的说法，关于 AI 的主要担忧是什么？",
+      "options": [
+        "A. It will create more jobs.",
+        "B. It will eliminate many jobs.",
+        "C. It will improve slowly.",
+        "D. It will be difficult to use."
+      ],
+      "answer": 1,
+      "explainZh": "作者预测 AI 将在未来几年内淘汰大量工作。"
+    },
+    {
+      "qEn": "What does the author suggest is the biggest advantage right now?",
+      "qZh": "作者认为现在最大的优势是什么？",
+      "options": [
+        "A. Being cautious.",
+        "B. Being early.",
+        "C. Being skilled.",
+        "D. Being lucky."
+      ],
+      "answer": 1,
+      "explainZh": "作者强调，抢先一步理解和使用 AI 是最大的优势。"
+    }
+  ]
 }

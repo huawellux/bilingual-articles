@@ -1193,5 +1193,216 @@
     "won": "win",
     "withdrawn": "withdraw"
   },
-  "audioDir": "assets/audio/05"
+  "audioDir": "assets/audio/05",
+  "PHRASES": [
+    {
+      "phrase": "wake up to",
+      "zh": "醒来时看到",
+      "tip": "常用于描述醒来后的状态或情况"
+    },
+    {
+      "phrase": "fall behind",
+      "zh": "落后于",
+      "tip": "表示未能跟上进度或变化"
+    },
+    {
+      "phrase": "shed customers",
+      "zh": "流失客户",
+      "tip": "用于描述客户的减少或流失"
+    },
+    {
+      "phrase": "spend millions",
+      "zh": "花费数百万",
+      "tip": "常用于描述大额支出"
+    },
+    {
+      "phrase": "take on",
+      "zh": "承担",
+      "tip": "表示接受责任或任务"
+    },
+    {
+      "phrase": "keep an eye on",
+      "zh": "留意",
+      "tip": "表示关注或监视某事"
+    },
+    {
+      "phrase": "make resolutions",
+      "zh": "立下决心",
+      "tip": "常用于新年或重大时刻的承诺"
+    },
+    {
+      "phrase": "hold opinions",
+      "zh": "持有观点",
+      "tip": "表示对某事的看法或信念"
+    },
+    {
+      "phrase": "take it as",
+      "zh": "视为",
+      "tip": "表示将某事理解为某种情况"
+    },
+    {
+      "phrase": "assume a certain churn rate",
+      "zh": "假定一定的流失率",
+      "tip": "用于商业中预测客户流失"
+    },
+    {
+      "phrase": "keep making sales",
+      "zh": "持续销售",
+      "tip": "表示不断进行销售活动"
+    },
+    {
+      "phrase": "fall into",
+      "zh": "陷入",
+      "tip": "表示进入某种状态或情况"
+    },
+    {
+      "phrase": "let bridges deteriorate",
+      "zh": "让桥梁恶化",
+      "tip": "用于描述忽视维护的后果"
+    },
+    {
+      "phrase": "take on the cost",
+      "zh": "承担费用",
+      "tip": "表示接受某项开支"
+    },
+    {
+      "phrase": "put effort into",
+      "zh": "投入努力",
+      "tip": "表示为某事付出努力"
+    },
+    {
+      "phrase": "remind your team",
+      "zh": "提醒团队",
+      "tip": "用于强调团队目标的重要性"
+    },
+    {
+      "phrase": "keep an eye on things",
+      "zh": "关注事态发展",
+      "tip": "表示对情况的持续关注"
+    }
+  ],
+  "GRAMMAR": {
+    "1": {
+      "trunk": "You wake up to 40 unread emails.",
+      "parts": [
+        "主句：你醒来时看到 40 封未读邮件。",
+        "to 后接名词短语，表示看到的内容。"
+      ]
+    },
+    "6": {
+      "trunk": "We all succumb to entropy.",
+      "parts": [
+        "主句：我们都屈服于熵增。",
+        "succumb to 表示屈服于某种力量或影响。"
+      ]
+    },
+    "10": {
+      "trunk": "We love beginnings but not endings.",
+      "parts": [
+        "主句：我们喜欢开始，但不喜欢结束。",
+        "but 连接两个对立的观点。"
+      ]
+    },
+    "14": {
+      "trunk": "You spend six months getting in shape.",
+      "parts": [
+        "主句：你花六个月时间锻炼身体。",
+        "getting in shape 是动名词短语，表示变得健康。"
+      ]
+    },
+    "20": {
+      "trunk": "When the bill finally comes due, some people treat it like an emergency.",
+      "parts": [
+        "主句：账单到期时，有人把它当作紧急情况。",
+        "when 引导时间状语从句。"
+      ]
+    },
+    "22": {
+      "trunk": "Websites rot – links die, plugins need updating.",
+      "parts": [
+        "主句：网站会腐坏——链接失效，插件需要更新。",
+        "破折号连接两个相关的句子。"
+      ]
+    },
+    "24": {
+      "trunk": "If you stop thinking, you’ll hold opinions at 40 that you formulated at 25.",
+      "parts": [
+        "条件句：如果你停止思考，你在 40 岁时的观点是 25 岁时形成的。",
+        "if 引导条件从句。"
+      ]
+    },
+    "46": {
+      "trunk": "Take on a new hobby or side project.",
+      "parts": [
+        "主句：承担一个新爱好或副业。",
+        "take on 表示接受新的责任或任务。"
+      ]
+    },
+    "56": {
+      "trunk": "They have checklists so they don’t have to remember things.",
+      "parts": [
+        "主句：他们有检查清单，这样就不必记住所有事情。",
+        "so 引导目的状语从句。"
+      ]
+    },
+    "70": {
+      "trunk": "It takes two days for your masterpiece to be forgotten.",
+      "parts": [
+        "主句：你的杰作只需两天就会被遗忘。",
+        "it takes... to 表示需要时间的结构。"
+      ]
+    },
+    "74": {
+      "trunk": "It’s built brick by brick as you deliver on your promises.",
+      "parts": [
+        "主句：它是通过你一次次兑现承诺而建立的。",
+        "as 引导时间状语从句。"
+      ]
+    },
+    "86": {
+      "trunk": "If you acknowledge entropy, you will ask your customers what they need regularly.",
+      "parts": [
+        "条件句：如果你承认熵增，你会定期询问客户的需求。",
+        "if 引导条件从句。"
+      ]
+    }
+  },
+  "QUIZ": [
+    {
+      "qEn": "What happens if you stop maintaining your relationships?",
+      "qZh": "如果你停止维护你的关系，会发生什么？",
+      "options": [
+        "A. They improve",
+        "B. They stay the same",
+        "C. They wither",
+        "D. They become stronger"
+      ],
+      "answer": 2,
+      "explainZh": "关系会因为缺乏沟通而逐渐消逝。"
+    },
+    {
+      "qEn": "What does the author suggest about maintenance?",
+      "qZh": "作者对维护有什么建议？",
+      "options": [
+        "A. It's unnecessary",
+        "B. It's a waste of time",
+        "C. It's essential",
+        "D. It's easy"
+      ],
+      "answer": 2,
+      "explainZh": "维护是必要的，否则一切都会衰退。"
+    },
+    {
+      "qEn": "How do successful people manage their commitments?",
+      "qZh": "成功人士如何管理他们的承诺？",
+      "options": [
+        "A. They say yes to everything",
+        "B. They ignore their responsibilities",
+        "C. They prioritize and say no",
+        "D. They avoid making decisions"
+      ],
+      "answer": 2,
+      "explainZh": "成功人士明白说“是”意味着对其他事说“不”。"
+    }
+  ]
 }

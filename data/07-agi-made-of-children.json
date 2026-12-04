@@ -1457,5 +1457,228 @@
     "won": "win",
     "withdrawn": "withdraw"
   },
-  "audioDir": "assets/audio/07"
+  "audioDir": "assets/audio/07",
+  "PHRASES": [
+    {
+      "phrase": "look back at",
+      "zh": "回顾",
+      "tip": "常用于回顾历史或事件"
+    },
+    {
+      "phrase": "bring this up",
+      "zh": "提起这个",
+      "tip": "用于引入某个话题"
+    },
+    {
+      "phrase": "pointed at",
+      "zh": "指向",
+      "tip": "表示关注或目标"
+    },
+    {
+      "phrase": "in terms of",
+      "zh": "在……方面",
+      "tip": "用于说明某个特定方面"
+    },
+    {
+      "phrase": "as far as we can tell",
+      "zh": "就我们所知",
+      "tip": "用于引入已知信息"
+    },
+    {
+      "phrase": "in the right way",
+      "zh": "以正确的方式",
+      "tip": "强调方法的重要性"
+    },
+    {
+      "phrase": "as if",
+      "zh": "仿佛",
+      "tip": "用于表达假设或比喻"
+    },
+    {
+      "phrase": "the only reason",
+      "zh": "唯一的原因",
+      "tip": "用于强调原因"
+    },
+    {
+      "phrase": "in a million tiny pieces",
+      "zh": "以百万个微小碎片",
+      "tip": "形象化描述分散状态"
+    },
+    {
+      "phrase": "the kind of thing",
+      "zh": "那种事情",
+      "tip": "用于引入特定类型的事物"
+    },
+    {
+      "phrase": "as a byproduct of",
+      "zh": "作为……的副产品",
+      "tip": "用于说明结果的来源"
+    },
+    {
+      "phrase": "the default outcome",
+      "zh": "默认结果",
+      "tip": "指自然发生的结果"
+    },
+    {
+      "phrase": "in the entire conversation",
+      "zh": "在整个讨论中",
+      "tip": "用于强调范围"
+    },
+    {
+      "phrase": "the very engine",
+      "zh": "真正的引擎",
+      "tip": "用于强调核心机制"
+    },
+    {
+      "phrase": "the question that keeps me up at night",
+      "zh": "让我彻夜难眠的问题",
+      "tip": "表达深思熟虑的疑问"
+    },
+    {
+      "phrase": "we are not actually looking for it",
+      "zh": "我们实际上并没有在寻找它",
+      "tip": "强调误解或偏差"
+    },
+    {
+      "phrase": "the cultural imagination",
+      "zh": "文化想象",
+      "tip": "指社会对某事的普遍看法"
+    }
+  ],
+  "GRAMMAR": {
+    "0": {
+      "trunk": "The superintelligence is the one we most likely won't see coming.",
+      "parts": [
+        "【主干】超级智能是我们最可能没有察觉的存在。",
+        "【修饰】'the one' 指代前面的 'superintelligence'。",
+        "【从句】'we most likely won't see coming' 是对主干的补充说明。"
+      ]
+    },
+    "3": {
+      "trunk": "Let me back what I'm about to share up with current news.",
+      "parts": [
+        "【主干】让我用当前新闻支持我即将分享的内容。",
+        "【修饰】'what I'm about to share' 是 'back' 的宾语。",
+        "【补充】'current news' 是用来支持的内容。"
+      ]
+    },
+    "10": {
+      "trunk": "Every essay I read is pointed at the same front door.",
+      "parts": [
+        "【主干】我读的每一篇文章都指向同一扇正门。",
+        "【修饰】'pointed at' 表示关注的方向。",
+        "【补充】'the same front door' 是指代特定的主题。"
+      ]
+    },
+    "14": {
+      "trunk": "What if it doesn't have a name at all?",
+      "parts": [
+        "【主干】如果它根本没有名字呢？",
+        "【修饰】'at all' 强调没有名字的绝对性。",
+        "【补充】'What if' 引出假设。"
+      ]
+    },
+    "23": {
+      "trunk": "Intelligence is not actually a thing.",
+      "parts": [
+        "【主干】智能实际上并不是某个实体。",
+        "【修饰】'not actually' 强调对智能的误解。",
+        "【补充】'a thing' 是对智能的定义。"
+      ]
+    },
+    "30": {
+      "trunk": "This is the most undertalked about subject.",
+      "parts": [
+        "【主干】这是最被忽视的话题。",
+        "【修饰】'undertalked about' 表示讨论不够。",
+        "【补充】'subject' 指代 AGI 讨论的内容。"
+      ]
+    },
+    "37": {
+      "trunk": "An entire colony of ants can build climate-controlled cities.",
+      "parts": [
+        "【主干】一整个蚁群可以建造恒温城市。",
+        "【修饰】'entire colony' 强调数量。",
+        "【补充】'climate-controlled cities' 是蚁群的成就。"
+      ]
+    },
+    "50": {
+      "trunk": "Each attention head is a specialist.",
+      "parts": [
+        "【主干】每个注意力头都是专家。",
+        "【修饰】'a specialist' 说明其功能。",
+        "【补充】'Each attention head' 是主语。"
+      ]
+    },
+    "53": {
+      "trunk": "This is called the superposition hypothesis.",
+      "parts": [
+        "【主干】这被称为叠加假说。",
+        "【修饰】'called' 表示命名。",
+        "【补充】'the superposition hypothesis' 是具体名称。"
+      ]
+    },
+    "100": {
+      "trunk": "A single AI agent is not a superintelligence.",
+      "parts": [
+        "【主干】单个 AI 智能体不是超级智能。",
+        "【修饰】'not a superintelligence' 否定了前面的定义。",
+        "【补充】'A single AI agent' 是主语。"
+      ]
+    },
+    "104": {
+      "trunk": "The number of agent instances spawned globally is already in the tens of billions.",
+      "parts": [
+        "【主干】全球孵化的智能体实例数量已达数百亿。",
+        "【修饰】'spawned globally' 指代范围。",
+        "【补充】'in the tens of billions' 是数量描述。"
+      ]
+    },
+    "109": {
+      "trunk": "What happens when a self-replicating network crosses a threshold?",
+      "parts": [
+        "【主干】当自我复制的网络跨越一个临界点时会发生什么？",
+        "【修饰】'self-replicating' 描述网络的特性。",
+        "【补充】'crosses a threshold' 是动作。"
+      ]
+    }
+  },
+  "QUIZ": [
+    {
+      "qEn": "What does the author suggest about the nature of intelligence?",
+      "qZh": "作者对智能的本质有什么看法？",
+      "options": [
+        "A. Intelligence is a single entity.",
+        "B. Intelligence is a behavior.",
+        "C. Intelligence is always designed.",
+        "D. Intelligence is not important."
+      ],
+      "answer": 1,
+      "explainZh": "作者认为智能是一种行为，而非单一实体。"
+    },
+    {
+      "qEn": "What is the 'superposition hypothesis' about?",
+      "qZh": "什么是“叠加假说”？",
+      "options": [
+        "A. It describes a single AI agent.",
+        "B. It explains how neural networks work.",
+        "C. It is a theory about evolution.",
+        "D. It is a method of AI training."
+      ],
+      "answer": 1,
+      "explainZh": "叠加假说解释了神经网络如何将多个概念压缩在一起。"
+    },
+    {
+      "qEn": "What does the author mean by 'the cultural imagination of AGI'?",
+      "qZh": "作者所说的“AGI的文化想象”是什么意思？",
+      "options": [
+        "A. It is shaped by science fiction.",
+        "B. It is based on real engineering.",
+        "C. It is only a theory.",
+        "D. It is not important."
+      ],
+      "answer": 0,
+      "explainZh": "作者认为AGI的文化想象主要受到科幻作品的影响。"
+    }
+  ]
 }

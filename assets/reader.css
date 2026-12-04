@@ -35,8 +35,8 @@ body {
 
 /* Desktop Sticky TOC Sidebar */
 .toc-sidebar {
-  width: 268px;
-  flex: 0 0 268px;
+  width: 272px;
+  flex: 0 0 272px;
   position: sticky;
   top: 16px;
   max-height: calc(100vh - 32px);
@@ -65,7 +65,10 @@ body {
   gap: 2px;
 }
 .toc-item {
-  display: block;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
   padding: 6px 10px;
   border-radius: 8px;
   font-size: 13.5px;
@@ -76,6 +79,12 @@ body {
   cursor: pointer;
 }
 .toc-item.lvl-3 { padding-left: 22px; font-size: 12.5px; }
+.toc-done-dot {
+  font-size: 11px;
+  color: #16a34a;
+  font-weight: 800;
+  flex: none;
+}
 .toc-footer {
   padding: 8px 10px 10px;
   display: flex;
@@ -209,7 +218,7 @@ body {
   transition: background-color 180ms ease;
 }
 .row.one { grid-template-columns: 1fr; max-width: 800px; }
-.row.is-head { padding-top: 22px; padding-bottom: 10px; line-height: 1.45; }
+.row.is-head { padding-top: 24px; padding-bottom: 10px; line-height: 1.45; }
 .row.is-h3 { padding-top: 16px; padding-bottom: 8px; line-height: 1.5; }
 .row.speaking { outline: 1.5px solid var(--accent); background: var(--speak-bg); }
 .row.resume-flash { animation: flashRow 1.8s ease; }
@@ -222,21 +231,34 @@ body {
   .layout { padding: 0 12px; }
 }
 
-/* Inline per-paragraph audio controls */
+/* Chapter micro check-in bar */
+.chapter-meta-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 9px;
+  margin: 18px 0 4px;
+  font-size: 12.5px;
+}
+
+/* Inline per-paragraph audio & grammar controls */
 .en-cell { position: relative; }
 .para-tools {
   display: inline-flex;
   align-items: center;
-  gap: 2px;
+  gap: 3px;
   margin-left: 8px;
   vertical-align: middle;
-  opacity: 0.52;
+  opacity: 0.62;
   transition: opacity 150ms ease;
 }
 .row:hover .para-tools,
 .row.speaking .para-tools,
 .para-tools:focus-within { opacity: 1; }
-@media (hover: none) { .para-tools { opacity: 0.85; } }
+@media (hover: none) { .para-tools { opacity: 0.9; } }
 .mini-btn {
   border: none;
   background: transparent;
@@ -248,6 +270,46 @@ body {
   color: inherit;
 }
 .mini-btn:hover { background: var(--hover-bg); }
+.grammar-chip-btn {
+  border-radius: 999px;
+  padding: 2px 8px;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  line-height: 1.35;
+  margin-left: 3px;
+  transition: transform 100ms ease, opacity 120ms ease;
+}
+.grammar-chip-btn:active { transform: scale(0.96); }
+
+/* Expandable Long-Sentence Grammar Breakdown Card */
+.grammar-drawer {
+  grid-column: 1 / -1;
+  margin-top: 6px;
+  padding: 12px 15px;
+  border-radius: 10px;
+  font-size: 14px;
+  line-height: 1.65;
+  display: none;
+}
+.grammar-drawer.open {
+  display: block;
+  animation: fadeDown 150ms ease;
+}
+@keyframes fadeDown {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.grammar-trunk {
+  font-weight: 700;
+  margin-bottom: 6px;
+  padding-bottom: 6px;
+}
+.grammar-parts {
+  margin: 0;
+  padding-left: 18px;
+}
+.grammar-parts li { margin-bottom: 3px; }
 
 /* Word tokens */
 .w-plain {
@@ -256,6 +318,9 @@ body {
   transition: background-color 100ms ease;
 }
 .w-plain:hover { background: var(--hover-bg); }
+.w-phrase-hint {
+  border-bottom: 1.5px dotted #0d9488;
+}
 
 /* Blind-read mode masked Chinese */
 .zh-mask-wrap {
@@ -311,7 +376,7 @@ body {
   bottom: 14px;
   transform: translateX(-50%);
   width: min(680px, calc(100vw - 24px));
-  max-height: 62vh;
+  max-height: 68vh;
   overflow-y: auto;
   z-index: 55;
   border-radius: 16px;
@@ -323,6 +388,18 @@ body {
 @keyframes sheetUp {
   from { opacity: 0; transform: translate(-50%, 16px); }
   to { opacity: 1; transform: translate(-50%, 0); }
+}
+.phrase-match-banner {
+  margin-top: 8px;
+  padding: 8px 12px;
+  border-radius: 9px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
 }
 .ctx-box {
   margin-top: 10px;
@@ -345,9 +422,34 @@ body {
   margin-right: 6px;
 }
 
+/* Reading Comprehension Mini-Quiz Section */
+.quiz-section {
+  margin-top: 32px;
+  padding: 20px 22px;
+  border-radius: 14px;
+}
+.quiz-card {
+  padding: 14px 16px;
+  border-radius: 11px;
+  margin-top: 12px;
+}
+.quiz-opt {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 9px 13px;
+  border-radius: 9px;
+  margin-top: 7px;
+  font-size: 14px;
+  font-family: inherit;
+  cursor: pointer;
+  line-height: 1.45;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+
 /* Check-in banner */
 .checkin-box {
-  margin-top: 32px;
+  margin-top: 22px;
   padding: 18px 20px;
   border-radius: 14px;
   display: flex;
@@ -357,7 +459,12 @@ body {
   gap: 14px;
 }
 
-/* Vocab grid */
+/* Phrase & Vocab grid */
+.phrase-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 9px;
+}
 .vocab-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
@@ -435,7 +542,7 @@ body {
   padding: 16px;
 }
 .modal-panel {
-  width: min(740px, 96vw);
+  width: min(760px, 96vw);
   max-height: 88vh;
   border-radius: 16px;
   display: flex;
@@ -458,7 +565,7 @@ body {
 }
 .flashcard {
   border-radius: 14px;
-  padding: 26px 22px;
+  padding: 24px 20px;
   text-align: center;
   min-height: 240px;
   display: flex;
@@ -470,15 +577,45 @@ body {
 .flashcard-example {
   font-size: 15px;
   line-height: 1.65;
-  max-width: 560px;
+  max-width: 580px;
+  width: 100%;
   padding: 10px 14px;
   border-radius: 10px;
   text-align: left;
 }
+.mc-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  width: 100%;
+  max-width: 580px;
+  margin-top: 6px;
+}
+@media (max-width: 560px) {
+  .mc-grid { grid-template-columns: 1fr; }
+}
+.mc-choice {
+  padding: 11px 14px;
+  border-radius: 10px;
+  font-size: 14.5px;
+  font-family: inherit;
+  cursor: pointer;
+  text-align: left;
+  line-height: 1.45;
+  transition: transform 100ms ease, border-color 120ms ease;
+}
+.mc-choice:active { transform: scale(0.98); }
 .nb-item {
   padding: 12px 14px;
   border-radius: 10px;
   margin-bottom: 10px;
+}
+.srs-badge {
+  display: inline-block;
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
 }
 .profile-row {
   display: flex;
@@ -492,7 +629,7 @@ body {
 }
 .sync-textarea {
   width: 100%;
-  min-height: 82px;
+  min-height: 78px;
   border-radius: 10px;
   padding: 10px 12px;
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;

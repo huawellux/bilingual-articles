@@ -1402,5 +1402,216 @@
     "won": "win",
     "withdrawn": "withdraw"
   },
-  "audioDir": "assets/audio/12"
+  "audioDir": "assets/audio/12",
+  "PHRASES": [
+    {
+      "phrase": "scrolling on the internet",
+      "zh": "在网上浏览",
+      "tip": "常用于描述上网时的行为"
+    },
+    {
+      "phrase": "making money",
+      "zh": "赚钱",
+      "tip": "常见的经济活动表达"
+    },
+    {
+      "phrase": "conscious effort",
+      "zh": "刻意的努力",
+      "tip": "强调主动性和努力"
+    },
+    {
+      "phrase": "show up",
+      "zh": "出现在",
+      "tip": "表示参与或到场"
+    },
+    {
+      "phrase": "make sh*tloads of money",
+      "zh": "赚得盆满钵满",
+      "tip": "形容赚很多钱"
+    },
+    {
+      "phrase": "without it being an active effort",
+      "zh": "而不需要主动努力",
+      "tip": "强调轻松获得"
+    },
+    {
+      "phrase": "sacrificing your life",
+      "zh": "牺牲你的生活",
+      "tip": "形容为了某种目标放弃生活"
+    },
+    {
+      "phrase": "jump on things",
+      "zh": "抓住机会",
+      "tip": "表示迅速采取行动"
+    },
+    {
+      "phrase": "stay stagnant",
+      "zh": "停滞不前",
+      "tip": "形容缺乏进步"
+    },
+    {
+      "phrase": "lock the f*ck in",
+      "zh": "全心投入",
+      "tip": "强调专注和决心"
+    },
+    {
+      "phrase": "the power of calling someone’s bs out",
+      "zh": "揭穿某人的借口的力量",
+      "tip": "强调直面真相的重要性"
+    },
+    {
+      "phrase": "feedback cycle",
+      "zh": "反馈循环",
+      "tip": "用于描述学习和改进的过程"
+    },
+    {
+      "phrase": "high income skill sets",
+      "zh": "高收入技能",
+      "tip": "指能带来高收入的能力"
+    },
+    {
+      "phrase": "be in control of your money",
+      "zh": "掌控你的钱",
+      "tip": "强调财务管理的重要性"
+    },
+    {
+      "phrase": "seek out mentors",
+      "zh": "寻找导师",
+      "tip": "强调学习和模仿的重要性"
+    },
+    {
+      "phrase": "the ability to understand data points",
+      "zh": "理解数据点的能力",
+      "tip": "强调数据分析能力"
+    },
+    {
+      "phrase": "the way you do that",
+      "zh": "你这样做的方式",
+      "tip": "引导后续解释"
+    }
+  ],
+  "GRAMMAR": {
+    "3": {
+      "trunk": "Making money is a conscious effort.",
+      "parts": [
+        "【主干】赚钱是一项刻意的努力。",
+        "【修饰】'conscious effort' 修饰 'making money'，强调主动性。"
+      ]
+    },
+    "10": {
+      "trunk": "Becoming unconsciously rich is the same as embodying the identity of a rich person.",
+      "parts": [
+        "【主干】无意识致富与富人身份相同。",
+        "【修饰】'the same as' 连接两个概念，强调等同关系。"
+      ]
+    },
+    "16": {
+      "trunk": "You make sh*tloads of money unconsciously.",
+      "parts": [
+        "【主干】你无意识中赚得盆满钵满。",
+        "【修饰】'unconsciously' 修饰 'make'，强调轻松获得。"
+      ]
+    },
+    "28": {
+      "trunk": "You have to account for inflation.",
+      "parts": [
+        "【主干】你必须考虑通货膨胀。",
+        "【修饰】'account for' 表示需要考虑的意思。"
+      ]
+    },
+    "33": {
+      "trunk": "They're building a cash flowing business.",
+      "parts": [
+        "【主干】他们在打造现金流生意。",
+        "【修饰】'cash flowing' 修饰 'business'，强调生意的盈利能力。"
+      ]
+    },
+    "42": {
+      "trunk": "It becomes this constant feedback cycle.",
+      "parts": [
+        "【主干】这形成了一个不断反馈的循环。",
+        "【修饰】'constant' 修饰 'feedback cycle'，强调持续性。"
+      ]
+    },
+    "61": {
+      "trunk": "You suck at making money if you're reading this.",
+      "parts": [
+        "【主干】如果你在读这篇文章，你赚钱的能力很差。",
+        "【修饰】'if you're reading this' 是条件状语从句。"
+      ]
+    },
+    "64": {
+      "trunk": "Most people realize they suck at making money.",
+      "parts": [
+        "【主干】大多数人意识到自己赚钱很差。",
+        "【修饰】'realize' 后接宾语从句，说明意识到的内容。"
+      ]
+    },
+    "67": {
+      "trunk": "You start off unconsciously bad at making money.",
+      "parts": [
+        "【主干】你一开始对赚钱毫无意识地很差。",
+        "【修饰】'unconsciously bad' 修饰 'you'，强调无意识状态。"
+      ]
+    },
+    "75": {
+      "trunk": "I love buying courses and hiring mentors.",
+      "parts": [
+        "【主干】我喜欢买课程和请导师。",
+        "【修饰】'buying courses and hiring mentors' 是并列结构。"
+      ]
+    },
+    "79": {
+      "trunk": "You need to seek out mentors.",
+      "parts": [
+        "【主干】你需要寻找导师。",
+        "【修饰】'seek out' 表示主动寻找的意思。"
+      ]
+    },
+    "93": {
+      "trunk": "Once you have the identity, you then have the beliefs.",
+      "parts": [
+        "【主干】一旦你有了身份，你就有了信念。",
+        "【修饰】'once' 引导时间状语从句，说明条件。"
+      ]
+    }
+  },
+  "QUIZ": [
+    {
+      "qEn": "What does it mean to be unconsciously rich?",
+      "qZh": "无意识致富是什么意思？",
+      "options": [
+        "A. 赚很多钱",
+        "B. 不需要努力赚钱",
+        "C. 只靠运气",
+        "D. 以上都是"
+      ],
+      "answer": 1,
+      "explainZh": "无意识致富强调轻松赚钱，不需要刻意努力。"
+    },
+    {
+      "qEn": "What should you do to improve your money-making skills?",
+      "qZh": "你应该怎么做来提高赚钱技能？",
+      "options": [
+        "A. 读书",
+        "B. 寻找导师",
+        "C. 只依靠运气",
+        "D. 放弃努力"
+      ],
+      "answer": 1,
+      "explainZh": "寻找导师可以帮助你学习和模仿成功的路径。"
+    },
+    {
+      "qEn": "What is a feedback cycle?",
+      "qZh": "反馈循环是什么？",
+      "options": [
+        "A. 学习和改进的过程",
+        "B. 赚钱的方式",
+        "C. 生活的节奏",
+        "D. 以上都不是"
+      ],
+      "answer": 0,
+      "explainZh": "反馈循环是指通过反馈来学习和改进的过程。"
+    }
+  ]
 }
