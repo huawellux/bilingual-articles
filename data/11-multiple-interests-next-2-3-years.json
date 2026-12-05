@@ -2124,5 +2124,271 @@
       "answer": 1,
       "explainZh": "作者认为自我教育是成功的基础，强调自主学习的重要性。"
     }
-  ]
+  ],
+  "LEVELS": {
+    "lv1": {
+      "audioDir": "assets/audio/11-lv1",
+      "P": [
+        [
+          "h",
+          "1. Why Having Multiple Interests is a Strength",
+          "一、为什么拥有多种兴趣是一种优势"
+        ],
+        [
+          "p",
+          "Many people believe that having many interests is a weakness. Society tells us to go to school, get a degree, and find a job. This is a traditional path that many follow. However, this way of thinking is outdated. In today’s world, having multiple interests can actually be a strength. It allows you to explore different fields and find what you truly love. Instead of limiting yourself, you can expand your horizons and discover new opportunities.",
+          "许多人认为拥有多种兴趣是一种弱点。社会告诉我们要上学、获得学位、找工作。这是一条许多人遵循的传统道路。然而，这种思维方式已经过时。在今天的世界中，拥有多种兴趣实际上可以是一种优势。它让你探索不同的领域，找到你真正热爱的东西。与其限制自己，不如扩展视野，发现新的机会。"
+        ],
+        [
+          "p",
+          "For example, think about famous people like Leonardo da Vinci. He was not just a painter; he was also an inventor and a scientist. His ability to combine different interests made him a genius. In our modern world, we can learn from his example. By pursuing various interests, we can create unique solutions to problems. This is especially important in a time when technology is changing rapidly.",
+          "例如，想想像达·芬奇这样的人。他不仅仅是一个画家；他还是一个发明家和科学家。他将不同的兴趣结合在一起，使他成为天才。在我们现代世界中，我们可以从他的例子中学习。通过追求各种兴趣，我们可以为问题创造独特的解决方案。这在科技快速变化的时代尤为重要。"
+        ],
+        [
+          "h",
+          "2. The Importance of Self-Education",
+          "二、自我教育的重要性"
+        ],
+        [
+          "p",
+          "Self-education is a key part of turning your interests into a career. It means taking control of your own learning. Instead of waiting for someone to teach you, you seek out knowledge on your own. This can be done through books, online courses, or even by talking to experts in the field. The more you learn, the more valuable you become. This is how you can turn your passions into something that pays the bills.",
+          "自我教育是将你的兴趣转变为职业的关键部分。这意味着掌控自己的学习。与其等待别人教你，不如自己主动寻找知识。这可以通过书籍、在线课程，甚至与该领域的专家交谈来完成。你学得越多，你就越有价值。这就是如何将你的热情变成能支付账单的东西。"
+        ],
+        [
+          "p",
+          "For instance, if you love photography, you can learn about different techniques online. You can practice taking photos and even share them on social media. Over time, you can build a portfolio and attract clients. This shows how self-education can lead to real opportunities. It empowers you to create your own path and not rely solely on traditional education.",
+          "例如，如果你喜欢摄影，你可以在线学习不同的技巧。你可以练习拍照，甚至在社交媒体上分享它们。随着时间的推移，你可以建立一个作品集并吸引客户。这表明自我教育可以带来真正的机会。它使你能够创造自己的道路，而不仅仅依赖于传统教育。"
+        ],
+        [
+          "h",
+          "3. Combining Interests for Success",
+          "三、结合兴趣以获得成功"
+        ],
+        [
+          "p",
+          "Combining your interests can lead to unique career paths. For example, someone interested in both technology and art could create video games. This combination allows for creativity and technical skills. When you blend different interests, you can stand out in the job market. Employers often look for people who can think outside the box and bring fresh ideas.",
+          "结合你的兴趣可以导致独特的职业道路。例如，对技术和艺术都感兴趣的人可以创造视频游戏。这种结合允许创造力和技术技能。当你将不同的兴趣融合在一起时，你可以在就业市场中脱颖而出。雇主通常寻找能够跳出框架思考并带来新想法的人。"
+        ],
+        [
+          "p",
+          "Moreover, in today's digital age, you can easily share your work online. This means you can reach a wider audience and find people who appreciate your unique skills. By doing what you love and sharing it with others, you can create a fulfilling career. Remember, the world needs people who can combine different skills and interests to solve complex problems.",
+          "此外，在今天的数字时代，你可以轻松地在线分享你的作品。这意味着你可以接触更广泛的受众，找到欣赏你独特技能的人。通过做你喜欢的事情并与他人分享，你可以创造一个令人满意的职业。记住，世界需要能够结合不同技能和兴趣来解决复杂问题的人。"
+        ],
+        [
+          "h",
+          "4. Take Action Now",
+          "四、现在就采取行动"
+        ],
+        [
+          "p",
+          "If you have multiple interests, don’t waste time feeling guilty about it. Instead, take action! Start by identifying what you love and how you can combine those interests. Set small goals for yourself and work towards them. Whether it’s taking a class, starting a blog, or creating a project, every step counts. The important thing is to begin and keep moving forward.",
+          "如果你有多种兴趣，不要浪费时间感到内疚。相反，采取行动！首先，确定你热爱的东西以及如何将这些兴趣结合起来。为自己设定小目标并朝着这些目标努力。无论是上课、开始写博客还是创建项目，每一步都很重要。重要的是开始并不断向前迈进。"
+        ],
+        [
+          "p",
+          "Remember, the world is changing, and your diverse interests can be your greatest asset. Embrace them and use them to create a life that you love. You have the power to shape your future, so don’t hesitate to explore and experiment. The journey may be challenging, but it can also be incredibly rewarding.",
+          "记住，世界在变化，你的多样兴趣可以成为你最大的资产。拥抱它们，并利用它们创造你热爱的生活。你有能力塑造自己的未来，所以不要犹豫去探索和尝试。这个旅程可能会充满挑战，但也可能是极其有回报的。"
+        ]
+      ],
+      "GRAMMAR": {
+        "1": {
+          "trunk": "主语 + 谓语 + 宾语 → 这句话的基本结构是：主语是做某事的主体，谓语是动作，宾语是动作的对象。",
+          "parts": [
+            "例如：I love learning.（我喜欢学习。）"
+          ]
+        },
+        "2": {
+          "trunk": "主语 + 助动词 + 动词 + 其他 → 这句话的结构是：主语后面跟着助动词，然后是动词和其他信息。",
+          "parts": [
+            "例如：You can learn new skills.（你可以学习新技能。）"
+          ]
+        },
+        "3": {
+          "trunk": "主语 + 动词 + 介词短语 → 这句话的结构是：主语后面跟着动词，然后是介词短语，提供更多信息。",
+          "parts": [
+            "例如：She shares her work online.（她在网上分享她的作品。）"
+          ]
+        },
+        "4": {
+          "trunk": "主语 + 动词 + 形容词 → 这句话的结构是：主语后面跟着动词，然后是形容词，描述主语的状态。",
+          "parts": [
+            "例如：This is an exciting opportunity.（这是一个令人兴奋的机会。）"
+          ]
+        }
+      },
+      "QUIZ": [
+        {
+          "qEn": "What is one benefit of having multiple interests?",
+          "qZh": "拥有多种兴趣的一个好处是什么？",
+          "options": [
+            "A. It makes you confused.",
+            "B. It limits your choices.",
+            "C. It allows you to explore new opportunities.",
+            "D. It is a waste of time."
+          ],
+          "answer": 2,
+          "explainZh": "拥有多种兴趣可以让你探索新的机会，这是文章的一个重要观点。"
+        },
+        {
+          "qEn": "What does self-education mean?",
+          "qZh": "自我教育是什么意思？",
+          "options": [
+            "A. Learning from others only.",
+            "B. Taking control of your own learning.",
+            "C. Following a strict curriculum.",
+            "D. Ignoring your interests."
+          ],
+          "answer": 1,
+          "explainZh": "自我教育意味着掌控自己的学习，这是文章中提到的一个关键概念。"
+        },
+        {
+          "qEn": "How can you combine your interests for success?",
+          "qZh": "你如何结合自己的兴趣以获得成功？",
+          "options": [
+            "A. By focusing on just one interest.",
+            "B. By ignoring your passions.",
+            "C. By creating unique solutions.",
+            "D. By following others' paths."
+          ],
+          "answer": 2,
+          "explainZh": "结合兴趣可以创造独特的解决方案，这是文章中强调的一个重要策略。"
+        }
+      ]
+    },
+    "lv2": {
+      "audioDir": "assets/audio/11-lv2",
+      "P": [
+        [
+          "h",
+          "1. Identity Before Action",
+          "一、身份重塑先于行动"
+        ],
+        [
+          "p",
+          "When people attempt to transform their lives, they usually focus on surface habits. They think that changing their daily routines will lead to a better life. However, this approach often overlooks a crucial aspect: identity. To truly change your life, you must first reshape how you see yourself. This means embracing your multiple interests and recognizing them as strengths rather than weaknesses. In today’s world, having diverse passions can be a significant advantage, but many still feel pressured to conform to a single path.",
+          "当人们试图改变生活时，往往只关注表面的习惯。他们认为改变日常生活会带来更好的生活。然而，这种方法往往忽视了一个关键方面：身份。要真正改变生活，首先必须重塑自我认知。这意味着要接受自己的多种兴趣，并将其视为优势而非劣势。在当今世界，拥有多样化的热情可以成为一个重要的优势，但许多人仍然感到被迫遵循单一的道路。"
+        ],
+        [
+          "p",
+          "For a long time, I was caught in what some call 'tutorial hell.' I kept learning new things, but I felt like I was not making any real progress. I was constantly seeking knowledge, but it didn't lead to meaningful change in my life. Instead, I found myself feeling overwhelmed and lost. I had dreams of creating something unique and earning a living from my creativity, but after years of studying, I realized I needed to find a way to turn my interests into a viable career.",
+          "很长一段时间，我陷入了所谓的“教程地狱”。我不断学习新事物，但却感觉没有取得任何实质性进展。我不断寻求知识，但这并没有给我的生活带来有意义的变化。相反，我感到不知所措和迷失。我曾梦想创造一些独特的东西，并从我的创造力中谋生，但经过多年的学习，我意识到我需要找到一种方法，将我的兴趣转化为可行的职业。"
+        ],
+        [
+          "h",
+          "2. The 3 Ingredients of Individual Success",
+          "二、个人成功的三大要素"
+        ],
+        [
+          "p",
+          "Adam Smith once said that a person who spends their life performing simple tasks becomes ignorant. This statement highlights the dangers of specialization. During the Industrial Age, specialization was necessary for efficiency, but today, it can limit our potential. Instead of becoming experts in one narrow field, we should focus on becoming generalists. This means developing a broad range of skills and knowledge that can be applied in various contexts. The key ingredients for success in this modern world are self-education, self-interest, and self-sufficiency.",
+          "亚当·斯密曾说，一个人如果一生只做简单的工作，就会变得无知。这句话突显了专业化的危险。在工业时代，专业化是提高效率的必要手段，但在今天，它可能限制我们的潜力。我们不应只专注于一个狭窄领域的专业知识，而应着眼于成为通才。这意味着发展广泛的技能和知识，以便在各种情况下应用。现代世界成功的关键要素是自我教育、自我利益和自给自足。"
+        ],
+        [
+          "p",
+          "Self-education is essential because it allows you to take control of your learning. Unlike traditional education, which often follows a rigid curriculum, self-education enables you to pursue your interests at your own pace. Self-interest, while sometimes viewed negatively, is crucial for motivation. It encourages you to follow your passions, which can ultimately benefit others as well. Lastly, self-sufficiency empowers you to rely on your judgment and skills, preventing you from being dependent on external forces.",
+          "自我教育至关重要，因为它使你能够掌控自己的学习。与通常遵循严格课程的传统教育不同，自我教育使你能够以自己的节奏追求兴趣。自我利益虽然有时被负面看待，但对激励至关重要。它鼓励你追随自己的热情，这最终也能使他人受益。最后，自给自足使你能够依赖自己的判断和技能，防止你对外部力量产生依赖。"
+        ],
+        [
+          "h",
+          "3. Embracing the Second Renaissance",
+          "三、拥抱第二次文艺复兴"
+        ],
+        [
+          "p",
+          "We are currently living through what can be described as a second renaissance. This era is characterized by the rapid exchange of ideas and knowledge, much like the original renaissance that followed the invention of the printing press. Today, technology allows us to access vast amounts of information and connect with others who share our interests. By embracing this opportunity, we can cultivate our unique perspectives and create value in ways that were previously unimaginable.",
+          "我们现在正生活在一个可以被称为第二次文艺复兴的时代。这一时代的特点是思想和知识的快速交流，就像印刷机发明后出现的第一次文艺复兴一样。今天，技术使我们能够访问大量信息，并与其他分享我们兴趣的人建立联系。通过拥抱这一机会，我们可以培养独特的视角，以以前无法想象的方式创造价值。"
+        ],
+        [
+          "p",
+          "To take advantage of this renaissance, we must actively pursue our multiple interests and find ways to integrate them into our work. Each interest we explore adds layers to our understanding of the world and enhances our ability to solve problems. By combining our passions, we can create innovative solutions that stand out in a crowded marketplace. This approach not only enriches our lives but also allows us to contribute meaningfully to society.",
+          "为了利用这次文艺复兴，我们必须积极追求我们的多种兴趣，并找到将它们融入工作的方法。我们探索的每一个兴趣都为我们对世界的理解增添了层次，增强了我们解决问题的能力。通过结合我们的热情，我们可以创造出在竞争激烈的市场中脱颖而出的创新解决方案。这种方法不仅丰富了我们的生活，还使我们能够为社会做出有意义的贡献。"
+        ],
+        [
+          "h",
+          "4. Turning Interests into a Business",
+          "四、将兴趣转化为事业"
+        ],
+        [
+          "p",
+          "Many people believe that starting a business requires significant capital and expertise. However, this is no longer the case. With the rise of the internet and social media, anyone can turn their interests into a business. The key is to identify what you are passionate about and find ways to share that passion with others. This could involve creating content, offering services, or selling products related to your interests.",
+          "许多人认为，创业需要大量的资本和专业知识。然而，情况已不再如此。随着互联网和社交媒体的兴起，任何人都可以将自己的兴趣转化为事业。关键是要确定你热爱的事物，并找到与他人分享这种热情的方法。这可能涉及创建内容、提供服务或销售与兴趣相关的产品。"
+        ],
+        [
+          "p",
+          "To successfully turn your interests into a business, you need to attract attention. In today's digital age, attention is a valuable currency. You must learn how to market yourself and your ideas effectively. This means engaging with your audience, building a community around your interests, and continuously adapting to their needs. By doing so, you can create a sustainable business that not only fulfills your passions but also provides value to others.",
+          "要成功地将兴趣转化为事业，你需要吸引注意力。在今天的数字时代，注意力是一种宝贵的货币。你必须学习如何有效地推销自己和自己的想法。这意味着与观众互动，围绕你的兴趣建立社区，并不断适应他们的需求。通过这样做，你可以创造一个可持续的事业，不仅满足你的热情，还能为他人提供价值。"
+        ]
+      ],
+      "GRAMMAR": {
+        "1": {
+          "trunk": "Self-education is essential because it allows you to take control of your learning. → 自我教育至关重要，因为它使你能够掌控自己的学习。",
+          "parts": [
+            "自我教育是必要的，因为它使你能够控制自己的学习。"
+          ]
+        },
+        "2": {
+          "trunk": "We are currently living through what can be described as a second renaissance. → 我们现在正生活在一个可以被称为第二次文艺复兴的时代。",
+          "parts": [
+            "我们目前生活在一个可以被称为第二次文艺复兴的时代。"
+          ]
+        },
+        "3": {
+          "trunk": "To take advantage of this renaissance, we must actively pursue our multiple interests. → 为了利用这次文艺复兴，我们必须积极追求我们的多种兴趣。",
+          "parts": [
+            "为了利用这次文艺复兴，我们必须积极追求我们的多种兴趣。"
+          ]
+        },
+        "4": {
+          "trunk": "Many people believe that starting a business requires significant capital and expertise. → 许多人认为，创业需要大量的资本和专业知识。",
+          "parts": [
+            "许多人相信，创业需要大量的资本和专业知识。"
+          ]
+        },
+        "5": {
+          "trunk": "By combining our passions, we can create innovative solutions that stand out in a crowded marketplace. → 通过结合我们的热情，我们可以创造出在竞争激烈的市场中脱颖而出的创新解决方案。",
+          "parts": [
+            "通过结合我们的热情，我们可以创造出在竞争激烈的市场中脱颖而出的创新解决方案。"
+          ]
+        }
+      },
+      "QUIZ": [
+        {
+          "qEn": "What is the main argument of the article?",
+          "qZh": "这篇文章的主要论点是什么？",
+          "options": [
+            "A. Specialization is essential for success.",
+            "B. Having multiple interests is a weakness.",
+            "C. Embracing multiple interests can lead to personal and professional fulfillment.",
+            "D. Education should be strictly traditional."
+          ],
+          "answer": 2,
+          "explainZh": "文章强调了多种兴趣的重要性，认为它们可以带来个人和职业上的满足。"
+        },
+        {
+          "qEn": "According to the article, what is one of the key ingredients for individual success?",
+          "qZh": "根据文章，个人成功的关键要素之一是什么？",
+          "options": [
+            "A. Specialization",
+            "B. Self-education",
+            "C. Following trends",
+            "D. Working for a corporation"
+          ],
+          "answer": 1,
+          "explainZh": "自我教育被认为是个人成功的关键要素之一，因为它使人能够掌控自己的学习。"
+        },
+        {
+          "qEn": "What does the author suggest is necessary to turn interests into a business?",
+          "qZh": "作者建议将兴趣转化为事业所需的是什么？",
+          "options": [
+            "A. Significant capital",
+            "B. Attracting attention",
+            "C. Strict specialization",
+            "D. Following a traditional path"
+          ],
+          "answer": 1,
+          "explainZh": "作者认为吸引注意力是将兴趣转化为事业所需的关键，因为在数字时代，注意力是一种宝贵的资源。"
+        }
+      ]
+    }
+  }
 }

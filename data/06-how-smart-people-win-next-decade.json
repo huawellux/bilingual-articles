@@ -1944,5 +1944,274 @@
       "answer": 0,
       "explainZh": "文章提到建立个人品牌是成为创始人的最快方式。"
     }
-  ]
+  ],
+  "LEVELS": {
+    "lv1": {
+      "audioDir": "assets/audio/06-lv1",
+      "P": [
+        [
+          "h",
+          "1. The Rise of AI and Its Impact",
+          "一、人工智能的崛起及其影响"
+        ],
+        [
+          "p",
+          "As we move into the future, artificial intelligence (AI) is changing how we work. Many people worry that AI will take their jobs. Dario Amodei, the CEO of Anthropic, predicts that AI will replace 50% of white-collar jobs in the next few years. This means that many people may need to start their own businesses instead of working for others. AI can do many tasks like editing videos, writing code, and even running financial audits. This is a big change for everyone.",
+          "随着我们进入未来，人工智能（AI）正在改变我们的工作方式。许多人担心人工智能会取代他们的工作。Anthropic的首席执行官Dario Amodei预测，未来几年内，人工智能将取代50%的白领工作。这意味着许多人可能需要开始自己的生意，而不是为他人工作。人工智能可以完成许多任务，比如编辑视频、编写代码，甚至进行财务审计。这对每个人来说都是一个重大变化。"
+        ],
+        [
+          "p",
+          "AI has become very powerful in a short time. Just a few years ago, AI was not very smart. For example, in 2022, ChatGPT could only summarize texts. But now, in 2023, it can perform complex tasks like passing important exams. This rapid growth means that people need to adapt quickly. Those who can use AI effectively will have a big advantage in the job market.",
+          "人工智能在短时间内变得非常强大。就在几年前，人工智能并不聪明。例如，在2022年，ChatGPT只能总结文本。但现在，在2023年，它可以执行复杂的任务，比如通过重要的考试。这种快速增长意味着人们需要迅速适应。那些能够有效利用人工智能的人将在就业市场上拥有很大的优势。"
+        ],
+        [
+          "h",
+          "2. Embracing Entrepreneurship",
+          "二、拥抱创业精神"
+        ],
+        [
+          "p",
+          "To succeed in the future, people should consider becoming entrepreneurs. This means creating your own work instead of relying on a company. Many people are stuck in jobs they don't like because they don’t set their own goals. Instead of improving their lives, they spend time on social media or watching TV. To change this, individuals need to take charge of their futures and become their own bosses.",
+          "要在未来取得成功，人们应该考虑成为企业家。这意味着创造自己的工作，而不是依赖公司。许多人被困在他们不喜欢的工作中，因为他们没有设定自己的目标。与其改善自己的生活，他们花时间在社交媒体上或看电视。要改变这一点，个人需要掌握自己的未来，成为自己的老板。"
+        ],
+        [
+          "p",
+          "Starting a personal brand is a great way to begin. A personal brand is how you show your skills and what you can offer to the world. Today, employers look at social media to find out if someone is a good fit for their company. By building a personal brand, you can attract more opportunities and potential clients.",
+          "建立个人品牌是一个很好的开始方式。个人品牌是你展示自己技能和可以为世界提供的东西的方式。如今，雇主通过社交媒体来了解某人是否适合他们的公司。通过建立个人品牌，你可以吸引更多的机会和潜在客户。"
+        ],
+        [
+          "h",
+          "3. Building Your Personal Brand",
+          "三、建立你的个人品牌"
+        ],
+        [
+          "p",
+          "To build a successful personal brand, you need to create valuable content. There are two types of content: short-form and long-form. Short-form content, like TikTok or Instagram posts, helps you get attention quickly. Long-form content, like blogs or newsletters, helps you build trust and authority. Both types are important for growing your audience.",
+          "要建立一个成功的个人品牌，你需要创造有价值的内容。有两种类型的内容：短格式和长格式。短格式内容，如TikTok或Instagram帖子，可以帮助你快速获得关注。长格式内容，如博客或新闻通讯，可以帮助你建立信任和权威。这两种类型对于扩大你的受众都很重要。"
+        ],
+        [
+          "p",
+          "Additionally, you should have a mission that guides your brand. A mission gives your brand depth and meaning. When people see that you are passionate about something bigger than yourself, they are more likely to follow you. This mission can help you connect with your audience on a deeper level.",
+          "此外，你应该有一个指导你品牌的使命。使命赋予你的品牌深度和意义。当人们看到你对比自己更大的事情充满热情时，他们更有可能关注你。这个使命可以帮助你与受众建立更深层次的联系。"
+        ],
+        [
+          "p",
+          "Finally, remember that growth takes time. You may not see results immediately, but with consistent effort, you can build a strong personal brand. Use social media to share your journey, learn from feedback, and keep improving. In this way, you can thrive in the future job market.",
+          "最后，记住，成长需要时间。你可能不会立即看到结果，但通过持续的努力，你可以建立一个强大的个人品牌。利用社交媒体分享你的旅程，从反馈中学习，并不断改进。通过这种方式，你可以在未来的就业市场中蓬勃发展。"
+        ]
+      ],
+      "GRAMMAR": {
+        "1": {
+          "trunk": "AI is changing how we work → 人工智能正在改变我们的工作方式",
+          "parts": [
+            "AI is changing",
+            "how we work"
+          ]
+        },
+        "2": {
+          "trunk": "Many people are stuck in jobs they don't like → 许多人被困在他们不喜欢的工作中",
+          "parts": [
+            "Many people are stuck",
+            "in jobs they don't like"
+          ]
+        },
+        "3": {
+          "trunk": "You need to create valuable content → 你需要创造有价值的内容",
+          "parts": [
+            "You need to create",
+            "valuable content"
+          ]
+        },
+        "4": {
+          "trunk": "Growth takes time → 成长需要时间",
+          "parts": [
+            "Growth takes",
+            "time"
+          ]
+        }
+      },
+      "QUIZ": [
+        {
+          "qEn": "What does Dario Amodei predict about AI?",
+          "qZh": "Dario Amodei对人工智能的预测是什么？",
+          "options": [
+            "A. AI will create more jobs",
+            "B. AI will replace many jobs",
+            "C. AI will not change anything",
+            "D. AI will make work easier"
+          ],
+          "answer": 1,
+          "explainZh": "Dario Amodei预测，人工智能将在未来几年内取代许多工作。"
+        },
+        {
+          "qEn": "What is a personal brand?",
+          "qZh": "个人品牌是什么？",
+          "options": [
+            "A. A type of social media",
+            "B. A way to show your skills",
+            "C. A job title",
+            "D. A company name"
+          ],
+          "answer": 1,
+          "explainZh": "个人品牌是展示你技能和价值的一种方式。"
+        },
+        {
+          "qEn": "Why is it important to create content?",
+          "qZh": "为什么创造内容很重要？",
+          "options": [
+            "A. To waste time",
+            "B. To attract attention",
+            "C. To avoid work",
+            "D. To impress friends"
+          ],
+          "answer": 1,
+          "explainZh": "创造内容可以帮助你快速获得关注，吸引更多的受众。"
+        }
+      ]
+    },
+    "lv2": {
+      "audioDir": "assets/audio/06-lv2",
+      "P": [
+        [
+          "h",
+          "1. Identity Before Action",
+          "一、身份重塑先于行动"
+        ],
+        [
+          "p",
+          "As we look toward the future, the role of artificial intelligence (AI) in our lives is becoming increasingly significant. Many experts predict that AI will replace a substantial portion of white-collar jobs in the coming years. Dario Amodei, CEO of Anthropic, has stated that AI could take over 50% of these jobs within the next two to five years. This prediction raises concerns among workers, as they fear for their job security. However, it also opens up new opportunities for entrepreneurship and innovation, as more individuals may be compelled to create their own businesses.",
+          "展望未来，人工智能（AI）在我们生活中的角色变得越来越重要。许多专家预测，AI将在未来几年内取代大量的白领工作。Anthropic的首席执行官达里奥·阿莫代表示，AI可能在未来两到五年内取代50%的这些工作。这一预测引发了工人的担忧，因为他们担心自己的工作安全。然而，这也为创业和创新开辟了新的机会，因为越来越多的人可能被迫创建自己的企业。"
+        ],
+        [
+          "p",
+          "AI has advanced rapidly over the past few years, evolving from a novelty to a powerful tool capable of performing complex tasks. Initially, AI could only handle basic functions, such as summarizing text or answering simple questions. However, with the introduction of models like GPT-4, AI can now achieve scores in the 90th percentile on standardized tests, demonstrating its growing intelligence. This rapid progress indicates that AI is not just a passing trend; it is here to stay and will continue to impact various industries.",
+          "在过去的几年里，人工智能迅速发展，从一种新奇事物演变为一种能够执行复杂任务的强大工具。最初，AI只能处理基本功能，例如总结文本或回答简单问题。然而，随着GPT-4等模型的推出，AI现在可以在标准化测试中获得90百分位的分数，显示出其日益增长的智能。这一快速进展表明，AI不仅仅是一个过时的趋势；它将继续影响各个行业。"
+        ],
+        [
+          "h",
+          "2. Embracing Entrepreneurship",
+          "二、拥抱创业精神"
+        ],
+        [
+          "p",
+          "In light of these changes, it is crucial for individuals to adapt and embrace entrepreneurship. The traditional employment model may no longer be sustainable as AI takes over more tasks. Instead of relying on a single job for income, people should consider creating their own opportunities. This shift towards entrepreneurship allows individuals to harness their creativity and problem-solving skills while leveraging AI to handle technical aspects of their businesses. By doing so, they can create value and remain relevant in a rapidly changing job market.",
+          "鉴于这些变化，个人适应并拥抱创业精神至关重要。随着AI接管更多任务，传统的就业模式可能不再可持续。人们不应再依赖单一工作来获取收入，而应考虑创造自己的机会。这种向创业的转变使个人能够利用自己的创造力和解决问题的能力，同时利用AI处理业务的技术方面。通过这样做，他们可以创造价值，并在快速变化的就业市场中保持相关性。"
+        ],
+        [
+          "p",
+          "Moreover, entrepreneurship is not limited to starting large companies. Many successful entrepreneurs begin with small projects that solve specific problems. For example, the rise of the 'vibe coding' industry demonstrates how individuals with no coding experience can create apps and software using AI tools. This trend indicates that anyone with a good idea and determination can become a founder, regardless of their background. As more people realize this potential, we may see a surge in innovative solutions and businesses that cater to diverse needs.",
+          "此外，创业并不仅限于创办大型公司。许多成功的企业家从解决特定问题的小项目开始。例如，“Vibe Coding”行业的兴起表明，任何没有编码经验的人都可以利用AI工具创建应用程序和软件。这一趋势表明，任何有好主意和决心的人都可以成为创始人，无论他们的背景如何。随着越来越多的人意识到这一潜力，我们可能会看到创新解决方案和满足多样化需求的企业的激增。"
+        ],
+        [
+          "h",
+          "3. Building a Personal Brand",
+          "三、建立个人品牌"
+        ],
+        [
+          "p",
+          "To thrive in this new landscape, building a personal brand is essential. A personal brand showcases your skills, values, and unique perspective to the world. In today's digital age, employers and clients often look beyond traditional resumes, seeking individuals who have a strong online presence. By cultivating a personal brand, you can attract opportunities, partnerships, and clients who resonate with your vision. This approach allows you to position yourself as an authority in your field, making it easier to succeed in your entrepreneurial endeavors.",
+          "在这个新环境中，建立个人品牌至关重要。个人品牌向世界展示你的技能、价值观和独特视角。在当今数字时代，雇主和客户通常超越传统简历，寻找在网上有强大存在感的个人。通过培养个人品牌，你可以吸引与自己愿景共鸣的机会、合作伙伴和客户。这种方法使你能够在自己的领域中建立权威，从而更容易在创业中取得成功。"
+        ],
+        [
+          "p",
+          "A successful personal brand requires a clear mission and consistent content creation. Your mission should reflect your values and the problems you aim to solve. By sharing your insights and experiences through various content formats, such as blogs, podcasts, or social media posts, you can engage your audience and build a loyal following. Additionally, leveraging AI tools can help streamline content creation, allowing you to focus on your core message while AI handles technical aspects. This synergy between creativity and technology can significantly enhance your brand's reach and impact.",
+          "成功的个人品牌需要明确的使命和持续的内容创作。你的使命应反映你的价值观和你旨在解决的问题。通过各种内容格式（如博客、播客或社交媒体帖子）分享你的见解和经验，你可以吸引观众并建立忠实的追随者。此外，利用AI工具可以帮助简化内容创作，使你能够专注于核心信息，而AI则处理技术方面。这种创造力与技术之间的协同作用可以显著增强你品牌的影响力和覆盖面。"
+        ],
+        [
+          "h",
+          "4. The Future of Work",
+          "四、工作的未来"
+        ],
+        [
+          "p",
+          "As we move further into the age of AI, the future of work will undoubtedly change. The traditional 9-to-5 job may become less common as more individuals choose to pursue entrepreneurial ventures. This shift will require a new mindset, one that embraces creativity, adaptability, and problem-solving. Those who can identify opportunities and take initiative will thrive in this evolving landscape. By fostering a culture of innovation and continuous learning, individuals can position themselves for success in the future job market.",
+          "随着我们进一步进入人工智能时代，工作的未来无疑会发生变化。传统的朝九晚五工作可能会变得不那么常见，因为越来越多的人选择追求创业事业。这种转变将需要一种新的心态，拥抱创造力、适应性和解决问题的能力。那些能够识别机会并采取主动的人将在这一不断发展的环境中蓬勃发展。通过培养创新和持续学习的文化，个人可以为未来的就业市场成功做好准备。"
+        ],
+        [
+          "p",
+          "In conclusion, the rise of AI presents both challenges and opportunities. While it may disrupt traditional employment, it also empowers individuals to take control of their careers and create their own paths. By embracing entrepreneurship, building a personal brand, and adapting to the changing landscape, people can not only survive but thrive in the age of AI. The key is to remain proactive, continuously learn, and leverage the tools available to us, ensuring a successful future in an ever-evolving world.",
+          "总之，人工智能的崛起带来了挑战和机遇。虽然它可能会扰乱传统就业，但它也使个人能够掌控自己的职业生涯，创造自己的道路。通过拥抱创业、建立个人品牌和适应变化的环境，人们不仅可以生存，还可以在人工智能时代蓬勃发展。关键是保持主动，持续学习，并利用我们可用的工具，以确保在不断发展的世界中取得成功的未来。"
+        ]
+      ],
+      "GRAMMAR": {
+        "1": {
+          "trunk": "AI has advanced rapidly over the past few years, evolving from a novelty to a powerful tool capable of performing complex tasks.",
+          "parts": [
+            "AI has advanced rapidly over the past few years",
+            "evolving from a novelty to a powerful tool",
+            "capable of performing complex tasks."
+          ]
+        },
+        "2": {
+          "trunk": "The traditional employment model may no longer be sustainable as AI takes over more tasks.",
+          "parts": [
+            "The traditional employment model may no longer be sustainable",
+            "as AI takes over more tasks."
+          ]
+        },
+        "3": {
+          "trunk": "By cultivating a personal brand, you can attract opportunities, partnerships, and clients who resonate with your vision.",
+          "parts": [
+            "By cultivating a personal brand",
+            "you can attract opportunities, partnerships, and clients",
+            "who resonate with your vision."
+          ]
+        },
+        "4": {
+          "trunk": "Those who can identify opportunities and take initiative will thrive in this evolving landscape.",
+          "parts": [
+            "Those who can identify opportunities",
+            "and take initiative",
+            "will thrive in this evolving landscape."
+          ]
+        },
+        "5": {
+          "trunk": "The key is to remain proactive, continuously learn, and leverage the tools available to us.",
+          "parts": [
+            "The key is to remain proactive",
+            "continuously learn",
+            "and leverage the tools available to us."
+          ]
+        }
+      },
+      "QUIZ": [
+        {
+          "qEn": "What is one prediction made about AI's impact on jobs?",
+          "qZh": "关于人工智能对工作的影响，有什么预测？",
+          "options": [
+            "A. AI will create more jobs.",
+            "B. AI will replace 50% of white-collar jobs.",
+            "C. AI will have no impact on jobs.",
+            "D. AI will only affect blue-collar jobs."
+          ],
+          "answer": 1,
+          "explainZh": "根据文章，人工智能预计将在未来几年内取代50%的白领工作。"
+        },
+        {
+          "qEn": "What is essential for building a successful personal brand?",
+          "qZh": "建立成功个人品牌的关键是什么？",
+          "options": [
+            "A. Having a large team.",
+            "B. Creating a mission and consistent content.",
+            "C. Focusing solely on traditional resumes.",
+            "D. Avoiding social media."
+          ],
+          "answer": 1,
+          "explainZh": "文章强调，成功的个人品牌需要明确的使命和持续的内容创作。"
+        },
+        {
+          "qEn": "What mindset is necessary for the future of work according to the article?",
+          "qZh": "根据文章，未来工作所需的心态是什么？",
+          "options": [
+            "A. A fixed mindset.",
+            "B. A creative and adaptable mindset.",
+            "C. A passive mindset.",
+            "D. A traditional mindset."
+          ],
+          "answer": 1,
+          "explainZh": "文章指出，未来工作需要一种拥抱创造力和适应性的心态。"
+        }
+      ]
+    }
+  }
 }

@@ -206,7 +206,12 @@ async function buildFullOfflineDict() {
 
   for (const entry of catalog) {
     const doc = JSON.parse(fs.readFileSync(path.join(dataDir, entry.dataFile), "utf8"));
-    for (const row of doc.P) {
+    const allRows = [
+      ...(doc.P || []),
+      ...(doc.LEVELS?.lv1?.P || []),
+      ...(doc.LEVELS?.lv2?.P || [])
+    ];
+    for (const row of allRows) {
       if (row[0] === "img") continue;
       const tokens = String(row[1] || "").split(/([A-Za-z]+(?:-[A-Za-z]+)*|[A-Za-z][A-Za-z’']*)/);
       for (const tok of tokens) {

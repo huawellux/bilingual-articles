@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <title>中英对照精选深度长文 · 英语精读学习站（共 12 篇）</title>
-  <link rel="stylesheet" href="assets/reader.css?v=5">
+  <title>中英对照阶梯精读学习站 · 从初一桥梁到母语深度长文（共 12 篇）</title>
+  <link rel="stylesheet" href="assets/reader.css?v=6">
   <style>
     .wrap { max-width: 1180px; margin: 0 auto; padding: 26px 18px 80px; }
     .hero {
@@ -15,12 +15,32 @@
       flex-wrap: wrap;
       gap: 16px;
       padding-bottom: 18px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
     .hero h1 { margin: 0 0 6px; font-size: 28px; line-height: 1.3; }
     .hero p { margin: 0; font-size: 14.5px; }
 
-    /* Smart Next-Action Coach Bar */
+    /* Global Growth Stage Selector */
+    .stage-selector {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+      padding: 8px;
+      border-radius: 14px;
+    }
+    @media (max-width: 720px) { .stage-selector { grid-template-columns: 1fr; } }
+    .stage-card-btn {
+      padding: 10px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-family: inherit;
+      text-align: left;
+      transition: transform 100ms ease, background-color 140ms ease;
+    }
+    .stage-card-btn b { display: block; font-size: 14.5px; margin-bottom: 2px; }
+    .stage-card-btn span { font-size: 12px; opacity: 0.85; }
+
     .coach-bar {
       display: flex;
       align-items: center;
@@ -33,7 +53,6 @@
       font-size: 14px;
     }
 
-    /* Learning Dashboard */
     .dash {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
@@ -50,19 +69,9 @@
     .stat-label { font-size: 12.5px; }
     .stat-val { font-size: 24px; font-weight: 800; line-height: 1.25; }
     .stat-sub { font-size: 12.5px; }
-    .mini-bar {
-      height: 6px;
-      border-radius: 999px;
-      overflow: hidden;
-      margin-top: 6px;
-    }
-    .mini-bar-fill {
-      height: 100%;
-      border-radius: 999px;
-      transition: width 240ms ease;
-    }
+    .mini-bar { height: 6px; border-radius: 999px; overflow: hidden; margin-top: 6px; }
+    .mini-bar-fill { height: 100%; border-radius: 999px; transition: width 240ms ease; }
 
-    /* Filter & Search Bar */
     .filter-bar {
       display: flex;
       justify-content: space-between;
@@ -94,43 +103,21 @@
       position: relative;
       transition: transform 150ms ease, box-shadow 150ms ease;
     }
-    .card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.10);
-    }
+    .card:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(0, 0, 0, 0.10); }
     .done-pill {
-      position: absolute;
-      top: 10px;
-      right: 10px;
-      background: #16a34a;
-      color: #fff;
-      font-size: 12px;
-      font-weight: 700;
-      padding: 3px 10px;
-      border-radius: 999px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.22);
-      z-index: 2;
+      position: absolute; top: 10px; right: 10px;
+      background: #16a34a; color: #fff; font-size: 12px; font-weight: 700;
+      padding: 3px 10px; border-radius: 999px; box-shadow: 0 2px 8px rgba(0,0,0,0.22); z-index: 2;
     }
     .prog-pill {
-      position: absolute;
-      top: 10px;
-      right: 10px;
-      background: #0284c7;
-      color: #fff;
-      font-size: 12px;
-      font-weight: 700;
-      padding: 3px 10px;
-      border-radius: 999px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.22);
-      z-index: 2;
+      position: absolute; top: 10px; right: 10px;
+      background: #0284c7; color: #fff; font-size: 12px; font-weight: 700;
+      padding: 3px 10px; border-radius: 999px; box-shadow: 0 2px 8px rgba(0,0,0,0.22); z-index: 2;
     }
     .cover { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
     .cover-fallback {
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
+      width: 100%; aspect-ratio: 16 / 9;
+      display: flex; flex-direction: column; justify-content: flex-end;
       padding: 18px;
       background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 58%, #312e81 100%);
       color: #f8fafc;
@@ -141,7 +128,7 @@
     .title-zh { font-size: 18px; font-weight: 700; line-height: 1.4; margin: 0 0 4px; }
     .title-en { font-size: 13.5px; line-height: 1.4; margin: 0 0 8px; }
     .author { font-size: 12.5px; margin-bottom: 8px; }
-    .aid-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; font-size: 11.5px; }
+    .aid-row { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 10px; font-size: 11.5px; }
     .aid-tag { padding: 2px 7px; border-radius: 6px; }
     .chapters { margin: auto 0 0; padding-top: 10px; font-size: 12.5px; line-height: 1.6; }
     .chapters div { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -149,26 +136,24 @@
 </head>
 <body>
   <div id="root"></div>
-  <script src="assets/shared-dict.js?v=5"></script>
-  <script src="assets/reader.js?v=5"></script>
+  <script src="assets/shared-dict.js?v=6"></script>
+  <script src="assets/reader.js?v=6"></script>
   <script>
-    const CARDS = [{"num":"01","file":"01-how-to-fix-your-entire-life-in-1-day.html","titleZh":"如何在一天内修复你的整个人生","titleEn":"How to fix your entire life in 1 day","author":"Dan Koe（@thedankoe）","tag":"个人成长 · 心理学","cover":null,"paragraphs":218,"chapters":7,"sectionCount":8,"grammarCount":12,"phraseCount":17,"wordCount":5437,"estMins":34,"diffLevel":3,"diffLabel":"🌳 深度长文","diffColor":"#b45309","diffBg":"rgba(217,119,6,0.14)","previewChapters":["一、你还没到达想去的地方，是因为你还不是那个本该身处那里的人","二、你还没到达想去的地方，是因为你骨子里并不想去那里","三、你还没到达想去的地方，是因为你害怕站在那里"]},{"num":"02","file":"02-claude-code-review.html","titleZh":"Claude Code 团队如何做代码审查","titleEn":"How the Claude Code team does code review","author":"Addy Osmani（@addyosmani）","tag":"工程实践 · AI 编程","cover":"assets/02/cover.jpg","paragraphs":148,"chapters":17,"sectionCount":18,"grammarCount":11,"phraseCount":17,"wordCount":3510,"estMins":22,"diffLevel":2,"diffLabel":"🌿 进阶精读","diffColor":"#0369a1","diffBg":"rgba(2,132,199,0.12)","previewChapters":["重新审视代码审查的目标","人的时间与注意力","一次变更的完整旅程"]},{"num":"03","file":"03-narrative-psychology.html","titleZh":"让人欲罢不能的叙事心理学大师课","titleEn":"A Masterclass On The Psychology Behind Addictive Storytelling","author":"Tuan Le（@tuanle）","tag":"叙事 · 内容创作","cover":"assets/03/cover.jpg","paragraphs":75,"chapters":6,"sectionCount":7,"grammarCount":11,"phraseCount":16,"wordCount":1598,"estMins":10,"diffLevel":1,"diffLabel":"🌱 入门推荐","diffColor":"#15803d","diffBg":"rgba(22,163,74,0.12)","previewChapters":["1. 停下：让他们停下划屏","2. 留下：给他们看下去的理由","3. 动心：让他们在乎这个故事"]},{"num":"04","file":"04-something-big-is-happening.html","titleZh":"有件大事正在发生","titleEn":"Something Big Is Happening","author":"Matt Shumer（@mattshumer_）","tag":"AI 趋势 · 深度观察","cover":"assets/04/cover.jpg","paragraphs":96,"chapters":8,"sectionCount":9,"grammarCount":11,"phraseCount":17,"wordCount":4813,"estMins":30,"diffLevel":3,"diffLabel":"🌳 深度长文","diffColor":"#b45309","diffBg":"rgba(217,119,6,0.14)","previewChapters":["我知道这是真的，因为它先发生在了我身上","“可我用过 AI，也没觉得有多厉害啊”","这一切究竟推进得有多快"]},{"num":"05","file":"05-assume-entropy.html","titleZh":"先假定熵增","titleEn":"Assume Entropy.","author":"JA Westenberg（@jawestenberg）","tag":"系统思维 · 熵增","cover":"assets/05/cover.jpg","paragraphs":159,"chapters":18,"sectionCount":19,"grammarCount":12,"phraseCount":17,"wordCount":4800,"estMins":30,"diffLevel":3,"diffLabel":"🌳 深度长文","diffColor":"#b45309","diffBg":"rgba(217,119,6,0.14)","previewChapters":["衰退才是默认状态","人生的大半都在做维护","往生活里每添一样东西，都要付出维持的代价"]},{"num":"06","file":"06-how-smart-people-win-next-decade.html","titleZh":"聪明人未来十年如何胜出（想保持竞争力，就这样做）","titleEn":"How smart people will succeed in the next 10 years (do this to stay relevant)","author":"Hussain Ibarra（@HussainIbarra）","tag":"商业战略 · 未来十年","cover":"assets/06/cover.jpg","paragraphs":250,"chapters":5,"sectionCount":6,"grammarCount":11,"phraseCount":17,"wordCount":4275,"estMins":27,"diffLevel":2,"diffLabel":"🌿 进阶精读","diffColor":"#0369a1","diffBg":"rgba(2,132,199,0.12)","previewChapters":["一、AI 的能力正强得令人心惊","二、工作的未来：成为创始人","三、如何打造跻身前 1% 的个人品牌"]},{"num":"07","file":"07-agi-made-of-children.html","titleZh":"如果 AGI 已经到来，而它是由……孩子们组成的呢？","titleEn":"What if AGI is already here, and it's made of... children?","author":"Pascio（@IAmPascio）","tag":"AGI · 认知哲学","cover":"assets/07/cover.jpg","paragraphs":197,"chapters":8,"sectionCount":9,"grammarCount":12,"phraseCount":17,"wordCount":4237,"estMins":26,"diffLevel":2,"diffLabel":"🌿 进阶精读","diffColor":"#0369a1","diffBg":"rgba(2,132,199,0.12)","previewChapters":["一、智能从来不需要栖身于单一的头脑","二、我们手中最强大的 AI 系统，早已不是单一的头脑","三、会孵化机器人的机器人"]},{"num":"08","file":"08-ai-management-after-prompt-skill.html","titleZh":"Prompt和Skill之后，我们可能都得学一点「AI管理学」。","titleEn":"After Prompts and Skills, We May All Need to Learn a Bit of AI Management","author":"数字生命卡兹克（@Khazix0918）","tag":"AI 管理学 · 实战","cover":"assets/08/cover.jpg","paragraphs":239,"chapters":10,"sectionCount":11,"grammarCount":10,"phraseCount":17,"wordCount":4416,"estMins":28,"diffLevel":2,"diffLabel":"🌿 进阶精读","diffColor":"#0369a1","diffBg":"rgba(2,132,199,0.12)","previewChapters":["AI 管理学。","一、智能与人类的脱节","二、从 3 个到 3000 个"]},{"num":"09","file":"09-ambition-is-agent-bottleneck.html","titleZh":"你的野心，才是智能体的瓶颈","titleEn":"Your Ambition is your Agent's Bottleneck.","author":"Addy Osmani（@addyosmani）","tag":"智能体 · 工程领导力","cover":"assets/09/cover.jpg","paragraphs":90,"chapters":13,"sectionCount":14,"grammarCount":12,"phraseCount":17,"wordCount":3870,"estMins":24,"diffLevel":2,"diffLabel":"🌿 进阶精读","diffColor":"#0369a1","diffBg":"rgba(2,132,199,0.12)","previewChapters":["引擎与电机","瓶颈通常出在你自己身上","垃圾产出同样会规模化"]},{"num":"10","file":"10-critical-thinking-with-agents.html","titleZh":"当智能体来干活时，如何保持批判性思维","titleEn":"Critical thinking when agents do the work","author":"Addy Osmani（@addyosmani）","tag":"批判性思维 · 智能体","cover":"assets/10/cover.jpg","paragraphs":72,"chapters":8,"sectionCount":9,"grammarCount":13,"phraseCount":17,"wordCount":3254,"estMins":20,"diffLevel":2,"diffLabel":"🌿 进阶精读","diffColor":"#0369a1","diffBg":"rgba(2,132,199,0.12)","previewChapters":["卸载、让渡与投降","我常问自己的问题","让验证成为习惯"]},{"num":"11","file":"11-multiple-interests-next-2-3-years.html","titleZh":"如果你有多种兴趣，别浪费接下来的两三年","titleEn":"If you have multiple interests, do not waste the next 2-3 years","author":"Dan Koe（@thedankoe）","tag":"多元兴趣 · 一人公司","cover":"assets/11/cover.jpg","paragraphs":247,"chapters":7,"sectionCount":8,"grammarCount":11,"phraseCount":17,"wordCount":5171,"estMins":32,"diffLevel":3,"diffLabel":"🌳 深度长文","diffColor":"#b45309","diffBg":"rgba(217,119,6,0.14)","previewChapters":["一、个人成功的三大要素，以及“专家”的消亡","二、你正置身于第二次文艺复兴，好好把握它","三、如何把多种兴趣变成收益丰厚的生活方式"]},{"num":"12","file":"12-getting-rich-is-a-skill.html","titleZh":"一旦明白致富是一项技能问题，整个人生都会改变","titleEn":"Your Entire Life Changes When You Realize Getting Rich Is A Skill Issue","author":"Devon Canup（@devoncnp）","tag":"财富认知 · 技能杠杆","cover":"assets/12/cover.jpg","paragraphs":153,"chapters":6,"sectionCount":7,"grammarCount":12,"phraseCount":17,"wordCount":5635,"estMins":35,"diffLevel":3,"diffLabel":"🌳 深度长文","diffColor":"#b45309","diffBg":"rgba(217,119,6,0.14)","previewChapters":["一、为什么大多数致富建议都是扯淡","二、为什么 100 次实战远胜四年大学学位","三、致富说到底是个技能问题"]}];
-    const TOTAL_WORDS_ALL = 51016;
+    const CARDS = [{"num":"01","file":"01-how-to-fix-your-entire-life-in-1-day.html","titleZh":"如何在一天内修复你的整个人生","titleEn":"How to fix your entire life in 1 day","author":"Dan Koe（@thedankoe）","tag":"个人成长 · 心理学","cover":null,"chapters":7,"sectionCount":8,"grammarCount":12,"phraseCount":17,"wordCount":5437,"lv1Words":503,"lv2Words":652,"estMins":34,"diffLabel":"🌳 深度长篇","diffColor":"#b45309","diffBg":"rgba(217,119,6,0.14)","previewChapters":["一、你还没到达想去的地方，是因为你还不是那个本该身处那里的人","二、你还没到达想去的地方，是因为你骨子里并不想去那里","三、你还没到达想去的地方，是因为你害怕站在那里"]},{"num":"02","file":"02-claude-code-review.html","titleZh":"Claude Code 团队如何做代码审查","titleEn":"How the Claude Code team does code review","author":"Addy Osmani（@addyosmani）","tag":"工程实践 · AI 编程","cover":"assets/02/cover.jpg","chapters":17,"sectionCount":18,"grammarCount":11,"phraseCount":17,"wordCount":3510,"lv1Words":416,"lv2Words":583,"estMins":22,"diffLabel":"🌿 中篇精读","diffColor":"#0369a1","diffBg":"rgba(2,132,199,0.12)","previewChapters":["重新审视代码审查的目标","人的时间与注意力","一次变更的完整旅程"]},{"num":"03","file":"03-narrative-psychology.html","titleZh":"让人欲罢不能的叙事心理学大师课","titleEn":"A Masterclass On The Psychology Behind Addictive Storytelling","author":"Tuan Le（@tuanle）","tag":"叙事 · 内容创作","cover":"assets/03/cover.jpg","chapters":6,"sectionCount":7,"grammarCount":11,"phraseCount":16,"wordCount":1598,"lv1Words":429,"lv2Words":654,"estMins":10,"diffLabel":"🌱 短篇推荐","diffColor":"#15803d","diffBg":"rgba(22,163,74,0.12)","previewChapters":["1. 停下：让他们停下划屏","2. 留下：给他们看下去的理由","3. 动心：让他们在乎这个故事"]},{"num":"04","file":"04-something-big-is-happening.html","titleZh":"有件大事正在发生","titleEn":"Something Big Is Happening","author":"Matt Shumer（@mattshumer_）","tag":"AI 趋势 · 深度观察","cover":"assets/04/cover.jpg","chapters":8,"sectionCount":9,"grammarCount":11,"phraseCount":17,"wordCount":4813,"lv1Words":451,"lv2Words":631,"estMins":30,"diffLabel":"🌳 深度长篇","diffColor":"#b45309","diffBg":"rgba(217,119,6,0.14)","previewChapters":["我知道这是真的，因为它先发生在了我身上","“可我用过 AI，也没觉得有多厉害啊”","这一切究竟推进得有多快"]},{"num":"05","file":"05-assume-entropy.html","titleZh":"先假定熵增","titleEn":"Assume Entropy.","author":"JA Westenberg（@jawestenberg）","tag":"系统思维 · 熵增","cover":"assets/05/cover.jpg","chapters":18,"sectionCount":19,"grammarCount":12,"phraseCount":17,"wordCount":4800,"lv1Words":495,"lv2Words":697,"estMins":30,"diffLabel":"🌳 深度长篇","diffColor":"#b45309","diffBg":"rgba(217,119,6,0.14)","previewChapters":["衰退才是默认状态","人生的大半都在做维护","往生活里每添一样东西，都要付出维持的代价"]},{"num":"06","file":"06-how-smart-people-win-next-decade.html","titleZh":"聪明人未来十年如何胜出（想保持竞争力，就这样做）","titleEn":"How smart people will succeed in the next 10 years (do this to stay relevant)","author":"Hussain Ibarra（@HussainIbarra）","tag":"商业战略 · 未来十年","cover":"assets/06/cover.jpg","chapters":5,"sectionCount":6,"grammarCount":11,"phraseCount":17,"wordCount":4275,"lv1Words":434,"lv2Words":693,"estMins":27,"diffLabel":"🌿 中篇精读","diffColor":"#0369a1","diffBg":"rgba(2,132,199,0.12)","previewChapters":["一、AI 的能力正强得令人心惊","二、工作的未来：成为创始人","三、如何打造跻身前 1% 的个人品牌"]},{"num":"07","file":"07-agi-made-of-children.html","titleZh":"如果 AGI 已经到来，而它是由……孩子们组成的呢？","titleEn":"What if AGI is already here, and it's made of... children?","author":"Pascio（@IAmPascio）","tag":"AGI · 认知哲学","cover":"assets/07/cover.jpg","chapters":8,"sectionCount":9,"grammarCount":12,"phraseCount":17,"wordCount":4237,"lv1Words":390,"lv2Words":695,"estMins":26,"diffLabel":"🌿 中篇精读","diffColor":"#0369a1","diffBg":"rgba(2,132,199,0.12)","previewChapters":["一、智能从来不需要栖身于单一的头脑","二、我们手中最强大的 AI 系统，早已不是单一的头脑","三、会孵化机器人的机器人"]},{"num":"08","file":"08-ai-management-after-prompt-skill.html","titleZh":"Prompt和Skill之后，我们可能都得学一点「AI管理学」。","titleEn":"After Prompts and Skills, We May All Need to Learn a Bit of AI Management","author":"数字生命卡兹克（@Khazix0918）","tag":"AI 管理学 · 实战","cover":"assets/08/cover.jpg","chapters":10,"sectionCount":11,"grammarCount":10,"phraseCount":17,"wordCount":4416,"lv1Words":393,"lv2Words":600,"estMins":28,"diffLabel":"🌿 中篇精读","diffColor":"#0369a1","diffBg":"rgba(2,132,199,0.12)","previewChapters":["AI 管理学。","一、智能与人类的脱节","二、从 3 个到 3000 个"]},{"num":"09","file":"09-ambition-is-agent-bottleneck.html","titleZh":"你的野心，才是智能体的瓶颈","titleEn":"Your Ambition is your Agent's Bottleneck.","author":"Addy Osmani（@addyosmani）","tag":"智能体 · 工程领导力","cover":"assets/09/cover.jpg","chapters":13,"sectionCount":14,"grammarCount":12,"phraseCount":17,"wordCount":3870,"lv1Words":426,"lv2Words":808,"estMins":24,"diffLabel":"🌿 中篇精读","diffColor":"#0369a1","diffBg":"rgba(2,132,199,0.12)","previewChapters":["引擎与电机","瓶颈通常出在你自己身上","垃圾产出同样会规模化"]},{"num":"10","file":"10-critical-thinking-with-agents.html","titleZh":"当智能体来干活时，如何保持批判性思维","titleEn":"Critical thinking when agents do the work","author":"Addy Osmani（@addyosmani）","tag":"批判性思维 · 智能体","cover":"assets/10/cover.jpg","chapters":8,"sectionCount":9,"grammarCount":13,"phraseCount":17,"wordCount":3254,"lv1Words":352,"lv2Words":747,"estMins":20,"diffLabel":"🌿 中篇精读","diffColor":"#0369a1","diffBg":"rgba(2,132,199,0.12)","previewChapters":["卸载、让渡与投降","我常问自己的问题","让验证成为习惯"]},{"num":"11","file":"11-multiple-interests-next-2-3-years.html","titleZh":"如果你有多种兴趣，别浪费接下来的两三年","titleEn":"If you have multiple interests, do not waste the next 2-3 years","author":"Dan Koe（@thedankoe）","tag":"多元兴趣 · 一人公司","cover":"assets/11/cover.jpg","chapters":7,"sectionCount":8,"grammarCount":11,"phraseCount":17,"wordCount":5171,"lv1Words":528,"lv2Words":636,"estMins":32,"diffLabel":"🌳 深度长篇","diffColor":"#b45309","diffBg":"rgba(217,119,6,0.14)","previewChapters":["一、个人成功的三大要素，以及“专家”的消亡","二、你正置身于第二次文艺复兴，好好把握它","三、如何把多种兴趣变成收益丰厚的生活方式"]},{"num":"12","file":"12-getting-rich-is-a-skill.html","titleZh":"一旦明白致富是一项技能问题，整个人生都会改变","titleEn":"Your Entire Life Changes When You Realize Getting Rich Is A Skill Issue","author":"Devon Canup（@devoncnp）","tag":"财富认知 · 技能杠杆","cover":"assets/12/cover.jpg","chapters":6,"sectionCount":7,"grammarCount":12,"phraseCount":17,"wordCount":5635,"lv1Words":404,"lv2Words":602,"estMins":35,"diffLabel":"🌳 深度长篇","diffColor":"#b45309","diffBg":"rgba(217,119,6,0.14)","previewChapters":["一、为什么大多数致富建议都是扯淡","二、为什么 100 次实战远胜四年大学学位","三、致富说到底是个技能问题"]}];
+    const KIDS_TOTAL = 20;
     const S = window.BilingualShared;
 
     const mql = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
-    let mode = ["light", "dark", "auto"].includes(S.readJson(S.PREF_KEY, {}).mode) ? S.readJson(S.PREF_KEY, {}).mode : "auto";
+    const initPrefs = S.readJson(S.PREF_KEY, {});
+    let mode = ["light", "dark", "auto"].includes(initPrefs.mode) ? initPrefs.mode : "auto";
+    let activeTier = ["lv1", "lv2", "lv3"].includes(initPrefs.tier) ? initPrefs.tier : "lv1";
     if (mql && mql.addEventListener) mql.addEventListener("change", () => { if (mode === "auto") render(); });
 
-    const uiState = {
-      statusFilter: "all", // all | unread | progress | done
-      sortBy: "num",       // num | easy
-      query: ""
-    };
+    const uiState = { statusFilter: "all", sortBy: "num", query: "" };
 
-    function saveMode(m) {
+    function savePrefPatch(patch) {
       const p = S.readJson(S.PREF_KEY, {});
-      p.mode = m;
+      Object.assign(p, patch);
       S.writeJson(S.PREF_KEY, p);
     }
 
@@ -210,17 +195,23 @@
       return n;
     }
 
-    function getCardState(c, readMap, chapMap, resumeMap) {
-      if (readMap[c.file]) return { status: "done", doneSec: c.sectionCount, pct: 100 };
-      const chObj = chapMap[c.file] || {};
+    function getTierWords(c) {
+      if (activeTier === "lv1" && c.lv1Words) return c.lv1Words;
+      if (activeTier === "lv2" && c.lv2Words) return c.lv2Words;
+      return c.wordCount;
+    }
+
+    function getCardStateForTier(c, tier, readMap, chapMap, resumeMap) {
+      const pKey = tier === "lv3" ? c.file : c.file + "#" + tier;
+      if (readMap[pKey]) return { status: "done", pct: 100 };
+      const chObj = chapMap[pKey] || {};
       const doneSec = Object.keys(chObj).length;
-      const res = resumeMap[c.file];
+      const res = resumeMap[pKey];
       const resPct = res && res.pct >= 5 ? res.pct : 0;
       if (doneSec > 0 || resPct > 0) {
-        const pct = Math.max(resPct, Math.round((doneSec / Math.max(1, c.sectionCount)) * 100));
-        return { status: "progress", doneSec, pct: Math.min(99, pct) };
+        return { status: "progress", pct: Math.min(99, Math.max(resPct, doneSec * 25)) };
       }
-      return { status: "unread", doneSec: 0, pct: 0 };
+      return { status: "unread", pct: 0 };
     }
 
     function render() {
@@ -234,8 +225,9 @@
       const chapMap = S.loadChapterMap();
       const quizMap = S.loadQuizMap();
       const resumeMap = S.loadResumeMap();
+      const encMap = S.loadEncounters();
+      const deepWordsCount = Object.values(encMap).filter((x) => (Number(x?.c) || 0) >= 7).length;
       const progSummary = S.computeReadProgressSummary(CARDS);
-      const readPct = TOTAL_WORDS_ALL ? Math.round((progSummary.totalReadWords / TOTAL_WORDS_ALL) * 100) : 0;
 
       const timeStats = S.loadTimeStats();
       const todayKey = S.getDateKey();
@@ -253,8 +245,7 @@
 
       const btnStyle = { border: "1px solid " + C.btnBd, background: C.btnBg, color: C.text };
       const makeSeg = (active, label, onClick) => el("button", {
-        type: "button",
-        className: "btn",
+        type: "button", className: "btn",
         style: { background: active ? C.accent : C.btnBg, color: active ? C.accentText : C.text, fontWeight: active ? "700" : "400" },
         onClick
       }, label);
@@ -262,34 +253,23 @@
       const hero = el(
         "header",
         { className: "hero", style: { borderBottom: "1px solid " + C.line } },
-        el(
-          "div",
-          null,
-          el("h1", null, "精选深度长文 · 中英对照英语精读站"),
-          el("p", { style: { color: C.sub } }, "共 " + CARDS.length + " 篇 · " + TOTAL_WORDS_ALL.toLocaleString() + " 词 · 100% 全词离线秒查 + 长难句语法拆解 + 分节微闯关 + 艾宾浩斯复习")
+        el("div", null,
+          el("h1", null, "中英对照 · 螺旋阶梯精读学习站"),
+          el("p", { style: { color: C.sub } }, "同一篇深度思想好文，自带「🌱初一桥梁 → 🌿初三进阶 → 🌳原版母语」三级成长阶梯 · 支持微注防偷看、口语跟读对比与艾宾浩斯记忆")
         ),
-        el(
-          "div",
-          { style: { display: "flex", gap: "8px", alignItems: "center", flexWrap: "wrap" } },
+        el("div", { style: { display: "flex", gap: "8px", alignItems: "center", flexWrap: "wrap" } },
           el("a", {
-            className: "btn",
-            href: "kids.html",
-            style: { background: "#fef3c7", color: "#92400e", border: "1px solid #f59e0b", fontWeight: "700", padding: "7px 13px" },
-            title: "进入专为 5–6 岁小朋友打造的亲子同主题英语童话馆"
-          }, "🧸 5–6 岁童话馆" + (kidsStickerCount ? " (" + kidsStickerCount + "⭐)" : "")),
+            className: "btn", href: "kids.html",
+            style: { background: "#fef3c7", color: "#92400e", border: "1px solid #f59e0b", fontWeight: "700", padding: "7px 13px" }
+          }, "🧸 少儿阶梯童话馆 (" + kidsStickerCount + "/" + KIDS_TOTAL + "⭐)"),
           el("button", {
-            type: "button",
-            className: "btn",
+            type: "button", className: "btn",
             style: { ...btnStyle, fontWeight: "600", padding: "7px 12px" },
-            onClick: () => profileModal.open(),
-            title: "切换家庭成员档案或用压缩同步码跨设备迁移进度"
+            onClick: () => profileModal.open()
           }, "👤 " + prof.name + " · 同步"),
           el("button", {
-            type: "button",
-            className: "btn",
-            style: reportCopied
-              ? { background: "#16a34a", color: "#fff", border: "none", fontWeight: "700", padding: "7px 12px" }
-              : { ...btnStyle, padding: "7px 12px" },
+            type: "button", className: "btn",
+            style: reportCopied ? { background: "#16a34a", color: "#fff", border: "none", fontWeight: "700", padding: "7px 12px" } : { ...btnStyle, padding: "7px 12px" },
             onClick: () => {
               const report = S.buildStudyReport(CARDS);
               S.copyText(report).then((ok) => {
@@ -298,129 +278,112 @@
                   clearTimeout(reportTimer);
                   reportTimer = setTimeout(() => { reportCopied = false; render(); }, 2200);
                   render();
-                } else {
-                  alert(report);
-                }
+                } else alert(report);
               });
-            },
-            title: "复制今日精读战报，方便发微信群打卡鼓励"
+            }
           }, reportCopied ? "✓ 已复制战报" : "📋 复制打卡战报"),
           el("button", {
-            type: "button",
-            className: "btn",
+            type: "button", className: "btn",
             style: { background: dueVocab.length ? "#ea580c" : C.accent, color: dueVocab.length ? "#fff" : C.accentText, border: "none", fontWeight: "700", padding: "7px 14px" },
             onClick: () => vocabModal.open(vocabBook.length ? "quiz" : "list")
-          }, (dueVocab.length ? "🔔 待复习 (" + dueVocab.length + ")" : "⭐ 生词本 / 闪卡 (" + vocabBook.length + ")")),
-          el(
-            "div",
-            { className: "seg-group", style: { border: "1px solid " + C.btnBd } },
-            makeSeg(mode === "light", "浅色", () => { mode = "light"; saveMode("light"); render(); }),
-            makeSeg(mode === "dark", "深色", () => { mode = "dark"; saveMode("dark"); render(); }),
-            makeSeg(mode === "auto", "自动", () => { mode = "auto"; saveMode("auto"); render(); })
+          }, dueVocab.length ? "🔔 待复习 (" + dueVocab.length + ")" : "⭐ 生词本 (" + vocabBook.length + ")"),
+          el("div", { className: "seg-group", style: { border: "1px solid " + C.btnBd } },
+            makeSeg(mode === "light", "浅色", () => { mode = "light"; savePrefPatch({ mode: "light" }); render(); }),
+            makeSeg(mode === "dark", "深色", () => { mode = "dark"; savePrefPatch({ mode: "dark" }); render(); }),
+            makeSeg(mode === "auto", "自动", () => { mode = "auto"; savePrefPatch({ mode: "auto" }); render(); })
           )
         )
       );
 
-      // 智能导学建议条（帮助初中生/英语基础弱的读者零纠结立刻进入学习状态）
-      let coachLeft = null;
-      let coachAction = null;
-      const inProgCard = CARDS
-        .filter((c) => !readMap[c.file] && (resumeMap[c.file]?.pct >= 5 || Object.keys(chapMap[c.file] || {}).length > 0))
-        .sort((a, b) => (resumeMap[b.file]?.updatedAt || 0) - (resumeMap[a.file]?.updatedAt || 0))[0];
-      const easiestUnread = CARDS
-        .filter((c) => !readMap[c.file])
+      // 全站成长阶梯选择器（自动同步每篇文章默认打开的等级！）
+      const makeStageBtn = (t, title, desc) => {
+        const isAct = activeTier === t;
+        return el("button", {
+          type: "button",
+          className: "stage-card-btn",
+          style: isAct
+            ? { background: C.accent, color: C.accentText, border: "1.5px solid " + C.accent }
+            : { background: C.btnBg, color: C.text, border: "1px solid " + C.btnBd },
+          onClick: () => {
+            activeTier = t;
+            savePrefPatch({ tier: t });
+            render();
+          }
+        }, el("b", null, (isAct ? "● " : "") + title), el("span", null, desc));
+      };
+
+      const stageSelector = el("div", { className: "stage-selector", style: { background: C.card, border: "1px solid " + C.line } },
+        makeStageBtn("lv1", "🌱 第 1 阶：初一/初二桥梁模式（当前推荐起点）", "每篇 ~450 词 · 初中核心词汇与清晰短句 · 轻松建立纯英阅读自信"),
+        makeStageBtn("lv2", "🌿 第 2 阶：初三/高中进阶模式（爬坡训练）", "每篇 ~800 词 · 中考向高考复合从句过渡 · 稳步拔高长句理解力"),
+        makeStageBtn("lv3", "🌳 第 3 阶：母语原版深度长文（终极挑战）", "每篇 1,600~5,600 词 · 100% 未删减作者原文 · 攻克六级/雅思级语感")
+      );
+
+      let coachLeft = null, coachAction = null;
+      const easiestUnread = CARDS.filter((c) => getCardStateForTier(c, activeTier, readMap, chapMap, resumeMap).status !== "done")
         .slice()
-        .sort((a, b) => a.wordCount - b.wordCount)[0];
+        .sort((a, b) => getTierWords(a) - getTierWords(b))[0];
 
       if (dueVocab.length > 0) {
-        coachLeft = el("span", null, "🔔 ", el("b", null, prof.name), "，今日有 ", el("b", { style: { color: "#ea580c" } }, dueVocab.length + " 个生词"), " 到达艾宾浩斯复习点，先花 2 分钟刷完记忆最牢！");
+        coachLeft = el("span", null, "🔔 ", el("b", null, prof.name), "，今日有 ", el("b", { style: { color: "#ea580c" } }, dueVocab.length + " 个生词"), " 到艾宾浩斯复习点，花 2 分钟巩固记忆最牢！");
         coachAction = el("button", {
           type: "button", className: "btn",
           style: { background: "#ea580c", color: "#fff", border: "none", fontWeight: "700", padding: "6px 14px" },
           onClick: () => vocabModal.open("quiz")
         }, "立即复习生词 →");
-      } else if (inProgCard) {
-        const st = getCardState(inProgCard, readMap, chapMap, resumeMap);
-        coachLeft = el("span", null, "📖 上次正在精读第 " + inProgCard.num + " 篇《", el("b", null, inProgCard.titleZh), "》（进度约 " + st.pct + "%），每天啃一节轻松无压力！");
-        coachAction = el("a", {
-          className: "btn", href: inProgCard.file,
-          style: { background: C.accent, color: C.accentText, border: "none", fontWeight: "700", padding: "6px 14px" }
-        }, "继续上次阅读 →");
       } else if (easiestUnread) {
-        coachLeft = el("span", null, "🌱 起步推荐：先从篇幅最短的第 " + easiestUnread.num + " 篇《", el("b", null, easiestUnread.titleZh), "》（" + easiestUnread.wordCount.toLocaleString() + " 词 · 约 " + easiestUnread.estMins + " 分钟）开始最容易建立信心！");
+        const tw = getTierWords(easiestUnread);
+        const tLabel = activeTier === "lv1" ? "初一桥梁版" : activeTier === "lv2" ? "初三进阶版" : "原版长文";
+        coachLeft = el("span", null, "🎯 今日推荐精读：第 " + easiestUnread.num + " 篇《", el("b", null, easiestUnread.titleZh), "》· ", el("b", { style: { color: C.accent } }, tLabel + "（约 " + tw + " 词）"), "，打开后试试「💡微注(防偷看)」模式！");
         coachAction = el("a", {
-          className: "btn", href: easiestUnread.file,
+          className: "btn", href: easiestUnread.file + "?tier=" + activeTier,
           style: { background: "#16a34a", color: "#fff", border: "none", fontWeight: "700", padding: "6px 14px" }
-        }, "开始精读这篇 →");
+        }, "开始精读 →");
       }
 
-      const coachBar = coachLeft && el("div", {
-        className: "coach-bar",
-        style: { background: C.card, border: "1px solid " + C.line }
-      }, coachLeft, coachAction);
+      const coachBar = coachLeft && el("div", { className: "coach-bar", style: { background: C.card, border: "1px solid " + C.line } }, coachLeft, coachAction);
 
-      // 4 张个人学习数据看板
-      const dash = el(
-        "section",
-        { className: "dash", "aria-label": "个人学习进度看板" },
-        el(
-          "div",
-          { className: "stat-card", style: { background: C.card, border: "1px solid " + C.line } },
+      const dash = el("section", { className: "dash" },
+        el("div", { className: "stat-card", style: { background: C.card, border: "1px solid " + C.line } },
           el("div", { className: "stat-label", style: { color: C.muted } }, "⏱️ 今日阅读时长"),
           el("div", { className: "stat-val", style: { color: C.accent } }, S.formatDuration(todaySec, true)),
           el("div", { className: "stat-sub", style: { color: C.sub } }, "累计 " + S.formatDuration(totalSec, true) + " · 🔥 连续 " + streakDays + " 天")
         ),
-        el(
-          "div",
-          { className: "stat-card", style: { background: C.card, border: "1px solid " + C.line } },
-          el("div", { className: "stat-label", style: { color: C.muted } }, "📚 已精读完篇数"),
+        el("div", { className: "stat-card", style: { background: C.card, border: "1px solid " + C.line } },
+          el("div", { className: "stat-label", style: { color: C.muted } }, "📚 已通关篇数"),
           el("div", { className: "stat-val", style: { color: C.text } }, progSummary.finishedCount + " / " + CARDS.length + " 篇"),
-          el("div", { className: "stat-sub", style: { color: C.sub } }, progSummary.inProgressCount ? "另有 " + progSummary.inProgressCount + " 篇正在分章闯关中" : "支持按章节 10 分钟微闯关")
+          el("div", { className: "stat-sub", style: { color: C.sub } }, "同一篇可按 Lv.1→Lv.2→Lv.3 螺旋刷三遍")
         ),
-        el(
-          "div",
-          { className: "stat-card", style: { background: C.card, border: "1px solid " + C.line } },
-          el("div", { className: "stat-label", style: { color: C.muted } }, "🔤 累计精读英文词数（含分节打卡）"),
+        el("div", { className: "stat-card", style: { background: C.card, border: "1px solid " + C.line } },
+          el("div", { className: "stat-label", style: { color: C.muted } }, "🔤 累计真实英文输入量"),
           el("div", { className: "stat-val", style: { color: C.text } }, progSummary.totalReadWords.toLocaleString() + " 词"),
-          el("div", { className: "mini-bar", style: { background: C.line } },
-            el("div", { className: "mini-bar-fill", style: { width: readPct + "%", background: "#16a34a" } })
-          )
+          el("div", { className: "stat-sub", style: { color: "#16a34a" } }, deepWordsCount ? "🏆 已自然偶遇≥7次内化 " + deepWordsCount + " 词" : "跨篇偶遇满 7 次自动点亮永久内化")
         ),
-        el(
-          "div",
-          { className: "stat-card", style: { background: C.card, border: "1px solid " + C.line, cursor: "pointer" }, onClick: () => vocabModal.open(dueVocab.length ? "quiz" : "list") },
+        el("div", { className: "stat-card", style: { background: C.card, border: "1px solid " + C.line, cursor: "pointer" }, onClick: () => vocabModal.open(dueVocab.length ? "quiz" : "list") },
           el("div", { className: "stat-label", style: { color: C.muted } }, "⭐ 艾宾浩斯生词本"),
           el("div", { className: "stat-val", style: { color: dueVocab.length ? "#ea580c" : C.text } },
             dueVocab.length ? "待复习 " + dueVocab.length + " 词" : masteredCount + " / " + vocabBook.length + " 已掌握"
           ),
-          el("div", { className: "stat-sub", style: { color: C.accent } }, vocabBook.length ? "翻卡 / 听音辨义 / 原句填空 →" : "阅读中点单词或短语一键收藏 →")
+          el("div", { className: "stat-sub", style: { color: C.accent } }, "翻卡 / 听音辨义 / 原句填空 →")
         )
       );
 
-      // 筛选、排序与搜索栏
       const searchBox = el("input", {
-        type: "search",
-        className: "search-input",
-        placeholder: "🔍 搜索中英文标题 / 主题…",
-        value: uiState.query,
+        type: "search", className: "search-input", placeholder: "🔍 搜索中英文标题 / 主题…", value: uiState.query,
         style: { background: C.card, color: C.text, border: "1px solid " + C.btnBd },
-        onInput: (e) => {
-          uiState.query = e.target.value;
-          renderGridOnly();
-        }
+        onInput: (e) => { uiState.query = e.target.value; renderGridOnly(); }
       });
 
       const filterBar = el("div", { className: "filter-bar" },
         el("div", { style: { display: "flex", gap: "8px", flexWrap: "wrap", alignItems: "center" } },
           el("div", { className: "seg-group", style: { border: "1px solid " + C.btnBd } },
             makeSeg(uiState.statusFilter === "all", "全部 (" + CARDS.length + ")", () => { uiState.statusFilter = "all"; render(); }),
-            makeSeg(uiState.statusFilter === "unread", "✨ 未读", () => { uiState.statusFilter = "unread"; render(); }),
+            makeSeg(uiState.statusFilter === "unread", "✨ 本阶未读", () => { uiState.statusFilter = "unread"; render(); }),
             makeSeg(uiState.statusFilter === "progress", "📖 进行中", () => { uiState.statusFilter = "progress"; render(); }),
-            makeSeg(uiState.statusFilter === "done", "✅ 已读完", () => { uiState.statusFilter = "done"; render(); })
+            makeSeg(uiState.statusFilter === "done", "✅ 本阶已通关", () => { uiState.statusFilter = "done"; render(); })
           ),
           el("div", { className: "seg-group", style: { border: "1px solid " + C.btnBd } },
             makeSeg(uiState.sortBy === "num", "默认顺序", () => { uiState.sortBy = "num"; render(); }),
-            makeSeg(uiState.sortBy === "easy", "🌱 从易到难", () => { uiState.sortBy = "easy"; render(); })
+            makeSeg(uiState.sortBy === "easy", "🌱 从短到长", () => { uiState.sortBy = "easy"; render(); })
           )
         ),
         searchBox
@@ -432,7 +395,7 @@
         gridHost.innerHTML = "";
         const q = uiState.query.trim().toLowerCase();
         let list = CARDS.filter((c) => {
-          const st = getCardState(c, readMap, chapMap, resumeMap).status;
+          const st = getCardStateForTier(c, activeTier, readMap, chapMap, resumeMap).status;
           if (uiState.statusFilter !== "all" && st !== uiState.statusFilter) return false;
           if (q) {
             const hay = (c.num + " " + c.titleZh + " " + c.titleEn + " " + c.tag + " " + c.author).toLowerCase();
@@ -441,81 +404,54 @@
           return true;
         });
 
-        if (uiState.sortBy === "easy") {
-          list = list.slice().sort((a, b) => a.wordCount - b.wordCount);
-        }
+        if (uiState.sortBy === "easy") list = list.slice().sort((a, b) => getTierWords(a) - getTierWords(b));
 
         if (!list.length) {
-          gridHost.appendChild(
-            el("div", { style: { textAlign: "center", padding: "40px 16px", color: C.muted, background: C.card, borderRadius: "14px", border: "1px solid " + C.line } },
-              "没有符合当前筛选条件的文章，可切换上方筛选按钮查看全部。"
-            )
-          );
+          gridHost.appendChild(el("div", { style: { textAlign: "center", padding: "40px 16px", color: C.muted, background: C.card, borderRadius: "14px", border: "1px solid " + C.line } }, "当前筛选下暂无文章。"));
           return;
         }
 
         gridHost.appendChild(
           el("div", { className: "grid" },
             list.map((c) => {
-              const st = getCardState(c, readMap, chapMap, resumeMap);
+              const st = getCardStateForTier(c, activeTier, readMap, chapMap, resumeMap);
               const done = st.status === "done";
               const inProg = st.status === "progress";
-              const spentSec = Number(timeStats.byArticle[c.file]) || 0;
-              const qz = quizMap[c.file];
+              const tWords = getTierWords(c);
+              const tMins = Math.max(3, Math.round(tWords / 140));
+              const doneLv1 = !!readMap[c.file + "#lv1"];
+              const doneLv2 = !!readMap[c.file + "#lv2"];
+              const doneLv3 = !!readMap[c.file];
 
-              return el(
-                "a",
-                {
-                  className: "card",
-                  href: c.file,
-                  style: {
-                    background: C.card,
-                    border: "1px solid " + (done ? "#16a34a" : inProg ? "#0284c7" : C.line),
-                    color: C.text
-                  }
-                },
-                done && el("span", { className: "done-pill" }, "✓ 已读完"),
+              return el("a", {
+                className: "card",
+                href: c.file + "?tier=" + activeTier,
+                style: { background: C.card, border: "1px solid " + (done ? "#16a34a" : inProg ? "#0284c7" : C.line), color: C.text }
+              },
+                done && el("span", { className: "done-pill" }, "✓ 当前阶梯已读"),
                 inProg && el("span", { className: "prog-pill" }, "阅读中 " + st.pct + "%"),
                 c.cover
                   ? el("img", { className: "cover", src: c.cover, alt: c.titleZh, loading: "lazy" })
-                  : el(
-                      "div",
-                      { className: "cover-fallback" },
-                      el("div", { style: { fontSize: "12px", opacity: 0.78, letterSpacing: "0.08em", textTransform: "uppercase" } }, "FEATURED ESSAY · " + c.num),
+                  : el("div", { className: "cover-fallback" },
+                      el("div", { style: { fontSize: "12px", opacity: 0.78, letterSpacing: "0.08em" } }, "FEATURED ESSAY · " + c.num),
                       el("div", { style: { fontSize: "20px", fontWeight: "700", marginTop: "6px", lineHeight: "1.35" } }, c.titleZh),
                       el("div", { style: { fontSize: "13px", opacity: 0.85, marginTop: "4px" } }, c.titleEn)
                     ),
-                el(
-                  "div",
-                  { className: "card-body" },
-                  el(
-                    "div",
-                    { className: "meta-row" },
-                    el("div", { style: { display: "flex", gap: "6px", alignItems: "center", flexWrap: "wrap" } },
-                      el("span", { className: "badge", style: { background: C.badgeBg, color: C.accent } }, "第 " + c.num + " 篇 · " + c.tag),
-                      el("span", { className: "badge", style: { background: c.diffBg, color: c.diffColor } }, c.diffLabel)
-                    ),
-                    el("span", { style: { color: C.muted } }, c.wordCount.toLocaleString() + " 词 · ~" + c.estMins + " 分钟")
+                el("div", { className: "card-body" },
+                  el("div", { className: "meta-row" },
+                    el("span", { className: "badge", style: { background: C.badgeBg, color: C.accent } }, "第 " + c.num + " 篇 · " + c.tag),
+                    el("span", { style: { color: C.muted, fontWeight: "600" } }, tWords.toLocaleString() + " 词 · ~" + tMins + " 分钟")
                   ),
                   el("h2", { className: "title-zh" }, c.titleZh),
                   el("div", { className: "title-en", style: { color: C.sub } }, c.titleEn),
-                  el("div", { className: "author", style: { color: C.muted } },
-                    "作者：" + c.author + " · 共 " + c.sectionCount + " 节" + (spentSec > 0 ? " · 已读 " + S.formatDuration(spentSec, true) : "")
-                  ),
                   el("div", { className: "aid-row" },
-                    c.grammarCount > 0 && el("span", { className: "aid-tag", style: { background: C.bg, border: "1px solid " + C.line, color: C.sub } }, "🔍 " + c.grammarCount + " 处难句拆解"),
-                    c.phraseCount > 0 && el("span", { className: "aid-tag", style: { background: C.bg, border: "1px solid " + C.line, color: C.sub } }, "🔗 " + c.phraseCount + " 组核心短语"),
-                    qz && el("span", { className: "aid-tag", style: { background: "rgba(22,163,74,0.12)", color: "#16a34a", fontWeight: "600" } }, "🧠 自测 " + qz.score + "/" + qz.total)
+                    el("span", { className: "aid-tag", style: doneLv1 ? { background: "rgba(22,163,74,0.14)", color: "#16a34a", fontWeight: "700" } : { background: C.bg, border: "1px solid " + C.line, color: C.muted } }, (doneLv1 ? "✓ " : "") + "🌱Lv.1 初一(" + c.lv1Words + "词)"),
+                    el("span", { className: "aid-tag", style: doneLv2 ? { background: "rgba(22,163,74,0.14)", color: "#16a34a", fontWeight: "700" } : { background: C.bg, border: "1px solid " + C.line, color: C.muted } }, (doneLv2 ? "✓ " : "") + "🌿Lv.2 初三(" + c.lv2Words + "词)"),
+                    el("span", { className: "aid-tag", style: doneLv3 ? { background: "rgba(22,163,74,0.14)", color: "#16a34a", fontWeight: "700" } : { background: C.bg, border: "1px solid " + C.line, color: C.muted } }, (doneLv3 ? "✓ " : "") + "🌳Lv.3 原版(" + c.wordCount + "词)")
                   ),
-                  (inProg || done) && el("div", { className: "mini-bar", style: { background: C.line, marginBottom: "8px" } },
-                    el("div", { className: "mini-bar-fill", style: { width: st.pct + "%", background: done ? "#16a34a" : "#0284c7" } })
-                  ),
-                  c.previewChapters.length > 0 &&
-                    el(
-                      "div",
-                      { className: "chapters", style: { borderTop: "1px solid " + C.line, color: C.sub } },
-                      c.previewChapters.map((ch) => el("div", null, "▸ " + ch))
-                    )
+                  c.previewChapters.length > 0 && el("div", { className: "chapters", style: { borderTop: "1px solid " + C.line, color: C.sub } },
+                    c.previewChapters.map((ch) => el("div", null, "▸ " + ch))
+                  )
                 )
               );
             })
@@ -524,7 +460,7 @@
       }
 
       renderGridOnly();
-      root.appendChild(el("div", { className: "wrap" }, hero, coachBar, dash, filterBar, gridHost));
+      root.appendChild(el("div", { className: "wrap" }, hero, stageSelector, coachBar, dash, filterBar, gridHost));
     }
 
     render();

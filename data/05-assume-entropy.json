@@ -1404,5 +1404,281 @@
       "answer": 2,
       "explainZh": "成功人士明白说“是”意味着对其他事说“不”。"
     }
-  ]
+  ],
+  "LEVELS": {
+    "lv1": {
+      "audioDir": "assets/audio/05-lv1",
+      "P": [
+        [
+          "h",
+          "1. Why Big Goals Fail",
+          "一、为什么宏大目标总会落空"
+        ],
+        [
+          "p",
+          "Every new year, millions of people write down big plans. They want to lose weight, learn a new skill, or save money. But by February, many have forgotten these goals. Life gets busy, and we lose focus. This happens because we don’t keep working on our goals. Just like a plant needs water, our goals need attention. If we ignore them, they wither away.",
+          "每到新年，成百上千万的人都会写下宏大的计划。他们想减肥、学习新技能或存钱。但到二月，很多人就忘记了这些目标。生活变得忙碌，我们失去了专注。这是因为我们没有继续努力实现目标。就像植物需要水一样，我们的目标也需要关注。如果我们忽视它们，它们就会枯萎。"
+        ],
+        [
+          "p",
+          "Entropy is a term from physics that means disorder. It tells us that without effort, things will fall apart. For example, if you clean your room, it may look nice today, but in a week, it will be messy again. This is true for everything in life. If you don’t keep working on your relationships, they can fade away too. Even big companies lose customers if they don’t keep trying to connect with them.",
+          "熵是物理学中的一个术语，意味着无序。它告诉我们，如果不努力，事物就会崩溃。例如，如果你打扫房间，今天看起来很好，但一周后又会变得凌乱。这在生活中的一切都是如此。如果你不继续努力维护人际关系，它们也会逐渐消失。即使是大公司，如果不继续努力与客户保持联系，也会失去客户。"
+        ],
+        [
+          "h",
+          "2. Decay is the Default",
+          "二、衰退是常态"
+        ],
+        [
+          "p",
+          "Imagine you work hard to get fit. You exercise for six months, but if you stop for just one month, you may gain back the weight. This is how decay works. It happens in our health, our homes, and our work. If you clean your kitchen, it will get messy again. If you don’t keep up with your work tasks, they will pile up. Everything needs regular attention to stay in good shape.",
+          "想象一下，你努力保持身材。你锻炼了六个月，但如果你停一个月，你可能会重新增重。这就是衰退的工作原理。它发生在我们的健康、我们的家和我们的工作中。如果你打扫厨房，它会再次变得凌乱。如果你不跟进工作任务，它们会堆积起来。一切都需要定期关注，才能保持良好状态。"
+        ],
+        [
+          "p",
+          "People often forget about the small things that need maintenance. For example, if you don’t talk to friends regularly, you may find it hard to reconnect later. Relationships need nurturing. If you don’t keep in touch, they can fade away without you noticing. This is true for hobbies too. If you stop practicing a skill, you may lose it over time.",
+          "人们常常忘记需要维护的小事。例如，如果你不定期与朋友交谈，后来可能会发现很难重新建立联系。人际关系需要培养。如果你不保持联系，它们可能会在你不注意的情况下逐渐消失。这对爱好也是如此。如果你停止练习某项技能，随着时间的推移，你可能会失去它。"
+        ],
+        [
+          "h",
+          "3. Most of Life is Maintenance",
+          "三、生活大部分是维护"
+        ],
+        [
+          "p",
+          "Daily life is filled with maintenance tasks. You wake up, brush your teeth, and make breakfast. These tasks are important, but they don’t feel exciting. Many people think that real work is about creating something new. However, maintenance is just as important. If you ignore it, you will find yourself overwhelmed with tasks later.",
+          "日常生活充满了维护任务。你起床、刷牙、做早餐。这些任务很重要，但它们并不令人兴奋。许多人认为真正的工作是创造新事物。然而，维护同样重要。如果你忽视它，后来你会发现自己被任务压得喘不过气来。"
+        ],
+        [
+          "p",
+          "To manage life better, it’s helpful to have systems in place. For example, you can create checklists for your daily tasks. This way, you won’t forget important things. Successful people often have routines that help them stay organized. They know that maintaining their systems is crucial for long-term success.",
+          "为了更好地管理生活，建立系统是有帮助的。例如，你可以为日常任务创建清单。这样，你就不会忘记重要的事情。成功的人通常有帮助他们保持组织的例行程序。他们知道维护自己的系统对长期成功至关重要。"
+        ],
+        [
+          "h",
+          "4. Everything Demands Attention",
+          "四、一切都需要关注"
+        ],
+        [
+          "p",
+          "When you take on new projects or hobbies, remember that they require ongoing effort. If you adopt a pet, you must care for it every day. If you start a new job, you need to keep learning and improving. Everything you add to your life comes with responsibilities. If you don’t manage these, they can become overwhelming.",
+          "当你承担新的项目或爱好时，请记住，它们需要持续的努力。如果你领养了一只宠物，你必须每天照顾它。如果你开始一份新工作，你需要不断学习和提高。你生活中添加的每一件事都伴随着责任。如果你不管理这些，它们可能会变得压倒性。"
+        ],
+        [
+          "p",
+          "In conclusion, life is about maintenance. We must regularly check in on our goals, relationships, and responsibilities. If we accept that decay is normal, we can plan better and avoid surprises. By putting in the effort consistently, we can keep everything in our lives healthy and thriving.",
+          "总之，生活就是维护。我们必须定期检查我们的目标、人际关系和责任。如果我们接受衰退是正常的，我们可以更好地规划，避免意外。通过持续付出努力，我们可以让生活中的一切保持健康和繁荣。"
+        ]
+      ],
+      "GRAMMAR": {
+        "1": {
+          "trunk": "Subject + verb + object → 主语 + 动词 + 宾语",
+          "parts": [
+            "例如：I clean my room. → 我打扫我的房间。"
+          ]
+        },
+        "2": {
+          "trunk": "If + subject + verb, subject + will + verb → 如果 + 主语 + 动词，主语 + 将 + 动词",
+          "parts": [
+            "例如：If you practice, you will improve. → 如果你练习，你会进步。"
+          ]
+        },
+        "3": {
+          "trunk": "Subject + need + to + verb → 主语 + 需要 + 动词",
+          "parts": [
+            "例如：I need to study. → 我需要学习。"
+          ]
+        },
+        "4": {
+          "trunk": "Subject + can + verb → 主语 + 能 + 动词",
+          "parts": [
+            "例如：You can learn new things. → 你能学到新东西。"
+          ]
+        }
+      },
+      "QUIZ": [
+        {
+          "qEn": "What happens if you ignore your goals?",
+          "qZh": "如果你忽视你的目标，会发生什么？",
+          "options": [
+            "A. They grow",
+            "B. They disappear",
+            "C. They become easier",
+            "D. They stay the same"
+          ],
+          "answer": 1,
+          "explainZh": "忽视目标会导致它们逐渐消失。"
+        },
+        {
+          "qEn": "What is entropy?",
+          "qZh": "熵是什么？",
+          "options": [
+            "A. A type of food",
+            "B. A kind of disorder",
+            "C. A new hobby",
+            "D. A famous person"
+          ],
+          "answer": 1,
+          "explainZh": "熵是指无序的状态。"
+        },
+        {
+          "qEn": "Why is maintenance important?",
+          "qZh": "为什么维护很重要？",
+          "options": [
+            "A. It makes life boring",
+            "B. It helps things stay in good shape",
+            "C. It takes a lot of time",
+            "D. It is not necessary"
+          ],
+          "answer": 1,
+          "explainZh": "维护有助于保持事物的良好状态。"
+        }
+      ]
+    },
+    "lv2": {
+      "audioDir": "assets/audio/05-lv2",
+      "P": [
+        [
+          "h",
+          "1. Identity Before Action",
+          "一、身份重塑先于行动"
+        ],
+        [
+          "p",
+          "As we age, particularly after turning thirty, we often experience a gradual decline in physical strength and muscle mass if we do not engage in regular exercise. This decline can be seen as a natural consequence of aging, but it also reflects a broader principle of life: without consistent effort, we risk losing what we have built. For instance, waking up to a long list of unread emails or realizing that we have not connected with friends in months can be disheartening. These moments remind us that maintaining relationships and responsibilities requires ongoing attention and energy.",
+          "随着年龄的增长，尤其是在三十岁之后，如果我们不定期锻炼，就会逐渐失去身体的力量和肌肉质量。这种下降可以看作是衰老的自然结果，但它也反映了生活的一个更广泛的原则：没有持续的努力，我们就有可能失去我们所建立的一切。例如，醒来时看到一长串未读邮件，或意识到几个月没有联系朋友，这些时刻让我们感到沮丧。这些时刻提醒我们，维护关系和责任需要持续的关注和精力。"
+        ],
+        [
+          "p",
+          "The concept of entropy, which originates from physics, refers to disorder and chaos. In our lives, we can combat this entropy, but it requires constant energy and effort. For example, if you clean your room, it may look tidy for a while, but within a week, it can become messy again. Similarly, if you plant a garden but neglect to weed it, you will find it overrun with weeds upon your return. This illustrates that we all face entropy, regardless of our status or wealth. Even successful individuals and large corporations must continually work to maintain their achievements and customer relationships.",
+          "熵的概念源自物理学，指的是无序和混乱。在我们的生活中，我们可以抵抗这种熵，但这需要持续的能量和努力。例如，如果你打扫房间，可能会看起来整洁一段时间，但在一周内，它可能会再次变得凌乱。同样，如果你种了花园却忽视了除草，等你回来时会发现杂草丛生。这表明无论我们的地位或财富如何，我们都面临着熵。即使是成功的人士和大型公司也必须不断努力维护他们的成就和客户关系。"
+        ],
+        [
+          "h",
+          "2. Decay is the Default",
+          "二、衰退是默认状态"
+        ],
+        [
+          "p",
+          "Many people spend months working hard to achieve their fitness goals, only to find that a few weeks of inactivity can undo much of their progress. For instance, losing weight can be quickly reversed if one returns to unhealthy eating habits. This pattern is not limited to physical health; it applies to various aspects of life. If you clean your home, it can quickly become cluttered again. If you stop maintaining your relationships, you may find that friends drift away. This decay is a natural part of life, and it requires ongoing effort to counteract.",
+          "许多人花费数月努力实现他们的健身目标，却发现几周的不活动就能抵消大部分进展。例如，如果一个人恢复不健康的饮食习惯，减肥的成果可能会迅速反弹。这种模式并不仅限于身体健康；它适用于生活的各个方面。如果你打扫了家里，它很快又会变得杂乱。如果你停止维护人际关系，你可能会发现朋友渐渐疏远。这种衰退是生活的自然部分，需要持续的努力来抵消。"
+        ],
+        [
+          "p",
+          "In our daily lives, we often overlook the importance of maintenance. Many tasks we perform, such as answering emails, doing laundry, or maintaining our health, are not glamorous but are essential for keeping our lives in order. People often view these tasks as interruptions to their 'real' work, like starting a business or writing a book. However, recognizing that maintenance is a crucial part of life can help us appreciate the work we do every day. It allows us to approach our responsibilities with a more positive mindset.",
+          "在我们的日常生活中，我们常常忽视维护的重要性。我们所做的许多任务，如回复电子邮件、洗衣服或保持健康，并不光鲜亮丽，但对保持生活的有序至关重要。人们常常将这些任务视为对他们“真正”工作的干扰，比如创业或写书。然而，认识到维护是生活的重要组成部分，可以帮助我们欣赏每天所做的工作。这使我们能够以更积极的心态来对待我们的责任。"
+        ],
+        [
+          "h",
+          "3. Everything You Add to Your Life Demands a Price",
+          "三、生活中添加的每一项都需要付出代价"
+        ],
+        [
+          "p",
+          "When we take on new responsibilities or hobbies, we often underestimate the ongoing costs associated with them. For example, adopting a pet requires not only the initial adoption fee but also ongoing expenses for food, vet visits, and care. Similarly, starting a new project may seem exciting, but it also comes with the responsibility of regular updates and maintenance. Understanding that every new addition to our lives comes with a price can help us make more informed decisions about what we choose to pursue.",
+          "当我们承担新的责任或爱好时，我们常常低估与之相关的持续成本。例如，收养一只宠物不仅需要初始的收养费用，还需要持续的食物、兽医访问和护理费用。同样，开始一个新项目可能看起来令人兴奋，但它也伴随着定期更新和维护的责任。理解生活中每一项新添加的事物都需要付出代价，可以帮助我们更明智地决定追求什么。"
+        ],
+        [
+          "p",
+          "Successful individuals recognize that saying yes to one opportunity often means saying no to others. This understanding allows them to focus their energy on what truly matters, rather than becoming overwhelmed by too many commitments. For instance, a person who decides to take on a new job must also consider the impact on their existing relationships and responsibilities. By being selective about what to commit to, they can maintain a healthier balance in their lives.",
+          "成功的人士认识到，接受一个机会往往意味着拒绝其他机会。这种理解使他们能够将精力集中在真正重要的事情上，而不是被过多的承诺所压倒。例如，一个决定接受新工作的个人还必须考虑对现有关系和责任的影响。通过对承诺的选择，他们可以在生活中保持更健康的平衡。"
+        ],
+        [
+          "h",
+          "4. Maintenance is Boring but Essential",
+          "四、维护虽然乏味但至关重要"
+        ],
+        [
+          "p",
+          "To effectively manage our lives and responsibilities, we must build systems that support our desired behaviors. Relying solely on willpower is often insufficient, as motivation can wane over time. Successful individuals create routines and checklists to ensure they stay on track. For example, a business owner might have a weekly checklist to follow up with clients and review progress. By establishing these systems, they can make maintenance tasks feel less burdensome and more manageable.",
+          "为了有效管理我们的生活和责任，我们必须建立支持我们期望行为的系统。仅仅依靠意志力往往是不够的，因为动力会随着时间的推移而减弱。成功的人士会创建例行程序和清单，以确保他们保持在正轨上。例如，企业主可能会有一个每周的清单，用于跟进客户和审查进展。通过建立这些系统，他们可以使维护任务感觉不那么繁重，更易于管理。"
+        ],
+        [
+          "p",
+          "It is essential to recognize that systems themselves require maintenance. A to-do list may become ineffective if not reviewed regularly, and checklists may become outdated if not updated. By periodically assessing our systems, we can ensure they remain relevant and effective. This proactive approach helps us avoid the frustration of disorganization and allows us to focus on what truly matters in our lives.",
+          "必须认识到，系统本身也需要维护。如果不定期审查，待办事项清单可能会变得无效，而清单如果不更新可能会过时。通过定期评估我们的系统，我们可以确保它们保持相关性和有效性。这种主动的方法帮助我们避免无序的挫败感，使我们能够专注于生活中真正重要的事情。"
+        ]
+      ],
+      "GRAMMAR": {
+        "1": {
+          "trunk": "Without consistent effort, we risk losing what we have built → 如果没有持续的努力，我们就有可能失去我们所建立的一切",
+          "parts": [
+            "如果没有持续的努力",
+            "我们就有可能失去",
+            "我们所建立的一切"
+          ]
+        },
+        "2": {
+          "trunk": "If you clean your room, it may look tidy for a while, but within a week, it can become messy again → 如果你打扫房间，它可能会看起来整洁一段时间，但在一周内，它可能会再次变得凌乱",
+          "parts": [
+            "如果你打扫房间",
+            "它可能会看起来整洁一段时间",
+            "但在一周内，它可能会再次变得凌乱"
+          ]
+        },
+        "3": {
+          "trunk": "When we take on new responsibilities or hobbies, we often underestimate the ongoing costs associated with them → 当我们承担新的责任或爱好时，我们常常低估与之相关的持续成本",
+          "parts": [
+            "当我们承担新的责任或爱好时",
+            "我们常常低估",
+            "与之相关的持续成本"
+          ]
+        },
+        "4": {
+          "trunk": "If you stop maintaining your relationships, you may find that friends drift away → 如果你停止维护人际关系，你可能会发现朋友渐渐疏远",
+          "parts": [
+            "如果你停止维护人际关系",
+            "你可能会发现",
+            "朋友渐渐疏远"
+          ]
+        },
+        "5": {
+          "trunk": "By periodically assessing our systems, we can ensure they remain relevant and effective → 通过定期评估我们的系统，我们可以确保它们保持相关性和有效性",
+          "parts": [
+            "通过定期评估我们的系统",
+            "我们可以确保",
+            "它们保持相关性和有效性"
+          ]
+        }
+      },
+      "QUIZ": [
+        {
+          "qEn": "What does the author suggest is necessary to combat entropy in our lives?",
+          "qZh": "作者建议什么是抵抗生活中熵增的必要条件？",
+          "options": [
+            "A. Consistent effort",
+            "B. Ignoring responsibilities",
+            "C. Avoiding new commitments",
+            "D. Relying on luck"
+          ],
+          "answer": 0,
+          "explainZh": "作者强调持续的努力是抵抗生活中熵增的关键。"
+        },
+        {
+          "qEn": "According to the text, why do many people struggle with maintenance tasks?",
+          "qZh": "根据文本，为什么许多人在维护任务上挣扎？",
+          "options": [
+            "A. They find them boring",
+            "B. They lack the skills",
+            "C. They forget about them",
+            "D. They have too many commitments"
+          ],
+          "answer": 0,
+          "explainZh": "文本指出，许多人认为维护任务乏味，因此难以投入精力。"
+        },
+        {
+          "qEn": "What is one consequence of neglecting relationships mentioned in the article?",
+          "qZh": "文章提到忽视人际关系的一个后果是什么？",
+          "options": [
+            "A. Friends will always be there",
+            "B. Relationships will strengthen",
+            "C. Friends may drift away",
+            "D. Communication will improve"
+          ],
+          "answer": 2,
+          "explainZh": "文章提到，忽视人际关系可能导致朋友渐渐疏远。"
+        }
+      ]
+    }
+  }
 }

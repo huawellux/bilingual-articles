@@ -913,5 +913,253 @@
       "answer": 3,
       "explainZh": "如果无法解释答案，应该寻求进一步的澄清。"
     }
-  ]
+  ],
+  "LEVELS": {
+    "lv1": {
+      "audioDir": "assets/audio/10-lv1",
+      "P": [
+        [
+          "h",
+          "1. Why Critical Thinking Matters",
+          "一、为什么批判性思维很重要"
+        ],
+        [
+          "p",
+          "Critical thinking is the ability to think clearly and rationally. It helps us understand the world better. In the past, people learned to ask questions and think deeply about new information. This is still important today, especially with new technology. Many people use AI tools to help them with their work. These tools can give quick answers, but we must not forget to think critically. If we rely too much on AI, we might stop questioning and learning. We need to keep our minds active and curious.",
+          "批判性思维是清晰和理性思考的能力。它帮助我们更好地理解世界。在过去，人们学习如何提问和深入思考新信息。今天，这仍然很重要，尤其是在新技术出现的情况下。许多人使用人工智能工具来帮助他们工作。这些工具可以提供快速的答案，但我们不能忘记批判性思维。如果我们过于依赖人工智能，我们可能会停止质疑和学习。我们需要保持思维的活跃和好奇。"
+        ],
+        [
+          "h",
+          "2. The Risks of Relying on AI",
+          "二、依赖人工智能的风险"
+        ],
+        [
+          "p",
+          "When we use AI tools, we can easily fall into a trap called cognitive surrender. This means we start to trust the AI too much and stop checking its work. For example, if an AI gives us a report, we might just accept it without thinking. This can lead to mistakes because we are not fully understanding the information. It is important to remember that even though AI can help, we must still think for ourselves. We should ask questions and verify the information we receive.",
+          "当我们使用人工智能工具时，我们很容易陷入一个叫做认知投降的陷阱。这意味着我们开始过于信任人工智能，停止检查它的工作。例如，如果人工智能给我们一份报告，我们可能会在没有思考的情况下就接受它。这可能导致错误，因为我们没有完全理解信息。重要的是要记住，尽管人工智能可以提供帮助，但我们仍然必须为自己思考。我们应该提出问题并验证我们收到的信息。"
+        ],
+        [
+          "h",
+          "3. How to Maintain Critical Thinking",
+          "三、如何保持批判性思维"
+        ],
+        [
+          "p",
+          "To keep our critical thinking skills sharp, we can ask ourselves some important questions. For example, we can ask, \"How do I know this information is correct?\" or \"What evidence supports this conclusion?\" These questions help us think deeply about what we are learning. Another way is to write down our thoughts before using AI. This helps us clarify our ideas and ensures we do not just accept what the AI says. By doing this, we can stay engaged and think critically about the information we receive.",
+          "为了保持我们的批判性思维能力，我们可以问自己一些重要的问题。例如，我们可以问：“我怎么知道这些信息是正确的？”或者“有什么证据支持这个结论？”这些问题帮助我们深入思考我们所学的内容。另一种方法是在使用人工智能之前写下我们的想法。这有助于我们澄清自己的想法，并确保我们不会仅仅接受人工智能所说的内容。通过这样做，我们可以保持参与，并对我们收到的信息进行批判性思考。"
+        ],
+        [
+          "h",
+          "4. Conclusion: Balancing AI and Human Thinking",
+          "四、结论：平衡人工智能与人类思维"
+        ],
+        [
+          "p",
+          "In conclusion, while AI tools can be helpful, we must not forget the importance of critical thinking. We should use these tools to assist us but always remember to think for ourselves. By asking questions, verifying information, and reflecting on our thoughts, we can maintain our critical thinking skills. This balance between using AI and thinking critically will help us make better decisions and understand the world around us more clearly.",
+          "总之，虽然人工智能工具可以提供帮助，但我们不能忘记批判性思维的重要性。我们应该利用这些工具来辅助我们，但始终记得为自己思考。通过提问、验证信息和反思我们的想法，我们可以保持批判性思维能力。这种在使用人工智能和批判性思维之间的平衡将帮助我们做出更好的决策，更清晰地理解我们周围的世界。"
+        ]
+      ],
+      "GRAMMAR": {
+        "1": {
+          "trunk": "Critical thinking helps us understand the world better → 批判性思维帮助我们更好地理解世界",
+          "parts": [
+            "使用AI工具可以提供快速答案，但我们必须保持批判性思维。",
+            "我们应该提出问题并验证我们收到的信息。"
+          ]
+        },
+        "2": {
+          "trunk": "Asking questions helps us think deeply → 提问帮助我们深入思考",
+          "parts": [
+            "我们可以问：“我怎么知道这些信息是正确的？”",
+            "这些问题帮助我们深入思考我们所学的内容。"
+          ]
+        },
+        "3": {
+          "trunk": "We must balance AI and human thinking → 我们必须平衡人工智能与人类思维",
+          "parts": [
+            "利用这些工具来辅助我们，但始终记得为自己思考。",
+            "这种平衡将帮助我们做出更好的决策。"
+          ]
+        }
+      },
+      "QUIZ": [
+        {
+          "qEn": "What is cognitive surrender?",
+          "qZh": "什么是认知投降？",
+          "options": [
+            "A. Trusting AI too much",
+            "B. Asking too many questions",
+            "C. Writing down thoughts",
+            "D. Learning new skills"
+          ],
+          "answer": 0,
+          "explainZh": "认知投降是指过于信任人工智能，停止检查其工作。"
+        },
+        {
+          "qEn": "Why is it important to ask questions?",
+          "qZh": "为什么提问很重要？",
+          "options": [
+            "A. To make AI work faster",
+            "B. To think deeply about information",
+            "C. To avoid using AI",
+            "D. To finish tasks quickly"
+          ],
+          "answer": 1,
+          "explainZh": "提问可以帮助我们深入思考信息，确保我们理解它。"
+        },
+        {
+          "qEn": "What should we do before using AI tools?",
+          "qZh": "在使用人工智能工具之前，我们应该做什么？",
+          "options": [
+            "A. Trust the AI completely",
+            "B. Write down our thoughts",
+            "C. Ignore the information",
+            "D. Ask others for help"
+          ],
+          "answer": 1,
+          "explainZh": "在使用人工智能工具之前，写下我们的想法有助于澄清我们的思路。"
+        }
+      ]
+    },
+    "lv2": {
+      "audioDir": "assets/audio/10-lv2",
+      "P": [
+        [
+          "h",
+          "1. Identity Before Action",
+          "一、身份重塑先于行动"
+        ],
+        [
+          "p",
+          "In today's fast-paced world, critical thinking has become more important than ever. While it used to be about approaching new information with curiosity and skepticism, many people now rely on agents to do the thinking for them. This shift can lead to a lack of critical engagement with the material. As someone who appreciates the benefits of agentic workflows, I want to emphasize the need to maintain critical thinking in a landscape where it is easy to offload tasks to an AI.",
+          "在当今快节奏的世界中，批判性思维变得比以往任何时候都更加重要。虽然它曾经是以好奇心和怀疑态度来处理新信息，但现在许多人依赖智能体来代替他们进行思考。这种转变可能导致对材料缺乏批判性的参与。作为一个欣赏智能工作流程好处的人，我想强调在一个容易将任务外包给人工智能的环境中保持批判性思维的必要性。"
+        ],
+        [
+          "p",
+          "Historically, most cognitive processing occurred in the space between asking a question and receiving an answer. Nowadays, this interval is often just a few seconds. As AI models improve, they produce fewer obvious mistakes, which can make it harder to notice when something is incorrect. Many outputs are well-written and seem accurate, but they may not prompt us to think critically about them. Even when using multiple agents, we still have only one perspective on the results. Therefore, it is essential to actively incorporate critical thinking into our daily routines.",
+          "历史上，大多数认知处理发生在提出问题和收到答案之间的空间中。如今，这个间隔通常只有几秒钟。随着人工智能模型的改进，它们产生的明显错误越来越少，这可能使我们更难注意到某些东西是错误的。许多输出写得很好，看似准确，但它们可能不会促使我们对其进行批判性思考。即使使用多个智能体，我们对结果的视角仍然只有一个。因此，积极将批判性思维融入我们的日常生活是至关重要的。"
+        ],
+        [
+          "h",
+          "2. Offloading, Deferral, and Surrender",
+          "二、外包、推迟与放弃"
+        ],
+        [
+          "p",
+          "When we talk about the relationship between humans and AI, we can think of it as a spectrum. At one end, we have cognitive offloading, where we delegate tasks to AI but still take responsibility for the outcomes. This is something I do regularly and encourage others to do as well. In the middle is deferral, where we start to accept AI outputs as our new input, losing sight of the original hypothesis. Finally, at the bottom is cognitive surrender, where we fully accept the AI's output as our own without questioning it.",
+          "当我们谈论人类与人工智能之间的关系时，我们可以将其视为一个光谱。在一端，我们有认知外包，在这种情况下，我们将任务委托给人工智能，但仍然对结果负责。这是我经常做的事情，也鼓励他人这样做。在中间是推迟，我们开始接受人工智能的输出作为我们的新输入，失去了对原始假设的关注。最后，在底部是认知放弃，我们完全接受人工智能的输出作为自己的，而不加以质疑。"
+        ],
+        [
+          "p",
+          "Cognitive surrender is a term that describes the gradual loss of critical engagement with information. As we become more reliant on AI, we may find ourselves skimming through answers without fully understanding them. This can lead to a situation where we cannot explain our reasoning, even when asked. It's essential to recognize this tendency and actively work against it to avoid accumulating cognitive debt, which can hinder our ability to think critically in the future.",
+          "认知放弃是一个描述与信息的批判性参与逐渐丧失的术语。随着我们对人工智能的依赖增加，我们可能会发现自己在浏览答案时没有完全理解它们。这可能导致我们在被问及时无法解释我们的推理。认识到这种倾向并积极努力抵制它是至关重要的，以避免积累认知债务，这可能会妨碍我们未来的批判性思维能力。"
+        ],
+        [
+          "h",
+          "3. The Questions I Ask Myself",
+          "三、我问自己的问题"
+        ],
+        [
+          "p",
+          "To maintain critical thinking, I often revert to a basic list of questions. These include: How do I know I am addressing the right problem? Am I solving it in the correct way? Is there evidence to support my conclusion? These questions may seem simplistic, but they force me to categorize my thoughts and ensure I am not skipping over essential aspects. In a world where it is easy to rely on agents, it is crucial to ask these questions regularly to stay engaged with the material.",
+          "为了保持批判性思维，我经常回到一个基本的问题列表。这些问题包括：我如何知道我正在解决正确的问题？我是否以正确的方式解决它？是否有证据支持我的结论？这些问题可能看起来简单，但它们迫使我对我的想法进行分类，并确保我没有跳过重要方面。在一个容易依赖智能体的世界中，定期问这些问题至关重要，以保持与材料的参与。"
+        ],
+        [
+          "p",
+          "I also ask myself if I have formulated a hypothesis before consulting an agent. Writing down my initial thoughts helps me clarify my thinking, even if my guess is incorrect. Once I receive an AI-generated response, it can be challenging to imagine alternative possibilities. If I find myself unsure, I ask the model to identify my blind spots, which can help uncover areas I may have overlooked. This practice encourages me to think critically and not simply accept the AI's output.",
+          "我还问自己在咨询智能体之前是否已经形成了假设。写下我的初步想法有助于我澄清思路，即使我的猜测不正确。一旦我收到人工智能生成的回应，想象其他可能性可能会变得困难。如果我发现自己不确定，我会请模型识别我的盲点，这可以帮助揭示我可能忽视的领域。这种做法鼓励我进行批判性思考，而不仅仅是接受人工智能的输出。"
+        ],
+        [
+          "h",
+          "4. Verification as a Habit",
+          "四、将验证作为习惯"
+        ],
+        [
+          "p",
+          "Verification has become a crucial part of my workflow. I believe that the bottleneck has shifted from coding to ensuring the correctness of our outputs. When we allow agents to verify their work through tests, they can make changes and run verifications before we even look at them. However, it is essential to remember that a passing test does not guarantee that everything is correct. We must ask ourselves what the tests prove and what they may have missed.",
+          "验证已成为我工作流程中至关重要的一部分。我相信瓶颈已经从编码转移到确保我们输出的正确性。当我们允许智能体通过测试验证其工作时，它们可以在我们查看之前进行更改并运行验证。然而，必须记住，测试通过并不保证一切都是正确的。我们必须问自己测试证明了什么，以及它们可能遗漏了什么。"
+        ],
+        [
+          "p",
+          "Defining what 'verified' means upfront is essential, as it helps avoid rationalizing outcomes later. The finish line for any task should be tangible evidence, such as a passing test or a completed report. This ensures that we have concrete criteria for completion rather than relying on vague feelings of completion. Additionally, I often ask myself if I missed anything after finishing a complex task, as this can reveal overlooked details that need attention.",
+          "事先定义“验证”意味着什么是至关重要的，因为这有助于避免后期合理化结果。任何任务的完成标准应该是有形的证据，例如通过的测试或完成的报告。这确保我们有具体的完成标准，而不是依赖模糊的完成感。此外，我经常在完成复杂任务后问自己是否遗漏了什么，因为这可能揭示需要关注的被忽视的细节。"
+        ],
+        [
+          "p",
+          "In conclusion, while AI has made many tasks easier, it is crucial to maintain our critical thinking skills. By asking ourselves the right questions, verifying our outputs, and staying engaged with the material, we can ensure that we do not fall into the trap of cognitive surrender. The responsibility for our work ultimately lies with us, and we must remain vigilant in our thinking, even in an age dominated by AI.",
+          "总之，虽然人工智能使许多任务变得更容易，但保持我们的批判性思维技能至关重要。通过问自己正确的问题、验证我们的输出以及保持与材料的参与，我们可以确保自己不会陷入认知放弃的陷阱。我们工作的责任最终在于我们自己，即使在一个被人工智能主导的时代，我们也必须保持思维的警觉。"
+        ]
+      ],
+      "GRAMMAR": {
+        "1": {
+          "trunk": "As AI models improve, they produce fewer obvious mistakes, which can make it harder to notice when something is incorrect → 随着人工智能模型的改进，它们产生的明显错误越来越少，这可能使我们更难注意到某些东西是错误的。",
+          "parts": [
+            "As AI models improve, they produce fewer obvious mistakes, which can make it harder to notice when something is incorrect."
+          ]
+        },
+        "2": {
+          "trunk": "When we allow agents to verify their work through tests, they can make changes and run verifications before we even look at them → 当我们允许智能体通过测试验证其工作时，它们可以在我们查看之前进行更改并运行验证。",
+          "parts": [
+            "When we allow agents to verify their work through tests, they can make changes and run verifications before we even look at them."
+          ]
+        },
+        "3": {
+          "trunk": "I also ask myself if I have formulated a hypothesis before consulting an agent → 我还问自己在咨询智能体之前是否已经形成了假设。",
+          "parts": [
+            "I also ask myself if I have formulated a hypothesis before consulting an agent."
+          ]
+        },
+        "4": {
+          "trunk": "Defining what 'verified' means upfront is essential, as it helps avoid rationalizing outcomes later → 事先定义“验证”意味着什么是至关重要的，因为这有助于避免后期合理化结果。",
+          "parts": [
+            "Defining what 'verified' means upfront is essential, as it helps avoid rationalizing outcomes later."
+          ]
+        },
+        "5": {
+          "trunk": "The responsibility for our work ultimately lies with us, and we must remain vigilant in our thinking → 我们工作的责任最终在于我们自己，即使在一个被人工智能主导的时代，我们也必须保持思维的警觉。",
+          "parts": [
+            "The responsibility for our work ultimately lies with us, and we must remain vigilant in our thinking."
+          ]
+        }
+      },
+      "QUIZ": [
+        {
+          "qEn": "What is cognitive surrender?",
+          "qZh": "什么是认知放弃？",
+          "options": [
+            "A. Delegating tasks to AI while maintaining ownership",
+            "B. Accepting AI outputs without questioning",
+            "C. Actively engaging with the material",
+            "D. Asking questions before consulting an agent"
+          ],
+          "answer": 1,
+          "explainZh": "认知放弃是指在没有质疑的情况下完全接受人工智能的输出。"
+        },
+        {
+          "qEn": "Why is verification important in the workflow?",
+          "qZh": "为什么验证在工作流程中重要？",
+          "options": [
+            "A. It ensures that all outputs are correct",
+            "B. It helps avoid rationalizing outcomes",
+            "C. It eliminates the need for human oversight",
+            "D. It speeds up the workflow significantly"
+          ],
+          "answer": 1,
+          "explainZh": "验证在工作流程中重要，因为它有助于避免后期合理化结果。"
+        },
+        {
+          "qEn": "What should you do if an AI-generated output seems correct?",
+          "qZh": "如果人工智能生成的输出看起来正确，你应该怎么做？",
+          "options": [
+            "A. Approve it without further checks",
+            "B. Verify it against your own standards",
+            "C. Trust it completely",
+            "D. Ignore it"
+          ],
+          "answer": 1,
+          "explainZh": "如果人工智能生成的输出看起来正确，你应该根据自己的标准进行验证。"
+        }
+      ]
+    }
+  }
 }

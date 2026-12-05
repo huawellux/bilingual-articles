@@ -1883,5 +1883,265 @@
       "answer": 1,
       "explainZh": "文章指出，一个人能指挥的智能与对话框数量可能无关。"
     }
-  ]
+  ],
+  "LEVELS": {
+    "lv1": {
+      "audioDir": "assets/audio/08-lv1",
+      "P": [
+        [
+          "h",
+          "1. Why We Need AI Management",
+          "一、为什么我们需要AI管理"
+        ],
+        [
+          "p",
+          "In recent years, artificial intelligence (AI) has become a big part of our lives. Many people use AI tools like Claude, GPT, and Gemini. These tools can help us do many tasks quickly. However, as AI gets stronger, we need to learn how to manage it. This new skill is called AI management. It is important because one day, we might have to manage many AI agents at once. Imagine having 3,000 AI agents working for you! That sounds exciting, but it can also be very confusing. How do we tell them what to do?",
+          "近年来，人工智能（AI）已经成为我们生活的重要组成部分。许多人使用像Claude、GPT和Gemini这样的AI工具。这些工具可以帮助我们快速完成许多任务。然而，随着AI的不断增强，我们需要学习如何管理它。这项新技能被称为AI管理。它很重要，因为有一天，我们可能不得不同时管理许多AI代理。想象一下，有3000个AI代理为你工作！这听起来令人兴奋，但也可能非常混乱。我们该如何告诉他们该做什么呢？"
+        ],
+        [
+          "h",
+          "2. The Challenge of Managing AI",
+          "二、管理AI的挑战"
+        ],
+        [
+          "p",
+          "Managing AI is not as easy as it sounds. If you have just a few AI agents, it is simple to give them tasks and check their work. But if you have thousands of agents, it becomes much harder. For example, if each agent needs one minute of your time for review, that could take over 50 hours! You would have to make many decisions, and it would be very difficult to keep track of everything. This shows us that having many AI agents does not mean we can use them all effectively.",
+          "管理AI并不像听起来那么简单。如果你只有几个AI代理，给他们任务并检查他们的工作是很简单的。但如果你有成千上万的代理，那就变得困难得多。例如，如果每个代理需要你花一分钟的时间来审核，那可能会花费超过50个小时！你必须做出许多决策，而且很难跟踪所有事情。这告诉我们，拥有许多AI代理并不意味着我们可以有效地使用它们。"
+        ],
+        [
+          "h",
+          "3. Skills Needed for AI Management",
+          "三、AI管理所需的技能"
+        ],
+        [
+          "p",
+          "To manage AI well, we need to develop new skills. First, we must be able to define problems clearly. This means understanding what we really want to achieve. For example, if a company wants to increase sales, we need to ask if that is the best goal. Sometimes, the real problem might be something else, like improving customer satisfaction. Second, we need to learn how to organize tasks among AI agents. This involves knowing which tasks can be done at the same time and which need to be done in order. Finally, we must be able to verify the work done by AI. This means checking if the results are correct and useful.",
+          "为了有效管理AI，我们需要发展新技能。首先，我们必须能够清晰地定义问题。这意味着要理解我们真正想要实现的目标。例如，如果一家公司想要增加销售额，我们需要问这是否是最好的目标。有时，真正的问题可能是其他事情，比如提高客户满意度。其次，我们需要学习如何在AI代理之间组织任务。这涉及到知道哪些任务可以同时完成，哪些需要按顺序完成。最后，我们必须能够验证AI完成的工作。这意味着检查结果是否正确和有用。"
+        ],
+        [
+          "h",
+          "4. Conclusion: The Future of AI Management",
+          "四、结论：AI管理的未来"
+        ],
+        [
+          "p",
+          "In conclusion, as AI technology continues to grow, we must prepare ourselves for the future. Learning how to manage AI will be essential for everyone. We will need to develop skills in problem definition, task organization, and verification. By doing this, we can make sure that AI helps us achieve our goals effectively. The future may seem challenging, but with the right skills, we can turn AI into a powerful tool for success.",
+          "总之，随着AI技术的不断发展，我们必须为未来做好准备。学习如何管理AI将对每个人都至关重要。我们需要在问题定义、任务组织和验证方面发展技能。通过这样做，我们可以确保AI有效地帮助我们实现目标。未来可能看起来充满挑战，但凭借正确的技能，我们可以将AI变成成功的强大工具。"
+        ]
+      ],
+      "GRAMMAR": {
+        "1": {
+          "trunk": "Managing AI is not as easy as it sounds → 管理AI并不像听起来那么简单",
+          "parts": [
+            "使用简单句子表达复杂的想法",
+            "使用短语连接句子"
+          ]
+        },
+        "2": {
+          "trunk": "We need to develop new skills → 我们需要发展新技能",
+          "parts": [
+            "使用动词不定式表示目的",
+            "使用名词短语作为主语"
+          ]
+        },
+        "3": {
+          "trunk": "This means understanding what we really want to achieve → 这意味着理解我们真正想要实现的目标",
+          "parts": [
+            "使用现在分词表达原因",
+            "使用从句提供额外信息"
+          ]
+        },
+        "4": {
+          "trunk": "By doing this, we can make sure that AI helps us achieve our goals effectively → 通过这样做，我们可以确保AI有效地帮助我们实现目标",
+          "parts": [
+            "使用介词短语表示方式",
+            "使用情态动词表示能力"
+          ]
+        }
+      },
+      "QUIZ": [
+        {
+          "qEn": "What is AI management?",
+          "qZh": "什么是AI管理？",
+          "options": [
+            "A. Managing people",
+            "B. Managing AI tools",
+            "C. Managing projects",
+            "D. Managing finances"
+          ],
+          "answer": 1,
+          "explainZh": "AI管理是指管理人工智能工具的过程。"
+        },
+        {
+          "qEn": "Why is it hard to manage many AI agents?",
+          "qZh": "为什么管理许多AI代理很困难？",
+          "options": [
+            "A. They need too much time",
+            "B. They are not smart",
+            "C. They are too slow",
+            "D. They are easy to control"
+          ],
+          "answer": 0,
+          "explainZh": "管理许多AI代理很困难，因为它们需要太多时间来审核和管理。"
+        },
+        {
+          "qEn": "What skill is important for AI management?",
+          "qZh": "AI管理中重要的技能是什么？",
+          "options": [
+            "A. Cooking",
+            "B. Problem definition",
+            "C. Sports",
+            "D. Art"
+          ],
+          "answer": 1,
+          "explainZh": "在AI管理中，清晰地定义问题是非常重要的技能。"
+        }
+      ]
+    },
+    "lv2": {
+      "audioDir": "assets/audio/08-lv2",
+      "P": [
+        [
+          "h",
+          "1. Identity Before Action",
+          "一、身份重塑先于行动"
+        ],
+        [
+          "p",
+          "When people attempt to transform their lives, they usually focus on surface habits, such as changing their diet or exercise routines. However, true transformation requires a deeper understanding of one's identity and values. This means recognizing who we are at our core and what we genuinely want to achieve. Without this foundational knowledge, any changes we make may be superficial and unsustainable. Therefore, before taking action, it is crucial to reflect on our identity and motivations.",
+          "当人们试图改变生活时，往往只关注表面的习惯，比如改变饮食或锻炼方式。然而，真正的转变需要更深入地理解自己的身份和价值观。这意味着要认识到我们内心的真实自我，以及我们真正想要实现的目标。如果没有这一基础知识，我们所做的任何改变都可能是表面的、不可持续的。因此，在采取行动之前，反思我们的身份和动机至关重要。"
+        ],
+        [
+          "h",
+          "2. The Disconnect Between Intelligence and Human Beings",
+          "二、智能与人类之间的脱节"
+        ],
+        [
+          "p",
+          "Historically, human education has focused on enhancing individual capabilities. For thousands of years, people have invested significant time in learning skills and gaining experience. However, the emergence of AI is challenging this traditional view. With AI, capabilities can be accessed on demand, allowing us to call upon numerous agents to perform tasks. This rapid increase in available intelligence raises questions about our ability to manage and direct it effectively. As we gain access to more powerful tools, we must also develop the skills to command them.",
+          "历史上，人类教育一直专注于提升个人能力。数千年来，人们在学习技能和积累经验上投入了大量时间。然而，人工智能的出现正在挑战这一传统观念。借助人工智能，能力可以按需获取，使我们能够调用大量代理来执行任务。这种可用智能的快速增加引发了关于我们有效管理和指挥它的能力的问题。随着我们获得更强大的工具，我们也必须发展指挥它们的技能。"
+        ],
+        [
+          "h",
+          "3. From 3 to 3,000",
+          "三、从3到3000"
+        ],
+        [
+          "p",
+          "Imagine a future where each person can manage 3,000 AI agents simultaneously. This scenario presents a complex challenge. If each agent requires even a minute of your time for review, managing them effectively becomes nearly impossible. The sheer volume of decisions and interactions could overwhelm any individual. This situation mirrors what happens in human organizations, where managing a small team is vastly different from overseeing thousands of employees. The ability to influence and guide such a large number of agents requires a new set of skills and systems.",
+          "想象一下，未来每个人都可以同时管理3000个人工智能代理。这种情景带来了复杂的挑战。如果每个代理都需要你花费一分钟的时间进行审核，那么有效地管理它们几乎是不可能的。决策和互动的庞大数量可能会让任何个人感到不堪重负。这种情况与人类组织中的情况相似，管理一个小团队与监督数千名员工截然不同。影响和指导如此大量代理的能力需要一套新的技能和系统。"
+        ],
+        [
+          "h",
+          "4. The Ability to Define Problems",
+          "四、定义问题的能力"
+        ],
+        [
+          "p",
+          "As AI capabilities expand, the challenge shifts from execution to problem definition. In the past, high execution costs filtered out many ideas before they could be explored. Now, with AI, we can pursue numerous projects, but we must critically assess their value. It is essential to understand not just what we want to achieve, but also whether those goals are truly meaningful. The ability to clarify and define problems will be crucial in ensuring that the intelligence we harness leads to valuable outcomes.",
+          "随着人工智能能力的扩展，挑战从执行转向问题定义。在过去，高执行成本在许多想法能够被探索之前就将其过滤掉。现在，借助人工智能，我们可以追求许多项目，但我们必须批判性地评估它们的价值。理解我们想要实现的目标是否真正有意义至关重要。澄清和定义问题的能力将是确保我们所利用的智能能够带来有价值结果的关键。"
+        ],
+        [
+          "h",
+          "5. The Ability to Take the Complex World Apart",
+          "五、拆解复杂世界的能力"
+        ],
+        [
+          "p",
+          "When tasked with a large project, effective management requires understanding the internal structure of the task. This involves knowing how to divide work among agents without causing redundancy or inefficiency. The challenge lies in determining which tasks can be performed simultaneously and which require sequential execution. A successful manager must possess the ability to abstract complex problems into manageable components, allowing for efficient collaboration among agents. This skill will be increasingly important as we navigate the complexities of AI-driven projects.",
+          "在面对大型项目时，有效的管理需要理解任务的内部结构。这涉及到如何在代理之间划分工作，而不造成冗余或低效。挑战在于确定哪些任务可以同时执行，哪些任务需要顺序执行。成功的管理者必须具备将复杂问题抽象为可管理组件的能力，从而允许代理之间的高效协作。随着我们应对人工智能驱动项目的复杂性，这项技能将变得愈发重要。"
+        ],
+        [
+          "h",
+          "6. The Ability to Establish Ground Truth",
+          "六、建立真实依据的能力"
+        ],
+        [
+          "p",
+          "As AI generates vast amounts of data, the challenge of verifying its accuracy becomes paramount. With thousands of agents producing reports and analyses, humans may struggle to assess their correctness. Establishing reliable verification mechanisms will be essential to ensure that the outputs generated by AI are valid. This will involve creating systems for testing, feedback, and independent evaluation. In the future, effective AI managers will need to prioritize building these verification systems to maintain the integrity of their work.",
+          "随着人工智能生成大量数据，验证其准确性的挑战变得至关重要。随着成千上万的代理生成报告和分析，人类可能难以评估其正确性。建立可靠的验证机制对于确保人工智能生成的输出有效至关重要。这将涉及创建测试、反馈和独立评估的系统。在未来，有效的人工智能管理者需要优先建立这些验证系统，以维护其工作的完整性。"
+        ],
+        [
+          "h",
+          "7. The Ability to Allocate Intelligence",
+          "七、分配智能的能力"
+        ],
+        [
+          "p",
+          "When managing a large number of agents, the allocation of resources becomes critical. Each task has different requirements, and understanding how to distribute time and computational power effectively is essential. For instance, investing heavily in a low-risk task may waste resources, while allocating them to a high-stakes decision could yield significant returns. Future managers will need to develop a keen sense of resource allocation to maximize the value generated by their AI agents.",
+          "在管理大量代理时，资源的分配变得至关重要。每个任务有不同的要求，理解如何有效分配时间和计算能力至关重要。例如，在低风险任务上大量投资可能会浪费资源，而将其分配给高风险决策可能会带来显著回报。未来的管理者需要培养敏锐的资源分配意识，以最大化其人工智能代理所创造的价值。"
+        ]
+      ],
+      "GRAMMAR": {
+        "1": {
+          "trunk": "The emergence of AI is challenging this traditional view → 人工智能的出现正在挑战这一传统观念",
+          "parts": [
+            "The emergence of AI is challenging this traditional view, as capabilities can be accessed on demand."
+          ]
+        },
+        "2": {
+          "trunk": "The ability to clarify and define problems will be crucial → 澄清和定义问题的能力将是关键",
+          "parts": [
+            "The ability to clarify and define problems will be crucial, especially as AI capabilities expand."
+          ]
+        },
+        "3": {
+          "trunk": "A successful manager must possess the ability to abstract complex problems → 成功的管理者必须具备将复杂问题抽象的能力",
+          "parts": [
+            "A successful manager must possess the ability to abstract complex problems into manageable components."
+          ]
+        },
+        "4": {
+          "trunk": "Establishing reliable verification mechanisms will be essential → 建立可靠的验证机制将是关键",
+          "parts": [
+            "Establishing reliable verification mechanisms will be essential to ensure that the outputs generated by AI are valid."
+          ]
+        },
+        "5": {
+          "trunk": "Future managers will need to develop a keen sense of resource allocation → 未来的管理者需要培养敏锐的资源分配意识",
+          "parts": [
+            "Future managers will need to develop a keen sense of resource allocation to maximize the value generated by their AI agents."
+          ]
+        }
+      },
+      "QUIZ": [
+        {
+          "qEn": "What is the primary challenge posed by the emergence of AI according to the article?",
+          "qZh": "根据文章，人工智能的出现带来了什么主要挑战？",
+          "options": [
+            "A. Managing resources",
+            "B. Defining problems",
+            "C. Verifying outputs",
+            "D. All of the above"
+          ],
+          "answer": 3,
+          "explainZh": "文章指出，人工智能的出现带来了管理资源、定义问题和验证输出等多方面的挑战，因此答案是D。"
+        },
+        {
+          "qEn": "Why is it important to establish ground truth in AI management?",
+          "qZh": "在人工智能管理中，建立真实依据为什么重要？",
+          "options": [
+            "A. To generate more data",
+            "B. To ensure accuracy of outputs",
+            "C. To reduce costs",
+            "D. To increase speed"
+          ],
+          "answer": 1,
+          "explainZh": "建立真实依据对于确保人工智能生成的输出的准确性至关重要，因此答案是B。"
+        },
+        {
+          "qEn": "How should future managers approach resource allocation?",
+          "qZh": "未来的管理者应该如何处理资源分配？",
+          "options": [
+            "A. Invest equally in all tasks",
+            "B. Focus on low-risk tasks",
+            "C. Allocate based on task requirements",
+            "D. Avoid complex tasks"
+          ],
+          "answer": 2,
+          "explainZh": "未来的管理者应根据任务要求进行资源分配，以最大化人工智能代理创造的价值，因此答案是C。"
+        }
+      ]
+    }
+  }
 }

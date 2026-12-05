@@ -1,10 +1,11 @@
 #!/usr/bin/env node
 /**
- * 本地预生成 OpenAI 自然朗读 MP3（前端零 API Key 暴露），并自动使用 ffmpeg 压缩为 48kbps 单声道播客黄金码率。
+ * 本地预生成 OpenAI 自然朗读 MP3（支持多角色童话广播剧音色 & 初中 lv1/lv2 分级朗读），并自动使用 ffmpeg 压制为 48kbps 单声道。
  *
  * 用法：
  *   node scripts/generate-openai-audio.js --kids [--dry-run]
  *   node scripts/generate-openai-audio.js --kids-words [--dry-run]
+ *   node scripts/generate-openai-audio.js --graded [--article 01] [--dry-run]
  *   node scripts/generate-openai-audio.js --article 01 [--dry-run]
  *   node scripts/generate-openai-audio.js --all [--dry-run]
  *   node scripts/generate-openai-audio.js --compress-existing
@@ -17,7 +18,6 @@ const { execFile } = require("child_process");
 const rootDir = path.resolve(__dirname, "..");
 const dataDir = path.join(rootDir, "data");
 
-// 自动读取本地 .env.local（已被 .gitignore 忽略，绝不打印密钥值）
 function loadLocalEnv() {
   const envPath = path.join(rootDir, ".env.local");
   if (!fs.existsSync(envPath)) return;
@@ -42,15 +42,17 @@ const isDryRun = args.includes("--dry-run");
 const isForce = args.includes("--force");
 const doKids = args.includes("--kids");
 const doKidsWords = args.includes("--kids-words");
+const doGraded = args.includes("--graded");
 const doAll = args.includes("--all");
 const doCompressExisting = args.includes("--compress-existing");
 const artFlagIdx = args.indexOf("--article");
 const targetArticle = artFlagIdx >= 0 ? String(args[artFlagIdx + 1] || "").padStart(2, "0") : null;
 
-if (!doKids && !doKidsWords && !doAll && !targetArticle && !doCompressExisting) {
+if (!doKids && !doKidsWords && !doGraded && !doAll && !targetArticle && !doCompressExisting) {
   console.log("Usage:");
   console.log("  node scripts/generate-openai-audio.js --kids [--dry-run]");
   console.log("  node scripts/generate-openai-audio.js --kids-words [--dry-run]");
+  console.log("  node scripts/generate-openai-audio.js --graded [--article 01]");
   console.log("  node scripts/generate-openai-audio.js --article 01 [--dry-run]");
   console.log("  node scripts/generate-openai-audio.js --all [--dry-run]");
   console.log("  node scripts/generate-openai-audio.js --compress-existing");
@@ -104,10 +106,7 @@ function transcodeTo48k(filePath) {
 
 async function compressExistingMp3Files() {
   const audioRoot = path.join(rootDir, "assets/audio");
-  if (!fs.existsSync(audioRoot)) {
-    console.log("No assets/audio directory found.");
-    return;
-  }
+  if (!fs.existsSync(audioRoot)) return;
   const files = [];
   function walk(dir) {
     for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -123,31 +122,21 @@ async function compressExistingMp3Files() {
   console.log(`Found ${files.length} MP3 files (${(beforeBytes / 1048576).toFixed(2)} MB). Compressing to ${targetBitrateKbps}kbps mono...`);
 
   let cursor = 0;
-  let done = 0;
-  let compressed = 0;
   const concurrency = 8;
-
   async function worker() {
     while (cursor < files.length) {
-      const f = files[cursor++];
-      const ok = await transcodeTo48k(f);
-      if (ok) compressed++;
-      done++;
-      if (done % 200 === 0 || done === files.length) {
-        console.log(`Compressed progress: ${done}/${files.length} (re-encoded: ${compressed})`);
-      }
+      await transcodeTo48k(files[cursor++]);
     }
   }
   await Promise.all(Array.from({ length: Math.min(concurrency, files.length || 1) }, () => worker()));
 
   let afterBytes = 0;
   for (const f of files) afterBytes += fs.statSync(f).size;
-  const savedPct = beforeBytes ? (((beforeBytes - afterBytes) / beforeBytes) * 100).toFixed(1) : "0.0";
-  console.log(`Done! Audio size: ${(beforeBytes / 1048576).toFixed(2)} MB -> ${(afterBytes / 1048576).toFixed(2)} MB (saved ${savedPct}%)`);
+  console.log(`Done! Audio size: ${(beforeBytes / 1048576).toFixed(2)} MB -> ${(afterBytes / 1048576).toFixed(2)} MB`);
 }
 
 if (!isDryRun && !doCompressExisting && !apiKey) {
-  console.error("ERROR: Please set OPENAI_API_KEY in .env.local or environment before running.");
+  console.error("ERROR: Please set OPENAI_API_KEY in .env.local.");
   process.exit(1);
 }
 
@@ -193,9 +182,7 @@ async function synthesizeMp3({ text, outPath, voice, instructions }) {
       return { skipped: false, bytes: fs.statSync(outPath).size };
     } catch (err) {
       lastErr = err;
-      if (attempt < 4) {
-        await new Promise((r) => setTimeout(r, 1500 * attempt));
-      }
+      if (attempt < 4) await new Promise((r) => setTimeout(r, 1500 * attempt));
     }
   }
   throw lastErr;
@@ -206,11 +193,8 @@ async function runTasks(tasks) {
   const estUsd = (totalChars / 1000) * 0.015;
   const estMb = (totalChars / 15) * ((targetBitrateKbps * 1000) / 8) / (1024 * 1024);
 
-  console.log(`Planned tasks: ${tasks.length} clips | Total chars: ${totalChars.toLocaleString()} | Est. cost: ~$${estUsd.toFixed(2)} | Est. size (@${targetBitrateKbps}kbps): ~${estMb.toFixed(1)} MB`);
-  if (isDryRun) {
-    console.log("[DRY RUN] No API calls were made.");
-    return;
-  }
+  console.log(`Planned tasks: ${tasks.length} clips | Total chars: ${totalChars.toLocaleString()} | Est. cost: ~$${estUsd.toFixed(2)} | Est. new size (@${targetBitrateKbps}kbps): ~${estMb.toFixed(1)} MB`);
+  if (isDryRun || tasks.length === 0) return;
 
   let done = 0;
   let skipped = 0;
@@ -226,14 +210,27 @@ async function runTasks(tasks) {
       done++;
       if (r.skipped) skipped++;
       totalBytes += r.bytes;
-      if (done % 15 === 0 || done === tasks.length) {
-        console.log(`Progress: ${done}/${tasks.length} (skipped: ${skipped}, size so far: ${(totalBytes / 1048576).toFixed(2)} MB)`);
+      if (done % 25 === 0 || done === tasks.length) {
+        console.log(`Progress: ${done}/${tasks.length} (skipped existing: ${skipped}, total size: ${(totalBytes / 1048576).toFixed(2)} MB)`);
       }
     }
   }
 
-  await Promise.all(Array.from({ length: Math.min(concurrency, tasks.length || 1) }, () => worker()));
-  console.log("All audio files generated successfully!");
+  await Promise.all(Array.from({ length: Math.min(concurrency, tasks.length) }, () => worker()));
+  console.log("Audio synthesis batch completed!");
+}
+
+function getKidsVoiceInstruction(voice, speaker) {
+  if (voice === "shimmer") {
+    return `Act as a cute, curious, lively little woodland character (${speaker || "little friend"}) in a children's audiobook. Speak clearly, expressively, and slightly slowly so a 5-year-old can understand every word.`;
+  }
+  if (voice === "ash") {
+    return `Act as a playful, energetic, cheerful little animal character (${speaker || "playful friend"}) in a children's picture book drama. Speak with fun emotion, clear articulation, and child-friendly pacing.`;
+  }
+  if (voice === "ballad") {
+    return `Act as a warm, gentle, kind-hearted big bear or wise grandpa character (${speaker || "gentle elder"}) in a bedtime storybook. Speak clearly, warmly, and unhurriedly for a 5-6 year old listener.`;
+  }
+  return "Speak warmly, cheerfully, clearly, and slightly slowly like a friendly kindergarten teacher reading an expressive bedtime picture book to a 5-year-old child.";
 }
 
 async function main() {
@@ -246,61 +243,63 @@ async function main() {
 
   if (doKids) {
     const stories = JSON.parse(fs.readFileSync(path.join(dataDir, "kids-stories.json"), "utf8"));
-    const voice = process.env.OPENAI_TTS_VOICE || "coral";
-    const instructions = "Speak warmly, cheerfully, clearly, and slightly slowly like a friendly kindergarten teacher reading a bedtime picture book to a 5-year-old child.";
+    const defaultVoice = process.env.OPENAI_TTS_VOICE || "coral";
     for (const s of stories) {
       s.sentences.forEach((sent, idx) => {
+        const v = sent.voice || defaultVoice;
         tasks.push({
           text: sent.en,
           outPath: path.join(rootDir, s.audioDir, `s${idx}.mp3`),
-          voice,
-          instructions
+          voice: v,
+          instructions: getKidsVoiceInstruction(v, sent.speaker)
         });
       });
+      // 若有剧情小侦探问题音频，也一并生成！
+      if (s.storyQuiz && s.storyQuiz.qEn) {
+        tasks.push({
+          text: s.storyQuiz.qEn,
+          outPath: path.join(rootDir, s.audioDir, "quiz.mp3"),
+          voice: "coral",
+          instructions: "Ask this fun storybook comprehension question warmly, clearly, and encouragingly to a 6-year-old child."
+        });
+      }
     }
   }
 
   if (doKids || doKidsWords) {
     const stories = JSON.parse(fs.readFileSync(path.join(dataDir, "kids-stories.json"), "utf8"));
-    const voice = process.env.OPENAI_TTS_VOICE || "coral";
-    const wordInstructions = "Pronounce this single English word warmly, clearly, and slightly slowly with natural American pronunciation for a 5-year-old child.";
+    const voice = "coral";
+    const wordInstructions = "Pronounce this single English word warmly, clearly, and slightly slowly with crisp American phonics articulation for a 5-year-old child.";
     const seenWords = new Set();
+    const addWordTask = (raw) => {
+      const clean = String(raw || "").replace(/’/g, "'").replace(/'s$/i, "").replace(/^[^a-zA-Z]+|[^a-zA-Z]+$/g, "").toLowerCase();
+      if (!clean || seenWords.has(clean)) return;
+      seenWords.add(clean);
+      tasks.push({
+        text: clean,
+        outPath: path.join(rootDir, "assets/audio/kids/words", `${clean}.mp3`),
+        voice,
+        instructions: wordInstructions
+      });
+    };
+
     for (const s of stories) {
-      for (const w of s.words || []) {
-        const clean = String(w.word || "").trim().toLowerCase();
-        if (!clean || seenWords.has(clean)) continue;
-        seenWords.add(clean);
-        tasks.push({
-          text: clean,
-          outPath: path.join(rootDir, "assets/audio/kids/words", `${clean}.mp3`),
-          voice,
-          instructions: wordInstructions
-        });
+      for (const w of s.words || []) addWordTask(w.word);
+      if (s.phonics && Array.isArray(s.phonics.rhymingWords)) {
+        for (const rw of s.phonics.rhymingWords) addWordTask(rw);
       }
-      // 同时覆盖童话馆句子中的所有单词，让小朋友点任意词都是同一个幼师声音
       for (const sent of s.sentences || []) {
         const toks = String(sent.en || "").match(/[A-Za-z][A-Za-z’'-]*/g) || [];
-        for (const raw of toks) {
-          const clean = raw.replace(/[’']s$/i, "").toLowerCase();
-          if (!clean || seenWords.has(clean)) continue;
-          seenWords.add(clean);
-          tasks.push({
-            text: clean,
-            outPath: path.join(rootDir, "assets/audio/kids/words", `${clean}.mp3`),
-            voice,
-            instructions: wordInstructions
-          });
-        }
+        for (const tok of toks) addWordTask(tok);
       }
     }
-    // 幼师互动表扬语音
+
     const cheerInstructions = "Speak with warm excitement and encouragement like a cheerful kindergarten teacher praising a 5-year-old child.";
-    const sfxList = [
+    for (const [slug, phrase] of [
       ["awesome", "Awesome! You got it!"],
       ["sticker", "Yay! Great job! You unlocked a shiny new sticker!"],
       ["try-again", "Almost! Listen one more time, you can do it!"]
-    ];
-    for (const [slug, phrase] of sfxList) {
+    ]) {
       tasks.push({
         text: phrase,
         outPath: path.join(rootDir, "assets/audio/kids/sfx", `${slug}.mp3`),
@@ -310,43 +309,71 @@ async function main() {
     }
   }
 
-  if (doAll || targetArticle) {
+  if (doAll || targetArticle || doGraded) {
     const catalog = JSON.parse(fs.readFileSync(path.join(dataDir, "catalog.json"), "utf8"));
-    const selected = doAll ? catalog : catalog.filter((c) => c.num === targetArticle);
-    if (!selected.length) {
-      console.error("Article not found in catalog:", targetArticle);
-      process.exit(1);
-    }
+    const selected = (doAll || (doGraded && !targetArticle)) ? catalog : catalog.filter((c) => c.num === targetArticle);
     const voice = process.env.OPENAI_TTS_VOICE || "nova";
-    const instructions = "Speak clearly and naturally like a thoughtful English podcast host with crisp pronunciation and gentle pacing suitable for English learners.";
+
     for (const entry of selected) {
       const dataPath = path.join(dataDir, entry.dataFile);
       const doc = JSON.parse(fs.readFileSync(dataPath, "utf8"));
-      const audioDir = `assets/audio/${doc.num}`;
-      doc.P.forEach((row, idx) => {
-        if (row[0] === "img") return;
-        const text = String(row[1] || "").trim();
-        if (!text) return;
-        tasks.push({
-          text,
-          outPath: path.join(rootDir, audioDir, `p${String(idx).padStart(3, "0")}.mp3`),
-          voice,
-          instructions
+
+      // 原版长文音频（除非只指定了 --graded）
+      if (!doGraded) {
+        const audioDir = `assets/audio/${doc.num}`;
+        doc.P.forEach((row, idx) => {
+          if (row[0] === "img") return;
+          const text = String(row[1] || "").trim();
+          if (!text) return;
+          tasks.push({
+            text,
+            outPath: path.join(rootDir, audioDir, `p${String(idx).padStart(3, "0")}.mp3`),
+            voice,
+            instructions: "Speak clearly and naturally like a thoughtful English podcast host with crisp pronunciation and gentle pacing suitable for English learners."
+          });
         });
-      });
+        if (!isDryRun) doc.audioDir = audioDir;
+      }
+
+      // 分级阶梯版音频（lv1 初一慢速清晰导读 + lv2 初三自然进阶导读）
+      if (doc.LEVELS) {
+        if (doc.LEVELS.lv1 && Array.isArray(doc.LEVELS.lv1.P)) {
+          const lv1Dir = doc.LEVELS.lv1.audioDir || `assets/audio/${doc.num}-lv1`;
+          doc.LEVELS.lv1.audioDir = lv1Dir;
+          doc.LEVELS.lv1.P.forEach((row, idx) => {
+            const text = String(row[1] || "").trim();
+            if (!text) return;
+            tasks.push({
+              text,
+              outPath: path.join(rootDir, lv1Dir, `p${String(idx).padStart(3, "0")}.mp3`),
+              voice,
+              instructions: "Speak clearly, warmly, and at an unhurried, beginner-friendly pace with crisp American articulation for a 7th-grade English learner."
+            });
+          });
+        }
+        if (doc.LEVELS.lv2 && Array.isArray(doc.LEVELS.lv2.P)) {
+          const lv2Dir = doc.LEVELS.lv2.audioDir || `assets/audio/${doc.num}-lv2`;
+          doc.LEVELS.lv2.audioDir = lv2Dir;
+          doc.LEVELS.lv2.P.forEach((row, idx) => {
+            const text = String(row[1] || "").trim();
+            if (!text) return;
+            tasks.push({
+              text,
+              outPath: path.join(rootDir, lv2Dir, `p${String(idx).padStart(3, "0")}.mp3`),
+              voice,
+              instructions: "Speak clearly and naturally like an engaging English teacher/podcast host at a moderate, comfortable pace for intermediate teen learners."
+            });
+          });
+        }
+      }
+
       if (!isDryRun) {
-        doc.audioDir = audioDir;
         fs.writeFileSync(dataPath, JSON.stringify(doc, null, 2), "utf8");
       }
     }
   }
 
   await runTasks(tasks);
-
-  if (!isDryRun && (doAll || targetArticle)) {
-    console.log("Rebuilding HTML site with updated audioDir references...");
-    require("./build-site.js");
-  }
 }
 
 main().catch((err) => {

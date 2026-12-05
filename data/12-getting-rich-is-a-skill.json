@@ -1613,5 +1613,270 @@
       "answer": 0,
       "explainZh": "反馈循环是指通过反馈来学习和改进的过程。"
     }
-  ]
+  ],
+  "LEVELS": {
+    "lv1": {
+      "audioDir": "assets/audio/12-lv1",
+      "P": [
+        [
+          "h",
+          "1. Why Big Goals Fail",
+          "一、为什么宏大目标总会落空"
+        ],
+        [
+          "p",
+          "Every new year, millions of people write down big plans to get rich. They want to make a lot of money quickly. But many of them fail. Why? It’s because they don’t understand that getting rich is a skill. They think it’s just luck or chance. They see others making money and feel frustrated. They work hard but don’t see results. This can be very discouraging.",
+          "每到新年，成百上千万的人都会写下宏大的计划，想要快速致富。他们想要迅速赚很多钱，但很多人失败了。为什么？因为他们不明白致富是一项技能。他们认为这只是运气或机会。他们看到别人赚钱，感到沮丧。他们努力工作，却看不到成果。这可能让人非常气馁。"
+        ],
+        [
+          "p",
+          "Many people think that rich people are just lucky or have connections. They say things like, 'It’s a scam' or 'They must have family money.' But this is not true. Rich people have developed skills that help them make money. They know how to spot opportunities and take action. This is what makes them successful.",
+          "许多人认为富人只是运气好或有关系。他们会说，“这是个骗局”或“他们一定有家族财富”。但这并不是真的。富人培养了帮助他们赚钱的技能。他们知道如何发现机会并采取行动。这就是他们成功的原因。"
+        ],
+        [
+          "h",
+          "2. The Importance of Skills",
+          "二、技能的重要性"
+        ],
+        [
+          "p",
+          "To become rich, you need to develop certain skills. These skills include being an opportunist, being competent, and having a purpose. An opportunist sees chances where others see problems. A competent person knows how to do things well. A purpose-driven person has a clear goal. When you combine these three traits, you can make money more easily.",
+          "要想致富，你需要培养某些技能。这些技能包括成为一个机会主义者、具备能力和有目标。机会主义者在别人看到问题时看到机会。能力强的人知道如何做好事情。有目标的人有明确的目标。当你将这三种特质结合起来时，你就能更容易地赚钱。"
+        ],
+        [
+          "p",
+          "For example, if you want to start a business, you need to learn how to market your product. You also need to know how to manage your finances. These skills will help you succeed. Many people think they can just work hard and make money, but that’s not enough. You need to be smart about how you make money.",
+          "例如，如果你想开一家企业，你需要学习如何营销你的产品。你还需要知道如何管理你的财务。这些技能将帮助你成功。许多人认为他们只需要努力工作就能赚钱，但这还不够。你需要聪明地赚钱。"
+        ],
+        [
+          "h",
+          "3. Learning from Others",
+          "三、向他人学习"
+        ],
+        [
+          "p",
+          "One of the best ways to learn is by studying successful people. Look at what they do and how they think. If you want to be fit, learn from someone who is healthy. If you want to be rich, learn from someone who has made money. This is called mirroring. You copy their habits and mindset to achieve similar results.",
+          "学习的最好方法之一就是研究成功的人。看看他们做什么以及他们如何思考。如果你想变得健康，就向健康的人学习。如果你想致富，就向那些已经赚钱的人学习。这被称为模仿。你复制他们的习惯和心态，以达到类似的结果。"
+        ],
+        [
+          "p",
+          "You can also find mentors who can guide you. They can help you avoid mistakes and teach you valuable lessons. Investing in your education, like taking courses, can also be very helpful. The more you learn, the better you will become at making money.",
+          "你还可以找到可以指导你的导师。他们可以帮助你避免错误，教你宝贵的经验。投资于教育，比如参加课程，也会非常有帮助。你学得越多，赚钱的能力就会越强。"
+        ],
+        [
+          "h",
+          "4. Conclusion: Take Action",
+          "四、总结：采取行动"
+        ],
+        [
+          "p",
+          "In conclusion, getting rich is not just about luck. It’s about developing skills, learning from others, and taking action. If you want to change your life, start by changing your mindset. Believe that you can become rich and take steps to make it happen. Remember, it’s a skill issue!",
+          "总之，致富不仅仅是运气。这关乎于发展技能、向他人学习和采取行动。如果你想改变自己的生活，首先要改变你的心态。相信自己可以致富，并采取措施让它发生。记住，这是一项技能问题！"
+        ]
+      ],
+      "GRAMMAR": {
+        "1": {
+          "trunk": "You need to develop certain skills → 你需要培养某些技能",
+          "parts": [
+            "使用“need to”表示必要性",
+            "使用“certain”表示特定的"
+          ]
+        },
+        "2": {
+          "trunk": "If you want to start a business → 如果你想开一家企业",
+          "parts": [
+            "使用“if”引导条件句",
+            "使用“to”表示目的"
+          ]
+        },
+        "3": {
+          "trunk": "You can also find mentors → 你还可以找到导师",
+          "parts": [
+            "使用“can”表示能力",
+            "使用“also”表示也"
+          ]
+        },
+        "4": {
+          "trunk": "Getting rich is not just about luck → 致富不仅仅是运气",
+          "parts": [
+            "使用“is not just”表示否定",
+            "使用“about”表示主题"
+          ]
+        }
+      },
+      "QUIZ": [
+        {
+          "qEn": "What is one important trait of a rich person?",
+          "qZh": "富人的一个重要特质是什么？",
+          "options": [
+            "A. Being lazy",
+            "B. Being an opportunist",
+            "C. Being uneducated",
+            "D. Being selfish"
+          ],
+          "answer": 1,
+          "explainZh": "富人通常是机会主义者，他们能够看到别人看不到的机会。"
+        },
+        {
+          "qEn": "Why is it important to learn from successful people?",
+          "qZh": "为什么向成功的人学习很重要？",
+          "options": [
+            "A. They are always lucky",
+            "B. They can teach you valuable lessons",
+            "C. They don’t make mistakes",
+            "D. They work alone"
+          ],
+          "answer": 1,
+          "explainZh": "成功的人可以教你宝贵的经验，帮助你避免错误。"
+        },
+        {
+          "qEn": "What should you do if you want to change your life?",
+          "qZh": "如果你想改变生活，你应该做什么？",
+          "options": [
+            "A. Wait for luck",
+            "B. Change your mindset and take action",
+            "C. Give up",
+            "D. Stay the same"
+          ],
+          "answer": 1,
+          "explainZh": "改变心态并采取行动是改变生活的关键。"
+        }
+      ]
+    },
+    "lv2": {
+      "audioDir": "assets/audio/12-lv2",
+      "P": [
+        [
+          "h",
+          "1. Identity Before Action",
+          "一、身份重塑先于行动"
+        ],
+        [
+          "p",
+          "When people try to change their lives, they often focus on surface habits and routines. They think that simply working harder or saving more money will lead to success. However, the truth is that wealth is more about mindset than mere actions. To truly transform your financial situation, you must first adopt the identity of a wealthy person. This means believing that you can achieve financial success and acting accordingly. It's not just about making money; it's about becoming the kind of person who naturally attracts wealth.",
+          "当人们试图改变生活时，他们往往只关注表面的习惯和日常。他们认为仅仅努力工作或多存钱就能获得成功。然而，事实是，财富更多地与心态有关，而不仅仅是行动。要真正改变你的财务状况，你必须首先接受富人的身份。这意味着相信自己能够实现财务成功，并相应地采取行动。这不仅仅是赚钱，而是成为那种自然吸引财富的人。"
+        ],
+        [
+          "p",
+          "Many people feel frustrated when they see others making large amounts of money effortlessly. They often wonder what these successful individuals are doing differently. The answer lies in their mindset and approach to opportunities. Successful people view challenges as opportunities for growth, while others may see them as obstacles. This difference in perspective can significantly impact one's ability to generate wealth. By shifting your mindset, you can start to see possibilities where others see limitations.",
+          "许多人在看到他人轻松赚取大量金钱时感到沮丧。他们常常想知道这些成功人士在做什么不同的事情。答案在于他们的心态和对机会的看法。成功的人把挑战视为成长的机会，而其他人可能将其视为障碍。这种观点的差异会显著影响一个人创造财富的能力。通过转变心态，你可以开始在别人看到限制的地方看到可能性。"
+        ],
+        [
+          "h",
+          "2. The Flaws in Traditional Wealth Advice",
+          "二、传统财富建议的缺陷"
+        ],
+        [
+          "p",
+          "Most traditional advice about getting rich focuses on slow and outdated methods. For example, many suggest investing small amounts of money over decades in the stock market. While this can work, it often requires sacrificing your present happiness for a distant future. Many people do not want to wait until retirement to enjoy their wealth. Instead, they seek ways to generate income now, allowing them to live fulfilling lives today.",
+          "大多数关于致富的传统建议都集中在缓慢且过时的方法上。例如，许多人建议在几十年内少量投资股市。虽然这可能有效，但通常需要牺牲你现在的幸福，以换取遥远的未来。许多人不想等到退休才能享受财富。相反，他们寻求现在就能产生收入的方法，让他们今天就能过上充实的生活。"
+        ],
+        [
+          "p",
+          "Another common piece of advice is to climb the corporate ladder. While this may lead to higher salaries over time, it often requires years of hard work and compromise. Many people find themselves unhappy in their jobs, feeling as though they are selling their souls for a paycheck. Instead of waiting for promotions, individuals should explore entrepreneurial opportunities that allow for faster financial growth and personal satisfaction.",
+          "另一个常见的建议是攀登企业阶梯。虽然这可能会随着时间的推移带来更高的薪水，但通常需要多年的努力和妥协。许多人发现自己在工作中不快乐，感觉自己在为薪水出卖灵魂。与其等待晋升，个人应该探索能够更快实现财务增长和个人满足感的创业机会。"
+        ],
+        [
+          "h",
+          "3. The Importance of Skill Development",
+          "三、技能发展的重要性"
+        ],
+        [
+          "p",
+          "To become financially successful, it is crucial to develop high-income skills. These skills allow individuals to create value and generate income in various ways. For instance, mastering digital marketing or learning how to create engaging content can open doors to numerous opportunities. Unlike traditional jobs, where income is often capped, skilled individuals can leverage their abilities to earn significantly more. This shift from a fixed mindset to a growth mindset is essential for achieving financial freedom.",
+          "要实现财务成功，发展高收入技能至关重要。这些技能使个人能够以多种方式创造价值并产生收入。例如，掌握数字营销或学习如何创建引人入胜的内容可以为许多机会打开大门。与传统工作不同，传统工作的收入通常是有限的，而有技能的个人可以利用自己的能力赚取更多。这种从固定心态转变为成长心态的转变对于实现财务自由至关重要。"
+        ],
+        [
+          "p",
+          "Additionally, the modern economy rewards those who can adapt quickly and learn continuously. The ability to analyze data, recognize trends, and respond to market demands can set you apart from the competition. By investing time in learning and improving your skills, you position yourself as a valuable asset in any industry. This proactive approach not only increases your earning potential but also enhances your overall career satisfaction.",
+          "此外，现代经济奖励那些能够快速适应和持续学习的人。分析数据、识别趋势和响应市场需求的能力可以使你在竞争中脱颖而出。通过投入时间学习和提高技能，你将自己定位为任何行业中的有价值资产。这种积极主动的方法不仅提高了你的收入潜力，还增强了你整体的职业满意度。"
+        ],
+        [
+          "h",
+          "4. Embracing a Wealthy Mindset",
+          "四、拥抱富人的心态"
+        ],
+        [
+          "p",
+          "Finally, to truly change your financial situation, you must embrace a wealthy mindset. This means viewing money as a tool for creating opportunities rather than a source of stress. Wealthy individuals often see challenges as opportunities to innovate and grow. By adopting this perspective, you can begin to attract wealth into your life. Surrounding yourself with like-minded individuals can also reinforce this mindset, as you share ideas and support each other's growth.",
+          "最后，要真正改变你的财务状况，你必须拥抱富人的心态。这意味着将金钱视为创造机会的工具，而不是压力的来源。富人通常将挑战视为创新和成长的机会。通过采用这种观点，你可以开始吸引财富进入你的生活。与志同道合的人在一起也可以增强这种心态，因为你们分享想法并支持彼此的成长。"
+        ],
+        [
+          "p",
+          "In conclusion, understanding that getting rich is a skill issue can transform your life. By focusing on developing the right mindset, skills, and strategies, you can break free from traditional limitations and create a life of abundance. Remember, wealth is not just about money; it is about the freedom to live life on your own terms. Embrace this journey, and you will find that financial success is within your reach.",
+          "总之，理解致富是一项技能问题可以改变你的生活。通过专注于发展正确的心态、技能和策略，你可以打破传统的限制，创造丰盈的生活。请记住，财富不仅仅是金钱；它是按照自己的条件生活的自由。拥抱这一旅程，你会发现财务成功就在你手中。"
+        ]
+      ],
+      "GRAMMAR": {
+        "1": {
+          "trunk": "To truly transform your financial situation, you must first adopt the identity of a wealthy person. → 要真正改变你的财务状况，你必须首先接受富人的身份。",
+          "parts": [
+            "you must first adopt the identity of a wealthy person"
+          ]
+        },
+        "2": {
+          "trunk": "Many people feel frustrated when they see others making large amounts of money effortlessly. → 许多人在看到他人轻松赚取大量金钱时感到沮丧。",
+          "parts": [
+            "when they see others making large amounts of money effortlessly"
+          ]
+        },
+        "3": {
+          "trunk": "Instead of waiting for promotions, individuals should explore entrepreneurial opportunities that allow for faster financial growth. → 与其等待晋升，个人应该探索能够更快实现财务增长的创业机会。",
+          "parts": [
+            "that allow for faster financial growth"
+          ]
+        },
+        "4": {
+          "trunk": "The ability to analyze data, recognize trends, and respond to market demands can set you apart from the competition. → 分析数据、识别趋势和响应市场需求的能力可以使你在竞争中脱颖而出。",
+          "parts": [
+            "and respond to market demands"
+          ]
+        },
+        "5": {
+          "trunk": "By adopting this perspective, you can begin to attract wealth into your life. → 通过采用这种观点，你可以开始吸引财富进入你的生活。",
+          "parts": [
+            "you can begin to attract wealth into your life"
+          ]
+        }
+      },
+      "QUIZ": [
+        {
+          "qEn": "What is the first step to transforming your financial situation according to the article?",
+          "qZh": "根据文章，改变财务状况的第一步是什么？",
+          "options": [
+            "Adopting a wealthy identity",
+            "Working harder",
+            "Investing in stocks",
+            "Climbing the corporate ladder"
+          ],
+          "answer": 0,
+          "explainZh": "文章强调，改变财务状况的第一步是接受富人的身份。"
+        },
+        {
+          "qEn": "Why is traditional wealth advice considered flawed?",
+          "qZh": "为什么传统的财富建议被认为是有缺陷的？",
+          "options": [
+            "It focuses on slow methods",
+            "It encourages risky investments",
+            "It promotes instant wealth",
+            "It ignores personal growth"
+          ],
+          "answer": 0,
+          "explainZh": "文章指出，传统的财富建议往往集中在缓慢的方法上，忽视了人们对快速财富的渴望。"
+        },
+        {
+          "qEn": "What is essential for achieving financial freedom according to the article?",
+          "qZh": "根据文章，实现财务自由的关键是什么？",
+          "options": [
+            "Developing high-income skills",
+            "Saving money",
+            "Investing in real estate",
+            "Working a 9 to 5 job"
+          ],
+          "answer": 0,
+          "explainZh": "文章强调，发展高收入技能是实现财务自由的关键。"
+        }
+      ]
+    }
+  }
 }

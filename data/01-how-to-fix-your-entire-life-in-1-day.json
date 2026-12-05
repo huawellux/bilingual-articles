@@ -1724,5 +1724,291 @@
       "answer": 1,
       "explainZh": "目标应被视为未来的投射，而非单纯的成就。"
     }
-  ]
+  ],
+  "LEVELS": {
+    "lv1": {
+      "audioDir": "assets/audio/01-lv1",
+      "P": [
+        [
+          "h",
+          "1. Why Big Goals Fail",
+          "一、为什么宏大目标总会落空"
+        ],
+        [
+          "p",
+          "Every new year, millions of people write down big plans to change their lives. They want to lose weight, get fit, or start a new job. However, many of these plans fail quickly. This happens because people often set goals that are too big or unrealistic. They think that just writing down a goal will make it happen. But real change requires more than just words. It needs action and a change in mindset.",
+          "每到新年，成百上千万的人都会写下宏大的计划来改变他们的生活。他们想减肥、健身或开始一份新工作。然而，许多计划很快就失败了。这是因为人们往往设定了过于宏大或不切实际的目标。他们认为仅仅写下一个目标就能实现。但真正的改变需要的不仅仅是文字。它需要行动和心态的改变。"
+        ],
+        [
+          "p",
+          "To truly change your life, you need to become the person who can achieve those goals. For example, think about a successful athlete. They don’t just train hard; they also think like a champion. They believe in themselves and their abilities. This mindset helps them stay focused and disciplined. If you want to lose weight, you must think like a healthy person, not just someone trying to lose weight.",
+          "要真正改变你的生活，你需要成为能够实现这些目标的人。例如，想想一个成功的运动员。他们不仅努力训练；他们还像冠军一样思考。他们相信自己和自己的能力。这种心态帮助他们保持专注和自律。如果你想减肥，你必须像一个健康的人那样思考，而不仅仅是一个试图减肥的人。"
+        ],
+        [
+          "h",
+          "2. Understanding Your Goals",
+          "二、理解你的目标"
+        ],
+        [
+          "p",
+          "Many people set goals without understanding why they want to achieve them. This can lead to frustration and failure. For instance, if someone wants to quit their job, they might think it’s because they are unhappy. But deep down, they might be afraid of change. They want safety and comfort instead. To truly change, you need to understand your motivations and fears.",
+          "许多人设定目标却不理解他们为什么想要实现这些目标。这可能导致沮丧和失败。例如，如果有人想辞掉工作，他们可能认为这是因为他们不快乐。但在内心深处，他们可能害怕改变。他们想要安全和舒适。要真正改变，你需要理解自己的动机和恐惧。"
+        ],
+        [
+          "p",
+          "When you understand your goals, you can change your mindset. Instead of seeing a goal as something difficult, you can view it as a challenge. This shift in perspective can make a big difference. For example, if you see exercise as a way to feel better rather than a chore, you are more likely to stick with it. Changing how you think about your goals is essential for success.",
+          "当你理解你的目标时，你可以改变你的心态。与其把目标视为困难的事情，不如把它看作一种挑战。这种视角的转变可以带来很大的不同。例如，如果你把锻炼视为一种让自己感觉更好的方式，而不是一项苦差事，你更有可能坚持下去。改变你对目标的看法对成功至关重要。"
+        ],
+        [
+          "h",
+          "3. Overcoming Fear and Doubt",
+          "三、克服恐惧和怀疑"
+        ],
+        [
+          "p",
+          "Fear and doubt can stop you from reaching your goals. Many people worry about what others think or fear failure. This can prevent them from taking action. To overcome this, you need to build confidence. Start with small steps. For example, if you want to start a business, begin by researching and planning. Take one step at a time, and celebrate your progress.",
+          "恐惧和怀疑会阻止你实现目标。许多人担心他人的看法或害怕失败。这可能会阻止他们采取行动。要克服这一点，你需要建立信心。从小步骤开始。例如，如果你想创业，先进行研究和规划。一步一步来，庆祝你的进步。"
+        ],
+        [
+          "p",
+          "Another way to overcome fear is to visualize your success. Imagine what your life will look like when you achieve your goals. This can motivate you to take action. Remember, everyone feels fear. The key is not to let it control you. Instead, use it as a tool to push yourself forward.",
+          "克服恐惧的另一种方法是想象你的成功。想象一下，当你实现目标时你的生活会是什么样子。这可以激励你采取行动。记住，每个人都会感到恐惧。关键是不要让它控制你。相反，把它作为推动自己向前的工具。"
+        ],
+        [
+          "h",
+          "4. Taking Action and Making Changes",
+          "四、采取行动和做出改变"
+        ],
+        [
+          "p",
+          "Finally, to fix your life, you must take action. Write down your goals and break them into smaller tasks. Create a plan and stick to it. For example, if your goal is to get fit, set a schedule for workouts and meals. Hold yourself accountable. Share your goals with friends or family who can support you.",
+          "最后，要修复你的生活，你必须采取行动。写下你的目标并将其分解为更小的任务。制定计划并坚持下去。例如，如果你的目标是变得健康，制定锻炼和饮食的时间表。让自己负责。与可以支持你的朋友或家人分享你的目标。"
+        ],
+        [
+          "p",
+          "Remember, change takes time. Be patient with yourself. Celebrate small victories along the way. Each step you take brings you closer to your goals. By understanding your motivations, overcoming fear, and taking action, you can truly change your life for the better.",
+          "记住，改变需要时间。对自己要有耐心。在这个过程中庆祝小胜利。你每走一步都离目标更近。通过理解你的动机、克服恐惧和采取行动，你可以真正改善你的生活。"
+        ]
+      ],
+      "GRAMMAR": {
+        "1": {
+          "trunk": "If you want to change your life → 如果你想改变你的生活",
+          "parts": [
+            "使用条件句来表达假设和结果。"
+          ]
+        },
+        "2": {
+          "trunk": "You need to understand your motivations → 你需要理解你的动机",
+          "parts": [
+            "使用动词不定式来表示目的。"
+          ]
+        },
+        "3": {
+          "trunk": "Start with small steps → 从小步骤开始",
+          "parts": [
+            "使用祈使句来给出建议或命令。"
+          ]
+        },
+        "4": {
+          "trunk": "Celebrate small victories → 庆祝小胜利",
+          "parts": [
+            "使用动词的现在分词来表达持续的动作。"
+          ]
+        }
+      },
+      "QUIZ": [
+        {
+          "qEn": "What is the first step to change your life according to the article?",
+          "qZh": "根据文章，改变生活的第一步是什么？",
+          "options": [
+            "A. Setting big goals",
+            "B. Understanding your motivations",
+            "C. Taking action",
+            "D. Overcoming fear"
+          ],
+          "answer": 1,
+          "explainZh": "文章提到，理解你的动机是改变生活的第一步。"
+        },
+        {
+          "qEn": "Why do many people fail to achieve their goals?",
+          "qZh": "为什么许多人无法实现他们的目标？",
+          "options": [
+            "A. They set unrealistic goals",
+            "B. They don't have enough time",
+            "C. They don't want to change",
+            "D. They lack support"
+          ],
+          "answer": 0,
+          "explainZh": "文章提到，许多人设定不切实际的目标，因此失败。"
+        },
+        {
+          "qEn": "What should you do to overcome fear according to the article?",
+          "qZh": "根据文章，你应该如何克服恐惧？",
+          "options": [
+            "A. Ignore it",
+            "B. Visualize your success",
+            "C. Talk to friends",
+            "D. Avoid challenges"
+          ],
+          "answer": 1,
+          "explainZh": "文章提到，想象你的成功可以帮助克服恐惧。"
+        }
+      ]
+    },
+    "lv2": {
+      "audioDir": "assets/audio/01-lv2",
+      "P": [
+        [
+          "h",
+          "1. Identity Before Action",
+          "一、身份重塑先于行动"
+        ],
+        [
+          "p",
+          "When people try to change their lives, they often focus on superficial habits. They set New Year's resolutions because it is a common practice, but these resolutions usually do not lead to genuine change. True transformation requires a deeper understanding of oneself, rather than just promising to be more disciplined or productive. This approach often leads to disappointment, as many people fail to achieve their goals.",
+          "当人们试图改变生活时，往往只关注表面的习惯。他们设定新年决心，因为这是普遍做法，但这些决心通常不会带来真正的改变。真正的转变需要对自我的更深刻理解，而不仅仅是承诺要更加自律或高效。这种方法往往导致失望，因为许多人未能实现他们的目标。"
+        ],
+        [
+          "p",
+          "I have personally quit more goals than I have achieved, and I believe this is true for many people. However, reflecting on the life you dislike is essential for moving toward a better one. Whether you want to start a business, transform your body, or pursue a more meaningful life, it is crucial to understand the psychology behind behavior change.",
+          "我个人放弃的目标比实现的目标多，我相信这对许多人来说也是如此。然而，反思你不喜欢的生活对于朝着更好的生活前进至关重要。无论你想开始一项事业、改变身体，还是追求更有意义的生活，理解行为改变背后的心理学是至关重要的。"
+        ],
+        [
+          "p",
+          "In this article, I will share seven ideas about behavior change, psychology, and productivity that you may not have encountered before. This information is designed to help you make significant changes in your life. By the end of this article, you will have a protocol that can help you uncover your true desires and take meaningful action toward achieving them.",
+          "在这篇文章中，我将分享七个关于行为改变、心理学和生产力的想法，这些想法你可能以前没有遇到过。这些信息旨在帮助你在生活中做出重大改变。在这篇文章结束时，你将拥有一个可以帮助你发现真实愿望并采取有意义行动的协议。"
+        ],
+        [
+          "h",
+          "2. The Importance of Identity",
+          "二、身份的重要性"
+        ],
+        [
+          "p",
+          "To achieve significant goals, it is essential to focus on changing your identity rather than just your actions. Many people set goals based on superficial desires and struggle to maintain their motivation. They often revert to old habits because they have not truly transformed their identity. For example, a successful bodybuilder does not have to force themselves to eat healthily; it is simply part of who they are.",
+          "要实现重大目标，专注于改变你的身份而不仅仅是你的行为是至关重要的。许多人根据表面的欲望设定目标，努力保持动力。他们往往会回到旧习惯，因为他们没有真正转变身份。例如，一位成功的健美运动员不必强迫自己吃得健康；这只是他们身份的一部分。"
+        ],
+        [
+          "p",
+          "If you want to lose weight, you must adopt the lifestyle that supports that goal. Many people claim they want to lose weight but continue to engage in unhealthy behaviors. They often say, 'I can't wait until I lose weight so I can enjoy life again.' This mindset is problematic because it indicates they are not committed to the lifestyle changes necessary for lasting success.",
+          "如果你想减肥，你必须采取支持该目标的生活方式。许多人声称他们想减肥，但继续参与不健康的行为。他们常常说：“我迫不及待想减肥，这样我就可以再次享受生活。”这种心态是有问题的，因为它表明他们并没有致力于实现持久成功所需的生活方式改变。"
+        ],
+        [
+          "h",
+          "3. Understanding Your Goals",
+          "三、理解你的目标"
+        ],
+        [
+          "p",
+          "To change your identity, you must first understand your underlying goals. All behavior is goal-oriented, even if those goals are unconscious. For example, if you procrastinate, you might think you lack discipline, but you are actually trying to avoid the discomfort of judgment from others. Recognizing these hidden goals is crucial for making meaningful changes in your life.",
+          "要改变你的身份，你必须首先理解你潜在的目标。所有行为都是以目标为导向的，即使这些目标是无意识的。例如，如果你拖延，你可能会认为自己缺乏自律，但你实际上是在试图避免来自他人的评判带来的不适。认识到这些隐藏的目标对于在生活中做出有意义的改变至关重要。"
+        ],
+        [
+          "p",
+          "When you realize that your actions are often driven by fear or a desire for safety, you can begin to change your perspective. Instead of viewing your current situation as a limitation, see it as an opportunity for growth. This shift in mindset can empower you to pursue your goals with greater determination and clarity.",
+          "当你意识到你的行为往往是由恐惧或对安全的渴望驱动时，你可以开始改变你的视角。与其将你当前的处境视为限制，不如将其视为成长的机会。这种心态的转变可以使你更有决心和清晰地追求你的目标。"
+        ],
+        [
+          "h",
+          "4. Overcoming Fear and Embracing Change",
+          "四、克服恐惧，拥抱变化"
+        ],
+        [
+          "p",
+          "Fear can be a significant barrier to achieving your goals. Many people are afraid of stepping outside their comfort zones, which prevents them from pursuing their dreams. To overcome this fear, it is essential to recognize that your identity is not fixed. You have the power to redefine yourself and create a new narrative for your life.",
+          "恐惧可能是实现目标的一个重大障碍。许多人害怕走出舒适区，这阻止了他们追求梦想。要克服这种恐惧，重要的是要认识到你的身份并不是固定的。你有能力重新定义自己，为自己的生活创造新的叙述。"
+        ],
+        [
+          "p",
+          "By embracing change and viewing challenges as opportunities for growth, you can break free from the limitations of your current identity. This process may involve discomfort, but it is necessary for personal development. Remember, the life you desire lies within your ability to adapt and evolve.",
+          "通过拥抱变化并将挑战视为成长的机会，你可以摆脱当前身份的限制。这个过程可能会带来不适，但这是个人发展的必要条件。记住，你渴望的生活在于你适应和发展的能力。"
+        ],
+        [
+          "h",
+          "5. The Path to Success",
+          "五、通往成功的道路"
+        ],
+        [
+          "p",
+          "Success is not merely about achieving goals; it is about understanding the journey. Intelligence, agency, and opportunity are all critical components of this journey. To navigate life effectively, you must be able to set goals, act toward them, and learn from your experiences. This iterative process is what leads to true success.",
+          "成功不仅仅是实现目标；它是关于理解旅程。智力、主动性和机会都是这个旅程的重要组成部分。要有效地驾驭生活，你必须能够设定目标、朝着目标行动，并从你的经历中学习。这种迭代过程才是真正成功的关键。"
+        ],
+        [
+          "p",
+          "In conclusion, if you want to change your life, start by changing your identity. Understand your goals, overcome your fears, and embrace the journey of personal growth. By doing so, you will not only achieve your desired outcomes but also create a fulfilling and meaningful life.",
+          "总之，如果你想改变生活，首先要改变你的身份。理解你的目标，克服恐惧，拥抱个人成长的旅程。通过这样做，你不仅会实现你想要的结果，还会创造一个充实而有意义的生活。"
+        ]
+      ],
+      "GRAMMAR": {
+        "1": {
+          "trunk": "If you want a specific outcome in life, you must have the lifestyle that creates that outcome long before you reach it. → 如果你想在生活中获得特定的结果，你必须在达到结果之前就拥有创造该结果的生活方式。",
+          "parts": [
+            "If you want a specific outcome in life, you must have the lifestyle that creates that outcome long before you reach it."
+          ]
+        },
+        "2": {
+          "trunk": "When you truly change yourself, all of your habits that don’t move the needle toward your goal become disgusting. → 当你真正改变自己时，所有不朝着目标前进的习惯都会变得令人厌恶。",
+          "parts": [
+            "When you truly change yourself, all of your habits that don’t move the needle toward your goal become disgusting."
+          ]
+        },
+        "3": {
+          "trunk": "If you say you want to quit your dead-end job, but stay in it without any real reason, you may start to think you don’t have enough courage. → 如果你说想辞掉无前途的工作，但没有任何真正的理由仍然待在里面，你可能会开始认为自己没有足够的勇气。",
+          "parts": [
+            "If you say you want to quit your dead-end job, but stay in it without any real reason, you may start to think you don’t have enough courage."
+          ]
+        },
+        "4": {
+          "trunk": "The unfortunate reality is that you must break the cycle between steps 6 and 7, but this process starts when you are a child. → 不幸的现实是，你必须打破第六步和第七步之间的循环，但这个过程在你还是孩子的时候就开始了。",
+          "parts": [
+            "The unfortunate reality is that you must break the cycle between steps 6 and 7, but this process starts when you are a child."
+          ]
+        },
+        "5": {
+          "trunk": "To navigate life effectively, you must be able to set goals, act toward them, and learn from your experiences. → 要有效地驾驭生活，你必须能够设定目标、朝着目标行动，并从你的经历中学习。",
+          "parts": [
+            "To navigate life effectively, you must be able to set goals, act toward them, and learn from your experiences."
+          ]
+        }
+      },
+      "QUIZ": [
+        {
+          "qEn": "What is the main focus of the article?",
+          "qZh": "这篇文章的主要焦点是什么？",
+          "options": [
+            "A. Setting superficial goals",
+            "B. Changing identity for true transformation",
+            "C. Overcoming fear",
+            "D. Embracing comfort"
+          ],
+          "answer": 1,
+          "explainZh": "文章强调了改变身份的重要性，以实现真正的转变，而不仅仅是设定表面的目标。"
+        },
+        {
+          "qEn": "Why do many people fail to achieve their New Year's resolutions?",
+          "qZh": "为什么许多人未能实现他们的新年决心？",
+          "options": [
+            "A. They lack discipline",
+            "B. They do not change their identity",
+            "C. They set unrealistic goals",
+            "D. They do not have enough time"
+          ],
+          "answer": 1,
+          "explainZh": "许多人未能实现新年决心是因为他们没有改变自己的身份，而只是关注表面的习惯。"
+        },
+        {
+          "qEn": "What is the first step to understanding the mind according to the article?",
+          "qZh": "根据文章，理解心智的第一步是什么？",
+          "options": [
+            "A. Setting clear goals",
+            "B. Understanding that all behavior is goal-oriented",
+            "C. Overcoming fears",
+            "D. Embracing change"
+          ],
+          "answer": 1,
+          "explainZh": "理解心智的第一步是认识到所有行为都是以目标为导向的。"
+        }
+      ]
+    }
+  }
 }

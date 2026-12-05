@@ -983,5 +983,316 @@
       "answer": 0,
       "explainZh": "指因需求或决策不当而放弃某个项目或想法。"
     }
-  ]
+  ],
+  "LEVELS": {
+    "lv1": {
+      "audioDir": "assets/audio/09-lv1",
+      "P": [
+        [
+          "h",
+          "1. Why Big Goals Fail",
+          "一、为什么宏大目标总会落空"
+        ],
+        [
+          "p",
+          "Every new year, millions of people write down big plans for their lives. They want to lose weight, learn new skills, or travel to exciting places. However, many of these plans do not work out. Why is that? Often, it is because people do not believe they can achieve these big goals. They hold themselves back. It is important to think bigger and challenge ourselves. We might be surprised at what we can accomplish if we try.",
+          "每到新年，成百上千万的人都会写下宏大的计划……他们想减肥、学习新技能或去令人兴奋的地方旅行。然而，许多计划并没有成功。为什么呢？通常是因为人们不相信自己能实现这些宏大目标。他们限制了自己。重要的是要想得更大，挑战自己。如果我们尝试，可能会惊讶于自己能取得的成就。"
+        ],
+        [
+          "h",
+          "2. The Engine and the Motor",
+          "二、引擎与电动机"
+        ],
+        [
+          "p",
+          "In the early 1900s, factories in the United States started changing from steam engines to electric motors. However, many factories kept their old designs. They did not change their layout, which meant productivity did not improve much. It was not until the 1920s that factories were built around electric motors. This change made a big difference. The lesson here is that sometimes we need to change our approach to see better results.",
+          "在20世纪初，美国的工厂开始从蒸汽机转变为电动机。然而，许多工厂保持了旧的设计。他们没有改变布局，这意味着生产力没有太大改善。直到1920年代，工厂才围绕电动机进行建设。这一变化带来了巨大的不同。这里的教训是，有时我们需要改变方法才能看到更好的结果。"
+        ],
+        [
+          "h",
+          "3. You're Usually the Limiting Factor",
+          "三、你通常是限制因素"
+        ],
+        [
+          "p",
+          "Many people ask their agents to do small tasks. When the agent does well, they feel happy and ask for more small tasks. After some time, they think the agent is only good for small things. This happens because they never ask the agent to do bigger tasks. If we want to see what our agents can really do, we need to give them bigger goals. We might be surprised by their abilities.",
+          "许多人让他们的智能体做小任务。当智能体表现良好时，他们感到高兴，并要求更多小任务。过了一段时间，他们认为智能体只适合小事情。这是因为他们从未要求智能体做更大的任务。如果我们想看到智能体真正能做什么，就需要给他们更大的目标。我们可能会对他们的能力感到惊讶。"
+        ],
+        [
+          "h",
+          "4. The Importance of Validation",
+          "四、验证的重要性"
+        ],
+        [
+          "p",
+          "When we create new products, it is important to verify their quality. Many teams complain that AI produces poor results. Often, this happens because they do not have clear standards for what 'good' means. Without clear goals, it is hard to judge the results. Teams should focus on setting clear expectations and verifying their work. This way, they can improve their products and avoid mistakes.",
+          "当我们创造新产品时，验证其质量非常重要。许多团队抱怨AI产生了糟糕的结果。通常，这是因为他们没有明确的“好”的标准。没有明确的目标，很难判断结果。团队应该专注于设定明确的期望并验证他们的工作。这样，他们可以改善产品，避免错误。"
+        ],
+        [
+          "h",
+          "5. Aim for Higher Ambitions",
+          "五、追求更高的目标"
+        ],
+        [
+          "p",
+          "When thinking about goals, it is helpful to think about how we can multiply our efforts. For example, if we could make something ten times cheaper, what would we do? This question helps us think creatively. It encourages us to break our limits and find new ways to achieve our goals. By aiming higher, we can discover new possibilities and improve our results.",
+          "在思考目标时，考虑如何乘以我们的努力是有帮助的。例如，如果我们能把某件事情的成本降低十倍，我们会怎么做？这个问题帮助我们进行创造性思考。它鼓励我们突破极限，寻找实现目标的新方法。通过设定更高的目标，我们可以发现新的可能性，改善我们的结果。"
+        ],
+        [
+          "h",
+          "6. Conclusion: Embrace Change",
+          "六、结论：拥抱变化"
+        ],
+        [
+          "p",
+          "In conclusion, it is important to be ambitious and challenge ourselves. We should not limit our goals based on what we think is possible. By setting higher goals and validating our efforts, we can achieve more than we ever imagined. Let's embrace change and strive for greatness in everything we do.",
+          "总之，雄心壮志和挑战自己是很重要的。我们不应该根据我们认为可能的事情来限制我们的目标。通过设定更高的目标并验证我们的努力，我们可以实现比我们想象的更多。让我们拥抱变化，在我们所做的一切中追求卓越。"
+        ]
+      ],
+      "GRAMMAR": {
+        "1": {
+          "trunk": "主语 + 动词 + 宾语 → Subject + Verb + Object",
+          "parts": [
+            "例如：I write plans. → 例如：我写计划。"
+          ]
+        },
+        "2": {
+          "trunk": "主语 + 动词 + 形容词 → Subject + Verb + Adjective",
+          "parts": [
+            "例如：The agent is good. → 例如：智能体很好。"
+          ]
+        },
+        "3": {
+          "trunk": "主语 + can + 动词 → Subject + can + Verb",
+          "parts": [
+            "例如：I can achieve goals. → 例如：我能实现目标。"
+          ]
+        },
+        "4": {
+          "trunk": "主语 + should + 动词 → Subject + should + Verb",
+          "parts": [
+            "例如：We should aim higher. → 例如：我们应该设定更高的目标。"
+          ]
+        }
+      },
+      "QUIZ": [
+        {
+          "qEn": "What is the main reason people fail to achieve their big goals?",
+          "qZh": "人们未能实现宏大目标的主要原因是什么？",
+          "options": [
+            "A. They don't try hard enough.",
+            "B. They don't believe they can achieve them.",
+            "C. They don't have enough time.",
+            "D. They don't have support."
+          ],
+          "answer": 1,
+          "explainZh": "人们往往因为不相信自己能实现这些目标而限制了自己。"
+        },
+        {
+          "qEn": "What should teams focus on to improve their products?",
+          "qZh": "团队应该专注于什么来改善他们的产品？",
+          "options": [
+            "A. Reducing costs.",
+            "B. Setting clear expectations.",
+            "C. Working faster.",
+            "D. Hiring more people."
+          ],
+          "answer": 1,
+          "explainZh": "团队应该专注于设定明确的期望和验证他们的工作。"
+        },
+        {
+          "qEn": "What is a good way to think about goals?",
+          "qZh": "思考目标的好方法是什么？",
+          "options": [
+            "A. Aim for smaller goals.",
+            "B. Multiply efforts.",
+            "C. Follow others' plans.",
+            "D. Avoid risks."
+          ],
+          "answer": 1,
+          "explainZh": "通过乘以我们的努力来思考目标，可以帮助我们发现新的可能性。"
+        }
+      ]
+    },
+    "lv2": {
+      "audioDir": "assets/audio/09-lv2",
+      "P": [
+        [
+          "h",
+          "1. Identity Before Action",
+          "一、身份重塑先于行动"
+        ],
+        [
+          "p",
+          "When people try to transform their lives, they often focus on surface habits and small changes. However, the real challenge lies in overcoming both their own limitations and the limitations of the models they use. If individuals can push past these barriers, they will find that their ambitions are often more achievable than they initially believed. The key is to recognize that the biggest obstacles are not just about the capabilities of the model, but also about the need to verify results and make decisions based on them.",
+          "当人们试图改变生活时，往往只关注表面的习惯和小改变。然而，真正的挑战在于克服自身的局限性和所用模型的限制。如果个人能够超越这些障碍，他们会发现自己的雄心往往比最初想象的更容易实现。关键在于认识到，最大的障碍不仅仅是模型的能力，还包括验证结果和基于这些结果做出决策的需要。"
+        ],
+        [
+          "h",
+          "2. The Engine and the Motor",
+          "二、引擎与电动机"
+        ],
+        [
+          "p",
+          "In the early 1900s, many factories in the United States replaced steam engines with electric motors. However, they often kept the old layout, which limited productivity. It wasn't until the 1920s that factories were designed around the motor, leading to significant improvements in efficiency. This historical example illustrates that simply upgrading technology without changing the underlying processes may not yield better results. The same principle applies to modern agents: simply making them faster without rethinking their tasks will not lead to greater achievements.",
+          "在20世纪初，美国许多工厂用电动机取代了蒸汽机。然而，他们往往保持旧的布局，这限制了生产力。直到1920年代，工厂才围绕电动机进行设计，从而显著提高了效率。这个历史例子说明，仅仅升级技术而不改变基础流程可能不会带来更好的结果。这个原则同样适用于现代智能体：仅仅让它们更快而不重新思考任务不会导致更大的成就。"
+        ],
+        [
+          "h",
+          "3. You're Usually the Limiting Factor",
+          "三、你通常是限制因素"
+        ],
+        [
+          "p",
+          "A common pattern I have observed is that people often assign small, simple tasks to agents. When the agents perform well, users feel satisfied and continue to give them similar tasks. Over time, they conclude that the agents are only capable of handling small jobs. This limitation arises from the users' lack of ambition in assigning tasks. To truly discover an agent's capabilities, one must challenge it with more ambitious goals. By doing so, users may be surprised by the agent's potential.",
+          "我观察到的一个常见模式是，人们往往会给智能体分配小而简单的任务。当智能体表现良好时，用户感到满意，并继续给它们类似的任务。随着时间的推移，他们得出结论，智能体只能处理小工作。这种限制源于用户在分配任务时缺乏雄心。要真正发现智能体的能力，必须用更雄心勃勃的目标来挑战它。这样做，用户可能会对智能体的潜力感到惊讶。"
+        ],
+        [
+          "h",
+          "4. Slop Also Scales",
+          "四、低质量也会扩张"
+        ],
+        [
+          "p",
+          "The relationship between ambition and verification is crucial. As the cost of producing low-quality work decreases, the cost of validating that work also diminishes. This phenomenon leads to a situation where many organizations produce subpar results without proper checks. For product teams, validation means more than just passing tests; it requires a clear understanding of what constitutes 'good' work. Without this clarity, teams may struggle to differentiate between quality and slop, ultimately impacting their productivity.",
+          "雄心与验证之间的关系至关重要。随着低质量工作的生产成本降低，验证这些工作的成本也随之减少。这种现象导致许多组织在没有适当检查的情况下产生劣质结果。对于产品团队而言，验证不仅仅意味着通过测试；它需要清楚理解什么构成“好”的工作。如果没有这种清晰度，团队可能会在质量与低质量之间挣扎，最终影响他们的生产力。"
+        ],
+        [
+          "h",
+          "5. The Ladder: 2x, 5x, 10x, 100x",
+          "五、阶梯：2倍、5倍、10倍、100倍"
+        ],
+        [
+          "p",
+          "When discussing ambition, I often ask individuals to consider how their goals would change if they could achieve them at 2x, 5x, 10x, or even 100x efficiency. This exercise encourages people to think beyond their current limitations and identify the true bottlenecks in their processes. By recognizing these bottlenecks, teams can focus on innovative solutions that lead to significant improvements. Ambition is about finding these bottlenecks and addressing them effectively.",
+          "在讨论雄心时，我常常要求个人考虑如果他们能够以2倍、5倍、10倍甚至100倍的效率实现目标，他们的目标会如何改变。这项练习鼓励人们超越当前的局限，识别流程中的真正瓶颈。通过识别这些瓶颈，团队可以专注于创新解决方案，从而实现显著的改进。雄心就是找到这些瓶颈并有效解决它们。"
+        ],
+        [
+          "h",
+          "6. Why Not Tomorrow?",
+          "六、为什么不明天？"
+        ],
+        [
+          "p",
+          "Many people view ambitious goals as requiring a significant amount of time. For example, they might think a project will take three months, but if they divide that estimate by 30, it becomes three days. This exercise helps individuals realize that the constraints they perceive may not be as rigid as they believe. By challenging their assumptions about timelines, teams can uncover opportunities for faster execution and more efficient processes.",
+          "许多人认为雄心勃勃的目标需要大量时间。例如，他们可能认为一个项目需要三个月，但如果将这个估计除以30，就变成了三天。这项练习帮助个人意识到，他们所感知的限制可能并不像他们想象的那样严格。通过挑战对时间表的假设，团队可以发现更快执行和更高效流程的机会。"
+        ],
+        [
+          "h",
+          "7. Product Ambition 1: Clear Out Your Agreed-Upon Backlog",
+          "七、产品雄心1：清理已达成一致的待办事项"
+        ],
+        [
+          "p",
+          "Every product team has a backlog, which is a prioritized list of tasks that have been agreed upon. Instead of asking which three tasks to tackle next, teams should consider what it would take to complete the top fifty items in their backlog within a month. This shift in perspective can reveal obstacles that were previously overlooked, such as conflicting requirements or vague specifications. By addressing these issues, teams can enhance their productivity and achieve their goals more effectively.",
+          "每个产品团队都有一个待办事项清单，这是一个已达成一致的任务优先级列表。团队不应再问接下来要处理哪三项任务，而应考虑在一个月内完成待办事项清单中的前五十项需要什么。这种视角的转变可以揭示以前被忽视的障碍，例如相互矛盾的要求或模糊的规格。通过解决这些问题，团队可以提高生产力，更有效地实现目标。"
+        ],
+        [
+          "h",
+          "8. Product Ambition 2: Experiment 20 Times, Don't Argue Once",
+          "八、产品雄心2：实验20次，不争论一次"
+        ],
+        [
+          "p",
+          "In many organizations, decision-making meetings can consume valuable time without leading to effective outcomes. Instead of debating ideas, teams should prioritize experimentation. When the time it takes to build a prototype is less than the time spent in meetings, it is more efficient to create multiple prototypes and test them. This approach allows teams to gather data quickly and make informed decisions based on real user feedback, rather than relying on assumptions.",
+          "在许多组织中，决策会议可能会消耗宝贵的时间，却未能产生有效的结果。团队应优先考虑实验，而不是争论想法。当构建原型所需的时间少于开会的时间时，创建多个原型并进行测试更为高效。这种方法使团队能够快速收集数据，并根据真实用户反馈做出明智的决策，而不是依赖假设。"
+        ],
+        [
+          "h",
+          "9. Product Ambition 3: Build What You Don't Know",
+          "九、产品雄心3：构建你不知道的东西"
+        ],
+        [
+          "p",
+          "Product organizations often have a list of potential features they might develop in the future. However, the cost of discovery has decreased significantly, allowing teams to test ideas quickly. Instead of relying on analogies or assumptions, teams can build simple prototypes and gather user feedback within a week. This approach encourages a culture of experimentation and reduces the fear of failure, ultimately leading to more innovative solutions.",
+          "产品组织通常有一份未来可能开发的功能列表。然而，发现的成本显著降低，使团队能够快速测试想法。团队不再依赖类比或假设，而是可以构建简单的原型，并在一周内收集用户反馈。这种方法鼓励实验文化，减少对失败的恐惧，最终导致更具创新性的解决方案。"
+        ],
+        [
+          "h",
+          "10. Product Ambition 4: The Next Product, The Next Business",
+          "十、产品雄心4：下一个产品，下一个业务"
+        ],
+        [
+          "p",
+          "In the face of challenges, companies must be willing to pivot and explore new opportunities. For example, Intel transformed its business model in the 1980s by shifting focus from memory chips to microprocessors. This change was driven by a recognition of the need to adapt to market demands. Companies that embrace change and seek out new avenues for growth will be better positioned to thrive in a competitive landscape.",
+          "面对挑战，企业必须愿意转变并探索新的机会。例如，英特尔在1980年代通过将重点从内存芯片转向微处理器来转变其商业模式。这一变化源于对适应市场需求的必要性的认识。那些拥抱变化并寻求新增长途径的公司将在竞争激烈的环境中更具优势。"
+        ]
+      ],
+      "GRAMMAR": {
+        "1": {
+          "trunk": "When people try to transform their lives, they often focus on surface habits and small changes. → 当人们试图改变生活时，往往只关注表面的习惯和小改变。",
+          "parts": [
+            "when people try to transform their lives",
+            "they often focus on surface habits and small changes"
+          ]
+        },
+        "2": {
+          "trunk": "If individuals can push past these barriers, they will find that their ambitions are often more achievable than they initially believed. → 如果个人能够超越这些障碍，他们会发现自己的雄心往往比最初想象的更容易实现。",
+          "parts": [
+            "if individuals can push past these barriers",
+            "they will find that their ambitions are often more achievable than they initially believed"
+          ]
+        },
+        "3": {
+          "trunk": "This shift in perspective can reveal obstacles that were previously overlooked, such as conflicting requirements or vague specifications. → 这种视角的转变可以揭示以前被忽视的障碍，例如相互矛盾的要求或模糊的规格。",
+          "parts": [
+            "this shift in perspective",
+            "can reveal obstacles that were previously overlooked"
+          ]
+        },
+        "4": {
+          "trunk": "Instead of relying on analogies or assumptions, teams can build simple prototypes and gather user feedback within a week. → 团队不再依赖类比或假设，而是可以构建简单的原型，并在一周内收集用户反馈。",
+          "parts": [
+            "instead of relying on analogies or assumptions",
+            "teams can build simple prototypes and gather user feedback within a week"
+          ]
+        },
+        "5": {
+          "trunk": "Companies that embrace change and seek out new avenues for growth will be better positioned to thrive in a competitive landscape. → 那些拥抱变化并寻求新增长途径的公司将在竞争激烈的环境中更具优势。",
+          "parts": [
+            "companies that embrace change and seek out new avenues for growth",
+            "will be better positioned to thrive in a competitive landscape"
+          ]
+        }
+      },
+      "QUIZ": [
+        {
+          "qEn": "What is the main challenge people face when trying to achieve their ambitions?",
+          "qZh": "人们在尝试实现雄心时面临的主要挑战是什么？",
+          "options": [
+            "A. Lack of resources",
+            "B. Underestimating their own capabilities",
+            "C. Poor planning",
+            "D. Ineffective communication"
+          ],
+          "answer": 1,
+          "explainZh": "人们往往低估了自己的能力，这是实现雄心的主要挑战。"
+        },
+        {
+          "qEn": "What does the author suggest about the relationship between ambition and verification?",
+          "qZh": "作者对雄心与验证之间的关系有什么建议？",
+          "options": [
+            "A. They are unrelated",
+            "B. Ambition reduces the need for verification",
+            "C. Both are essential for success",
+            "D. Verification is more important than ambition"
+          ],
+          "answer": 2,
+          "explainZh": "作者认为雄心与验证都是成功的关键因素。"
+        },
+        {
+          "qEn": "According to the text, what should teams do instead of having lengthy meetings to make decisions?",
+          "qZh": "根据文本，团队应该如何做，而不是召开冗长的会议来做决策？",
+          "options": [
+            "A. Experiment with multiple prototypes",
+            "B. Rely on past experiences",
+            "C. Consult with external experts",
+            "D. Conduct surveys"
+          ],
+          "answer": 0,
+          "explainZh": "团队应该通过实验多个原型来快速收集数据，而不是召开冗长的会议。"
+        }
+      ]
+    }
+  }
 }

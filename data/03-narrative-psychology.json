@@ -789,5 +789,281 @@
       "answer": 0,
       "explainZh": "是指快速判断内容可信度的一种方式，依赖于身份标签。"
     }
-  ]
+  ],
+  "LEVELS": {
+    "lv1": {
+      "audioDir": "assets/audio/03-lv1",
+      "P": [
+        [
+          "h",
+          "1. Why Big Goals Fail",
+          "一、为什么宏大目标总会落空"
+        ],
+        [
+          "p",
+          "Every new year, millions of people write down big plans. They want to lose weight, travel, or learn something new. However, many of these goals fail. Why does this happen? One reason is that people set very big goals. When the goals are too big, they can feel overwhelming. For example, if someone wants to lose 50 pounds, they might feel discouraged if they don't see quick results. Instead, setting smaller, achievable goals can help. This way, they can celebrate small successes along the way.",
+          "每到新年，成百上千万的人都会写下宏大的计划。他们想减肥、旅行或学习新东西。然而，许多目标都失败了。为什么会这样呢？一个原因是人们设定了非常大的目标。当目标太大时，他们可能会感到不知所措。例如，如果有人想减掉50磅，他们可能会感到沮丧，因为没有快速的结果。相反，设定较小、可实现的目标可以帮助他们。这样，他们可以在过程中庆祝小成功。"
+        ],
+        [
+          "h",
+          "2. The Importance of Storytelling",
+          "二、叙事的重要性"
+        ],
+        [
+          "p",
+          "Storytelling is a powerful tool. It can grab people's attention and keep them interested. For example, a video about a chef cooking a special dish can attract many viewers. If the video starts with a question, like 'What will the chef make today?', it makes people curious. They want to know the answer. This curiosity keeps them watching. A good story can connect with viewers' emotions, making them feel involved. When people care about the story, they are more likely to remember it.",
+          "叙事是一种强大的工具。它可以吸引人们的注意力并保持他们的兴趣。例如，一段关于厨师烹饪特别菜肴的视频可以吸引许多观众。如果视频以一个问题开始，比如“今天厨师会做什么？”，这会让人们感到好奇。他们想知道答案。这种好奇心让他们继续观看。一个好的故事可以与观众的情感产生联系，让他们感到参与。当人们关心这个故事时，他们更有可能记住它。"
+        ],
+        [
+          "h",
+          "3. How to Keep Viewers Engaged",
+          "三、如何保持观众的参与感"
+        ],
+        [
+          "p",
+          "To keep viewers engaged, it is important to create a strong opening. The first few seconds of a video are crucial. If viewers see a product right away, they might think it is just an ad and scroll away. Instead, start with something interesting that makes them want to know more. For example, showing a chef in a professional kitchen can create trust. Viewers will want to see what happens next. Additionally, using familiar formats can help. People like things they recognize, but they also enjoy surprises. This combination keeps them watching.",
+          "为了保持观众的参与感，创建一个强有力的开头是很重要的。视频的前几秒至关重要。如果观众一开始就看到产品，他们可能会认为这只是广告而滑走。相反，应该从有趣的内容开始，让他们想了解更多。例如，展示一位在专业厨房里的厨师可以建立信任。观众会想看看接下来会发生什么。此外，使用熟悉的格式也有帮助。人们喜欢他们认得的东西，但他们也喜欢惊喜。这种结合让他们保持观看。"
+        ],
+        [
+          "h",
+          "4. The Power of Sharing",
+          "四、分享的力量"
+        ],
+        [
+          "p",
+          "Sharing is an important part of storytelling. When people find a video they like, they want to share it with friends. However, they don't just share anything. They share things that make them look good. For example, a funny or surprising video is more likely to be shared. If someone can easily explain the video in one sentence, they are more likely to share it. The key is to create content that viewers will be proud to share. This way, your story reaches more people.",
+          "分享是叙事的重要部分。当人们找到他们喜欢的视频时，他们想与朋友分享。然而，他们不会随便分享任何东西。他们分享那些让自己看起来很好的东西。例如，一个有趣或令人惊讶的视频更可能被分享。如果有人能用一句话轻松解释这个视频，他们更有可能分享它。关键是创造观众会自豪分享的内容。这样，你的故事就能传达到更多人。"
+        ],
+        [
+          "h",
+          "5. Conclusion: Create Engaging Content",
+          "五、结论：创造引人入胜的内容"
+        ],
+        [
+          "p",
+          "In conclusion, creating engaging content is about understanding how stories work. By following the steps of grabbing attention, keeping viewers interested, and encouraging sharing, you can make videos that people love. Remember to focus on the story and the emotions it creates. When you do this, your content can reach a wider audience and make a lasting impact. So, start telling your story today!",
+          "总之，创造引人入胜的内容是关于理解故事如何运作。通过遵循吸引注意力、保持观众兴趣和鼓励分享的步骤，你可以制作出人们喜爱的影片。记住要专注于故事及其所创造的情感。当你这样做时，你的内容可以触及更广泛的观众，并产生持久的影响。所以，今天就开始讲述你的故事吧！"
+        ]
+      ],
+      "GRAMMAR": {
+        "1": {
+          "trunk": "Every new year, millions of people write down big plans → 每到新年，成百上千万的人都会写下宏大的计划",
+          "parts": [
+            "使用一般现在时来描述习惯或事实。"
+          ]
+        },
+        "2": {
+          "trunk": "If the video starts with a question, like 'What will the chef make today?', it makes people curious → 如果视频以一个问题开始，比如“今天厨师会做什么？”，这会让人们感到好奇",
+          "parts": [
+            "使用条件句来表达假设和结果。"
+          ]
+        },
+        "3": {
+          "trunk": "When people find a video they like, they want to share it with friends → 当人们找到他们喜欢的视频时，他们想与朋友分享",
+          "parts": [
+            "使用时间状语从句来表达时间关系。"
+          ]
+        },
+        "4": {
+          "trunk": "The key is to create content that viewers will be proud to share → 关键是创造观众会自豪分享的内容",
+          "parts": [
+            "使用不定式来表达目的。"
+          ]
+        }
+      },
+      "QUIZ": [
+        {
+          "qEn": "What is the first step to create engaging content?",
+          "qZh": "创造引人入胜的内容的第一步是什么？",
+          "options": [
+            "A. Make it pretty",
+            "B. Grab attention",
+            "C. Show the product",
+            "D. Share it"
+          ],
+          "answer": 1,
+          "explainZh": "创造引人入胜的内容的第一步是吸引注意力。"
+        },
+        {
+          "qEn": "Why do people share videos?",
+          "qZh": "人们为什么分享视频？",
+          "options": [
+            "A. To impress the viewer",
+            "B. To look good",
+            "C. To get likes",
+            "D. To make money"
+          ],
+          "answer": 1,
+          "explainZh": "人们分享视频是为了让自己看起来很好。"
+        },
+        {
+          "qEn": "What should the story focus on?",
+          "qZh": "故事应该关注什么？",
+          "options": [
+            "A. The product",
+            "B. The viewer's life",
+            "C. The brand",
+            "D. The length"
+          ],
+          "answer": 1,
+          "explainZh": "故事应该关注观众的生活，而不是产品。"
+        }
+      ]
+    },
+    "lv2": {
+      "audioDir": "assets/audio/03-lv2",
+      "P": [
+        [
+          "h",
+          "1. Identity Before Action",
+          "一、身份重塑先于行动"
+        ],
+        [
+          "p",
+          "When people attempt to transform their lives, they usually focus on surface habits and behaviors. However, real change starts with understanding one's identity. This means recognizing who you are and what you want to become. For instance, someone trying to lose weight might initially focus on dieting. Yet, if they identify as a healthy person, their actions will naturally align with that identity. This shift in perspective can lead to more sustainable changes in behavior.",
+          "当人们试图改变生活时，往往只关注表面的习惯和行为。然而，真正的改变始于对自我身份的理解。这意味着认识到自己是谁以及想成为什么样的人。例如，试图减肥的人可能最初关注饮食。然而，如果他们认同自己是一个健康的人，他们的行为自然会与这一身份一致。这种视角的转变可以导致更可持续的行为变化。"
+        ],
+        [
+          "p",
+          "This concept is not only applicable to personal growth but also to storytelling and marketing. When brands tell stories that resonate with their audience's identity, they create a deeper connection. For example, a brand that promotes fitness can attract customers by portraying a lifestyle that aligns with being fit and active. This strategy encourages consumers to see themselves as part of that narrative, making them more likely to engage with the brand.",
+          "这一概念不仅适用于个人成长，也适用于叙事和营销。当品牌讲述与受众身份共鸣的故事时，它们便创造了更深的联系。例如，一个推广健身的品牌可以通过描绘与健康和活跃的生活方式相一致的形象来吸引顾客。这一策略鼓励消费者将自己视为这一叙事的一部分，从而更有可能与品牌互动。"
+        ],
+        [
+          "h",
+          "2. The Power of Familiar Formats",
+          "二、熟悉格式的力量"
+        ],
+        [
+          "p",
+          "In the world of video content, certain formats consistently capture attention. For instance, reaction videos or challenge formats have become popular because they engage viewers quickly. When a familiar format is used, it triggers a sense of recognition, making viewers more likely to stop scrolling. This is known as the 'format steal' strategy, where brands adopt successful formats to enhance their visibility.",
+          "在视频内容的世界中，某些格式始终能够吸引注意力。例如，反应视频或挑战格式已变得流行，因为它们迅速吸引观众。当使用熟悉的格式时，它会引发一种认同感，使观众更有可能停止滚动。这被称为“格式窃取”策略，品牌通过采用成功的格式来增强其可见性。"
+        ],
+        [
+          "p",
+          "However, simply using a familiar format is not enough. To maintain viewer interest, the content must also introduce unexpected elements. This unpredictability keeps the audience engaged, as their brains are wired to seek out surprises. For example, a cooking video might start with a familiar setup but then introduce an unexpected ingredient or twist, keeping viewers on the edge of their seats.",
+          "然而，仅仅使用熟悉的格式是不够的。为了保持观众的兴趣，内容还必须引入意想不到的元素。这种不可预测性使观众保持参与，因为他们的大脑天生就会寻找惊喜。例如，一个烹饪视频可能以熟悉的设置开始，但随后引入一个意想不到的成分或转折，使观众保持紧张。"
+        ],
+        [
+          "h",
+          "3. Creating Emotional Connections",
+          "三、创造情感联系"
+        ],
+        [
+          "p",
+          "To truly engage an audience, it is essential to create an emotional connection. This can be achieved through storytelling that resonates with viewers' experiences and feelings. When people feel emotionally invested in a story, they are more likely to remember it and share it with others. For instance, a brand that shares a heartfelt story about overcoming challenges can evoke empathy and inspire viewers.",
+          "要真正吸引观众，创造情感联系至关重要。这可以通过与观众的经历和感受产生共鸣的叙事来实现。当人们对一个故事产生情感投入时，他们更有可能记住它并与他人分享。例如，一个分享克服挑战的感人故事的品牌可以引发同情并激励观众。"
+        ],
+        [
+          "p",
+          "Moreover, using vivid imagery and relatable scenarios can enhance this emotional connection. When viewers can visualize the story, they become more immersed in it. For example, a video that depicts a day in the life of a person facing struggles can help viewers relate to the character's journey, making the brand's message more impactful.",
+          "此外，使用生动的意象和可关联的场景可以增强这种情感联系。当观众能够想象故事时，他们会更深入地沉浸其中。例如，一个描绘一个人面对困难的日常生活的视频可以帮助观众与角色的旅程产生共鸣，从而使品牌的信息更具影响力。"
+        ],
+        [
+          "h",
+          "4. The Importance of Closure",
+          "四、结尾的重要性"
+        ],
+        [
+          "p",
+          "Every story needs a satisfying conclusion. This is where all the elements come together, and viewers feel a sense of closure. In storytelling, this is often referred to as 'payoff.' When viewers see that every detail matters and contributes to the overall narrative, they are more likely to trust the content and engage with it further. For example, a video that builds up to a surprising twist at the end can leave a lasting impression.",
+          "每个故事都需要一个令人满意的结局。这是所有元素汇聚的地方，观众感受到一种结束感。在叙事中，这通常被称为“回报”。当观众看到每个细节都重要并为整体叙事做出贡献时，他们更有可能信任内容并进一步参与。例如，一个在结尾处构建出惊人转折的视频可以留下深刻的印象。"
+        ],
+        [
+          "p",
+          "Additionally, maintaining a clear structure throughout the story helps in delivering a powerful message. Each segment should connect logically to the next, creating a cohesive narrative. This can be achieved by using transitional phrases and ensuring that each part serves a purpose. A well-structured story not only captivates the audience but also reinforces the brand's message effectively.",
+          "此外，在整个故事中保持清晰的结构有助于传达强有力的信息。每个部分应逻辑上连接到下一个，创造一个连贯的叙事。这可以通过使用过渡短语和确保每个部分都有其目的来实现。一个结构良好的故事不仅吸引观众，还有效地强化品牌的信息。"
+        ],
+        [
+          "h",
+          "5. The Art of Sharing",
+          "五、分享的艺术"
+        ],
+        [
+          "p",
+          "Finally, for a video to go viral, it must be shareable. This means creating content that viewers feel compelled to share with their friends. The key to this is to ensure that the story is relatable and evokes strong emotions. When viewers find a video that resonates with them, they are more likely to share it, enhancing its reach.",
+          "最后，要让视频走红，必须具备可分享性。这意味着创造观众感到有必要与朋友分享的内容。关键是确保故事具有可关联性并引发强烈的情感。当观众发现与自己产生共鸣的视频时，他们更有可能分享，从而扩大其影响力。"
+        ],
+        [
+          "p",
+          "Moreover, the story should be easy to summarize in a sentence. If viewers can quickly explain the video to someone else, they are more likely to share it. This highlights the importance of clarity and impact in storytelling. Additionally, incorporating humor or surprise can further encourage sharing, as these elements often lead to higher engagement.",
+          "此外，故事应该容易用一句话总结。如果观众能够快速向其他人解释视频，他们更有可能分享。这突显了叙事中清晰和影响力的重要性。此外，融入幽默或惊喜可以进一步鼓励分享，因为这些元素通常会导致更高的参与度。"
+        ]
+      ],
+      "GRAMMAR": {
+        "1": {
+          "trunk": "When people attempt to transform their lives, they usually focus on surface habits and behaviors. → 当人们试图改变生活时，往往只关注表面的习惯和行为。",
+          "parts": [
+            "当 people attempt to transform their lives",
+            "they usually focus on surface habits and behaviors"
+          ]
+        },
+        "2": {
+          "trunk": "When a familiar format is used, it triggers a sense of recognition. → 当使用熟悉的格式时，它会引发一种认同感。",
+          "parts": [
+            "当 a familiar format is used",
+            "it triggers a sense of recognition"
+          ]
+        },
+        "3": {
+          "trunk": "When viewers can visualize the story, they become more immersed in it. → 当观众能够想象故事时，他们会更深入地沉浸其中。",
+          "parts": [
+            "当 viewers can visualize the story",
+            "they become more immersed in it"
+          ]
+        },
+        "4": {
+          "trunk": "When viewers see that every detail matters and contributes to the overall narrative, they are more likely to trust the content. → 当观众看到每个细节都重要并为整体叙事做出贡献时，他们更有可能信任内容。",
+          "parts": [
+            "当 viewers see that every detail matters",
+            "and contributes to the overall narrative"
+          ]
+        },
+        "5": {
+          "trunk": "If viewers can quickly explain the video to someone else, they are more likely to share it. → 如果观众能够快速向其他人解释视频，他们更有可能分享。",
+          "parts": [
+            "如果 viewers can quickly explain the video to someone else",
+            "they are more likely to share it"
+          ]
+        }
+      },
+      "QUIZ": [
+        {
+          "qEn": "What is the main focus of the article?",
+          "qZh": "这篇文章的主要焦点是什么？",
+          "options": [
+            "A. The importance of video quality",
+            "B. The psychology behind storytelling",
+            "C. The role of social media",
+            "D. The impact of advertising"
+          ],
+          "answer": 1,
+          "explainZh": "文章主要探讨了叙事背后的心理学，而不是视频质量或广告的影响。"
+        },
+        {
+          "qEn": "Which element is crucial for keeping viewers engaged according to the article?",
+          "qZh": "根据文章，保持观众参与的关键元素是什么？",
+          "options": [
+            "A. High production value",
+            "B. Familiar formats",
+            "C. Length of the video",
+            "D. Celebrity appearances"
+          ],
+          "answer": 1,
+          "explainZh": "文章强调熟悉的格式能够吸引观众的注意力。"
+        },
+        {
+          "qEn": "What does the term 'social currency' refer to in the context of sharing videos?",
+          "qZh": "在分享视频的背景下，“社交货币”一词指的是什么？",
+          "options": [
+            "A. The cost of sharing",
+            "B. The value of the video",
+            "C. The image it conveys about the sharer",
+            "D. The popularity of the video"
+          ],
+          "answer": 2,
+          "explainZh": "“社交货币”指的是分享视频时，分享者所传达的形象。"
+        }
+      ]
+    }
+  }
 }

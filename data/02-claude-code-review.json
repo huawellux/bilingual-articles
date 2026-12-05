@@ -1491,5 +1491,266 @@
       "answer": 0,
       "explainZh": "人的时间包括审查和修复错误的时间。"
     }
-  ]
+  ],
+  "LEVELS": {
+    "lv1": {
+      "audioDir": "assets/audio/02-lv1",
+      "P": [
+        [
+          "h",
+          "1. Understanding Code Review",
+          "一、理解代码审查"
+        ],
+        [
+          "p",
+          "Code review is an important part of software development. It helps teams find and fix problems in the code before it is used by others. At Claude Code, we have a special way of doing code reviews. Our team has improved this process to make it faster and more effective. This article will explain how we do it and why it matters.",
+          "代码审查是软件开发中重要的一部分。它帮助团队在代码被他人使用之前发现并修复问题。在 Claude Code，我们有一种独特的代码审查方式。我们的团队改善了这个过程，使其更快、更有效。本文将解释我们是如何做到这一点的，以及它为何重要。"
+        ],
+        [
+          "h",
+          "2. The Process of Code Review",
+          "二、代码审查的过程"
+        ],
+        [
+          "p",
+          "At Claude Code, we have many changes happening every day. In fact, we went from about 2,500 changes each day to over 30,000 changes in just a few months. This means we need a good way to review all this code. We use a mix of automated tools and human checks. Automated tools help catch simple mistakes, while humans focus on more complex issues.",
+          "在 Claude Code，我们每天都有很多变化。实际上，我们从每天大约 2,500 次变化增加到几个月内超过 30,000 次。这意味着我们需要一个好的方式来审查所有这些代码。我们使用自动化工具和人工检查的结合。自动化工具帮助捕捉简单的错误，而人类则专注于更复杂的问题。"
+        ],
+        [
+          "p",
+          "Before we even create a pull request (PR), we ask our automated system, Claude, to run some tests. This includes checking if the code works as expected and if it matches the design. This step is very important because it helps us catch problems early. After that, a human reviewer looks at the changes to make sure everything is correct.",
+          "在我们创建拉取请求（PR）之前，我们要求我们的自动化系统 Claude 运行一些测试。这包括检查代码是否按预期工作，以及是否符合设计。这一步非常重要，因为它帮助我们及早发现问题。之后，一位人工审查员会查看更改，以确保一切正确。"
+        ],
+        [
+          "h",
+          "3. The Role of Humans in Code Review",
+          "三、人类在代码审查中的角色"
+        ],
+        [
+          "p",
+          "Even with great automation, humans are still needed in the code review process. Humans can understand the bigger picture and make decisions that machines cannot. For example, if a change is risky, it needs more careful review. Our team tracks how much time humans spend on reviews and fixing mistakes. This helps us find ways to improve our process.",
+          "即使有很好的自动化，人工在代码审查过程中仍然是必不可少的。人类可以理解更大的图景，并做出机器无法做出的决定。例如，如果某个更改有风险，就需要更仔细的审查。我们的团队跟踪人类在审查和修复错误上花费的时间。这帮助我们找到改进流程的方法。"
+        ],
+        [
+          "p",
+          "We also have a system that flags important issues. If a problem is found, it must be fixed before the code can be merged. This ensures that we maintain high quality in our code. Our goal is to make the review process efficient while still catching any potential problems.",
+          "我们还有一个系统来标记重要问题。如果发现问题，必须在代码合并之前修复。这确保我们保持代码的高质量。我们的目标是使审查过程高效，同时仍能捕捉到潜在问题。"
+        ],
+        [
+          "h",
+          "4. Continuous Improvement",
+          "四、持续改进"
+        ],
+        [
+          "p",
+          "Our code review process is always improving. We learn from past mistakes and adjust our methods. For example, if a certain type of bug keeps appearing, we change our review process to catch it earlier. This way, we can reduce the number of errors in our code and make our software better.",
+          "我们的代码审查过程始终在改进。我们从过去的错误中学习，并调整我们的方法。例如，如果某种类型的错误不断出现，我们会改变我们的审查过程，以便更早地捕捉到它。通过这种方式，我们可以减少代码中的错误，使我们的软件更好。"
+        ],
+        [
+          "p",
+          "In conclusion, code review is a vital part of our development process at Claude Code. By combining automation with human insight, we can ensure high-quality code. Our ongoing improvements help us adapt to new challenges and keep our software reliable. Everyone on our team plays a role in this process, making it a collaborative effort.",
+          "总之，代码审查是我们在 Claude Code 开发过程中的重要部分。通过将自动化与人类洞察结合起来，我们可以确保代码的高质量。我们持续的改进帮助我们适应新挑战，并保持软件的可靠性。我们团队中的每个人都在这个过程中发挥作用，使其成为一种协作努力。"
+        ]
+      ],
+      "GRAMMAR": {
+        "1": {
+          "trunk": "We use a mix of automated tools and human checks → 我们使用自动化工具和人工检查的结合",
+          "parts": [
+            "使用 mix of 和 and 连接两个名词"
+          ]
+        },
+        "2": {
+          "trunk": "This step is very important because it helps us catch problems early → 这一步非常重要，因为它帮助我们及早发现问题",
+          "parts": [
+            "because 引导原因状语从句"
+          ]
+        },
+        "3": {
+          "trunk": "If a problem is found, it must be fixed before the code can be merged → 如果发现问题，必须在代码合并之前修复",
+          "parts": [
+            "if 引导条件状语从句"
+          ]
+        },
+        "4": {
+          "trunk": "Our goal is to make the review process efficient while still catching any potential problems → 我们的目标是使审查过程高效，同时仍能捕捉到潜在问题",
+          "parts": [
+            "while 表示对比，连接两个分句"
+          ]
+        }
+      },
+      "QUIZ": [
+        {
+          "qEn": "What is the main purpose of code review?",
+          "qZh": "代码审查的主要目的是什么？",
+          "options": [
+            "A. To find and fix bugs",
+            "B. To write new code",
+            "C. To ignore problems",
+            "D. To speed up development"
+          ],
+          "answer": 0,
+          "explainZh": "代码审查的主要目的是发现和修复错误。"
+        },
+        {
+          "qEn": "How does Claude help in the code review process?",
+          "qZh": "Claude 如何帮助代码审查过程？",
+          "options": [
+            "A. By running tests",
+            "B. By writing code",
+            "C. By ignoring changes",
+            "D. By merging code"
+          ],
+          "answer": 0,
+          "explainZh": "Claude 通过运行测试来帮助代码审查过程。"
+        },
+        {
+          "qEn": "Why is human review still important?",
+          "qZh": "为什么人工审查仍然重要？",
+          "options": [
+            "A. Humans can understand complex issues",
+            "B. Humans write all the code",
+            "C. Humans can ignore problems",
+            "D. Humans do not need to review"
+          ],
+          "answer": 0,
+          "explainZh": "人类可以理解复杂的问题，因此人工审查仍然重要。"
+        }
+      ]
+    },
+    "lv2": {
+      "audioDir": "assets/audio/02-lv2",
+      "P": [
+        [
+          "h",
+          "1. Identity Before Action",
+          "一、身份重塑先于行动"
+        ],
+        [
+          "p",
+          "When people attempt to transform their lives, they usually focus on surface habits rather than the underlying identity that drives those habits. Similarly, in software development, the identity of the codebase is crucial. At Claude Code, we recognize that the code we produce is a reflection of our values and goals. Therefore, our approach to code review is not just about finding errors; it is about fostering a culture of quality and responsibility. This cultural shift has been essential as we scale our operations and increase the volume of code being written.",
+          "当人们试图改变生活时，往往只关注表面的习惯，而忽视了驱动这些习惯的根本身份。同样，在软件开发中，代码库的身份至关重要。在 Claude Code，我们意识到我们所产生的代码反映了我们的价值观和目标。因此，我们的代码审查方法不仅仅是寻找错误，而是培养一种质量和责任感的文化。这种文化转变在我们扩展运营和增加代码编写量时至关重要。"
+        ],
+        [
+          "h",
+          "2. Rethinking the Code Review Process",
+          "二、重新思考代码审查过程"
+        ],
+        [
+          "p",
+          "As the volume of code changes increases, especially with automated agents like Claude writing a significant portion of it, traditional code review methods become less effective. In our experience, we have seen a dramatic rise in the number of changes merged into our codebase, from about 2,500 daily changes in May to over 30,000 by September. This rapid increase necessitated a rethinking of our code review goals. Instead of relying solely on manual reviews, we have integrated automated checks that help catch errors early in the development process, allowing human reviewers to focus on more complex issues.",
+          "随着代码更改量的增加，尤其是像 Claude 这样的自动化代理写入大量代码，传统的代码审查方法变得不那么有效。在我们的经验中，我们看到合并到代码库中的更改数量急剧上升，从五月的约 2,500 次每日更改增加到九月的超过 30,000 次。这一快速增长迫使我们重新思考代码审查的目标。我们不再仅仅依赖手动审查，而是整合了自动检查，以帮助在开发过程中尽早捕捉错误，使人类审查者能够专注于更复杂的问题。"
+        ],
+        [
+          "h",
+          "3. The Role of Automation in Code Review",
+          "三、自动化在代码审查中的作用"
+        ],
+        [
+          "p",
+          "Automation plays a crucial role in our code review process. Before a pull request (PR) is even submitted, we utilize automated tools to verify that the code meets specific standards. For instance, we run tests and check for compliance with design guidelines. This pre-PR verification is essential as it allows us to catch many routine bugs before they reach human reviewers. By the time a human looks at the code, it has already passed through several automated checks, significantly reducing the workload for our team and allowing them to focus on higher-level considerations.",
+          "自动化在我们的代码审查过程中起着至关重要的作用。在提交拉取请求（PR）之前，我们利用自动化工具验证代码是否符合特定标准。例如，我们运行测试并检查是否符合设计指南。这种 PR 之前的验证至关重要，因为它使我们能够在代码到达人类审查者之前捕捉到许多常规错误。当人类查看代码时，它已经通过了多个自动检查，这大大减少了我们团队的工作量，使他们能够专注于更高层次的考虑。"
+        ],
+        [
+          "h",
+          "4. Human Review: Focusing on Complex Issues",
+          "四、人类审查：专注于复杂问题"
+        ],
+        [
+          "p",
+          "While automation handles the bulk of routine checks, human reviewers are still essential for addressing complex issues that require deeper understanding and judgment. Our goal is to ensure that the majority of pull requests can be merged with minimal human intervention, ideally with just one person involved. We track metrics such as the median number of human approvals per PR and the time a PR waits for human review. By focusing human attention on high-risk changes and complex issues, we can maintain a high standard of quality while keeping the review process efficient.",
+          "虽然自动化处理了大部分常规检查，但人类审查者仍然对解决需要更深入理解和判断的复杂问题至关重要。我们的目标是确保大多数拉取请求可以在最小的人为干预下合并，理想情况下只涉及一个人。我们跟踪每个 PR 的人类批准中位数和 PR 等待人类审查的时间等指标。通过将人类注意力集中在高风险更改和复杂问题上，我们可以保持高标准的质量，同时保持审查过程的高效。"
+        ],
+        [
+          "h",
+          "5. Continuous Improvement in Code Review",
+          "五、代码审查的持续改进"
+        ],
+        [
+          "p",
+          "Our code review process is not static; it is an ongoing cycle of improvement. We regularly evaluate our review system against incidents that arise from PRs, analyzing the causes of bugs and how they were missed. By learning from each incident, we refine our review process and enhance our automated tools. This continuous feedback loop allows us to adapt to new challenges and improve the overall quality of our codebase. As we evolve, we remain committed to fostering a culture of quality and responsibility in our development practices.",
+          "我们的代码审查过程不是静态的；它是一个持续改进的循环。我们定期根据 PR 产生的事件评估我们的审查系统，分析错误的原因以及它们是如何被遗漏的。通过从每个事件中学习，我们完善我们的审查过程并增强我们的自动化工具。这个持续的反馈循环使我们能够适应新挑战并提高代码库的整体质量。随着我们的发展，我们始终致力于在我们的开发实践中培养质量和责任感的文化。"
+        ],
+        [
+          "h",
+          "6. The Future of Code Review at Claude Code",
+          "六、Claude Code 代码审查的未来"
+        ],
+        [
+          "p",
+          "Looking ahead, we recognize that the landscape of software development is constantly changing. As we continue to scale our operations and integrate more advanced technologies, our code review process will need to adapt accordingly. We are exploring new ways to enhance automation, improve collaboration among team members, and ensure that our code remains robust and reliable. By embracing innovation and prioritizing quality, we aim to set a standard for code review that not only meets the demands of today but also prepares us for the challenges of tomorrow.",
+          "展望未来，我们意识到软件开发的格局在不断变化。随着我们继续扩展运营并整合更先进的技术，我们的代码审查过程也需要相应地调整。我们正在探索增强自动化、改善团队成员之间协作以及确保我们的代码保持稳健和可靠的新方法。通过拥抱创新和优先考虑质量，我们旨在为代码审查设定一个标准，不仅满足当今的需求，还为明天的挑战做好准备。"
+        ]
+      ],
+      "GRAMMAR": {
+        "1": {
+          "trunk": "The code we produce is a reflection of our values and goals → 我们所产生的代码反映了我们的价值观和目标",
+          "parts": [
+            "The code we produce is a reflection of our values and goals"
+          ]
+        },
+        "2": {
+          "trunk": "We have seen a dramatic rise in the number of changes merged into our codebase → 我们看到合并到代码库中的更改数量急剧上升",
+          "parts": [
+            "We have seen a dramatic rise in the number of changes merged into our codebase"
+          ]
+        },
+        "3": {
+          "trunk": "This pre-PR verification is essential as it allows us to catch many routine bugs → 这种 PR 之前的验证至关重要，因为它使我们能够捕捉到许多常规错误",
+          "parts": [
+            "This pre-PR verification is essential as it allows us to catch many routine bugs"
+          ]
+        },
+        "4": {
+          "trunk": "By focusing human attention on high-risk changes and complex issues → 通过将人类注意力集中在高风险更改和复杂问题上",
+          "parts": [
+            "By focusing human attention on high-risk changes and complex issues"
+          ]
+        },
+        "5": {
+          "trunk": "We regularly evaluate our review system against incidents that arise from PRs → 我们定期根据 PR 产生的事件评估我们的审查系统",
+          "parts": [
+            "We regularly evaluate our review system against incidents that arise from PRs"
+          ]
+        }
+      },
+      "QUIZ": [
+        {
+          "qEn": "What is the primary goal of the code review process at Claude Code?",
+          "qZh": "Claude Code 代码审查过程的主要目标是什么？",
+          "options": [
+            "A. To find bugs",
+            "B. To improve team communication",
+            "C. To ensure quality and responsibility",
+            "D. To increase the number of changes"
+          ],
+          "answer": 2,
+          "explainZh": "主要目标是确保质量和责任感。虽然寻找错误是其中的一部分，但更重要的是培养一种文化。"
+        },
+        {
+          "qEn": "How has automation changed the code review process?",
+          "qZh": "自动化如何改变了代码审查过程？",
+          "options": [
+            "A. It has eliminated the need for human reviewers",
+            "B. It has increased the number of bugs",
+            "C. It allows human reviewers to focus on complex issues",
+            "D. It slows down the review process"
+          ],
+          "answer": 2,
+          "explainZh": "自动化使人类审查者能够专注于复杂问题，而不是常规检查。"
+        },
+        {
+          "qEn": "What does the team do to improve the code review process continuously?",
+          "qZh": "团队如何持续改进代码审查过程？",
+          "options": [
+            "A. They ignore past incidents",
+            "B. They evaluate their review system against incidents",
+            "C. They reduce the number of reviews",
+            "D. They rely solely on automated checks"
+          ],
+          "answer": 1,
+          "explainZh": "团队通过根据事件评估他们的审查系统来持续改进代码审查过程。"
+        }
+      ]
+    }
+  }
 }

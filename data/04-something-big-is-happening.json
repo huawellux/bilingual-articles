@@ -1063,5 +1063,276 @@
       "answer": 1,
       "explainZh": "作者强调，抢先一步理解和使用 AI 是最大的优势。"
     }
-  ]
+  ],
+  "LEVELS": {
+    "lv1": {
+      "audioDir": "assets/audio/04-lv1",
+      "P": [
+        [
+          "h",
+          "1. A Big Change is Coming",
+          "一场巨变即将来临"
+        ],
+        [
+          "p",
+          "In February 2020, many people were unaware of a virus spreading around the world. Life seemed normal. We were busy with work, school, and social activities. But then, everything changed in just a few weeks. Offices closed, schools shifted to online learning, and we had to stay home. This sudden change made us realize how quickly life can turn upside down.",
+          "2020年2月，许多人对正在全球传播的病毒毫无察觉。生活看起来很正常。我们忙于工作、学校和社交活动。但随后，一切在短短几周内发生了变化。办公室关闭，学校转为在线学习，我们不得不待在家里。这一突如其来的变化让我们意识到生活可以多么迅速地颠覆。"
+        ],
+        [
+          "p",
+          "Now, I believe we are facing another big change, this time with artificial intelligence (AI). I have spent years working in the AI industry, and I want to share what I see happening. Many people ask me about AI, and I realize that they do not know how fast things are changing. I want to explain this to my family and friends, even if it sounds unbelievable.",
+          "现在，我相信我们正面临另一场巨变，这次是关于人工智能（AI）的。我在AI行业工作多年，我想分享我所看到的变化。许多人问我关于AI的事情，我意识到他们并不知道事情变化有多快。我想向我的家人和朋友解释这些，即使这听起来难以置信。"
+        ],
+        [
+          "h",
+          "2. AI is Changing Fast",
+          "二、人工智能正在快速变化"
+        ],
+        [
+          "p",
+          "AI has been improving for years, but recently, the progress has become much faster. In 2025, new techniques allowed AI to develop at an incredible speed. For example, on February 5, 2026, two major AI labs released new models that changed everything. I realized that I no longer needed to do the technical work myself. I could simply describe what I wanted, and the AI would create it for me.",
+          "人工智能多年来一直在改善，但最近，进步变得非常迅速。在2025年，新技术使得人工智能以惊人的速度发展。例如，在2026年2月5日，两家主要的AI实验室发布了改变一切的新模型。我意识到我不再需要自己做技术工作。我只需描述我想要的，人工智能就会为我创建。"
+        ],
+        [
+          "p",
+          "For instance, I can tell the AI to build an app and describe its features. The AI writes thousands of lines of code and even tests the app itself. It can make changes based on its own judgment. This is a huge leap from just a year ago when AI could barely write a few lines of code without errors.",
+          "例如，我可以告诉人工智能构建一个应用程序并描述其功能。人工智能写出数千行代码，甚至自己测试应用程序。它可以根据自己的判断进行更改。这是与一年前相比的巨大飞跃，那时人工智能几乎无法写出几行没有错误的代码。"
+        ],
+        [
+          "h",
+          "3. What This Means for Everyone",
+          "三、这对每个人意味着什么"
+        ],
+        [
+          "p",
+          "This rapid development in AI is not just for tech workers. It will affect many jobs in different fields like law, finance, and medicine. AI is becoming capable of doing tasks that once required human expertise. For example, AI can read contracts, analyze financial data, and even assist in medical diagnoses. This means that many jobs may change or even disappear in the next few years.",
+          "人工智能的快速发展不仅仅是针对技术工作者。它将影响法律、金融和医学等多个领域的许多工作。人工智能正在变得能够完成曾经需要人类专业知识的任务。例如，人工智能可以阅读合同、分析财务数据，甚至协助医学诊断。这意味着在未来几年，许多工作可能会改变甚至消失。"
+        ],
+        [
+          "p",
+          "Many people may think their jobs are safe, but AI is improving quickly in all areas. If you work on a computer, your job could be affected. It's important to stay informed and be ready for these changes. We need to adapt and learn new skills to stay relevant in the job market.",
+          "许多人可能认为他们的工作是安全的，但人工智能在各个领域的进步都很快。如果你在电脑上工作，你的工作可能会受到影响。保持信息灵通并准备好应对这些变化是很重要的。我们需要适应并学习新技能，以在就业市场中保持竞争力。"
+        ],
+        [
+          "h",
+          "4. Conclusion: Prepare for the Future",
+          "四、结论：为未来做好准备"
+        ],
+        [
+          "p",
+          "In conclusion, AI is changing the world at a rapid pace. We must understand these changes and prepare for the future. This is not just about technology; it is about our jobs and lives. By staying informed and learning new skills, we can navigate this new landscape together. Let's embrace the change and be ready for what lies ahead.",
+          "总之，人工智能正在以快速的速度改变世界。我们必须理解这些变化并为未来做好准备。这不仅仅是关于技术；这关乎我们的工作和生活。通过保持信息灵通和学习新技能，我们可以共同应对这个新环境。让我们拥抱变化，为未来做好准备。"
+        ]
+      ],
+      "GRAMMAR": {
+        "1": {
+          "trunk": "主语 + 谓语 + 宾语 → 这句话的基本结构",
+          "parts": [
+            "例如：I want to learn AI. → 我想学习人工智能。"
+          ]
+        },
+        "2": {
+          "trunk": "主语 + be动词 + 形容词 → 描述状态",
+          "parts": [
+            "例如：AI is changing fast. → 人工智能正在快速变化。"
+          ]
+        },
+        "3": {
+          "trunk": "主语 + can + 动词 → 表示能力",
+          "parts": [
+            "例如：I can use AI tools. → 我会使用人工智能工具。"
+          ]
+        },
+        "4": {
+          "trunk": "主语 + 需要 + 动词 → 表示必要性",
+          "parts": [
+            "例如：We need to adapt. → 我们需要适应。"
+          ]
+        }
+      },
+      "QUIZ": [
+        {
+          "qEn": "What major event happened in February 2020?",
+          "qZh": "2020年2月发生了什么重大事件？",
+          "options": [
+            "A. A new AI model was released",
+            "B. A virus spread worldwide",
+            "C. A stock market crash",
+            "D. A new law was passed"
+          ],
+          "answer": 1,
+          "explainZh": "在2020年2月，全球传播了一种病毒，这是文章开头提到的重大事件。"
+        },
+        {
+          "qEn": "How has AI changed the way jobs are done?",
+          "qZh": "人工智能如何改变了工作方式？",
+          "options": [
+            "A. It makes jobs easier",
+            "B. It replaces all workers",
+            "C. It helps with tasks but doesn't replace jobs",
+            "D. It can do many tasks better than humans"
+          ],
+          "answer": 3,
+          "explainZh": "文章提到人工智能可以完成许多任务，甚至比人类做得更好。"
+        },
+        {
+          "qEn": "What should people do to prepare for the future of AI?",
+          "qZh": "人们应该如何为人工智能的未来做好准备？",
+          "options": [
+            "A. Ignore the changes",
+            "B. Learn new skills",
+            "C. Stick to old jobs",
+            "D. Wait for the changes to happen"
+          ],
+          "answer": 1,
+          "explainZh": "文章强调人们需要学习新技能，以适应人工智能带来的变化。"
+        }
+      ]
+    },
+    "lv2": {
+      "audioDir": "assets/audio/04-lv2",
+      "P": [
+        [
+          "h",
+          "1. Identity Before Action",
+          "一、身份重塑先于行动"
+        ],
+        [
+          "p",
+          "When people attempt to transform their lives, they usually focus on surface habits and behaviors. However, true change requires a deeper understanding of one's identity. This means recognizing who you are at your core and how that influences your actions. For example, someone who sees themselves as a healthy person is more likely to make choices that align with that identity, such as exercising regularly and eating nutritious foods. In contrast, if someone identifies as a couch potato, they may struggle to make healthier choices. Therefore, identity plays a crucial role in the process of change.",
+          "当人们试图改变生活时，往往只关注表面的习惯和行为。然而，真正的改变需要更深入地理解一个人的身份。这意味着要认识到自己内心的真实自我，以及这如何影响自己的行为。例如，一个认为自己是健康的人，更有可能做出与这一身份一致的选择，比如定期锻炼和吃营养丰富的食物。相反，如果一个人认同自己是个懒人，他们可能会在做出更健康的选择时感到挣扎。因此，身份在改变过程中扮演着至关重要的角色。"
+        ],
+        [
+          "p",
+          "In February 2020, many people were unaware of the impending global crisis caused by a virus. Life seemed normal, with bustling stock markets and everyday activities like dining out and traveling. However, within weeks, everything changed dramatically. This shift was not just about the pandemic; it was a wake-up call for many to reconsider how quickly life can change. Similarly, we are now on the brink of another significant transformation, this time driven by advancements in artificial intelligence (AI).",
+          "在2020年2月，许多人并未意识到即将到来的全球危机，这场危机是由一种病毒引起的。生活看似正常，股市繁荣，日常活动如外出就餐和旅行。然而，在几周内，一切发生了戏剧性的变化。这一转变不仅仅是关于疫情；它是一个警钟，让许多人重新考虑生活变化的速度。类似地，我们现在正处于另一场重大转型的边缘，这次是由人工智能（AI）的进步推动的。"
+        ],
+        [
+          "h",
+          "2. The Rapid Evolution of AI",
+          "二、人工智能的快速演变"
+        ],
+        [
+          "p",
+          "The evolution of AI has been remarkable, especially in the last few years. Initially, AI systems made small improvements over time, but recent breakthroughs have accelerated this progress significantly. By 2025, new techniques allowed AI to develop at an unprecedented pace. For instance, major AI labs released advanced models like GPT-5.3 Codex, which demonstrated capabilities that were unimaginable just a year prior. These advancements are not just incremental; they represent a fundamental shift in how AI operates and interacts with humans.",
+          "人工智能的演变令人瞩目，尤其是在过去几年。最初，AI系统随着时间的推移逐渐改进，但最近的突破显著加速了这一进程。到2025年，新技术使得AI以空前的速度发展。例如，主要的AI实验室发布了先进的模型，如GPT-5.3 Codex，展示了在一年前无法想象的能力。这些进步不仅仅是渐进的；它们代表了人工智能运作和与人类互动方式的根本转变。"
+        ],
+        [
+          "p",
+          "As AI technology continues to evolve, it is becoming increasingly capable of performing complex tasks that were once thought to require human intelligence. For example, AI can now write code, analyze data, and even create applications independently. This shift is not just about efficiency; it is about redefining the roles of professionals across various industries. Many workers are beginning to realize that their jobs may soon be impacted by AI's growing capabilities.",
+          "随着人工智能技术的不断发展，它变得越来越能够执行曾经被认为需要人类智慧的复杂任务。例如，AI现在可以独立编写代码、分析数据，甚至创建应用程序。这一转变不仅仅是关于效率；它是重新定义各行业专业人员角色的过程。许多员工开始意识到，他们的工作可能很快会受到人工智能日益增长的能力的影响。"
+        ],
+        [
+          "h",
+          "3. The Implications for the Workforce",
+          "三、对劳动力市场的影响"
+        ],
+        [
+          "p",
+          "The rapid advancements in AI technology raise important questions about the future of work. Many experts predict that AI could eliminate a significant number of entry-level jobs within the next few years. This is not just a concern for those in tech; it affects various sectors, including law, finance, and healthcare. As AI becomes more capable, it will likely take over tasks that were once performed by humans, leading to a shift in the job market.",
+          "人工智能技术的快速进步引发了关于未来工作的重大问题。许多专家预测，AI可能在未来几年内消除大量入门级工作。这不仅仅是科技行业的担忧；它影响着法律、金融和医疗等各个领域。随着人工智能变得越来越强大，它可能会接管曾经由人类执行的任务，从而导致就业市场的转变。"
+        ],
+        [
+          "p",
+          "For instance, in the legal field, AI can already perform tasks such as reading contracts and conducting legal research at a level comparable to junior associates. Similarly, in finance, AI is capable of building financial models and analyzing data efficiently. These developments suggest that workers in these fields need to adapt quickly to remain relevant. The challenge lies in retraining and upskilling to meet the demands of an evolving job landscape.",
+          "例如，在法律领域，人工智能已经能够执行诸如阅读合同和进行法律研究等任务，其水平可与初级合伙人相媲美。同样，在金融领域，人工智能能够高效地构建金融模型和分析数据。这些发展表明，这些领域的工作人员需要迅速适应，以保持相关性。挑战在于重新培训和提升技能，以满足不断变化的就业市场的需求。"
+        ],
+        [
+          "h",
+          "4. Preparing for the Future",
+          "四、为未来做好准备"
+        ],
+        [
+          "p",
+          "As we look ahead, it is crucial for individuals and organizations to prepare for the changes that AI will bring. This means investing in education and training programs that equip workers with the skills needed to thrive in an AI-driven world. Collaboration between educational institutions and industries will be essential to ensure that the workforce is ready for the future. Additionally, embracing a mindset of lifelong learning will help individuals stay competitive in their careers.",
+          "展望未来，个人和组织为人工智能带来的变化做好准备至关重要。这意味着投资于教育和培训项目，使工人具备在人工智能驱动的世界中蓬勃发展的技能。教育机构与行业之间的合作将是确保劳动力为未来做好准备的关键。此外，拥抱终身学习的心态将帮助个人在职业生涯中保持竞争力。"
+        ],
+        [
+          "p",
+          "In conclusion, the rapid evolution of AI presents both challenges and opportunities. While many jobs may be at risk, new roles will also emerge that require human creativity and emotional intelligence. By understanding the implications of AI and preparing accordingly, we can navigate this transition successfully. It is essential to remain informed and adaptable as we embrace the future of work in an increasingly automated world.",
+          "总之，人工智能的快速演变既带来了挑战，也带来了机遇。虽然许多工作可能面临风险，但也会出现需要人类创造力和情感智力的新角色。通过理解人工智能的影响并做好相应准备，我们可以成功应对这一过渡。在一个日益自动化的世界中，保持信息灵通和适应能力至关重要。"
+        ]
+      ],
+      "GRAMMAR": {
+        "1": {
+          "trunk": "AI can now write code, analyze data, and even create applications independently. → 人工智能现在可以独立编写代码、分析数据，甚至创建应用程序。",
+          "parts": [
+            "AI can now write code",
+            "analyze data",
+            "and even create applications independently"
+          ]
+        },
+        "2": {
+          "trunk": "As AI becomes more capable, it will likely take over tasks that were once performed by humans. → 随着人工智能变得越来越强大，它可能会接管曾经由人类执行的任务。",
+          "parts": [
+            "As AI becomes more capable",
+            "it will likely take over tasks",
+            "that were once performed by humans"
+          ]
+        },
+        "3": {
+          "trunk": "Many experts predict that AI could eliminate a significant number of entry-level jobs within the next few years. → 许多专家预测，人工智能可能在未来几年内消除大量入门级工作。",
+          "parts": [
+            "Many experts predict",
+            "that AI could eliminate",
+            "a significant number of entry-level jobs"
+          ]
+        },
+        "4": {
+          "trunk": "The challenge lies in retraining and upskilling to meet the demands of an evolving job landscape. → 挑战在于重新培训和提升技能，以满足不断变化的就业市场的需求。",
+          "parts": [
+            "The challenge lies in retraining",
+            "and upskilling",
+            "to meet the demands of an evolving job landscape"
+          ]
+        },
+        "5": {
+          "trunk": "Investing in education and training programs that equip workers with the skills needed to thrive in an AI-driven world is crucial. → 投资于教育和培训项目，使工人具备在人工智能驱动的世界中蓬勃发展的技能是至关重要的。",
+          "parts": [
+            "Investing in education and training programs",
+            "that equip workers",
+            "with the skills needed to thrive"
+          ]
+        }
+      },
+      "QUIZ": [
+        {
+          "qEn": "What is one reason many experts believe AI will impact jobs significantly?",
+          "qZh": "许多专家认为人工智能将对工作产生重大影响的一个原因是什么？",
+          "options": [
+            "A. AI is only useful for tech jobs",
+            "B. AI can perform tasks previously done by humans",
+            "C. AI is not improving",
+            "D. AI will create more jobs"
+          ],
+          "answer": 1,
+          "explainZh": "许多专家认为人工智能将对工作产生重大影响的原因是，人工智能能够执行以前由人类完成的任务。"
+        },
+        {
+          "qEn": "How has AI changed in the last few years according to the article?",
+          "qZh": "根据文章，人工智能在过去几年中发生了什么变化？",
+          "options": [
+            "A. It has become less capable",
+            "B. It has improved significantly",
+            "C. It has remained the same",
+            "D. It is only used for simple tasks"
+          ],
+          "answer": 1,
+          "explainZh": "根据文章，人工智能在过去几年中显著改善，能够执行复杂任务。"
+        },
+        {
+          "qEn": "What should individuals do to prepare for the changes brought by AI?",
+          "qZh": "个人应该如何为人工智能带来的变化做好准备？",
+          "options": [
+            "A. Ignore the advancements",
+            "B. Invest in education and training",
+            "C. Rely on traditional methods",
+            "D. Avoid using AI tools"
+          ],
+          "answer": 1,
+          "explainZh": "个人应该投资于教育和培训，以便为人工智能带来的变化做好准备。"
+        }
+      ]
+    }
+  }
 }
