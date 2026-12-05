@@ -1,0 +1,13 @@
+.env*
+.git
+.gitignore
+.wrangler
+.nojekyll
+.r2-manifest.json
+AGENTS.md
+README.md
+*.md
+*.userModule.js
+data
+scripts
+assets/audio
