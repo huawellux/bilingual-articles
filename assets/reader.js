@@ -515,7 +515,7 @@
     const vocab = loadVocabBook();
     const mastered = vocab.filter((x) => x.mastered).length;
     const stickersCount = Object.keys(loadKidsStickers()).length;
-    const siteUrl = "https://huawellux.github.io/bilingual-articles/";
+    const siteUrl = "https://bilingoread.tech/";
 
     const lines = [
       "📚 英语精读打卡（" + prof.name + " · " + today + "）",

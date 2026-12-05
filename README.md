@@ -1,6 +1,6 @@
 # 精选深度长文 · 中英对照英语精读站（含 5–6 岁亲子童话馆）
 
-线上公开地址：**https://huawellux.github.io/bilingual-articles/**
+线上主站地址（中国大陆直连）：**https://bilingoread.tech/**（备份站：https://huawellux.github.io/bilingual-articles/）
 
 面向初中生、英语基础一般者以及家庭共学（≤5 人）打造的中英对照精读学习站。全站中文译文按「信、达、雅」逐段精修，内置完整英语能力进阶闭环：
 

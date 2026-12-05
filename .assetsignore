@@ -1,0 +1,10 @@
+.env*
+.git
+.gitignore
+.nojekyll
+AGENTS.md
+README.md
+*.md
+*.userModule.js
+data
+scripts

@@ -1,8 +1,10 @@
 # 项目上下文：中英对照精选深度长文阅读站（bilingual-articles）
 
-本仓库托管于 GitHub Pages：
-- **线上网址**：`https://huawellux.github.io/bilingual-articles/`
-- **GitHub 仓库**：`huawellux/bilingual-articles`（`main` 分支根目录直接发布）
+本仓库采用 **GitHub + Cloudflare Pages（`bilingoread`）** 双端发布：
+- **国内直连主站（首选）**：`https://bilingoread.tech/`（及 `https://www.bilingoread.tech/`）
+- **GitHub Pages 备份站**：`https://huawellux.github.io/bilingual-articles/`
+- **GitHub 仓库**：`huawellux/bilingual-articles`（`main` 分支）
+- **Cloudflare Pages 项目名**：`bilingoread`（通过 `npx wrangler pages deploy . --project-name=bilingoread --branch=main` 本地直推发布）
 - **本地路径**：`/Users/leo/bilingual-articles`
 - **项目目标**：面向初中生、英语基础一般者及家庭共学（≤5 人，含 5–6 岁儿童启蒙），通过「信、达、雅」精修长文、100% 全词离线秒查、长难句语法拆解、固定短语搭配、分节微闯关打卡、艾宾浩斯三模式闪卡及亲子童话馆，持续扩大英文阅读量并实质性提升英语能力。
 
