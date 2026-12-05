@@ -237,5 +237,11 @@
   "dislikes": "dislike",
   "dining": "dine",
   "empowers": "empower",
-  "enhancing": "enhance"
+  "enhancing": "enhance",
+  "listeners": "listen",
+  "passwords": "password",
+  "quotes": "quote",
+  "replies": "reply",
+  "stumbled": "stumble",
+  "threw": "throw"
 }

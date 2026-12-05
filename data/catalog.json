@@ -70,5 +70,17 @@
     "slug": "getting-rich-is-a-skill",
     "file": "12-getting-rich-is-a-skill.html",
     "dataFile": "12-getting-rich-is-a-skill.json"
+  },
+  {
+    "num": "13",
+    "slug": "how-to-articulate-yourself-intelligently",
+    "file": "13-how-to-articulate-yourself-intelligently.html",
+    "dataFile": "13-how-to-articulate-yourself-intelligently.json"
+  },
+  {
+    "num": "14",
+    "slug": "how-to-get-dangerously-good-with-ai-agents",
+    "file": "14-how-to-get-dangerously-good-with-ai-agents.html",
+    "dataFile": "14-how-to-get-dangerously-good-with-ai-agents.json"
   }
 ]
