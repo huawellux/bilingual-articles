@@ -1,10 +1,10 @@
 # 项目上下文：中英对照螺旋阶梯精读学习站（bilingual-articles）
 
-本仓库采用 **GitHub + Cloudflare Pages（`bilingoread`）** 双端发布：
+本仓库采用 **Cloudflare Pages（网页）+ Cloudflare R2（音频媒资分离）+ GitHub（代码与备份）** 架构：
 - **国内直连主站（首选）**：`https://bilingoread.tech/`（及 `https://www.bilingoread.tech/`）
-- **GitHub Pages 备份站**：`https://huawellux.github.io/bilingual-articles/`
-- **GitHub 仓库**：`huawellux/bilingual-articles`（`main` 分支）
-- **Cloudflare Pages 项目名**：`bilingoread`（通过 `npx wrangler pages deploy . --project-name=bilingoread --branch=main` 发布）
+- **独立音频加速域名（Cloudflare R2 `bilingoread-audio` 桶，10GB 免费额度）**：`https://audio.bilingoread.tech/`
+- **GitHub Pages 备份站**：`https://huawellux.github.io/bilingual-articles/`（同样自动读取 R2 云端音频）
+- **一键云端发布命令**：`node scripts/deploy-cloudflare.js`（自动静默续期 OAuth、增量上传新音频至 R2，并将排除音频后的轻量网页包秒级部署至 Cloudflare Pages `bilingoread`）
 - **核心设计哲学（第一性原理 · 动态成长阶梯）**：
   - **初中/成人馆三阶爬坡**：每篇文章均提供 `🌱 Lv.1 初一/初二桥梁版 (~450词)` → `🌿 Lv.2 初三/高中进阶版 (~800词)` → `🌳 Lv.3 母语未删减原版` 三档一键切换，配合 `💡 微注导读（防偷看整段中文）`、`🎙️ 口语跟读录音对比`、`✨ 7次自然偶遇计数器` 与艾宾浩斯三模式自测，陪伴学习者从初一稳步成长至原版阅读；
   - **5–6 岁少儿童话馆三星阶梯**：提供 `⭐ 1星启蒙点读 (6句)` → `⭐⭐ 2星多角色广播剧绘本 (10句，多音色对白+悬念反转)` → `⭐⭐⭐ 3星幼小衔接桥梁书 (14句，复合句+故事小侦探)`，配齐自然拼读（Phonics）押韵词族与跟读录音对比。
@@ -26,4 +26,4 @@
 3. **补齐离线词库与助学数据**：运行 `node scripts/enrich-learning-data.js --dict --article <NN>`。
 4. **预生成全档位 48kbps 播客音频**：运行 `node scripts/generate-openai-audio.js --article <NN>`（自动含原版与 lv1/lv2 分级音频）。
 5. **（可选）若同步新增少儿馆进阶绘本**：优先按 **⭐⭐ 2星（10~12句多角色对白）** 或 **⭐⭐⭐ 3星（14~16句桥梁探险）** 标准创作，带 `phonics` 词族与 `storyQuiz`，生成插画与 `--kids --kids-words` 多音色音频。
-6. **构建与双端发布**：运行 `node scripts/build-site.js` 校验无误后，`git push` 并用 Wrangler 部署至 `https://bilingoread.tech/`。
+6. **构建与云端发布**：运行 `node scripts/build-site.js` 校验无误后，执行 `git add . && git commit && git push`（新音频已被 `.gitignore` 忽略不占 Git 体积），再执行 `node scripts/deploy-cloudflare.js` 自动将新增音频增量同步至 R2（`audio.bilingoread.tech`）并将轻量网页包秒传至 `https://bilingoread.tech/`。

@@ -71,7 +71,7 @@ const sharedDictJs =
 fs.writeFileSync(path.join(rootDir, "assets/shared-dict.js"), sharedDictJs, "utf8");
 new Function(sharedDictJs);
 
-const ASSET_VER = "v=6";
+const ASSET_VER = "v=7";
 
 function buildArticleHtml(data, prevItem, nextItem, totalCount) {
   const navMeta = {

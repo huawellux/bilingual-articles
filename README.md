@@ -1,6 +1,6 @@
 # 中英对照 · 螺旋阶梯精读学习站（含 5–6 岁三星阶梯童话馆）
 
-线上主站地址（中国大陆免代理直连）：**https://bilingoread.tech/**（备份站：https://huawellux.github.io/bilingual-articles/）
+线上主站地址（中国大陆免代理直连）：**https://bilingoread.tech/**（独立 R2 音频加速：`https://audio.bilingoread.tech/`｜代码备份站：https://huawellux.github.io/bilingual-articles/）
 
 遵循二语习得第一性原理（`i + 1` 可理解性输入 × 情绪共鸣 × 7 次跨篇复现 + 主动输出），面向 **初中生（初一至初三持续进阶）、英语基础一般者及家庭共学（≤5 人）** 打造的动态成长型英语精读系统：
 

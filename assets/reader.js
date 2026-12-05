@@ -14,7 +14,20 @@
   const ONLINE_CACHE_KEY = "bilingual_online_dict_cache_v1";
   const SYNC_PREFIX_V1 = "BILINGUAL-SYNC-V1:";
   const SYNC_PREFIX_V2 = "BILINGUAL-SYNC-V2:";
+  const R2_AUDIO_ORIGIN = "https://audio.bilingoread.tech";
   const SPEEDS = [0.75, 0.9, 1.0, 1.2];
+
+  function resolveMediaAudioUrl(relPath) {
+    const clean = String(relPath || "").replace(/^\/+/, "");
+    if (!clean) return "";
+    if (/^https?:\/\//i.test(clean)) return clean;
+    if (typeof window !== "undefined" && window.location) {
+      const proto = window.location.protocol;
+      const host = window.location.hostname;
+      if (proto === "file:" || host === "localhost" || host === "127.0.0.1") return clean;
+    }
+    return R2_AUDIO_ORIGIN + "/" + clean;
+  }
   const SRS_DAYS = [0, 1, 3, 7, 15];
 
   const BAD_VOICES = /^(albert|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox|fred|ralph|junior|kathy|hysterical|deranged|pipe organ|princess)/i;
@@ -1823,7 +1836,7 @@
       let nextIdx = fromIdx + 1;
       while (nextIdx < P.length && P[nextIdx][0] === "img") nextIdx++;
       if (nextIdx >= P.length) return;
-      const nextUrl = audioDir.replace(/\/$/, "") + "/p" + String(nextIdx).padStart(3, "0") + ".mp3";
+      const nextUrl = resolveMediaAudioUrl(audioDir.replace(/\/$/, "") + "/p" + String(nextIdx).padStart(3, "0") + ".mp3");
       if (preloadUrl === nextUrl) return;
       preloadUrl = nextUrl;
       try {
@@ -1934,7 +1947,7 @@
       };
 
       if (audioDir && typeof Audio !== "undefined") {
-        const audioUrl = audioDir.replace(/\/$/, "") + "/p" + String(rowIdx).padStart(3, "0") + ".mp3";
+        const audioUrl = resolveMediaAudioUrl(audioDir.replace(/\/$/, "") + "/p" + String(rowIdx).padStart(3, "0") + ".mp3");
         const a = (preloadAudio && preloadUrl === audioUrl) ? preloadAudio : new Audio(audioUrl);
         preloadAudio = null;
         preloadUrl = "";

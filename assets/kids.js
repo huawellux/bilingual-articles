@@ -3,6 +3,19 @@
 
   const PROFILES_KEY = "bilingual_profiles_v1";
   const KIDS_PROGRESS_BASE = "bilingual_kids_stickers_v1";
+  const R2_AUDIO_ORIGIN = "https://audio.bilingoread.tech";
+
+  function resolveKidsAudioUrl(relPath) {
+    const clean = String(relPath || "").replace(/^\/+/, "");
+    if (!clean) return "";
+    if (/^https?:\/\//i.test(clean)) return clean;
+    if (typeof window !== "undefined" && window.location) {
+      const proto = window.location.protocol;
+      const host = window.location.hostname;
+      if (proto === "file:" || host === "localhost" || host === "127.0.0.1") return clean;
+    }
+    return R2_AUDIO_ORIGIN + "/" + clean;
+  }
   const BAD_VOICES = /^(albert|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox|fred|ralph|junior|kathy|hysterical|deranged|pipe organ|princess)/i;
   const GOOD_VOICES = [
     /^samantha$/i,
@@ -117,7 +130,8 @@
 
   function playAudioOrFallback(mp3Url, fallbackText, isSingleWord, onEnd) {
     stopAllAudio();
-    const resolvedUrl = mp3Url || (isSingleWord ? getKidsWordMp3Url(fallbackText) : "");
+    const rawRel = mp3Url || (isSingleWord ? getKidsWordMp3Url(fallbackText) : "");
+    const resolvedUrl = resolveKidsAudioUrl(rawRel);
 
     const playFallback = () => {
       if (isSingleWord && typeof Audio !== "undefined") {
@@ -337,7 +351,7 @@
         try {
           const pre = new Audio();
           pre.preload = "auto";
-          pre.src = story.audioDir + "/s" + (idx + 1) + ".mp3";
+          pre.src = resolveKidsAudioUrl(story.audioDir + "/s" + (idx + 1) + ".mp3");
         } catch {}
       }
       playAudioOrFallback(mp3, s.en, false, onEnd);

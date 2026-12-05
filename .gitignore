@@ -1,7 +1,7 @@
+node_modules/
 .DS_Store
-Thumbs.db
-*.tmp
-*.log
 .env
+.env.local
 .env.*
-
+.r2-manifest.json
+assets/audio/
