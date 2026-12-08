@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 /**
  * 本地预生成 OpenAI 自然朗读 MP3（支持多角色童话广播剧音色 & 初中 lv1/lv2 分级朗读），并自动使用 ffmpeg 压制为 48kbps 单声道。
+ * 默认使用 OpenAI 官方最新替代模型 gpt-realtime-2.1-mini（Realtime WebSocket API，输出 24kHz PCM16 并经 ffmpeg 压为 48kbps 单声道 MP3）；
+ * 如通过 OPENAI_TTS_MODEL 指定旧版 tts-1 / gpt-4o-mini-tts，则自动回退到 /v1/audio/speech REST 接口。
  *
  * 用法：
  *   node scripts/generate-openai-audio.js --kids [--dry-run]
@@ -51,8 +53,25 @@ const targetArticle = artFlagIdx >= 0 ? String(args[artFlagIdx + 1] || "").padSt
 
 const apiKey = process.env.OPENAI_API_KEY || "";
 const baseUrl = (process.env.OPENAI_BASE_URL || "https://api.openai.com/v1").replace(/\/$/, "");
-const model = process.env.OPENAI_TTS_MODEL || "gpt-4o-mini-tts";
+const model = process.env.OPENAI_TTS_MODEL || "gpt-realtime-2.1-mini";
 const targetBitrateKbps = Number(process.env.AUDIO_BITRATE_KBPS || 48);
+const REALTIME_VOICES = new Set(["alloy", "ash", "ballad", "coral", "echo", "sage", "shimmer", "verse", "marin", "cedar"]);
+
+function isRealtimeAudioModel(modelName) {
+  return /realtime/i.test(String(modelName || ""));
+}
+
+function resolveRealtimeVoice(voice) {
+  const v = String(voice || "").trim().toLowerCase();
+  if (REALTIME_VOICES.has(v)) return v;
+  // 旧版 TTS 音色（如 nova）平滑映射到 Realtime 官方推荐高质量女声 marin
+  return "marin";
+}
+
+function toRealtimeWsUrl(httpBase, modelName) {
+  const wsBase = httpBase.replace(/^https:\/\//i, "wss://").replace(/^http:\/\//i, "ws://");
+  return `${wsBase}/realtime?model=${encodeURIComponent(modelName)}`;
+}
 
 function resolveFfmpegBin() {
   const candidates = [
@@ -156,24 +175,206 @@ async function compressExistingMp3Files() {
   console.log(`Done! Audio size: ${(beforeBytes / 1048576).toFixed(2)} MB -> ${(afterBytes / 1048576).toFixed(2)} MB`);
 }
 
+function transcodePcm24kTo48kMp3(pcmBuffer, outPath, options = {}) {
+  return new Promise((resolve, reject) => {
+    const bin = options.ffmpegBin || resolveFfmpegBin();
+    if (!bin) {
+      return reject(createFatalError(`ffmpeg binary not found; cannot encode PCM to MP3: ${outPath}`));
+    }
+    if (!pcmBuffer || pcmBuffer.length < 480) {
+      return reject(new Error(`Realtime API returned empty/too-short PCM audio (${pcmBuffer ? pcmBuffer.length : 0} bytes)`));
+    }
+    const bitrate = Number(options.bitrateKbps || targetBitrateKbps);
+    const tmpPath = outPath + ".tmp48.mp3";
+    const child = execFile(
+      bin,
+      ["-y", "-loglevel", "error", "-f", "s16le", "-ar", "24000", "-ac", "1", "-i", "pipe:0", "-ac", "1", "-ar", "24000", "-b:a", `${bitrate}k`, tmpPath],
+      (err, _stdout, stderr) => {
+        if (err || !fs.existsSync(tmpPath)) {
+          try { if (fs.existsSync(tmpPath)) fs.unlinkSync(tmpPath); } catch {}
+          const detail = [err && err.message, stderr && String(stderr).trim()].filter(Boolean).join(" | ");
+          return reject(createFatalError(`ffmpeg PCM->MP3 encode failed for ${outPath}: ${detail || "output file missing"}`));
+        }
+        const newSize = fs.statSync(tmpPath).size;
+        if (newSize <= 256) {
+          try { fs.unlinkSync(tmpPath); } catch {}
+          return reject(createFatalError(`ffmpeg PCM->MP3 produced invalid/empty MP3 (${newSize} bytes) for ${outPath}`));
+        }
+        fs.renameSync(tmpPath, outPath);
+        resolve(newSize);
+      }
+    );
+    child.stdin.on("error", () => {});
+    child.stdin.end(pcmBuffer);
+  });
+}
+
+function synthesizePcmViaRealtime({ text, voice, instructions }) {
+  return new Promise((resolve, reject) => {
+    if (typeof WebSocket !== "function") {
+      return reject(createFatalError("Node.js global WebSocket is unavailable (requires Node 22+)."));
+    }
+    const wsUrl = toRealtimeWsUrl(baseUrl, model);
+    const rtVoice = resolveRealtimeVoice(voice);
+    const fullInstructions = [
+      "You are a strict verbatim audiobook narrator.",
+      "Read the user's text aloud word for word in English. Do NOT add greetings, explanations, commentary, translations, or extra words. Do NOT skip or alter any words.",
+      instructions || ""
+    ].filter(Boolean).join(" ");
+
+    const ws = new WebSocket(wsUrl, {
+      headers: {
+        Authorization: `Bearer ${apiKey}`
+      }
+    });
+
+    const pcmChunks = [];
+    let settled = false;
+    let promptSent = false;
+    const timeoutMs = Number(process.env.OPENAI_REALTIME_TIMEOUT_MS || 90000);
+    const timer = setTimeout(() => {
+      finishError(new Error(`OpenAI Realtime TTS timed out after ${timeoutMs}ms`));
+    }, timeoutMs);
+
+    function cleanup() {
+      clearTimeout(timer);
+      try {
+        if (ws.readyState === WebSocket.OPEN || ws.readyState === WebSocket.CONNECTING) {
+          ws.close(1000);
+        }
+      } catch {}
+    }
+
+    function finishOk() {
+      if (settled) return;
+      settled = true;
+      cleanup();
+      resolve(Buffer.concat(pcmChunks));
+    }
+
+    function finishError(err) {
+      if (settled) return;
+      settled = true;
+      cleanup();
+      reject(err);
+    }
+
+    ws.addEventListener("error", (ev) => {
+      const msg = (ev && (ev.message || (ev.error && ev.error.message))) || "WebSocket connection error";
+      finishError(new Error(`OpenAI Realtime WebSocket error: ${msg}`));
+    });
+
+    ws.addEventListener("close", (ev) => {
+      if (!settled) {
+        finishError(new Error(`OpenAI Realtime WebSocket closed unexpectedly (code=${ev.code}, reason=${ev.reason || "none"})`));
+      }
+    });
+
+    ws.addEventListener("message", (ev) => {
+      let event;
+      try {
+        event = JSON.parse(typeof ev.data === "string" ? ev.data : Buffer.from(ev.data).toString("utf8"));
+      } catch {
+        return;
+      }
+
+      if (event.type === "error") {
+        const msg = event.error?.message || JSON.stringify(event.error || event).slice(0, 300);
+        const code = event.error?.code || "";
+        const err = new Error(`OpenAI Realtime error${code ? ` (${code})` : ""}: ${msg}`);
+        if (/invalid_api_key|authentication|insufficient_quota|model_not_found/i.test(`${code} ${msg}`)) {
+          err.fatal = true;
+        }
+        return finishError(err);
+      }
+
+      if (event.type === "session.created") {
+        ws.send(JSON.stringify({
+          type: "session.update",
+          session: {
+            type: "realtime",
+            model,
+            output_modalities: ["audio"],
+            audio: {
+              output: {
+                format: { type: "audio/pcm", rate: 24000 },
+                voice: rtVoice
+              }
+            },
+            instructions: fullInstructions
+          }
+        }));
+        return;
+      }
+
+      if (event.type === "session.updated" && !promptSent) {
+        promptSent = true;
+        ws.send(JSON.stringify({
+          type: "conversation.item.create",
+          item: {
+            type: "message",
+            role: "user",
+            content: [
+              {
+                type: "input_text",
+                text: `Read the following text aloud verbatim without adding or removing anything:\n\n${text}`
+              }
+            ]
+          }
+        }));
+        ws.send(JSON.stringify({
+          type: "response.create",
+          response: {
+            output_modalities: ["audio"]
+          }
+        }));
+        return;
+      }
+
+      if (event.type === "response.output_audio.delta" || event.type === "response.audio.delta") {
+        if (event.delta) {
+          pcmChunks.push(Buffer.from(event.delta, "base64"));
+        }
+        return;
+      }
+
+      if (event.type === "response.done") {
+        const status = event.response?.status;
+        if (status && status !== "completed") {
+          const detail = event.response?.status_details ? JSON.stringify(event.response.status_details).slice(0, 260) : status;
+          return finishError(new Error(`OpenAI Realtime response not completed (${status}): ${detail}`));
+        }
+        return finishOk();
+      }
+    });
+  });
+}
+
 async function synthesizeMp3({ text, outPath, voice, instructions }) {
   if (!isForce && fs.existsSync(outPath) && fs.statSync(outPath).size > 400) {
     return { skipped: true, bytes: fs.statSync(outPath).size };
   }
   fs.mkdirSync(path.dirname(outPath), { recursive: true });
-  const body = {
-    model,
-    voice,
-    input: text,
-    response_format: "mp3"
-  };
-  if (model.includes("gpt-4o-mini-tts") && instructions) {
-    body.instructions = instructions;
-  }
 
   let lastErr;
   for (let attempt = 1; attempt <= 4; attempt++) {
     try {
+      if (isRealtimeAudioModel(model)) {
+        const pcmBuf = await synthesizePcmViaRealtime({ text, voice, instructions });
+        const bytes = await transcodePcm24kTo48kMp3(pcmBuf, outPath);
+        return { skipped: false, bytes };
+      }
+
+      const body = {
+        model,
+        voice,
+        input: text,
+        response_format: "mp3"
+      };
+      if (model.includes("gpt-4o-mini-tts") && instructions) {
+        body.instructions = instructions;
+      }
+
       const res = await fetch(`${baseUrl}/audio/speech`, {
         method: "POST",
         headers: {
@@ -216,13 +417,15 @@ async function runTasks(tasks) {
   const estUsd = (totalChars / 1000) * 0.015;
   const estMb = (totalChars / 15) * ((targetBitrateKbps * 1000) / 8) / (1024 * 1024);
 
+  console.log(`Audio model: ${model} (${isRealtimeAudioModel(model) ? "Realtime WebSocket API" : "Speech REST API"})`);
   console.log(`Planned tasks: ${tasks.length} clips | Total chars: ${totalChars.toLocaleString()} | Est. cost: ~$${estUsd.toFixed(2)} | Est. new size (@${targetBitrateKbps}kbps): ~${estMb.toFixed(1)} MB`);
   if (isDryRun || tasks.length === 0) return;
 
   let done = 0;
   let skipped = 0;
   let totalBytes = 0;
-  const concurrency = Math.max(1, Number(process.env.OPENAI_CONCURRENCY || 6));
+  const defaultConcurrency = isRealtimeAudioModel(model) ? 3 : 6;
+  const concurrency = Math.max(1, Number(process.env.OPENAI_CONCURRENCY || defaultConcurrency));
   let cursor = 0;
 
   async function worker() {
@@ -355,7 +558,7 @@ async function main() {
   if (doAll || targetArticle || doGraded) {
     const catalog = JSON.parse(fs.readFileSync(path.join(dataDir, "catalog.json"), "utf8"));
     const selected = (doAll || (doGraded && !targetArticle)) ? catalog : catalog.filter((c) => c.num === targetArticle);
-    const voice = process.env.OPENAI_TTS_VOICE || "nova";
+    const voice = process.env.OPENAI_TTS_VOICE || (isRealtimeAudioModel(model) ? "marin" : "nova");
 
     for (const entry of selected) {
       const dataPath = path.join(dataDir, entry.dataFile);
@@ -422,7 +625,11 @@ async function main() {
 module.exports = {
   resolveFfmpegBin,
   assertFfmpegAvailable,
-  transcodeTo48k
+  transcodeTo48k,
+  transcodePcm24kTo48kMp3,
+  isRealtimeAudioModel,
+  resolveRealtimeVoice,
+  synthesizeMp3
 };
 
 if (require.main === module) {

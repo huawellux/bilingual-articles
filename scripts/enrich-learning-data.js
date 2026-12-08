@@ -51,11 +51,29 @@ if (!doDict && !doArticles && !targetArticle) {
 
 const apiKey = process.env.OPENAI_API_KEY || "";
 const baseUrl = (process.env.OPENAI_BASE_URL || "https://api.openai.com/v1").replace(/\/$/, "");
-const chatModel = process.env.OPENAI_CHAT_MODEL || "gpt-4o-mini";
+const chatModel = process.env.OPENAI_CHAT_MODEL || "gpt-6-luna";
 
 if (!apiKey) {
   console.error(`ERROR: OPENAI_API_KEY not found in ${externalEnvPath} (chmod 600) or environment.`);
   process.exit(1);
+}
+
+function buildChatPayload(systemPrompt, userPrompt, maxTokens) {
+  const payload = {
+    model: chatModel,
+    response_format: { type: "json_object" },
+    messages: [
+      { role: "system", content: systemPrompt },
+      { role: "user", content: userPrompt }
+    ]
+  };
+  if (/^(gpt-5|gpt-6|o1|o3|o4)/i.test(chatModel)) {
+    payload.max_completion_tokens = maxTokens;
+  } else {
+    payload.temperature = 0.2;
+    payload.max_tokens = maxTokens;
+  }
+  return payload;
 }
 
 async function callJsonChat(systemPrompt, userPrompt, maxTokens = 4096) {
@@ -68,16 +86,7 @@ async function callJsonChat(systemPrompt, userPrompt, maxTokens = 4096) {
           Authorization: `Bearer ${apiKey}`,
           "Content-Type": "application/json"
         },
-        body: JSON.stringify({
-          model: chatModel,
-          temperature: 0.2,
-          max_tokens: maxTokens,
-          response_format: { type: "json_object" },
-          messages: [
-            { role: "system", content: systemPrompt },
-            { role: "user", content: userPrompt }
-          ]
-        })
+        body: JSON.stringify(buildChatPayload(systemPrompt, userPrompt, maxTokens))
       });
       if (!res.ok) {
         const t = await res.text().catch(() => "");

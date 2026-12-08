@@ -16,7 +16,7 @@
 - `data/kids-stories.json`：少儿馆一至三星阶梯绘本库（含每句 `speaker` & `voice` 多音色配置、`phonics` 自然拼读词族、`storyQuiz` 剧情理解问答）。
 - `scripts/generate-graded-levels.js`：自动为新文章生成饱满的 `Lv.1 初一桥梁版` 与 `Lv.2 初三进阶版`。
 - `scripts/enrich-learning-data.js`：补齐 100% 离线词库（`--dict`，覆盖全部三个难度阶梯）并生成原版 `PHRASES / GRAMMAR / QUIZ`。
-- `scripts/generate-openai-audio.js`：生成 48kbps 单声道 MP3（支持 `--article <NN>`、`--graded`、`--kids` 多音色广播剧、`--kids-words` 单词与拼读音）。**密钥仅从项目目录外的 `~/.config/bilingoread/openai.env`（权限 `600`）读取，严禁在仓库目录内存放任何 `.env*` 密钥文件**。
+- `scripts/generate-openai-audio.js`：默认调用 OpenAI `gpt-realtime-2.1-mini`（Realtime WebSocket API）生成 48kbps 单声道 MP3（支持 `--article <NN>`、`--graded`、`--kids` 多音色广播剧、`--kids-words` 单词与拼读音）。**密钥仅从项目目录外的 `~/.config/bilingoread/openai.env`（权限 `600`）读取，严禁在仓库目录内存放任何 `.env*` 密钥文件**。
 - `scripts/generate-kids-illustrations.js`：历史第三方生图脚本（已停用；新增童书插画与文章配图**一律优先使用助手内置 `image-generator` 生成**，不再调用第三方生图 API）。
 - `scripts/build-site.js`：一键构建全站 HTML 与 `assets/shared-dict.js`。
 
