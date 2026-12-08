@@ -6,15 +6,16 @@
  */
 
 const fs = require("fs");
+const os = require("os");
 const path = require("path");
 
 const rootDir = path.resolve(__dirname, "..");
 const dataDir = path.join(rootDir, "data");
+const externalEnvPath = process.env.BILINGOREAD_ENV_FILE || path.join(os.homedir(), ".config", "bilingoread", "openai.env");
 
-function loadLocalEnv() {
-  const envPath = path.join(rootDir, ".env.local");
-  if (!fs.existsSync(envPath)) return;
-  for (const raw of fs.readFileSync(envPath, "utf8").split(/\r?\n/)) {
+function loadExternalEnv() {
+  if (!fs.existsSync(externalEnvPath)) return;
+  for (const raw of fs.readFileSync(externalEnvPath, "utf8").split(/\r?\n/)) {
     const line = raw.trim();
     if (!line || line.startsWith("#")) continue;
     const eq = line.indexOf("=");
@@ -25,7 +26,7 @@ function loadLocalEnv() {
     if (k && v && !process.env[k]) process.env[k] = v;
   }
 }
-loadLocalEnv();
+loadExternalEnv();
 
 const args = process.argv.slice(2);
 const doAll = args.includes("--all");

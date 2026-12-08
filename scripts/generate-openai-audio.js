@@ -12,16 +12,17 @@
  */
 
 const fs = require("fs");
+const os = require("os");
 const path = require("path");
-const { execFile } = require("child_process");
+const { execFile, execFileSync } = require("child_process");
 
 const rootDir = path.resolve(__dirname, "..");
 const dataDir = path.join(rootDir, "data");
+const externalEnvPath = process.env.BILINGOREAD_ENV_FILE || path.join(os.homedir(), ".config", "bilingoread", "openai.env");
 
-function loadLocalEnv() {
-  const envPath = path.join(rootDir, ".env.local");
-  if (!fs.existsSync(envPath)) return;
-  const lines = fs.readFileSync(envPath, "utf8").split(/\r?\n/);
+function loadExternalEnv() {
+  if (!fs.existsSync(externalEnvPath)) return;
+  const lines = fs.readFileSync(externalEnvPath, "utf8").split(/\r?\n/);
   for (const raw of lines) {
     const line = raw.trim();
     if (!line || line.startsWith("#")) continue;
@@ -35,7 +36,7 @@ function loadLocalEnv() {
     if (k && v && !process.env[k]) process.env[k] = v;
   }
 }
-loadLocalEnv();
+loadExternalEnv();
 
 const args = process.argv.slice(2);
 const isDryRun = args.includes("--dry-run");
@@ -47,17 +48,6 @@ const doAll = args.includes("--all");
 const doCompressExisting = args.includes("--compress-existing");
 const artFlagIdx = args.indexOf("--article");
 const targetArticle = artFlagIdx >= 0 ? String(args[artFlagIdx + 1] || "").padStart(2, "0") : null;
-
-if (!doKids && !doKidsWords && !doGraded && !doAll && !targetArticle && !doCompressExisting) {
-  console.log("Usage:");
-  console.log("  node scripts/generate-openai-audio.js --kids [--dry-run]");
-  console.log("  node scripts/generate-openai-audio.js --kids-words [--dry-run]");
-  console.log("  node scripts/generate-openai-audio.js --graded [--article 01]");
-  console.log("  node scripts/generate-openai-audio.js --article 01 [--dry-run]");
-  console.log("  node scripts/generate-openai-audio.js --all [--dry-run]");
-  console.log("  node scripts/generate-openai-audio.js --compress-existing");
-  process.exit(0);
-}
 
 const apiKey = process.env.OPENAI_API_KEY || "";
 const baseUrl = (process.env.OPENAI_BASE_URL || "https://api.openai.com/v1").replace(/\/$/, "");
@@ -77,23 +67,54 @@ function resolveFfmpegBin() {
   }
   return null;
 }
-const ffmpegBin = resolveFfmpegBin();
 
-function transcodeTo48k(filePath) {
-  return new Promise((resolve) => {
-    if (!ffmpegBin || !fs.existsSync(filePath)) return resolve(false);
+function createFatalError(message) {
+  const err = new Error(message);
+  err.fatal = true;
+  return err;
+}
+
+function assertFfmpegAvailable(binOverride) {
+  const bin = binOverride || resolveFfmpegBin();
+  if (!bin) {
+    throw createFatalError("ffmpeg binary not found (checked FFMPEG_BIN, ~/.local/bin/ffmpeg, /opt/homebrew/bin/ffmpeg, /usr/local/bin/ffmpeg, PATH).");
+  }
+  try {
+    execFileSync(bin, ["-version"], { stdio: "pipe", encoding: "utf8" });
+    return bin;
+  } catch (err) {
+    throw createFatalError(`ffmpeg is not executable (${bin}): ${err.message}`);
+  }
+}
+
+function transcodeTo48k(filePath, options = {}) {
+  return new Promise((resolve, reject) => {
+    const bin = options.ffmpegBin || resolveFfmpegBin();
+    if (!bin) {
+      return reject(createFatalError(`ffmpeg binary not found; refusing to leave uncompressed MP3: ${filePath}`));
+    }
+    if (!fs.existsSync(filePath)) {
+      return reject(createFatalError(`Source MP3 not found for transcode: ${filePath}`));
+    }
+    const bitrate = Number(options.bitrateKbps || targetBitrateKbps);
+    const replaceAlways = Boolean(options.replaceAlways);
     const tmpPath = filePath + ".tmp48.mp3";
     execFile(
-      ffmpegBin,
-      ["-y", "-loglevel", "error", "-i", filePath, "-ac", "1", "-ar", "24000", "-b:a", `${targetBitrateKbps}k`, tmpPath],
-      (err) => {
+      bin,
+      ["-y", "-loglevel", "error", "-i", filePath, "-ac", "1", "-ar", "24000", "-b:a", `${bitrate}k`, tmpPath],
+      (err, _stdout, stderr) => {
         if (err || !fs.existsSync(tmpPath)) {
           try { if (fs.existsSync(tmpPath)) fs.unlinkSync(tmpPath); } catch {}
-          return resolve(false);
+          const detail = [err && err.message, stderr && String(stderr).trim()].filter(Boolean).join(" | ");
+          return reject(createFatalError(`ffmpeg transcode failed for ${filePath}: ${detail || "output file missing"}`));
         }
         const origSize = fs.statSync(filePath).size;
         const newSize = fs.statSync(tmpPath).size;
-        if (newSize > 256 && newSize < origSize * 0.92) {
+        if (newSize <= 256) {
+          try { fs.unlinkSync(tmpPath); } catch {}
+          return reject(createFatalError(`ffmpeg transcode produced invalid/empty MP3 (${newSize} bytes) for ${filePath}`));
+        }
+        if (replaceAlways || newSize < origSize * 0.92) {
           fs.renameSync(tmpPath, filePath);
           return resolve(true);
         }
@@ -135,11 +156,6 @@ async function compressExistingMp3Files() {
   console.log(`Done! Audio size: ${(beforeBytes / 1048576).toFixed(2)} MB -> ${(afterBytes / 1048576).toFixed(2)} MB`);
 }
 
-if (!isDryRun && !doCompressExisting && !apiKey) {
-  console.error("ERROR: Please set OPENAI_API_KEY in .env.local.");
-  process.exit(1);
-}
-
 async function synthesizeMp3({ text, outPath, voice, instructions }) {
   if (!isForce && fs.existsSync(outPath) && fs.statSync(outPath).size > 400) {
     return { skipped: true, bytes: fs.statSync(outPath).size };
@@ -178,9 +194,16 @@ async function synthesizeMp3({ text, outPath, voice, instructions }) {
 
       const buf = Buffer.from(await res.arrayBuffer());
       fs.writeFileSync(outPath, buf);
-      await transcodeTo48k(outPath);
+      try {
+        await transcodeTo48k(outPath, { replaceAlways: true });
+      } catch (transcodeErr) {
+        // 转码失败时清理未压缩原文件，避免未压缩 MP3 被后续同步至 R2
+        try { if (fs.existsSync(outPath)) fs.unlinkSync(outPath); } catch {}
+        throw transcodeErr;
+      }
       return { skipped: false, bytes: fs.statSync(outPath).size };
     } catch (err) {
+      if (err && err.fatal) throw err;
       lastErr = err;
       if (attempt < 4) await new Promise((r) => setTimeout(r, 1500 * attempt));
     }
@@ -234,6 +257,26 @@ function getKidsVoiceInstruction(voice, speaker) {
 }
 
 async function main() {
+  if (!doKids && !doKidsWords && !doGraded && !doAll && !targetArticle && !doCompressExisting) {
+    console.log("Usage:");
+    console.log("  node scripts/generate-openai-audio.js --kids [--dry-run]");
+    console.log("  node scripts/generate-openai-audio.js --kids-words [--dry-run]");
+    console.log("  node scripts/generate-openai-audio.js --graded [--article 01]");
+    console.log("  node scripts/generate-openai-audio.js --article 01 [--dry-run]");
+    console.log("  node scripts/generate-openai-audio.js --all [--dry-run]");
+    console.log("  node scripts/generate-openai-audio.js --compress-existing");
+    process.exit(0);
+  }
+
+  if (!isDryRun && !doCompressExisting && !apiKey) {
+    console.error(`ERROR: Please set OPENAI_API_KEY in ${externalEnvPath} (chmod 600) or environment.`);
+    process.exit(1);
+  }
+
+  if (!isDryRun) {
+    assertFfmpegAvailable();
+  }
+
   if (doCompressExisting) {
     await compressExistingMp3Files();
     return;
@@ -376,7 +419,15 @@ async function main() {
   await runTasks(tasks);
 }
 
-main().catch((err) => {
-  console.error(err);
-  process.exit(1);
-});
+module.exports = {
+  resolveFfmpegBin,
+  assertFfmpegAvailable,
+  transcodeTo48k
+};
+
+if (require.main === module) {
+  main().catch((err) => {
+    console.error(err);
+    process.exit(1);
+  });
+}

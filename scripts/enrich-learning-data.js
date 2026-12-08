@@ -9,15 +9,16 @@
  */
 
 const fs = require("fs");
+const os = require("os");
 const path = require("path");
 
 const rootDir = path.resolve(__dirname, "..");
 const dataDir = path.join(rootDir, "data");
+const externalEnvPath = process.env.BILINGOREAD_ENV_FILE || path.join(os.homedir(), ".config", "bilingoread", "openai.env");
 
-function loadLocalEnv() {
-  const envPath = path.join(rootDir, ".env.local");
-  if (!fs.existsSync(envPath)) return;
-  const lines = fs.readFileSync(envPath, "utf8").split(/\r?\n/);
+function loadExternalEnv() {
+  if (!fs.existsSync(externalEnvPath)) return;
+  const lines = fs.readFileSync(externalEnvPath, "utf8").split(/\r?\n/);
   for (const raw of lines) {
     const line = raw.trim();
     if (!line || line.startsWith("#")) continue;
@@ -31,7 +32,7 @@ function loadLocalEnv() {
     if (k && v && !process.env[k]) process.env[k] = v;
   }
 }
-loadLocalEnv();
+loadExternalEnv();
 
 const args = process.argv.slice(2);
 const doDict = args.includes("--dict");
@@ -53,7 +54,7 @@ const baseUrl = (process.env.OPENAI_BASE_URL || "https://api.openai.com/v1").rep
 const chatModel = process.env.OPENAI_CHAT_MODEL || "gpt-4o-mini";
 
 if (!apiKey) {
-  console.error("ERROR: OPENAI_API_KEY not found in .env.local or environment.");
+  console.error(`ERROR: OPENAI_API_KEY not found in ${externalEnvPath} (chmod 600) or environment.`);
   process.exit(1);
 }
 

@@ -1,0 +1,21 @@
+{
+  "name": "bilingual-articles",
+  "version": "1.0.0",
+  "private": true,
+  "description": "中英对照螺旋阶梯精读学习站（bilingoread.tech）本地构建、质检与发布编排工程",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "verify": "node scripts/verify-site.js",
+    "verify:json": "node scripts/verify-site.js --json",
+    "build": "node scripts/build-site.js",
+    "publish:dry": "node scripts/publish-pipeline.js --dry-run",
+    "publish:apply": "node scripts/publish-pipeline.js --apply",
+    "publish:deploy": "node scripts/publish-pipeline.js --apply --deploy",
+    "audio:dry": "node scripts/generate-openai-audio.js --all --dry-run"
+  },
+  "devDependencies": {
+    "wrangler": "4.171.0"
+  }
+}
