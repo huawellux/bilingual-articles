@@ -48,7 +48,8 @@ function buildChatPayload(systemPrompt, userPrompt, maxTokens) {
     ]
   };
   if (/^(gpt-5|gpt-6|o1|o3|o4)/i.test(chatModel)) {
-    payload.max_completion_tokens = maxTokens;
+    payload.max_completion_tokens = Math.max(maxTokens, 10000);
+    if (/^(gpt-5|gpt-6)/i.test(chatModel)) payload.reasoning_effort = "low";
   } else {
     payload.temperature = 0.3;
     payload.max_tokens = maxTokens;

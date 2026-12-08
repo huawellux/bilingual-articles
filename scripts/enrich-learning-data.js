@@ -68,7 +68,8 @@ function buildChatPayload(systemPrompt, userPrompt, maxTokens) {
     ]
   };
   if (/^(gpt-5|gpt-6|o1|o3|o4)/i.test(chatModel)) {
-    payload.max_completion_tokens = maxTokens;
+    payload.max_completion_tokens = Math.max(maxTokens, 10000);
+    if (/^(gpt-5|gpt-6)/i.test(chatModel)) payload.reasoning_effort = "low";
   } else {
     payload.temperature = 0.2;
     payload.max_tokens = maxTokens;
@@ -97,7 +98,11 @@ async function callJsonChat(systemPrompt, userPrompt, maxTokens = 4096) {
         throw new Error(`Chat HTTP ${res.status}: ${t.slice(0, 260)}`);
       }
       const data = await res.json();
-      const content = data?.choices?.[0]?.message?.content || "{}";
+      const content = (data?.choices?.[0]?.message?.content || "").trim();
+      if (!content) {
+        const fr = data?.choices?.[0]?.finish_reason || "unknown";
+        throw new Error(`Empty JSON content from ${chatModel} (finish_reason=${fr})`);
+      }
       return JSON.parse(content);
     } catch (err) {
       lastErr = err;

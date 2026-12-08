@@ -11,6 +11,7 @@
 "use strict";
 
 const fs = require("fs");
+const os = require("os");
 const path = require("path");
 
 const DEFAULT_ROOT = path.resolve(__dirname, "..");
@@ -177,6 +178,87 @@ function checkIgnoreRules(rootDir) {
         ? ".assetsignore、.cfignore 均已排除 .env* / scripts / data / assets/audio，且 .gitignore 已防护 .env"
         : `发现 ${details.length} 项忽略规则缺陷`,
     details
+  };
+}
+
+function checkKeyIsolation(rootDir) {
+  const details = [];
+  const warnings = [];
+
+  // 1. 阻断仓库根目录出现任何含真实键值的 .env* 文件（只报告文件名/行号/键名，绝不打印值）
+  let rootEntries = [];
+  try {
+    rootEntries = fs.readdirSync(rootDir, { withFileTypes: true });
+  } catch (err) {
+    details.push(`无法读取站点根目录以校验 .env 隔离: ${err.message}`);
+  }
+
+  for (const entry of rootEntries) {
+    if (!entry.isFile()) continue;
+    if (entry.name !== ".env" && !entry.name.startsWith(".env.")) continue;
+    const fullPath = path.join(rootDir, entry.name);
+    let raw = "";
+    try {
+      raw = fs.readFileSync(fullPath, "utf8");
+    } catch (err) {
+      details.push(`无法读取 ${entry.name}: ${err.message}`);
+      continue;
+    }
+    const lines = raw.split(/\r?\n/);
+    for (let i = 0; i < lines.length; i++) {
+      const s = lines[i].trim();
+      if (!s || s.startsWith("#")) continue;
+      const eqIdx = s.indexOf("=");
+      if (eqIdx > 0) {
+        const keyName = s.slice(0, eqIdx).replace(/^export\s+/, "").trim();
+        const valPart = s.slice(eqIdx + 1).trim();
+        if (valPart.length > 0) {
+          details.push(
+            `禁止在仓库根目录 ${entry.name}:${i + 1} 存放非空键值（${keyName}=***），请移至 ~/.config/bilingoread/openai.env`
+          );
+        }
+      } else {
+        details.push(`仓库根目录 ${entry.name}:${i + 1} 存在非注释内容，请清理或移出仓库`);
+      }
+    }
+  }
+
+  // 2. 校验仓库外私有密钥目录与文件权限（仅 stat 权限位，绝不读取文件内容）
+  const extDir = path.join(os.homedir(), ".config", "bilingoread");
+  const extEnv = path.join(extDir, "openai.env");
+  if (fs.existsSync(extDir)) {
+    try {
+      const dirMode = fs.statSync(extDir).mode & 0o777;
+      if ((dirMode & 0o077) !== 0) {
+        details.push(`私有密钥目录 ~/.config/bilingoread 权限过宽（${dirMode.toString(8)}），请执行 chmod 700`);
+      }
+    } catch (err) {
+      warnings.push(`无法校验 ~/.config/bilingoread 权限: ${err.message}`);
+    }
+  }
+  if (fs.existsSync(extEnv)) {
+    try {
+      const fileMode = fs.statSync(extEnv).mode & 0o777;
+      if (fileMode !== 0o600) {
+        details.push(`私有密钥文件 ~/.config/bilingoread/openai.env 权限应为 600（当前 ${fileMode.toString(8)}），请执行 chmod 600`);
+      }
+    } catch (err) {
+      warnings.push(`无法校验 ~/.config/bilingoread/openai.env 权限: ${err.message}`);
+    }
+  }
+
+  const status = details.length > 0 ? "fail" : warnings.length > 0 ? "warn" : "pass";
+  return {
+    id: "key_isolation",
+    name: "密钥外置隔离与防复发门禁（仓库零密钥 + 600 权限）",
+    status,
+    summary:
+      status === "pass"
+        ? "仓库根目录无含值 .env* 密钥文件，且外部私有密钥路径权限合规（700/600）"
+        : status === "warn"
+        ? `发现 ${warnings.length} 项权限校验提醒`
+        : `发现 ${details.length} 项密钥隔离违规`,
+    details: [...details, ...warnings]
   };
 }
 
@@ -703,6 +785,7 @@ function verifySite(options = {}) {
 
   const checks = [];
   checks.push(checkIgnoreRules(rootDir));
+  checks.push(checkKeyIsolation(rootDir));
 
   const catalogRes = checkCatalogAndArtifacts(rootDir, targetArticleIds);
   checks.push(catalogRes.check);
