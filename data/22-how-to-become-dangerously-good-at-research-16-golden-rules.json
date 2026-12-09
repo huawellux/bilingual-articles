@@ -1,7 +1,7 @@
 {
-  "num": "23",
+  "num": "22",
   "slug": "how-to-become-dangerously-good-at-research-16-golden-rules",
-  "file": "23-how-to-become-dangerously-good-at-research-16-golden-rules.html",
+  "file": "22-how-to-become-dangerously-good-at-research-16-golden-rules.html",
   "titleZh": "如何炼成极具杀伤力的深度研究能力（16 条黄金法则）",
   "titleEn": "how to become dangerously good at research (16 golden rules)",
   "author": "Paul Klay（@PaulKlayVC）",
@@ -10,11 +10,11 @@
   "linkText": "查看 X 原文",
   "tag": "深度研究 · 批判性思维与 AI 提效",
   "cover": {
-    "src": "assets/23/cover.jpg",
+    "src": "assets/22/cover.jpg",
     "alt": "文章封面：how to become dangerously good at research (16 golden rules)"
   },
   "tokenMinLen": 2,
-  "audioDir": "assets/audio/23",
+  "audioDir": "assets/audio/22",
   "P": [
     [
       "lead",
@@ -815,7 +815,7 @@
   },
   "LEVELS": {
     "lv1": {
-      "audioDir": "assets/audio/23-lv1",
+      "audioDir": "assets/audio/22-lv1",
       "P": [
         [
           "h",
@@ -959,7 +959,7 @@
       ]
     },
     "lv2": {
-      "audioDir": "assets/audio/23-lv2",
+      "audioDir": "assets/audio/22-lv2",
       "P": [
         [
           "h",

@@ -1,7 +1,7 @@
 {
-  "num": "24",
+  "num": "23",
   "slug": "how-to-use-claude-code-like-the-top-1-percent-20-rules",
-  "file": "24-how-to-use-claude-code-like-the-top-1-percent-20-rules.html",
+  "file": "23-how-to-use-claude-code-like-the-top-1-percent-20-rules.html",
   "titleZh": "如何像前 1% 高手一样用好 Claude Code（真正能变现的 20 条实战法则）",
   "titleEn": "How to Use Claude Code Like the Top 1% (20 Rules That Make It Pay)",
   "author": "Tobi（@tobiadonadon_）",
@@ -10,11 +10,11 @@
   "linkText": "查看 X 原文",
   "tag": "AI 编程 · Claude Code 实战工作流",
   "cover": {
-    "src": "assets/24/cover.jpg",
+    "src": "assets/23/cover.jpg",
     "alt": "文章封面：How to Use Claude Code Like the Top 1% (20 Rules That Make It Pay)"
   },
   "tokenMinLen": 2,
-  "audioDir": "assets/audio/24",
+  "audioDir": "assets/audio/23",
   "P": [
     [
       "lead",
@@ -120,7 +120,7 @@
     ],
     [
       "img",
-      "assets/24/figure-05.jpg",
+      "assets/23/figure-05.jpg",
       "多智能体协同开发仪表盘界面示意：Layout、Hero、Forecast、Users、Table 等模块分别由不同子智能体并行完成，Checker 发现一处流失率数据不一致（Stripe 显示 21%，卡片显示 23%）并自动派回 Revenue 智能体修复。",
       "1920/1080"
     ],
@@ -144,7 +144,7 @@
     ],
     [
       "img",
-      "assets/24/figure-06.jpg",
+      "assets/23/figure-06.jpg",
       "听证会隐喻配图（黄仁勋出席听证会现场照）：呼应下文“每次构建在面向客户前都应经历一场听证会般的严苛审视”。",
       "1500/999"
     ],
@@ -234,7 +234,7 @@
     ],
     [
       "img",
-      "assets/24/figure-04.jpg",
+      "assets/23/figure-04.jpg",
       "界面打磨前后对比图：左侧是 Claude 默认生成的普通问答界面（what Claude gives you），右侧是经多轮打磨后的高质感深蓝渐变交互页面（good design earns trust. and trust converts.）。",
       "2362/1080"
     ],
@@ -408,7 +408,7 @@
     ],
     [
       "img",
-      "assets/24/figure-02.jpg",
+      "assets/23/figure-02.jpg",
       "CLAUDE.md 实操范例：顶部高亮“当指令与现有代码冲突时，以代码为准并告知冲突”，其下分列目录地图（Where things live）、删除与外发前请示规则（Before you）以及单行经验沉淀区（Applied learning）。",
       "2000/1250"
     ],
@@ -468,7 +468,7 @@
     ],
     [
       "img",
-      "assets/24/figure-01.jpg",
+      "assets/23/figure-01.jpg",
       "交接文档 handoff.md 实操范例：以 Harbor Dental 网站项目为例，分 Done（已完成）、Decided（已敲定决策）、Next（下一步）和 Don't redo（已放弃方案）四节，帮助新会话干净接棒。",
       "2000/1250"
     ],
@@ -564,7 +564,7 @@
     ],
     [
       "img",
-      "assets/24/figure-03.jpg",
+      "assets/23/figure-03.jpg",
       ".claude/settings.json 安全配置范例：设置 cleanupPeriodDays 为 365、通过 permissions.deny 硬拦截危险删除与密钥读取、通过 permissions.ask 管控 git push 与发送邮件，并将自动压缩阈值设为 60%。",
       "2000/1250"
     ],
@@ -740,7 +740,7 @@
   },
   "LEVELS": {
     "lv1": {
-      "audioDir": "assets/audio/24-lv1",
+      "audioDir": "assets/audio/23-lv1",
       "P": [
         [
           "h",
@@ -889,7 +889,7 @@
       ]
     },
     "lv2": {
-      "audioDir": "assets/audio/24-lv2",
+      "audioDir": "assets/audio/23-lv2",
       "P": [
         [
           "h",
