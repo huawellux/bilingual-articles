@@ -112,5 +112,35 @@
     "slug": "how-to-become-dangerously-well-spoken-use-these-5-strategies",
     "file": "19-how-to-become-dangerously-well-spoken-use-these-5-strategies.html",
     "dataFile": "19-how-to-become-dangerously-well-spoken-use-these-5-strategies.json"
+  },
+  {
+    "num": "20",
+    "slug": "good-writing-with-or-without-an-agent",
+    "file": "20-good-writing-with-or-without-an-agent.html",
+    "dataFile": "20-good-writing-with-or-without-an-agent.json"
+  },
+  {
+    "num": "21",
+    "slug": "google-decisions-api-free-in-ai-studio",
+    "file": "21-google-decisions-api-free-in-ai-studio.html",
+    "dataFile": "21-google-decisions-api-free-in-ai-studio.json"
+  },
+  {
+    "num": "22",
+    "slug": "how-to-master-swarm-engineering-builders-guide",
+    "file": "22-how-to-master-swarm-engineering-builders-guide.html",
+    "dataFile": "22-how-to-master-swarm-engineering-builders-guide.json"
+  },
+  {
+    "num": "23",
+    "slug": "how-to-become-dangerously-good-at-research-16-golden-rules",
+    "file": "23-how-to-become-dangerously-good-at-research-16-golden-rules.html",
+    "dataFile": "23-how-to-become-dangerously-good-at-research-16-golden-rules.json"
+  },
+  {
+    "num": "24",
+    "slug": "how-to-use-claude-code-like-the-top-1-percent-20-rules",
+    "file": "24-how-to-use-claude-code-like-the-top-1-percent-20-rules.html",
+    "dataFile": "24-how-to-use-claude-code-like-the-top-1-percent-20-rules.json"
   }
 ]

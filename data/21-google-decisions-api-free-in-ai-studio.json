@@ -1,0 +1,750 @@
+{
+  "num": "21",
+  "slug": "google-decisions-api-free-in-ai-studio",
+  "file": "21-google-decisions-api-free-in-ai-studio.html",
+  "titleZh": "鲜为人知的宝藏：Google 全新 Decisions API 可在 AI Studio 免费试用，催生 6 大创业点子",
+  "titleEn": "Not many people know this but Google's new Decisions API is free to try in AI Studio and worth playing with.",
+  "author": "Greg Isenberg（@gregisenberg）",
+  "metaAuthor": "作者：Greg Isenberg（@gregisenberg） · 发布于 2026年12月8日 21:41（北京时间，UTC+8） · ",
+  "origUrl": "https://x.com/gregisenberg/status/2130296613776048313",
+  "linkText": "查看 X 原文",
+  "tag": "AI 创业 · 产品洞察与商业点子",
+  "cover": {
+    "src": "assets/21/cover.jpg",
+    "alt": "文章封面：Google's new Decisions API in AI Studio"
+  },
+  "tokenMinLen": 2,
+  "audioDir": "assets/audio/21",
+  "P": [
+    [
+      "lead",
+      "Not many people know this but Google's new Decisions API is free to try in AI Studio and worth playing with.",
+      "知道这件事的人还不多：Google 新推出的 Decisions API 已经可以在 AI Studio 里免费试用，而且非常值得上手把玩一番。",
+      ""
+    ],
+    [
+      "p",
+      "Give your AI agent this:",
+      "把下面这段指令直接交给你的 AI 智能体：",
+      ""
+    ],
+    [
+      "p",
+      "\"I have a folder of [videos, calls, photos or PDFs]. Use the Gemini Decisions API to answer these 10 yes or no questions about every file: [your questions]. Put the answers in a spreadsheet, and flag anything it isn't sure about so I can check it. Start with 20 files and show me the cost first.\"",
+      "“我有一个存放着【视频、通话录音、照片或 PDF】的文件夹。请调用 Gemini Decisions API，针对里面的每一个文件回答以下 10 个是非题：【你的问题列表】。把结果整理进一份电子表格，把模型拿不准的条目专门标出来方便我复核。先拿 20 个文件试跑一下，把预估费用报给我看。”",
+      ""
+    ],
+    [
+      "h",
+      "Here's what's happening.",
+      "它背后的原理是这样的",
+      ""
+    ],
+    [
+      "p",
+      "You give Google's model a file and a list of questions with fixed answers, and it answers all of them at once.",
+      "你把一份文件和一组答案选项固定的问题一并交给 Google 的模型，它就能一次性把所有问题全答完。",
+      ""
+    ],
+    [
+      "p",
+      "Its not writing any text, which is why it costs almost nothing. The post I'm quoting ran 1,440 checks on video for 1.5 cents lol.",
+      "因为它根本不用生成任何长篇文字，所以成本低到几乎可以忽略不计。我引用的那条原帖里，对着视频一口气跑了 1,440 次核查，总共才花了 1.5 美分，哈哈。",
+      ""
+    ],
+    [
+      "p",
+      "I think the rise of decisions APIs create new opportuntiies for businesses.",
+      "我认为，这类决策型 API 的兴起，正在为创业者打开一大批全新商机。",
+      ""
+    ],
+    [
+      "h",
+      "A few business ideas for ya:",
+      "顺手给你抛几个创业点子：",
+      ""
+    ],
+    [
+      "h3",
+      "1. Highlight reels for youth sports parents",
+      "1. 面向青少年体育家长的专属精彩集锦",
+      ""
+    ],
+    [
+      "p",
+      "A club films every game, and the model checks each clip for one question: is number 14 on screen???",
+      "体育俱乐部把每场比赛都录下来，模型只需盯着每个视频片段核查一个问题：14 号球员在画面里吗？",
+      ""
+    ],
+    [
+      "p",
+      "Every parent gets a reel of only their kid, and I think they'd pay monthly for it.",
+      "这样一来，每位家长都能拿到一份只收录自家孩子的专属高光集锦——我觉得他们绝对愿意为此按月付费。",
+      ""
+    ],
+    [
+      "h3",
+      "2. Card pre-grading for collectors",
+      "2. 面向卡牌藏家的评级预检",
+      ""
+    ],
+    [
+      "p",
+      "People pay around $25 to have a Pokémon or sports card graded. For a penny, you could check the corners, the centering and the surface from a photo, and tell them which cards are worth sending in.",
+      "藏家们给一张宝可梦卡或球星卡做官方评级，动辄要花 25 美元左右。而你只花一美分的成本，就能凭一张照片核查卡牌的边角磨损、印刷居中度和牌面瑕疵，帮他们挑出哪些卡才真正值得花钱送评。",
+      ""
+    ],
+    [
+      "h3",
+      "3. Instant refunds for Shopify stores",
+      "3. 面向 Shopify 商家的极速自动退款",
+      ""
+    ],
+    [
+      "p",
+      "A customer uploads a photo of the return, and the model checks whether the tag is attached, whether it's been worn and whether it's the right item. Clean ones get refunded right away.",
+      "顾客上传退货商品照片后，模型会自动核对吊牌是否完好、商品有没有穿过、退回的是不是原商品。确认没问题的订单，当场就能秒速退款。",
+      ""
+    ],
+    [
+      "h3",
+      "4. Turnover checks for Airbnb cleaners",
+      "4. 面向 Airbnb 保洁员的退房交接核查",
+      ""
+    ],
+    [
+      "p",
+      "The cleaner uploads photos after each stay, and the model confirms the bed is made, the towels are out and the trash is gone before the next guest arrives.",
+      "每批房客退房打扫完，保洁员只需拍照上传，模型便能在下一位房客入住前自动确认床铺是否铺好、毛巾是否备齐、垃圾是否清干净。",
+      ""
+    ],
+    [
+      "h3",
+      "5. Report cards for dog daycares",
+      "5. 面向宠物日托中心的每日小报告",
+      ""
+    ],
+    [
+      "p",
+      "The cameras are already running. Each owner gets a daily note saying whether their dog played, ate and napped.",
+      "店里的监控本来就一直开着。每天给每位宠物主人发一份简报，告诉他们自家狗狗今天有没有玩耍、好好吃饭和午睡。",
+      ""
+    ],
+    [
+      "h3",
+      "6. Bid screening for contractors",
+      "6. 面向工程承包商的政府标书筛选",
+      ""
+    ],
+    [
+      "p",
+      "This one sounds kinda random but I think would do well.",
+      "这个点子听起来有点冷门跳脱，但我觉得会非常赚钱。",
+      ""
+    ],
+    [
+      "p",
+      "Thousands of government bids are posted as PDFs every week. A roofer only wants the ones that are in their state, need no bond and close in more than 30 days.",
+      "每周都有成千上万份政府招标书以 PDF 形式挂网。一家屋顶工程承包商只想要同时满足三个条件的项目：在本州范围内、无需缴纳履约保证金，且距离截标还有 30 天以上。",
+      ""
+    ],
+    [
+      "p",
+      "Note: more business ideas at Ideabrowser.com (literally free to sign up)",
+      "顺带一提：更多创业灵感可以去 Ideabrowser.com 逛逛（注册真的完全免费）。",
+      ""
+    ],
+    [
+      "p",
+      "If I were starting one of these, I'd write the 30 questions that one customer asks every day and sell the answers.",
+      "如果让我挑其中一个方向来创业，我会把某类客户每天都在反复核对的 30 个问题列成清单，然后把自动化给出的答案打包卖给他们。",
+      ""
+    ],
+    [
+      "p",
+      "I think decision APIs are going to matter a lot. Most AI so far has been about writing things, and these are about checking things, which is what a huge amount of real work is.",
+      "我认为决策型 API 接下来会举足轻重。迄今为止，绝大多数 AI 都在忙着“写东西”，而这类工具专攻的是“核查与判断”——这恰恰才是现实世界里海量真实工作的本质。",
+      ""
+    ],
+    [
+      "p",
+      "One more prompt before you go.... hand your agent this:",
+      "临走前再送你一条提示词……直接丢给你的智能体：",
+      ""
+    ],
+    [
+      "p",
+      "\"Look at the work I do every week. Find 5 tasks where I'm checking the same thing over and over, and show me how the Gemini Decisions API could do each one for me.\"",
+      "“梳理一下我每周都在做的日常工作，找出 5 件我总在反复核查同类事项的任务，并逐一告诉我如何用 Gemini Decisions API 替我自动完成。”",
+      ""
+    ]
+  ],
+  "G": {
+    "worth": "wɜːrθ|adj.|值得的，有价值的",
+    "folder": "ˈfoʊldər|n.|文件夹，目录",
+    "spreadsheet": "ˈsprɛdˌʃiːt|n.|电子表格",
+    "flag": "flæɡ|v.|标记，标出（待核查事项）",
+    "fixed": "fɪkst|adj.|固定的，预设好的",
+    "quote": "kwoʊt|v.|引用，转引",
+    "rise": "raɪz|n.|兴起，崛起",
+    "opportunity": "ˌɑːpərˈtuːnəti|n.|机会，商机",
+    "highlight": "ˈhaɪˌlaɪt|n.|精彩片段，高光时刻",
+    "reel": "riːl|n.|视频集锦，短片合集",
+    "youth": "juːθ|n.|青少年，青年",
+    "film": "fɪlm|v.|拍摄，录影",
+    "clip": "klɪp|n.|视频片段，剪辑片段",
+    "screen": "skriːn|n./v.|屏幕，画面；筛选，甄别",
+    "monthly": "ˈmʌnθli|adv./adj.|按月地；每月的",
+    "collector": "kəˈlɛktər|n.|收藏家，藏家",
+    "grade": "ɡreɪd|v.|评级，分级，打分",
+    "penny": "ˈpɛni|n.|一美分，极少的钱",
+    "corner": "ˈkɔːrnər|n.|边角，角落",
+    "centering": "ˈsɛntərɪŋ|n.|居中度（卡牌印刷偏移程度）",
+    "surface": "ˈsɜːrfəs|n.|表面，牌面",
+    "instant": "ˈɪnstənt|adj.|即时的，立即可得的",
+    "refund": "ˈriːfʌnd|n./v.|退款；退还（款项）",
+    "upload": "ˈʌpˌloʊd|v.|上传",
+    "return": "rɪˈtɜːrn|n.|退货，退回的商品",
+    "tag": "tæɡ|n.|吊牌，标签",
+    "attach": "əˈtætʃ|v.|系上，附上，连接",
+    "wear": "wɛr|v.|穿着，穿戴",
+    "turnover": "ˈtɜːrnˌoʊvər|n.|（房客交替间的）翻房交接，周转",
+    "confirm": "kənˈfɜːrm|v.|确认，核实",
+    "trash": "træʃ|n.|垃圾，废物",
+    "daycare": "ˈdeɪˌkɛr|n.|日托中心，托护所",
+    "nap": "næp|v./n.|小睡，打盹",
+    "bid": "bɪd|n.|标书，招标项目，竞标",
+    "screening": "ˈskriːnɪŋ|n.|筛选，甄别",
+    "contractor": "ˈkɑːnˌtræktər|n.|承包商，工程承建商",
+    "random": "ˈrændəm|adj.|随意的，跳脱的，冷门的",
+    "roofer": "ˈruːfər|n.|屋顶修缮承包商，屋面工",
+    "bond": "bɑːnd|n.|履约保证金，担保债券",
+    "literally": "ˈlɪtərəli|adv.|确实，毫不夸张地，实打实地",
+    "matter": "ˈmætər|v.|重要，起关键作用",
+    "prompt": "prɑːmpt|n.|提示词，给 AI 的指令",
+    "task": "tæsk|n.|任务，工作事项"
+  },
+  "IRR": {
+    "ran": "run",
+    "worn": "wear",
+    "wore": "wear",
+    "made": "make",
+    "gone": "go",
+    "went": "go",
+    "ate": "eat",
+    "eaten": "eat",
+    "napped": "nap",
+    "graded": "grade",
+    "attached": "attach",
+    "refunded": "refund",
+    "quoting": "quote",
+    "opportuntiies": "opportunity",
+    "opportunities": "opportunity",
+    "collectors": "collector",
+    "contractors": "contractor",
+    "daycares": "daycare",
+    "corners": "corner",
+    "bids": "bid",
+    "tasks": "task",
+    "reels": "reel",
+    "clips": "clip",
+    "cents": "cent"
+  },
+  "LEVELS": {
+    "lv1": {
+      "audioDir": "assets/audio/21-lv1",
+      "P": [
+        [
+          "h",
+          "1. AI That Checks, Not Writes",
+          "一、会检查而不只是会写的人工智能"
+        ],
+        [
+          "p",
+          "Many people use AI to write emails, stories, or short reports. But a new kind of tool can do a different job: check things and give clear answers. Google’s Gemini Decisions API is one example. The article says people can try it for free in AI Studio. It may help turn repeated checks into faster work.",
+          "许多人用人工智能写邮件、故事或简短报告。但有一种新工具能做不同的事：检查内容并给出明确答案。谷歌的 Gemini Decisions API 就是一个例子。文章说，人们可以在 AI Studio 中免费试用它。它或许能让重复的检查工作变得更快。"
+        ],
+        [
+          "p",
+          "You give the model a file, such as a video, photo, or PDF. Then you ask questions that have simple answers, like “yes” or “no.” The tool checks the file and answers several questions at once. It does not need to write a long reply. That may help keep the cost low.",
+          "你可以给模型一个文件，比如视频、照片或 PDF。然后提出一些答案简单的问题，例如“是”或“否”。这个工具会检查文件，并一次回答好几个问题。它不必写很长的回复，这或许有助于降低费用。"
+        ],
+        [
+          "h",
+          "2. Small Checks, Real Savings",
+          "二、小检查也能省下真功夫"
+        ],
+        [
+          "p",
+          "For example, a sports club could record every game. The tool could look for one player, such as number 14, in each clip. It could then collect only the moments when that player appears. Parents might enjoy getting a short video of their own child. A club could charge a small monthly fee for this service.",
+          "例如，体育俱乐部可以录下每一场比赛。工具可以在每段视频中寻找一名球员，比如 14 号。接着，它可以挑出这名球员出现的片段。家长可能会喜欢收到一段只展示自己孩子的短视频。俱乐部可以为这项服务收取少量月费。"
+        ],
+        [
+          "p",
+          "The article also suggests checking photos of cards before sending them to a professional grader. The model could look at the card’s corners, its position, and its surface. It might help a collector choose which cards are worth paying to grade. Still, a computer’s answer is only a first check. People should look again when the choice matters.",
+          "文章还提出，可以先检查卡片照片，再决定是否送去专业评级。模型可以查看卡片的边角、位置和表面。它或许能帮收藏者挑出值得花钱评级的卡片。不过，电脑给出的答案只是初步检查。遇到重要决定时，人们仍应该再次查看。"
+        ],
+        [
+          "h",
+          "3. Everyday Services Could Improve",
+          "三、日常服务也能变得更好"
+        ],
+        [
+          "p",
+          "An online shop could use the tool to check photos of returned goods. It could ask whether the correct item is shown, whether its tag is still there, and whether it looks used. If the answers look clear, the shop may send a refund sooner. If the model is unsure, a worker can review the photo before making a choice.",
+          "网店可以用这个工具检查退货商品的照片。它可以判断照片里是不是正确的商品、吊牌是否还在，以及商品看起来是否用过。如果结果清楚，商店或许能更快退款。如果模型拿不准，工作人员可以先查看照片，再作决定。"
+        ],
+        [
+          "p",
+          "Other ideas involve Airbnb cleaners and dog daycares. After cleaning, a worker could send photos to check that the bed is made, towels are ready, and trash is gone. A daycare could use its cameras to report whether a dog played, ate, and rested. These checks may give customers useful news without asking workers to write long reports.",
+          "其他点子涉及 Airbnb 清洁人员和狗狗日托中心。打扫结束后，工作人员可以上传照片，检查床铺是否整理好、毛巾是否备齐、垃圾是否清走。日托中心可以利用摄像头记录狗狗是否玩耍、进食和休息。这样或许能给顾客提供有用的信息，也不用员工写很长的报告。"
+        ],
+        [
+          "h",
+          "4. Start Small and Check the Answers",
+          "四、从小处开始，并核对结果"
+        ],
+        [
+          "p",
+          "A contractor might also search government bids, which often appear in PDF files. A roofer could ask for jobs in their state, with no bond needed, and more than thirty days to apply. Before building a business, the article advises finding checks people do again and again. Ask what customers need, and test the tool on a small group of files first.",
+          "承包商也可以用它筛选政府招标信息，这类信息常以 PDF 文件发布。屋顶维修人员可以寻找本州的项目、无需保证金且申请期限超过三十天的项目。在创建业务前，文章建议先找出人们反复进行的检查。了解顾客的需要，并先用一小批文件测试工具。"
+        ],
+        [
+          "p",
+          "A useful first step is to write down the questions one customer asks every day. Try about twenty files, and ask to see the cost before checking a larger group. Tell the AI to mark answers it cannot judge clearly. Then a person can check those cases. This keeps people involved and helps them catch mistakes before trusting the results.",
+          "一个实用的第一步，是写下某位顾客每天都会问的问题。先试着处理大约二十个文件，并在检查更多文件前先了解费用。让人工智能标出无法明确判断的答案，再由人来检查这些情况。这样既能让人参与，也能在信任结果之前发现错误。"
+        ],
+        [
+          "p",
+          "The main idea is simple: AI can do more than create words. It can also sort information by answering clear questions. Look at the work you do each week. Find one task where you check the same thing many times, and try a small test. If the answers are useful and correct, you may have the start of a better service.",
+          "核心想法很简单：人工智能不只能生成文字，也能通过回答清楚的问题来整理信息。看看你每周做的工作，找出一项需要反复检查同一件事的任务，再进行小规模测试。如果答案有用且准确，你或许就找到了改进服务的起点。"
+        ]
+      ],
+      "GRAMMAR": {
+        "1": {
+          "trunk": "A new kind of tool can do a different job → 一种新工具能做不同的工作",
+          "parts": [
+            "主语是 A new kind of tool，谓语是 can do。can 后面要接动词原形 do。",
+            "such as 用来举例，后面可以接 video、photo 这样的例子。"
+          ]
+        },
+        "3": {
+          "trunk": "The tool could look for one player → 这个工具可以寻找一名球员",
+          "parts": [
+            "could 表示“可以”或“可能”，后面接动词原形 look。",
+            "such as number 14 是补充例子，说明 one player 是谁。"
+          ]
+        },
+        "5": {
+          "trunk": "If the answers look clear, the shop may send a refund sooner → 如果答案看起来明确，商店或许会更快退款",
+          "parts": [
+            "If 引导条件句，意思是“如果……”。先说条件，再说可能发生的结果。",
+            "may 表示“可能”，后面接动词原形 send。"
+          ]
+        },
+        "8": {
+          "trunk": "A useful first step is to write down the questions → 一个实用的第一步是写下这些问题",
+          "parts": [
+            "句子的主语是 A useful first step，is 后面的 to write down 说明这一步要做什么。",
+            "write down 是“写下”；questions 是 write down 的对象。"
+          ]
+        }
+      },
+      "QUIZ": [
+        {
+          "qEn": "What kind of questions does the Decisions API answer in the article?",
+          "qZh": "文章中的 Decisions API 回答哪类问题？",
+          "options": [
+            "Questions with simple answers, such as yes or no.",
+            "Questions that need a long story.",
+            "Questions about writing poems.",
+            "Questions that only teachers can ask."
+          ],
+          "answer": 0,
+          "explainZh": "文章说，工具会回答答案简单的问题，例如“是”或“否”。"
+        },
+        {
+          "qEn": "Why should people check answers that the model is unsure about?",
+          "qZh": "为什么人们应该检查模型拿不准的答案？",
+          "options": [
+            "To make the files longer.",
+            "To help catch mistakes before trusting the results.",
+            "To stop the tool from checking photos.",
+            "To make every answer cost more."
+          ],
+          "answer": 1,
+          "explainZh": "文章建议让人检查模型不确定的情况，这样能在相信结果前发现错误。"
+        },
+        {
+          "qEn": "What does the article suggest doing before checking many files?",
+          "qZh": "文章建议在检查大量文件前先做什么？",
+          "options": [
+            "Buy a new camera.",
+            "Write a long report.",
+            "Try a small group of files and check the cost.",
+            "Ask every customer to grade cards."
+          ],
+          "answer": 2,
+          "explainZh": "文章建议先用少量文件测试，并先了解费用，再处理更多文件。"
+        }
+      ]
+    },
+    "lv2": {
+      "audioDir": "assets/audio/21-lv2",
+      "P": [
+        [
+          "h",
+          "1. From Generating Words to Making Decisions",
+          "一、从生成文字到作出判断"
+        ],
+        [
+          "p",
+          "Many people think of artificial intelligence as a tool that writes emails, stories, or computer code. Yet a quieter kind of AI may help with work that is less creative but far more common: checking information. Google's Decisions API, which can be tried in AI Studio, is designed to answer set questions about files. Instead of asking a model to write a long report, a user can ask it to make a series of clear, limited judgments.",
+          "许多人认为，人工智能是用来写邮件、故事或计算机代码的工具。然而，另一类不太显眼的人工智能，或许能帮助人们处理创造性较弱、却普遍得多的工作：核查信息。Google 的 Decisions API 可在 AI Studio 中试用，旨在回答有关文件的一系列预设问题。用户不必让模型撰写长篇报告，而可以提出一组清晰、范围有限的判断任务。"
+        ],
+        [
+          "p",
+          "For example, a business could provide a folder of videos, phone calls, photographs, or PDF documents, then ask the system ten yes-or-no questions about every file. The answers could be placed in a spreadsheet, while uncertain cases are marked for a person to review. Starting with a small group of files and checking the cost first is sensible: it lets a team test whether the results are useful before trusting the system with more work.",
+          "例如，企业可以提供一个文件夹，里面有视频、通话录音、照片或 PDF 文档，再要求系统针对每个文件回答十个“是”或“否”的问题。答案可以汇总到电子表格中，不确定的情况则标记出来，交由人工复核。先用少量文件试做，并预先了解费用，是明智的做法：团队可以先确认结果是否有用，再决定是否让系统承担更多工作。"
+        ],
+        [
+          "p",
+          "The reason this approach may cost less than some other AI tasks is that it focuses on selecting answers rather than producing large amounts of new text. One post described running 1,440 video checks for about 1.5 cents. That example is striking, but it should not be treated as a promise that every project will cost the same. File length, question design, and the service's current pricing can all affect the final bill.",
+          "这种方法可能比某些其他人工智能任务便宜，原因在于它的重点是选择答案，而不是生成大量新文字。一则帖子称，完成 1,440 次视频核查的费用约为 1.5 美分。这个例子确实引人注目，但不应被当作所有项目都能达到同样成本的保证。文件时长、问题设计，以及服务当前的定价，都可能影响最终费用。"
+        ],
+        [
+          "h",
+          "2. Six Problems a Small Business Could Solve",
+          "二、小企业可以解决的六类问题"
+        ],
+        [
+          "p",
+          "Consider youth sports, where clubs often record entire games. Parents may want to see their own child, not every moment of the match. A system could check each clip for one simple fact: whether player number 14 appears on screen. If the club confirms the matches, it could collect the relevant clips into a personal highlight reel. Families might pay a monthly fee, although the club would need to test demand and protect children’s images.",
+          "想想青少年体育俱乐部：它们往往会录下整场比赛。家长可能只想看到自己的孩子，而不是比赛中的每一个瞬间。系统可以针对每段视频核查一个简单事实：14 号球员是否出现在画面中。如果俱乐部确认了识别结果，就能把相关片段整理成个人集锦。家庭或许愿意按月付费，但俱乐部仍需测试市场需求，并妥善保护孩子的影像。"
+        ],
+        [
+          "p",
+          "Collectors face a different problem. Before sending a trading card for professional grading, they may want to know whether its corners, surface, and alignment look promising. A photo-checking service could flag possible flaws, helping collectors decide which cards deserve a closer look. It would not replace an expert grade, because lighting and camera angles can hide damage. Still, a cheap first check could save people from paying to submit cards that are clearly in poor condition.",
+          "收藏者面临的是另一类问题。在把交易卡送去专业评级之前，他们可能想先了解卡片的边角、表面和图案位置是否理想。照片核查服务可以标出可能的瑕疵，帮助收藏者决定哪些卡值得进一步检查。不过，它不能取代专家评级，因为光线和拍摄角度可能掩盖损伤。即便如此，低价的初步筛查仍可能帮助人们避免为明显状况不佳的卡片支付送评费用。"
+        ],
+        [
+          "p",
+          "Online stores and short-term rentals also depend on repeated checks. A shopper returning an item could upload a photo, after which a system checks whether the correct product is shown, its tag remains attached, and there are signs of wear. Likewise, a cleaner could photograph a room after each guest leaves; the system might check the bed, towels, and rubbish. These tools could speed up routine decisions, while unusual cases still go to a human worker.",
+          "网店和短租房源同样需要反复核查。顾客退货时可以上传照片，系统随后检查商品是否正确、标签是否仍在，以及是否存在穿用痕迹。同样，保洁人员可以在每位住客离开后拍下房间照片；系统则可检查床铺、毛巾和垃圾。这些工具能够加快日常判断，而特殊情况仍可交由工作人员处理。"
+        ],
+        [
+          "p",
+          "Two more ideas show how wide the range could be. A dog daycare might use existing cameras to prepare a daily update about whether each dog played, ate, or rested. A contractor, meanwhile, could search government bid documents for projects in the right state, with no bond requirement and a deadline more than thirty days away. In both cases, success depends on asking questions that match what customers actually need, rather than showing off technology.",
+          "还有两个点子展现了这类应用的广度。狗狗日托中心可以利用已有摄像头，生成每日情况更新，说明每只狗是否玩耍、进食或休息。与此同时，承包商可以筛查政府招标文件，找出位于指定州、不要求保证金且截止日期在三十天以后的项目。这两种业务能否成功，关键都在于提出符合客户真实需要的问题，而不是一味炫耀技术。"
+        ],
+        [
+          "h",
+          "3. Design the Service Around the Questions",
+          "三、围绕问题设计服务"
+        ],
+        [
+          "p",
+          "A promising idea does not begin with the API; it begins with a repeated problem. If a customer asks the same questions every day, those questions may point to a useful service. A founder could interview workers, list the decisions they make, and choose one task that is frequent, easy to describe, and costly to handle by hand. Turning that task into a small test is safer than building a large product before anyone has agreed to use it.",
+          "一个有前景的点子，起点不是 API，而是反复出现的问题。如果客户每天都在问同一批问题，这些问题就可能指向一项有用的服务。创业者可以访谈一线工作人员，列出他们需要作出的判断，再挑选一项发生频繁、容易描述且人工处理成本较高的任务。先把它做成小规模测试，比在尚无人承诺使用之前就开发大型产品更稳妥。"
+        ],
+        [
+          "p",
+          "Question quality matters because a model can only answer what it is asked. “Is this room ready?” may be too broad, while “Are the towels on the shelf?” is easier to check from a photograph. A useful workflow should also show what the model could not decide. When a person reviews uncertain cases, the service becomes a partnership between software and human judgment, not a claim that machines are always right.",
+          "问题的质量至关重要，因为模型只能回答人们提出的问题。“房间准备好了吗？”可能过于宽泛，而“毛巾是否放在架子上？”则更容易通过照片核查。一套实用的流程还应显示模型无法判断的情况。由人工复核不确定的案例，能让这项服务成为软件与人类判断力的合作，而不是宣称机器永远正确。"
+        ],
+        [
+          "p",
+          "Before selling the service, its creators should test accuracy on real examples and consider privacy. A sports club must think carefully about children’s videos; a store should decide how return photos are stored and who can see them. Teams should also compare the API's cost with the time and money saved. Free access in a testing space can make experimentation easier, but a trial is only the first step toward a reliable business.",
+          "在推出服务之前，开发者应使用真实案例测试准确度，并认真考虑隐私问题。体育俱乐部必须谨慎处理儿童视频；商店则应明确退货照片如何保存、哪些人能够查看。团队还应把 API 的成本与节省的时间和费用进行比较。在测试环境中免费试用，有助于降低尝试门槛，但试用只是建立可靠业务的第一步。"
+        ],
+        [
+          "h",
+          "4. A Practical Starting Point",
+          "四、从一个实际问题开始"
+        ],
+        [
+          "p",
+          "The larger lesson is that valuable AI does not always need to create something new. Much of working life involves sorting, confirming, and checking information that already exists. A decisions-based tool could remove part of that routine burden, allowing people to spend more time on difficult cases and personal service. Its value, however, comes from solving a real problem consistently, not simply from using a new model.",
+          "更深一层的启示是，有价值的人工智能并不总要创造新事物。许多工作都在整理、确认和核查已有信息。基于决策的工具或许能减轻部分日常负担，让人们把更多时间用在棘手个案和个性化服务上。不过，它的价值来自持续解决真实问题，而不只是使用了一种新模型。"
+        ],
+        [
+          "p",
+          "A practical first move is to review one ordinary workweek. Write down the checks that happen again and again, then choose a small set of questions and try them on a limited number of files. Compare the system's answers with a human's, note mistakes, and estimate the full cost. If the test saves time without creating new risks, the team can improve it and invite customers to try it. That is how a simple check may grow into a useful business.",
+          "一个切实可行的起步方式，是回顾平常的一周工作。记下那些一再重复的核查任务，再选出一小组问题，用有限数量的文件进行测试。将系统答案与人工判断进行比较，记录错误，并估算全部成本。如果测试确实节省时间，又没有带来新的风险，团队就可以继续改进，并邀请客户试用。一个简单的核查任务，便可能由此发展成一项实用业务。"
+        ]
+      ],
+      "GRAMMAR": {
+        "1": {
+          "trunk": "A quieter kind of AI may help with work → 另一类不太显眼的人工智能或许能帮助处理工作",
+          "parts": [
+            "that writes emails, stories, or computer code：定语从句，修饰 a tool。",
+            "that is less creative but far more common：定语从句，修饰 work。"
+          ]
+        },
+        "2": {
+          "trunk": "Starting with a small group of files and checking the cost first is sensible → 先用少量文件试做并预先了解费用是明智的",
+          "parts": [
+            "while uncertain cases are marked for a person to review：while 引导时间或对比状语从句，说明答案汇总时不确定案例的处理方式。",
+            "before trusting the system with more work：before 引导时间状语从句的省略形式，主语与主句一致时可省略主语和 be 动词。"
+          ]
+        },
+        "5": {
+          "trunk": "A system could check each clip for one simple fact → 系统可以针对每段视频核查一个简单事实",
+          "parts": [
+            "where clubs often record entire games：where 引导定语从句，修饰 youth sports。",
+            "If the club confirms the matches：if 引导条件状语从句，说明整理集锦的条件。"
+          ]
+        },
+        "8": {
+          "trunk": "A contractor could search government bid documents → 承包商可以筛查政府招标文件",
+          "parts": [
+            "whether each dog played, ate, or rested：whether 引导宾语从句，作 about 的宾语。",
+            "what customers actually need：what 引导宾语从句，作 match 的宾语。",
+            "rather than showing off technology：rather than 后接动名词，表示与其炫耀技术，不如满足客户需求。"
+          ]
+        },
+        "13": {
+          "trunk": "Its value comes from solving a real problem consistently → 它的价值来自持续解决真实问题",
+          "parts": [
+            "that already exists：定语从句，修饰 information。",
+            "allowing people to spend more time on difficult cases and personal service：现在分词短语作结果状语，说明工具减轻日常负担后的结果。",
+            "not simply from using a new model：from 后接动名词，说明价值并非仅仅来自使用新模型。"
+          ]
+        }
+      },
+      "QUIZ": [
+        {
+          "qEn": "Why does the article recommend starting with a small number of files?",
+          "qZh": "文章为什么建议先从少量文件开始测试？",
+          "options": [
+            "Because small files always produce more accurate answers.",
+            "Because a team can check usefulness and cost before expanding the task.",
+            "Because the API cannot accept large folders.",
+            "Because human review is not needed for small tests."
+          ],
+          "answer": 1,
+          "explainZh": "小规模测试能让团队先核实结果是否有用、费用是否合理，再决定是否扩大应用；文章并未说小文件一定更准确，也没有声称不需要人工复核。"
+        },
+        {
+          "qEn": "What role should human workers play in the proposed services?",
+          "qZh": "在文中提出的服务中，人工工作人员应发挥什么作用？",
+          "options": [
+            "They should review uncertain or unusual cases and check the system's results.",
+            "They should write every answer before the model sees a file.",
+            "They should avoid checking the model because it is always correct.",
+            "They should replace the API whenever a customer asks a question."
+          ],
+          "answer": 0,
+          "explainZh": "文章主张让模型处理清晰、重复的判断，并把不确定或特殊案例交给人复核；同时还应通过真实案例比较系统和人工判断。"
+        },
+        {
+          "qEn": "According to the article, what is the best starting point for a business idea using a decisions API?",
+          "qZh": "根据文章，利用 Decisions API 创业的最佳起点是什么？",
+          "options": [
+            "Choosing the newest technology and then searching for any possible use.",
+            "Building a large product before speaking with potential users.",
+            "Finding a repeated customer problem and testing a small, clear task.",
+            "Promising that the service will make no mistakes."
+          ],
+          "answer": 2,
+          "explainZh": "文章强调，创业应从客户反复遇到的真实问题出发，挑选频繁、易描述的任务做小规模测试，而不是先追逐技术或夸口保证准确。"
+        }
+      ]
+    }
+  },
+  "PHRASES": [
+    {
+      "phrase": "free to try",
+      "zh": "可以免费试用",
+      "tip": "free to do 表示“可以免费做某事”。"
+    },
+    {
+      "phrase": "worth playing with",
+      "zh": "值得试着玩玩、探索一下",
+      "tip": "worth 后接名词或动名词，表示“值得”。"
+    },
+    {
+      "phrase": "answer these",
+      "zh": "回答这些问题",
+      "tip": "answer 可直接接问题，不需要加 to。"
+    },
+    {
+      "phrase": "every file",
+      "zh": "每一个文件",
+      "tip": "every 后接单数名词，强调逐个覆盖。"
+    },
+    {
+      "phrase": "flag anything",
+      "zh": "标记任何……",
+      "tip": "flag 在这里是动词，表示“标出、提醒注意”。"
+    },
+    {
+      "phrase": "show me",
+      "zh": "给我看、向我展示",
+      "tip": "常用结构：show + 人 + 物。"
+    },
+    {
+      "phrase": "at once",
+      "zh": "一次性、同时",
+      "tip": "这里强调一份文件里的问题能同时回答。"
+    },
+    {
+      "phrase": "costs almost nothing",
+      "zh": "几乎不花钱",
+      "tip": "almost nothing 表示“几乎没有”。"
+    },
+    {
+      "phrase": "pay monthly",
+      "zh": "按月付费",
+      "tip": "monthly 可作副词，表示“每月地”。"
+    },
+    {
+      "phrase": "pay around",
+      "zh": "支付大约……",
+      "tip": "around 放在金额前，表示“大约”。"
+    },
+    {
+      "phrase": "worth sending in",
+      "zh": "值得送去评级",
+      "tip": "worth 后接动名词；send in 是“送交”。"
+    },
+    {
+      "phrase": "right away",
+      "zh": "立刻、马上",
+      "tip": "常放在句末，表示事情立即发生。"
+    },
+    {
+      "phrase": "after each stay",
+      "zh": "每次入住结束后",
+      "tip": "each 后接单数名词，表示“每一次”。"
+    },
+    {
+      "phrase": "before the next",
+      "zh": "在下一位……之前",
+      "tip": "before 引出时间，后面可接完整句子。"
+    },
+    {
+      "phrase": "posted as PDFs",
+      "zh": "以 PDF 文件形式发布",
+      "tip": "as 表示“以……身份或形式”。"
+    },
+    {
+      "phrase": "in their state",
+      "zh": "在他们所在的州",
+      "tip": "in 表示项目所在的地理范围。"
+    },
+    {
+      "phrase": "matter a lot",
+      "zh": "非常重要、影响很大",
+      "tip": "matter 作动词，表示“有重要性”。"
+    },
+    {
+      "phrase": "over and over",
+      "zh": "反复地、一遍又一遍",
+      "tip": "重复用词来强调动作一再发生。"
+    }
+  ],
+  "GRAMMAR": {
+    "2": {
+      "trunk": "Use the Gemini Decisions API. → 使用 Gemini Decisions API。",
+      "parts": [
+        "【主干】开头的 Use 是祈使句，省略了主语 you，意思是“请使用”。",
+        "【目的】to answer these 10 yes or no questions 说明使用 API 要做什么：回答这 10 个只能答“是”或“否”的问题。",
+        "【范围】about every file 修饰 questions，说明这些问题要针对文件夹里的每一个文件。",
+        "【后续指令】Put、flag、Start 和 show 都是连续的祈使句：整理答案、标记模型没把握的内容、先试 20 个文件，并先展示费用。"
+      ]
+    },
+    "12": {
+      "trunk": "You could check the corners, the centering and the surface. → 你可以检查卡牌的边角、居中度和牌面。",
+      "parts": [
+        "【前半句】People pay around $25 to have a card graded，意思是人们花约 25 美元给卡牌评级；to have...graded 表示“花钱让卡牌被评级”。",
+        "【条件】For a penny 表示“只需一美分”，和前面的 25 美元形成对比。",
+        "【并列动作】check 后面并列三个检查对象：the corners、the centering 和 the surface。",
+        "【后半句】and tell them... 与 check 共用主语 you；which cards are worth sending in 是 tell 的内容，意思是告诉他们哪些卡值得送去评级。"
+      ]
+    },
+    "14": {
+      "trunk": "The model checks the return. → 模型检查退回的商品。",
+      "parts": [
+        "【第一部分】A customer uploads a photo of the return 表示顾客上传退货商品的照片。",
+        "【whether 并列】checks 后面接三个 whether 引导的检查内容：吊牌是否还在、商品是否穿过、是否退回了正确商品。",
+        "【被动表达】it's been worn 是 it has been worn 的缩写，表示“它曾被穿过”；been worn 用被动形式描述商品状态。",
+        "【结果】Clean ones get refunded right away 中，ones 指符合要求的退货商品；get refunded 表示“获得退款”。"
+      ]
+    },
+    "16": {
+      "trunk": "The model confirms the bed, the towels and the trash. → 模型确认床铺、毛巾和垃圾的情况。",
+      "parts": [
+        "【时间】after each stay 修饰 uploads，说明保洁员在每次入住结束后上传照片。",
+        "【主干动作】the model confirms 表示模型确认；后面的三个部分分别说明要确认的事项。",
+        "【状态表达】the bed is made、the towels are out、the trash is gone，分别表示床铺已铺好、毛巾已备好、垃圾已清走。",
+        "【时间状语】before the next guest arrives 修饰整件确认的事，表示要在下一位房客到来之前完成。"
+      ]
+    },
+    "21": {
+      "trunk": "Thousands of government bids are posted every week. → 每周都有成千上万份政府招标信息发布。",
+      "parts": [
+        "【主干】Thousands of government bids are posted 是被动句，意思是大量政府招标信息“被发布”。",
+        "【形式】as PDFs 补充说明这些招标信息以 PDF 文件形式发布；every week 表示每周都会发生。",
+        "【转折对象】A roofer only wants the ones... 表示屋顶工程承包商只想要符合条件的那些项目。",
+        "【三个筛选条件】in their state、need no bond、close in more than 30 days 分别表示在本州、无需保证金、距离截止还有 30 天以上。"
+      ]
+    },
+    "24": {
+      "trunk": "Decision APIs are going to matter a lot. → 决策型 API 将会非常重要。",
+      "parts": [
+        "【第一句】are going to 表示“将会”；matter 在这里是动词，意思是“重要、有影响”。",
+        "【对比】Most AI so far has been about writing things，意思是到目前为止，大多数 AI 都主要用于写东西。",
+        "【指代】these 指前面提到的 decision APIs；these are about checking things 是说它们主要用于检查事情。",
+        "【which 从句】which 指前面的 checking things；which is what a huge amount of real work is 是在补充说明：大量现实工作本质上就是检查事情。"
+      ]
+    },
+    "26": {
+      "trunk": "Find 5 tasks and show me how the API could do each one. → 找出 5 项任务，并告诉我 API 如何逐项完成。",
+      "parts": [
+        "【祈使句】Look、Find 和 show 都是祈使句，省略的主语是 you，表示给智能代理的连续指令。",
+        "【任务范围】where I'm checking the same thing over and over 修饰 tasks，意思是我反复检查同一类事情的任务。",
+        "【how 从句】show me how... 表示“告诉我如何……”；how 后面的内容是要展示的具体方法。",
+        "【each one】each one 指前面找到的每一项任务，强调要逐项说明 API 怎么帮忙。"
+      ]
+    }
+  },
+  "QUIZ": [
+    {
+      "qEn": "What is the main difference between the Decisions API and much of the AI described in the article?",
+      "qZh": "决策型 API 与文章中提到的许多 AI 有什么主要区别？",
+      "options": [
+        "It mainly writes longer documents.",
+        "It checks files or situations against specific questions.",
+        "It replaces every human decision.",
+        "It creates videos from photos."
+      ],
+      "answer": 1,
+      "explainZh": "文章指出，许多 AI 主要用于写作，而决策型 API 主要用于检查和判断特定事项。"
+    },
+    {
+      "qEn": "Why does the article suggest that the Decisions API could make some checks inexpensive?",
+      "qZh": "文章为什么认为决策型 API 能让某些检查变得便宜？",
+      "options": [
+        "It checks many questions about a file at once and does not need to write text.",
+        "It uses human workers who volunteer.",
+        "It only works with small files.",
+        "It gives every business free refunds."
+      ],
+      "answer": 0,
+      "explainZh": "文中说模型能一次回答一组固定问题，而且不需要写文本，因此检查成本很低。"
+    },
+    {
+      "qEn": "Which business idea would help contractors find government bids that meet their requirements?",
+      "qZh": "哪个创业点子可以帮助承包商筛选符合要求的政府招标项目？",
+      "options": [
+        "Making highlight reels for youth sports.",
+        "Checking returned clothing for Shopify stores.",
+        "Screening bids by location, bond requirements and closing date.",
+        "Sending daily reports about dogs at daycare."
+      ],
+      "answer": 2,
+      "explainZh": "文章的第六个点子是替承包商筛选招标书，例如只找本州、无需保证金且截标日期合适的项目。"
+    }
+  ]
+}
