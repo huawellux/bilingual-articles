@@ -267,5 +267,10 @@
   "trimmed": "trim",
   "tweaks": "tweak",
   "underperforms": "underperform",
-  "sit-outs": "sit-out"
+  "sit-outs": "sit-out",
+  "feet": "foot",
+  "froze": "freeze",
+  "halves": "half",
+  "redrawn": "redraw",
+  "remade": "remake"
 }

@@ -193,10 +193,23 @@ function checkKeyIsolation(rootDir) {
     details.push(`无法读取站点根目录以校验 .env 隔离: ${err.message}`);
   }
 
+  const validKeyRe = /^[A-Za-z_][A-Za-z0-9_]*$/;
+  const isSecretFileName = (name) =>
+    name === ".env" ||
+    name.startsWith(".env.") ||
+    name === ".dev.vars" ||
+    name.startsWith(".dev.vars.") ||
+    name.endsWith(".env");
+
   for (const entry of rootEntries) {
-    if (!entry.isFile()) continue;
-    if (entry.name !== ".env" && !entry.name.startsWith(".env.")) continue;
+    if (!entry.isFile() && !entry.isSymbolicLink()) continue;
+    if (!isSecretFileName(entry.name)) continue;
+    if (entry.name === ".env.example") continue;
     const fullPath = path.join(rootDir, entry.name);
+    if (entry.isSymbolicLink()) {
+      details.push(`禁止在仓库根目录存在密钥文件软链接 ${entry.name}，请移除`);
+      continue;
+    }
     let raw = "";
     try {
       raw = fs.readFileSync(fullPath, "utf8");
@@ -210,11 +223,17 @@ function checkKeyIsolation(rootDir) {
       if (!s || s.startsWith("#")) continue;
       const eqIdx = s.indexOf("=");
       if (eqIdx > 0) {
-        const keyName = s.slice(0, eqIdx).replace(/^export\s+/, "").trim();
-        const valPart = s.slice(eqIdx + 1).trim();
+        const rawKey = s.slice(0, eqIdx).replace(/^export\s+/, "").trim();
+        const safeKey = validKeyRe.test(rawKey) ? rawKey : "<非法键名已隐藏>";
+        const valPart = s
+          .slice(eqIdx + 1)
+          .replace(/\s+#.*$/, "")
+          .trim()
+          .replace(/^(['"])(.*)\1$/, "$2")
+          .trim();
         if (valPart.length > 0) {
           details.push(
-            `禁止在仓库根目录 ${entry.name}:${i + 1} 存放非空键值（${keyName}=***），请移至 ~/.config/bilingoread/openai.env`
+            `禁止在仓库根目录 ${entry.name}:${i + 1} 存放非空键值（${safeKey}=***），请移至 ~/.config/bilingoread/openai.env`
           );
         }
       } else {
@@ -239,8 +258,8 @@ function checkKeyIsolation(rootDir) {
   if (fs.existsSync(extEnv)) {
     try {
       const fileMode = fs.statSync(extEnv).mode & 0o777;
-      if (fileMode !== 0o600) {
-        details.push(`私有密钥文件 ~/.config/bilingoread/openai.env 权限应为 600（当前 ${fileMode.toString(8)}），请执行 chmod 600`);
+      if ((fileMode & 0o177) !== 0) {
+        details.push(`私有密钥文件 ~/.config/bilingoread/openai.env 权限应为 600 或 400（当前 ${fileMode.toString(8)}），请执行 chmod 600`);
       }
     } catch (err) {
       warnings.push(`无法校验 ~/.config/bilingoread/openai.env 权限: ${err.message}`);

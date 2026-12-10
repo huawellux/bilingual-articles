@@ -11,7 +11,7 @@
  * 用法：
  *   bilingo-publish [--dry-run] [--article 16 | --articles 15,16] [--skip-audio] [--json]
  *   bilingo-publish --apply [--article 16] [--skip-audio]
- *   bilingo-publish --apply --deploy [--skip-audio]
+ *   bilingo-publish --apply --deploy [--skip-audio]   # 禁止与 --article/--articles 同用（须先提交本地生成结果，再全站部署）
  */
 
 "use strict";
@@ -94,6 +94,12 @@ function parseCliArgs(argv) {
   if (opts.deploy && !opts.apply && !opts.explicitDryRun) {
     throw new Error(
       "安全拦截：禁止单独使用 --deploy！仅在显式同时指定 --apply --deploy 时才允许线上部署；如需只读演习部署预检，请使用 --dry-run --deploy。"
+    );
+  }
+
+  if (opts.deploy && opts.articles.length > 0) {
+    throw new Error(
+      "安全拦截：禁止将 --deploy 与 --article/--articles 同用！请先运行 `bilingo-publish --article <NN> --apply` 完成本地生成并执行 git commit，再单独运行 `bilingo-publish --apply --deploy` 部署全站（避免重复调用计费 API 或弄脏工作区）。"
     );
   }
 
@@ -683,8 +689,8 @@ function printHelp() {
 选项:
   --dry-run             安全演习模式（默认）
   --apply               执行本地生成（分级/词库/音频）与站点构建，并运行质检
-  --deploy              部署至 Cloudflare R2 与 Pages（仅在显式同时带 --apply --deploy 时生效；
-                        搭配 --dry-run --deploy 可只读演习部署前全部门禁校验）
+  --deploy              部署至 Cloudflare R2 与 Pages（仅在显式同时带 --apply --deploy 时生效，
+                        且禁止与 --article/--articles 同用；搭配 --dry-run --deploy 可只读演习部署前全部门禁校验）
   --article <id>        指定单篇文章编号（如 --article 16）
   --articles <1,2,3>    指定多篇文章编号（逗号分隔）
   --skip-audio          跳过音频生成与 R2 音频同步
