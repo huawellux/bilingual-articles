@@ -17,15 +17,18 @@
 "use strict";
 
 const fs = require("fs");
-const os = require("os");
 const path = require("path");
 const { execFileSync } = require("child_process");
 
 const { verifySite, formatHumanReport, normalizeArticleId } = require("./verify-site");
 const { resolveFfmpegBin } = require("./generate-openai-audio");
+const {
+  getPinnedWranglerVersion,
+  resolveWranglerCommand,
+  stagePagesBundle
+} = require("./deploy-cloudflare");
 
 const DEFAULT_ROOT = path.resolve(__dirname, "..");
-const DEFAULT_WRANGLER_VERSION = "4.171.0";
 const VALID_ROW_KINDS = new Set(["h", "h3", "lead", "p", "li", "cap", "img"]);
 
 function parseCliArgs(argv) {
@@ -107,79 +110,14 @@ function parseCliArgs(argv) {
   return opts;
 }
 
-function getPinnedWranglerVersion(rootDir) {
-  const pkgPath = path.join(rootDir, "package.json");
-  let version = DEFAULT_WRANGLER_VERSION;
-  if (fs.existsSync(pkgPath)) {
-    try {
-      const pkg = JSON.parse(fs.readFileSync(pkgPath, "utf8"));
-      const declared = pkg?.devDependencies?.wrangler || pkg?.dependencies?.wrangler;
-      if (declared) version = String(declared).trim();
-    } catch {
-      // 回退到默认锁定版本
-    }
-  }
-  if (!/^\d+\.\d+\.\d+$/.test(version)) {
-    throw new Error(`package.json 中 wrangler 版本 "${version}" 未精确锁定（必须为 X.Y.Z，禁止 ^ / ~ / latest）`);
-  }
-  return version;
-}
-
-function resolveLockedWrangler(rootDir, pinnedVersion) {
-  // 1. 优先项目本地 node_modules/.bin/wrangler
-  const localBin = path.join(rootDir, "node_modules", ".bin", "wrangler");
-  const localPkg = path.join(rootDir, "node_modules", "wrangler", "package.json");
-  if (fs.existsSync(localBin) && fs.existsSync(localPkg)) {
-    try {
-      const pkg = JSON.parse(fs.readFileSync(localPkg, "utf8"));
-      if (pkg.version === pinnedVersion) {
-        return {
-          cmd: localBin,
-          baseArgs: [],
-          version: pinnedVersion,
-          source: "local-node_modules"
-        };
-      }
-    } catch {
-      // 继续尝试本机缓存
-    }
-  }
-
-  // 2. 其次检查本机 ~/.npm/_npx 缓存中精确匹配版本的 wrangler（零联网、版本严格锁定）
-  const npxCacheRoot = path.join(os.homedir(), ".npm", "_npx");
-  if (fs.existsSync(npxCacheRoot)) {
-    try {
-      for (const ent of fs.readdirSync(npxCacheRoot, { withFileTypes: true })) {
-        if (!ent.isDirectory()) continue;
-        const cachedPkg = path.join(npxCacheRoot, ent.name, "node_modules", "wrangler", "package.json");
-        const cachedBin = path.join(npxCacheRoot, ent.name, "node_modules", ".bin", "wrangler");
-        if (!fs.existsSync(cachedPkg) || !fs.existsSync(cachedBin)) continue;
-        try {
-          const pkg = JSON.parse(fs.readFileSync(cachedPkg, "utf8"));
-          if (pkg.version === pinnedVersion) {
-            return {
-              cmd: cachedBin,
-              baseArgs: [],
-              version: pinnedVersion,
-              source: "npx-cache-exact"
-            };
-          }
-        } catch {
-          // 忽略损坏缓存项
-        }
-      }
-    } catch {
-      // 忽略目录权限异常
-    }
-  }
-
-  // 3. 回退到显式锁定版本的 npx（绝不使用不锁版本的 npx --yes wrangler）
-  return {
-    cmd: "npx",
-    baseArgs: ["--no-install", `wrangler@${pinnedVersion}`],
-    version: pinnedVersion,
-    source: "npx-pinned-fallback"
-  };
+/**
+ * 强制只解析项目本地 node_modules/.bin/wrangler 并核验其实际 `--version` 输出与 package.json 锁定版本一致。
+ * 若本地二进制缺失或版本不符立即抛错硬停，严禁回退至 npx、~/.npm/_npx 或全局未锁定 wrangler。
+ */
+function resolveLockedWrangler(rootDir, pinnedVersion = null) {
+  return resolveWranglerCommand(rootDir, {
+    expectedVersion: pinnedVersion || null
+  });
 }
 
 function preflightFfmpeg() {
@@ -300,7 +238,7 @@ function preflightArticleInputs(rootDir, targetArticleIds) {
 
 function preflightGitClean(rootDir) {
   try {
-    const out = execFileSync("git", ["status", "--porcelain"], {
+    const out = execFileSync("git", ["--no-optional-locks", "status", "--porcelain"], {
       cwd: rootDir,
       stdio: "pipe",
       encoding: "utf8"
@@ -406,15 +344,28 @@ function buildExecutionPlan(opts, wranglerInfo) {
       skipReason: opts.skipAudio ? "--skip-audio" : null
     });
 
-    const pagesScriptArgs = ["scripts/deploy-cloudflare.js", "--pages-only", "--root", opts.rootDir];
+    const lockedBin = wranglerInfo
+      ? wranglerInfo.cmd
+      : path.join(opts.rootDir, "node_modules", ".bin", "wrangler");
+    const lockedVer = wranglerInfo ? wranglerInfo.version : "unverified";
+    const pagesScriptArgs = [
+      "scripts/deploy-cloudflare.js",
+      "--pages-only",
+      "--root",
+      opts.rootDir,
+      "--wrangler-bin",
+      lockedBin,
+      "--wrangler-version",
+      lockedVer
+    ];
 
     steps.push({
       id: "deploy-pages",
       phase: "deploy",
-      label: `白名单安全打包并部署至 Cloudflare Pages (wrangler@${wranglerInfo.version})`,
+      label: `白名单安全打包并部署至 Cloudflare Pages (锁定本地 ${lockedBin} @ v${lockedVer})`,
       cmd: nodeBin,
       args: pagesScriptArgs,
-      displayCmd: `node scripts/deploy-cloudflare.js --pages-only --root ${opts.rootDir} (wrangler@${wranglerInfo.version} 白名单临时目录部署)`,
+      displayCmd: `node scripts/deploy-cloudflare.js --pages-only --root ${opts.rootDir} --wrangler-bin ${lockedBin} --wrangler-version ${lockedVer}`,
       skipped: false
     });
   }
@@ -490,38 +441,78 @@ function runPipeline(opts) {
   const inputCheck = preflightArticleInputs(opts.rootDir, opts.articles);
   preflight.push(inputCheck);
 
-  // 3. 解析锁定版本 wrangler（不读任何 toml/凭据）
+  // 3. 解析并核验项目本地锁定版本 node_modules/.bin/wrangler（严禁回退 npx 或全局未锁定二进制）
   let wranglerInfo = null;
   let wranglerErr = null;
+  let pinnedVersion = null;
   try {
-    const pinnedVersion = getPinnedWranglerVersion(opts.rootDir);
-    wranglerInfo = resolveLockedWrangler(opts.rootDir, pinnedVersion);
-    preflight.push({
-      id: "wrangler_pin",
-      ok: true,
-      detail: `已锁定 wrangler@${wranglerInfo.version}（来源：${wranglerInfo.source}；未读取任何凭据/toml）`
-    });
+    pinnedVersion = getPinnedWranglerVersion(opts.rootDir);
   } catch (err) {
     wranglerErr = err.message;
+  }
+
+  if (!wranglerErr) {
+    try {
+      wranglerInfo = resolveLockedWrangler(opts.rootDir, pinnedVersion);
+      preflight.push({
+        id: "wrangler_pin",
+        ok: true,
+        detail: `已锁定本地二进制 ${wranglerInfo.cmd} (v${wranglerInfo.version}，已通过 --version 一致性核验)`
+      });
+    } catch (err) {
+      if (opts.deploy) {
+        wranglerErr = err.message;
+        preflight.push({
+          id: "wrangler_pin",
+          ok: false,
+          detail: err.message
+        });
+      } else {
+        preflight.push({
+          id: "wrangler_pin",
+          ok: true,
+          detail: `package.json 已精确锁定 wrangler@${pinnedVersion}（当前非 --deploy 模式不调用 wrangler；执行 --deploy 时强制核验项目本地 node_modules/.bin/wrangler@${pinnedVersion}，严禁回退 npx）`
+        });
+      }
+    }
+  } else {
     preflight.push({
       id: "wrangler_pin",
       ok: false,
-      detail: err.message
+      detail: wranglerErr
     });
   }
 
-  // 4. 如传入 --deploy，强制检查 git 工作区干净
+  // 4. 如传入 --deploy，强制检查 git 工作区干净 + 预演白名单打包与敏感内容深度扫描
   if (opts.deploy) {
     preflight.push(preflightGitClean(opts.rootDir));
+    try {
+      const staged = stagePagesBundle(opts.rootDir);
+      const count = staged.files.length;
+      fs.rmSync(staged.stageDir, { recursive: true, force: true });
+      preflight.push({
+        id: "pages_bundle_allowlist",
+        ok: true,
+        detail: `白名单打包与敏感凭据扫描预检通过（共 ${count} 个公开静态文件）`
+      });
+    } catch (err) {
+      preflight.push({
+        id: "pages_bundle_allowlist",
+        ok: false,
+        detail: err.message
+      });
+    }
   }
 
-  const steps = buildExecutionPlan(
-    opts,
-    wranglerInfo || { cmd: "npx", baseArgs: ["--no-install", `wrangler@${DEFAULT_WRANGLER_VERSION}`], version: DEFAULT_WRANGLER_VERSION, source: "fallback" }
-  );
+  const steps = buildExecutionPlan(opts, wranglerInfo);
 
-  // 若核心预检（ffmpeg 或输入文章）失败，立刻硬停
-  if (!ffmpegCheck.ok || !inputCheck.ok || (opts.deploy && wranglerErr)) {
+  // 若核心预检失败（或 --deploy 模式下任一部署预检门禁未过），立刻硬停阻断
+  const hasBlockingPreflightFailure =
+    !ffmpegCheck.ok ||
+    !inputCheck.ok ||
+    Boolean(wranglerErr) ||
+    (opts.deploy && preflight.some((p) => !p.ok));
+  if (hasBlockingPreflightFailure) {
     const firstFail = preflight.find((p) => !p.ok);
     return {
       ok: false,
@@ -530,7 +521,9 @@ function runPipeline(opts) {
       rootDir: opts.rootDir,
       articles: opts.articles,
       skipAudio: opts.skipAudio,
-      wrangler: wranglerInfo ? { version: wranglerInfo.version, source: wranglerInfo.source } : null,
+      wrangler: wranglerInfo
+        ? { cmd: wranglerInfo.cmd, version: wranglerInfo.version, source: wranglerInfo.source }
+        : null,
       preflight,
       steps,
       verifyReport: null,
