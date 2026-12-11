@@ -776,23 +776,11 @@
       const keepOn = !!prefs.keepScreenOn;
 
       return el("div", { className: "section-box", style: { background: C.card, border: "1px solid " + C.line } },
-        el("div", { style: { fontWeight: "700", marginBottom: "6px" } }, "📱 本机 App 设置与离线缓存"),
+        el("div", { style: { fontWeight: "700", marginBottom: "6px" } }, "本机离线缓存"),
         el("div", { style: { fontSize: "13px", color: C.muted, marginBottom: "10px" } },
-          "已离线音频 " + stats.audioCount + " 段 · 已缓存网页 " + stats.webCount + " 项 · 共占 " + totalMb + " MB（断网也可打开已缓存文章与音频）"
+          "已缓存音频 " + stats.audioCount + " 段 · 网页资源 " + stats.webCount + " 项 · 共占 " + totalMb + " MB（防息屏与刷新请在底部「快捷菜单」中控制）"
         ),
         el("div", { style: { display: "flex", gap: "8px", flexWrap: "wrap" } },
-          el("button", {
-            type: "button", className: "btn",
-            style: keepOn ? { background: C.accent, color: C.accentText, border: "none", fontWeight: "600" } : btnStyle,
-            onClick: () => {
-              const next = !keepOn;
-              const p = readJson(PREF_KEY, {});
-              p.keepScreenOn = next;
-              writeJson(PREF_KEY, p);
-              try { window.BilingoNative.setKeepScreenOn && window.BilingoNative.setKeepScreenOn(next); } catch {}
-              setMsg(next ? "已开启阅读防息屏（平板支架精读不会自动锁屏）。" : "已关闭阅读防息屏，恢复系统默认熄屏。", true);
-            }
-          }, keepOn ? "☀️ 阅读防息屏：已开启" : "🌙 阅读防息屏：关闭"),
           el("button", {
             type: "button", className: "btn", style: btnStyle,
             onClick: () => {
@@ -803,11 +791,7 @@
                 setMsg("清理缓存失败，请稍后重试。", false);
               }
             }
-          }, "🧹 清空离线缓存"),
-          el("button", {
-            type: "button", className: "btn", style: btnStyle,
-            onClick: () => { window.location.reload(); }
-          }, "🔄 手动刷新页面")
+          }, "清空离线缓存")
         )
       );
     }
@@ -1560,7 +1544,9 @@
       hl: typeof saved.hl === "boolean" ? saved.hl : true,
       fs: typeof saved.fs === "number" && saved.fs >= 14 && saved.fs <= 28 ? saved.fs : 19,
       mode: ["light", "dark", "auto"].includes(saved.mode) ? saved.mode : "auto",
-      tocOpenDesktop: typeof saved.tocOpenDesktop === "boolean" ? saved.tocOpenDesktop : true,
+      tocOpenDesktop: typeof saved.tocOpenDesktop === "boolean"
+        ? saved.tocOpenDesktop
+        : (typeof window !== "undefined" ? window.innerWidth >= 1180 : true),
       rate: SPEEDS.includes(saved.rate) ? saved.rate : 0.9,
       expandAllGrammar: false,
       openGrammarRows: new Set(),
@@ -1829,22 +1815,22 @@
         dark,
         C: dark
           ? {
-              bg: "#121417", text: "#e8eaed", sub: "#b4bac2", muted: "#9aa0a6", zh: "#d0dae6",
-              line: "#262b31", bar: "rgba(18,20,23,0.93)", btnBg: "#1e2228", btnBd: "#343a42",
-              card: "#191d22", hlText: "#ffd666", hlBg: "rgba(255,200,60,0.18)", hlLine: "#ffc53d",
-              pos: "#ffb74d", link: "#8ab4f8", sheet: "#1f242b", accent: "#8ab4f8", accentText: "#0b1a33",
-              tocBg: "#171a1f", tocActiveBg: "rgba(138,180,248,0.14)", badgeBg: "rgba(138,180,248,0.14)",
-              hoverBg: "rgba(255,255,255,0.08)", speakBg: "rgba(138,180,248,0.10)",
-              grammarBg: "rgba(20,184,166,0.10)", grammarBd: "rgba(45,212,191,0.35)", grammarAccent: "#2dd4bf"
+              bg: "#0F1012", text: "#E8E4DA", sub: "#ABA69C", muted: "#7E7A71", zh: "#9F9B91",
+              line: "#24272F", bar: "rgba(15,16,18,0.94)", btnBg: "#181B21", btnBd: "#2D313B",
+              card: "#16181D", hlText: "#F2CF8D", hlBg: "rgba(229,184,105,0.12)", hlLine: "#D4A657",
+              pos: "#E5B869", link: "#7BB0F0", sheet: "#1B1E24", accent: "#7BB0F0", accentText: "#0B192C",
+              tocBg: "#14161B", tocActiveBg: "rgba(123,176,240,0.14)", badgeBg: "rgba(123,176,240,0.14)",
+              hoverBg: "rgba(255,255,255,0.07)", speakBg: "rgba(123,176,240,0.09)",
+              grammarBg: "rgba(20,184,166,0.09)", grammarBd: "rgba(45,212,191,0.30)", grammarAccent: "#5EEAD4"
             }
           : {
-              bg: "#ffffff", text: "#1f2328", sub: "#525860", muted: "#6b7280", zh: "#2c3e50",
-              line: "#eceff2", bar: "rgba(255,255,255,0.94)", btnBg: "#ffffff", btnBd: "#d0d7de",
-              card: "#f8fafc", hlText: "#5c3d00", hlBg: "#fff1b8", hlLine: "#d4a106",
-              pos: "#a05a00", link: "#1a5fd0", sheet: "#ffffff", accent: "#1a73e8", accentText: "#ffffff",
-              tocBg: "#f8f9fb", tocActiveBg: "rgba(26,115,232,0.10)", badgeBg: "rgba(26,115,232,0.10)",
-              hoverBg: "rgba(0,0,0,0.06)", speakBg: "rgba(26,115,232,0.07)",
-              grammarBg: "#f0fdfa", grammarBd: "#99f6e4", grammarAccent: "#0f766e"
+              bg: "#FAF7F2", text: "#1C1B18", sub: "#615C52", muted: "#7D776C", zh: "#524E46",
+              line: "#E6DFD3", bar: "rgba(250,247,242,0.95)", btnBg: "#FFFFFF", btnBd: "#DCD4C6",
+              card: "#FFFFFF", hlText: "#6B3A00", hlBg: "rgba(217,119,6,0.10)", hlLine: "rgba(180,83,9,0.50)",
+              pos: "#9A5B13", link: "#1E4E79", sheet: "#FFFFFF", accent: "#1E4E79", accentText: "#FFFFFF",
+              tocBg: "#F3EEE4", tocActiveBg: "rgba(30,78,121,0.10)", badgeBg: "rgba(30,78,121,0.09)",
+              hoverBg: "rgba(28,27,24,0.05)", speakBg: "rgba(30,78,121,0.07)",
+              grammarBg: "#F0F7F6", grammarBd: "#B7DCD7", grammarAccent: "#0F766E"
             }
       };
     }
@@ -1991,8 +1977,8 @@
         else renderPage();
         return;
       }
-      if (action === "font_inc") { state.fs = Math.min(28, state.fs + 1); persist(); renderPage(); return; }
-      if (action === "font_dec") { state.fs = Math.max(14, state.fs - 1); persist(); renderPage(); return; }
+      if (action === "font_inc") { preserveReadingAnchor(() => { state.fs = Math.min(28, state.fs + 1); persist(); renderPage(); }); return; }
+      if (action === "font_dec") { preserveReadingAnchor(() => { state.fs = Math.max(14, state.fs - 1); persist(); renderPage(); }); return; }
       if (action === "set_mode" && ["light", "dark", "auto"].includes(arg)) {
         state.mode = arg; persist(); renderPage(); renderWordSheet(); return;
       }
@@ -2136,18 +2122,58 @@
       notifyNativePageContext();
     };
 
+    function findFirstVisibleRow() {
+      const P = curTier ? curTier.P : [];
+      for (let i = 0; i < P.length; i++) {
+        if (P[i][0] === "img") continue;
+        const node = document.getElementById("row-wrap-" + i);
+        if (!node) continue;
+        const rect = node.getBoundingClientRect();
+        if (rect.bottom > 84) return i;
+      }
+      return 0;
+    }
+
+    function preserveReadingAnchor(fn) {
+      const anchor = findFirstVisibleRow();
+      fn();
+      requestAnimationFrame(() => {
+        const node = document.getElementById("row-wrap-" + anchor);
+        if (node) node.scrollIntoView({ behavior: "auto", block: "start" });
+      });
+    }
+
+    function syncResponsiveStacking() {
+      const main = document.querySelector(".main-col");
+      if (!main) return;
+      const w = main.clientWidth || window.innerWidth;
+      // Protect English line length (~38+ chars) when font size is enlarged on 8.8" portrait
+      const tooNarrowForSplit = (w * 0.56) / Math.max(14, state.fs) < 17.5;
+      document.documentElement.classList.toggle("force-stack-rows", tooNarrowForSplit);
+    }
+
+    window.addEventListener("resize", () => {
+      syncResponsiveStacking();
+    });
+
     window.__BILINGO_MEDIA_CMD = function (cmd) {
       if (cmd === "stop") {
+        pausedForLookup = null;
         stopReading(true);
       } else if (cmd === "play_pause") {
-        if (state.speakRow !== null) stopReading(true);
-        else readParagraph(lastPlayedRow >= 0 ? lastPlayedRow : 0, "continuous");
+        if (state.speakRow !== null) {
+          pausedForLookup = null;
+          stopReading(true);
+        } else {
+          const startRow = findFirstVisibleRow();
+          readParagraph(startRow, "continuous");
+        }
       } else if (cmd === "next") {
-        const base = state.speakRow !== null ? state.speakRow : lastPlayedRow;
+        const base = state.speakRow !== null ? state.speakRow : findFirstVisibleRow();
         readParagraph(Math.max(0, base + 1), "continuous");
       } else if (cmd === "prev") {
         const P = curTier ? curTier.P : [];
-        let prev = (state.speakRow !== null ? state.speakRow : lastPlayedRow) - 1;
+        let prev = (state.speakRow !== null ? state.speakRow : findFirstVisibleRow()) - 1;
         while (prev > 0 && P[prev] && P[prev][0] === "img") prev--;
         readParagraph(Math.max(0, prev), "continuous");
       }
@@ -2459,18 +2485,47 @@
           el("button", { type: "button", className: "btn", style: { background: C.accent, color: C.accentText, border: "none", fontWeight: "600" }, onClick: () => playWord(displayWord) }, "🔊 标准美音"),
           el("button", { type: "button", className: "btn", style: btnStyle, onClick: () => playWord(displayWord, { rate: 0.72 }) }, "🐢 慢速跟读"),
           pop.word.toLowerCase() !== displayWord.toLowerCase() && el("button", { type: "button", className: "btn", style: btnStyle, onClick: () => playWord(pop.word) }, "朗读原词形"),
+          pausedForLookup && el("button", {
+            type: "button", className: "btn",
+            style: { background: "#0F766E", color: "#fff", border: "none", fontWeight: "600" },
+            onClick: () => {
+              const resume = pausedForLookup;
+              pausedForLookup = null;
+              state.pop = null;
+              renderWordSheet();
+              if (resume) readParagraph(resume.row, resume.mode);
+            }
+          }, "▶ 继续听读"),
           el("a", { className: "btn", style: btnStyle, href: "https://dict.youdao.com/result?word=" + encodeURIComponent(displayWord) + "&lang=en", target: "_blank", rel: "noreferrer" }, "有道详查 ↗")
         )
       );
 
-      host.appendChild(el("div", { className: "word-sheet-backdrop", onClick: () => { state.pop = null; renderWordSheet(); } }));
+      host.appendChild(el("div", {
+        className: "word-sheet-backdrop",
+        onClick: () => {
+          const resume = pausedForLookup;
+          pausedForLookup = null;
+          state.pop = null;
+          renderWordSheet();
+          if (resume && resume.mode === "continuous") {
+            setTimeout(() => readParagraph(resume.row, resume.mode), 180);
+          }
+        }
+      }));
       host.appendChild(sheet);
     }
 
     const vocabModal = createVocabModalController(getTheme, () => { updateVocabCountersUI(); renderWordSheet(); });
     const profileModal = createProfileModalController(getTheme, () => { renderPage(); renderWordSheet(); });
 
+    let pausedForLookup = null;
+
     function handleWordClick(tok, rowIdx, enText, zhText) {
+      if (state.speakRow !== null && state.speakMode) {
+        pausedForLookup = { row: state.speakRow, mode: state.speakMode };
+      } else {
+        pausedForLookup = null;
+      }
       stopReading(true);
       markActive();
       const normTok = tok.replace(/’/g, "'");
@@ -2634,9 +2689,27 @@
         }, el("span", null, "📖 核心词汇（" + curTier.usedWords.length + "）"))
       ].filter(Boolean);
 
+      const quickChips = [
+        curTier.QUIZ.length > 0 && el("a", {
+          className: "toc-quick-chip", href: "#quiz-sec",
+          style: { background: C.card, border: "1px solid " + C.line, color: C.text },
+          onClick: (e) => { e.preventDefault(); jumpTo("quiz-sec"); }
+        }, "自测(" + curTier.QUIZ.length + ")"),
+        PHRASE_LIST.length > 0 && el("a", {
+          className: "toc-quick-chip", href: "#phrases-sec",
+          style: { background: C.card, border: "1px solid " + C.line, color: C.text },
+          onClick: (e) => { e.preventDefault(); jumpTo("phrases-sec"); }
+        }, "短语(" + PHRASE_LIST.length + ")"),
+        el("a", {
+          className: "toc-quick-chip", href: "#vocab",
+          style: { background: C.card, border: "1px solid " + C.line, color: C.text },
+          onClick: (e) => { e.preventDefault(); jumpTo("vocab"); }
+        }, "词汇(" + curTier.usedWords.length + ")")
+      ].filter(Boolean);
+
       return [
         el("div", { className: "toc-header", style: { borderBottom: "1px solid " + C.line, color: C.text } },
-          el("span", null, "章节微闯关（" + curTier.TOC.length + "）"),
+          el("span", null, "章节目录（" + curTier.TOC.length + "）"),
           el("button", {
             type: "button", className: "btn",
             style: { padding: "2px 7px", fontSize: "12px", border: "1px solid " + C.btnBd, background: C.btnBg, color: C.muted },
@@ -2646,6 +2719,7 @@
             }
           }, isDrawer ? "✕" : "收起")
         ),
+        quickChips.length > 0 && el("div", { className: "toc-quick-bar", style: { borderBottom: "1px solid " + C.line } }, ...quickChips),
         el("nav", { className: "toc-list", "aria-label": "章节目录" }, items),
         el("div", { className: "toc-footer", style: { borderTop: "1px solid " + C.line } },
           el("a", { className: "toc-foot-link", href: "index.html", style: { color: C.link, background: C.card } }, "📚 全部文章"),
@@ -3128,8 +3202,7 @@
         const hasRecSavedThis = !state.isRecording && state.recRowSaved === i && !!state.recBlobUrl;
 
         const rowStyle = {
-          borderBottom: "1px solid " + C.line,
-          ...(isH ? { fontWeight: "700", fontSize: state.fs + 3 + "px" } : {}),
+          ...(isH ? { fontWeight: "700", fontSize: state.fs + 3 + "px", borderTop: i > 0 ? "1px solid " + C.line : "none", marginTop: i > 0 ? "10px" : "0" } : {}),
           ...(isH3 ? { fontWeight: "700", fontSize: state.fs + 1.5 + "px" } : {}),
           ...(kind === "lead" ? { fontWeight: "600" } : {}),
           ...(kind === "li" ? { paddingLeft: "8px" } : {}),
@@ -3140,7 +3213,7 @@
         const zhNode = showZh
           ? isBlind
             ? el("div", {
-                className: "zh-mask-wrap " + (isRevealed ? "revealed" : "masked"),
+                className: "zh-col zh-mask-wrap " + (isRevealed ? "revealed" : "masked"),
                 "data-row-idx": String(i),
                 style: { color: isH || isH3 ? C.text : C.zh },
                 onClick: function () {
@@ -3154,7 +3227,7 @@
                 el("span", { className: "zh-text" }, kind === "li" ? "• " : "", zh),
                 el("span", { className: "zh-mask-hint", style: { background: C.sheet, color: C.accent, border: "1px solid " + C.btnBd } }, "点击看译文")
               )
-            : el("div", { style: { color: isH || isH3 ? C.text : C.zh } }, kind === "li" ? "• " : "", zh)
+            : el("div", { className: "zh-col", style: { color: isH || isH3 ? C.text : C.zh } }, kind === "li" ? "• " : "", zh)
           : null;
 
         const wiseZhDrawer = isWise && zh
@@ -3206,20 +3279,20 @@
                 onClick: (e) => { e.stopPropagation(); if (state.speakRow === i && state.speakMode === "single") stopReading(true); else readParagraph(i, "single"); }
               }, isSpeakingThis && state.speakMode === "single" ? "⏹" : "🔊"),
               el("button", {
-                type: "button", className: "mini-btn", "data-act": "continuous",
+                type: "button", className: "mini-btn mini-secondary", "data-act": "continuous",
                 title: "从本段开始连播",
                 style: isSpeakingThis && state.speakMode === "continuous" ? { color: C.accent } : null,
                 onClick: (e) => { e.stopPropagation(); if (state.speakRow === i && state.speakMode === "continuous") stopReading(true); else readParagraph(i, "continuous"); }
               }, isSpeakingThis && state.speakMode === "continuous" ? "⏹" : "▶"),
               el("button", {
-                type: "button", className: "mini-btn", "data-act": "loop",
+                type: "button", className: "mini-btn mini-secondary", "data-act": "loop",
                 title: "循环影子跟读",
                 style: isSpeakingThis && state.speakMode === "loop" ? { color: C.accent, fontWeight: "700" } : null,
                 onClick: (e) => { e.stopPropagation(); if (state.speakRow === i && state.speakMode === "loop") stopReading(true); else readParagraph(i, "loop"); }
               }, isSpeakingThis && state.speakMode === "loop" ? "⏹循环" : "🔁"),
               !isH && !isH3 && el("button", {
                 type: "button",
-                className: "mini-btn" + (isRecThis ? " rec-active" : ""),
+                className: "mini-btn mini-secondary" + (isRecThis ? " rec-active" : ""),
                 title: "录下自己的口语跟读并与原声对比",
                 onClick: (e) => { e.stopPropagation(); toggleParagraphRecord(i); }
               }, isRecThis ? "⏹停止录音" : "🎙️"),
@@ -3489,6 +3562,7 @@
 
       refreshNativeCacheStatus();
       notifyNativePageContext();
+      syncResponsiveStacking();
       updateScrollSpyAndProgress();
     }
 

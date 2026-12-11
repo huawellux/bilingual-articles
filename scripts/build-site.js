@@ -71,7 +71,7 @@ const sharedDictJs =
 fs.writeFileSync(path.join(rootDir, "assets/shared-dict.js"), sharedDictJs, "utf8");
 new Function(sharedDictJs);
 
-const ASSET_VER = "v=11";
+const ASSET_VER = "v=12";
 const NATIVE_HEAD_SNIPPET = `<script>if(/BilingoReadApp\\//.test(navigator.userAgent)||window.BilingoNative)document.documentElement.classList.add("in-native-app");</script>`;
 
 function buildArticleHtml(data, prevItem, nextItem, totalCount) {
@@ -174,7 +174,7 @@ function buildIndexHtml(allData, kidsCount) {
   <title>中英对照阶梯精读学习站 · 从初一桥梁到母语深度长文（共 ${allData.length} 篇）</title>
   <link rel="stylesheet" href="assets/reader.css?${ASSET_VER}">
   <style>
-    .wrap { max-width: 1180px; margin: 0 auto; padding: 26px 18px 80px; }
+    .wrap { max-width: 1260px; margin: 0 auto; padding: 26px 18px 80px; }
     .hero {
       display: flex;
       justify-content: space-between;
@@ -292,8 +292,8 @@ function buildIndexHtml(allData, kidsCount) {
       width: 100%; aspect-ratio: 16 / 9;
       display: flex; flex-direction: column; justify-content: flex-end;
       padding: 18px;
-      background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 58%, #312e81 100%);
-      color: #f8fafc;
+      background: #1C2533;
+      color: #F4EFE6;
     }
     .card-body { padding: 16px 18px 18px; display: flex; flex-direction: column; flex: 1 1 auto; }
     .meta-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 12px; margin-bottom: 8px; flex-wrap: wrap; }
@@ -306,39 +306,42 @@ function buildIndexHtml(allData, kidsCount) {
     .chapters { margin: auto 0 0; padding-top: 10px; font-size: 12.5px; line-height: 1.6; }
     .chapters div { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-    /* Compact title-only fast picker list */
+    /* Book-index style title-only fast picker list (borderless hairline rows, zero card clutter) */
     .title-list {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 7px;
+      gap: 0;
     }
-    @media (min-width: 600px) {
-      .title-list { grid-template-columns: repeat(2, 1fr); gap: 8px 12px; }
+    @media (min-width: 700px) {
+      .title-list { grid-template-columns: repeat(2, 1fr); column-gap: 24px; }
+    }
+    @media (min-width: 1024px) {
+      .title-list { grid-template-columns: repeat(3, 1fr); column-gap: 24px; }
     }
     .title-row {
       display: flex;
       align-items: center;
       gap: 10px;
-      padding: 11px 13px;
-      border-radius: 11px;
+      padding: 12px 6px;
+      border-radius: 6px;
       text-decoration: none;
-      transition: transform 100ms ease, background-color 120ms ease;
+      transition: background-color 120ms ease;
     }
-    .title-row:active { transform: scale(0.99); }
+    .title-row:active { opacity: 0.72; }
     .title-row-num {
-      font-size: 12px;
-      font-weight: 800;
-      padding: 2px 7px;
-      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 700;
+      min-width: 24px;
       flex: none;
       font-variant-numeric: tabular-nums;
+      opacity: 0.48;
     }
     .title-row-main {
       flex: 1 1 auto;
       min-width: 0;
       font-size: 15px;
       font-weight: 600;
-      line-height: 1.38;
+      line-height: 1.4;
       display: -webkit-box;
       -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
@@ -347,8 +350,31 @@ function buildIndexHtml(allData, kidsCount) {
     .title-row-meta {
       flex: none;
       font-size: 11.5px;
-      font-weight: 700;
+      font-weight: 600;
       white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Compact single-line resume/review strip for Native App zero-scroll continuity */
+    .app-resume-strip { display: none; }
+    html.in-native-app .app-resume-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      font-size: 13px;
+      text-decoration: none;
+    }
+    .app-resume-title {
+      flex: 1 1 auto;
+      min-width: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-weight: 600;
     }
 
     /* Native Android App ultra-clean layout: remove controls already in bottom dock & quick menu */
@@ -412,8 +438,8 @@ function buildIndexHtml(allData, kidsCount) {
       return {
         dark,
         C: dark
-          ? { bg: "#121417", text: "#e8eaed", sub: "#b4bac2", muted: "#9aa0a6", card: "#191d22", line: "#262b31", btnBg: "#1e2228", btnBd: "#343a42", accent: "#8ab4f8", accentText: "#0b1a33", badgeBg: "rgba(138,180,248,0.14)", sheet: "#1f242b", hlText: "#ffd666", pos: "#ffb74d" }
-          : { bg: "#f6f8fa", text: "#1f2328", sub: "#525860", muted: "#6b7280", card: "#ffffff", line: "#e5e9ef", btnBg: "#ffffff", btnBd: "#d0d7de", accent: "#1a73e8", accentText: "#ffffff", badgeBg: "rgba(26,115,232,0.10)", sheet: "#ffffff", hlText: "#5c3d00", pos: "#a05a00" }
+          ? { bg: "#0F1012", text: "#E8E4DA", sub: "#ABA69C", muted: "#7E7A71", card: "#16181D", line: "#24272F", btnBg: "#181B21", btnBd: "#2D313B", accent: "#7BB0F0", accentText: "#0B192C", badgeBg: "rgba(123,176,240,0.14)", sheet: "#1B1E24", hlText: "#F2CF8D", pos: "#E5B869" }
+          : { bg: "#FAF7F2", text: "#1C1B18", sub: "#615C52", muted: "#7D776C", card: "#FFFFFF", line: "#E6DFD3", btnBg: "#FFFFFF", btnBd: "#DCD4C6", accent: "#1E4E79", accentText: "#FFFFFF", badgeBg: "rgba(30,78,121,0.09)", sheet: "#FFFFFF", hlText: "#6B3A00", pos: "#9A5B13" }
       };
     }
 
@@ -616,6 +642,42 @@ function buildIndexHtml(allData, kidsCount) {
 
       const coachBar = coachLeft && el("div", { className: "coach-bar", style: { background: C.card, border: "1px solid " + C.line } }, coachLeft, coachAction);
 
+      // Compact zero-scroll resume / review bar specifically for Native App
+      let appResumeStrip = null;
+      if (isNativeApp) {
+        let latestResumeCard = null;
+        let latestResumeTime = 0;
+        let latestResumePct = 0;
+        for (const c of CARDS) {
+          const pKey = activeTier === "lv3" ? c.file : c.file + "#" + activeTier;
+          const r = resumeMap[pKey];
+          if (r && r.updatedAt > latestResumeTime && r.pct >= 5 && !readMap[pKey]) {
+            latestResumeTime = r.updatedAt;
+            latestResumeCard = c;
+            latestResumePct = r.pct;
+          }
+        }
+        if (dueVocab.length > 0) {
+          appResumeStrip = el("div", {
+            className: "app-resume-strip",
+            style: { background: C.badgeBg, border: "1px solid " + C.line, color: C.text, cursor: "pointer" },
+            onClick: () => vocabModal.open("quiz")
+          },
+            el("span", { className: "app-resume-title" }, "待复习生词 " + dueVocab.length + " 个 · 2 分钟巩固记忆"),
+            el("span", { style: { color: C.accent, fontWeight: "700", flex: "none" } }, "去复习 →")
+          );
+        } else if (latestResumeCard) {
+          appResumeStrip = el("a", {
+            className: "app-resume-strip",
+            href: latestResumeCard.file + "?tier=" + activeTier,
+            style: { background: C.badgeBg, border: "1px solid " + C.line, color: C.text }
+          },
+            el("span", { className: "app-resume-title" }, "继续上次 · " + latestResumeCard.num + " " + latestResumeCard.titleZh),
+            el("span", { style: { color: C.accent, fontWeight: "700", flex: "none" } }, latestResumePct + "% →")
+          );
+        }
+      }
+
       const dash = el("section", { className: "dash" },
         el("div", { className: "stat-card", style: { background: C.card, border: "1px solid " + C.line } },
           el("div", { className: "stat-label", style: { color: C.muted } }, "⏱️ 今日阅读时长"),
@@ -701,16 +763,16 @@ function buildIndexHtml(allData, kidsCount) {
                 const st = getCardStateForTier(c, activeTier, readMap, chapMap, resumeMap);
                 const tw = getTierWords(c);
                 const statusBadge = st.status === "done"
-                  ? el("span", { className: "title-row-meta", style: { color: "#16a34a" } }, "✓ 已读")
+                  ? el("span", { className: "title-row-meta", style: { color: "#15803d" } }, "已读")
                   : st.status === "progress"
-                    ? el("span", { className: "title-row-meta", style: { color: "#0284c7" } }, st.pct + "%")
+                    ? el("span", { className: "title-row-meta", style: { color: C.accent } }, st.pct + "%")
                     : el("span", { className: "title-row-meta", style: { color: C.muted, fontWeight: "500" } }, tw.toLocaleString() + "词");
                 return el("a", {
                   className: "title-row",
                   href: c.file + "?tier=" + activeTier,
-                  style: { background: C.card, border: "1px solid " + C.line, color: C.text }
+                  style: { borderBottom: "1px solid " + C.line, color: C.text }
                 },
-                  el("span", { className: "title-row-num", style: { background: C.badgeBg, color: C.accent } }, c.num),
+                  el("span", { className: "title-row-num" }, c.num),
                   el("span", { className: "title-row-main" }, c.titleZh),
                   statusBadge
                 );
@@ -769,7 +831,7 @@ function buildIndexHtml(allData, kidsCount) {
       }
 
       renderGridOnly();
-      root.appendChild(el("div", { className: "wrap" }, hero, stageSelector, coachBar, dash, filterBar, gridHost));
+      root.appendChild(el("div", { className: "wrap" }, hero, appResumeStrip, stageSelector, coachBar, dash, filterBar, gridHost));
       try {
         if (window.BilingoNative && typeof window.BilingoNative.onPageContext === "function") {
           window.BilingoNative.onPageContext(JSON.stringify({

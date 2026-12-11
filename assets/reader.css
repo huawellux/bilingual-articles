@@ -113,7 +113,7 @@ body {
 .main-col {
   flex: 1 1 auto;
   min-width: 0;
-  max-width: 1040px;
+  max-width: 1180px;
   width: 100%;
   padding: 16px 0 110px;
 }
@@ -250,37 +250,54 @@ body {
 .btn:active { transform: scale(0.98); }
 .seg-group .btn { border-radius: 0; margin: 0; border: none; }
 
-/* Bilingual rows */
+/* Bilingual rows: golden ~59:41 English-to-Chinese book-spread ratio */
 .row {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 22px;
-  padding: 12px 10px;
-  margin: 0 -10px;
+  grid-template-columns: minmax(0, 1.28fr) minmax(0, 0.88fr);
+  gap: 26px;
+  padding: 12px 12px;
+  margin: 0;
   border-radius: 10px;
+  position: relative;
   scroll-margin-top: 76px;
   transition: background-color 180ms ease;
 }
-.row.one { grid-template-columns: 1fr; max-width: 860px; }
-.row.wise-mode { grid-template-columns: 1fr; max-width: 860px; line-height: 2.25; }
-.row.is-head { padding-top: 24px; padding-bottom: 10px; line-height: 1.45; }
-.row.is-h3 { padding-top: 16px; padding-bottom: 8px; line-height: 1.5; }
+.row:not(.one):not(.wise-mode):not(.is-head):not(.is-h3)::before {
+  content: "";
+  position: absolute;
+  top: 10px;
+  bottom: 10px;
+  left: 59.2%;
+  width: 1px;
+  background: var(--gutter-line, rgba(128, 120, 108, 0.14));
+  pointer-events: none;
+}
+.row.one { grid-template-columns: 1fr; max-width: 820px; }
+.row.wise-mode { grid-template-columns: 1fr; max-width: 820px; line-height: 2.2; }
+.row.is-head { padding-top: 26px; padding-bottom: 10px; line-height: 1.42; }
+.row.is-h3 { padding-top: 18px; padding-bottom: 8px; line-height: 1.48; }
 .row.speaking { outline: 1.5px solid var(--accent); background: var(--speak-bg); }
 .row.resume-flash { animation: flashRow 1.8s ease; }
+.en-cell { position: relative; line-height: 1.72; }
+.zh-col { font-size: 0.94em; line-height: 1.74; }
 @keyframes flashRow {
   0%, 25% { background: var(--speak-bg); outline: 1.5px solid var(--accent); }
   100% { background: transparent; outline-color: transparent; }
 }
-@media (max-width: 760px) and (min-width: 600px) {
-  /* 8.8-inch compact tablet portrait (e.g. OPPO Pad Mini): keep crisp bilingual split */
-  .row { grid-template-columns: 1fr 1fr; gap: 14px; padding: 10px 8px; margin: 0 -8px; }
+@media (max-width: 959px) and (min-width: 600px) {
+  /* Full 8.8-inch 3:2 tablet portrait coverage (672–840dp, e.g. OPPO Pad Mini) */
+  .row { grid-template-columns: minmax(0, 1.26fr) minmax(0, 0.88fr); gap: 18px; padding: 11px 8px; margin: 0; }
   .layout { padding: 0 14px; }
 }
 @media (max-width: 599px) {
   /* Phone portrait (e.g. Pixel 9a): stacked English-over-Chinese layout */
-  .row { grid-template-columns: 1fr; gap: 6px; padding: 10px 6px; margin: 0 -6px; }
+  .row { grid-template-columns: 1fr; gap: 6px; padding: 10px 4px; margin: 0; }
+  .row::before { display: none !important; }
   .layout { padding: 0 12px; }
 }
+/* Auto-stack when user enlarges font size beyond comfortable split column width */
+html.force-stack-rows .row { grid-template-columns: 1fr !important; gap: 7px !important; }
+html.force-stack-rows .row::before { display: none !important; }
 
 /* Word-Wise Ruby Inline Gloss (prevents eye-drifting to full Chinese translation!) */
 ruby.wise-ruby {
@@ -320,20 +337,39 @@ ruby.wise-ruby rt {
 }
 
 /* Inline per-paragraph audio, shadowing recorder & grammar controls */
-.en-cell { position: relative; }
 .para-tools {
   display: inline-flex;
   align-items: center;
   gap: 3px;
-  margin-left: 8px;
+  margin-left: 6px;
   vertical-align: middle;
-  opacity: 0.65;
+  opacity: 0.58;
   transition: opacity 150ms ease;
 }
 .row:hover .para-tools,
 .row.speaking .para-tools,
+.row.rec-open .para-tools,
 .para-tools:focus-within { opacity: 1; }
-@media (hover: none) { .para-tools { opacity: 0.92; } }
+@media (hover: none) {
+  /* Touch noise reduction: keep only subtle speak trigger until paragraph is active */
+  .para-tools { opacity: 0.72; }
+  .row:not(.speaking):not(.rec-open) .para-tools .mini-secondary { display: none; }
+}
+.toc-quick-bar {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  padding: 8px 10px;
+}
+.toc-quick-chip {
+  text-align: center;
+  padding: 5px 4px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
 .mini-btn {
   border: none;
   background: transparent;
@@ -801,6 +837,7 @@ html.in-native-app .top-crumb-profile { display: none !important; }
 html.in-native-app .app-tier-pill { display: inline-flex !important; }
 html.in-native-app .main-col { padding-top: 8px; padding-bottom: 40px; }
 html.in-native-app .top-crumb { margin-bottom: 6px; }
+html.in-native-app .word-sheet { bottom: calc(8px + var(--safe-bottom)); }
 @media (max-width: 959px) {
   .toc-sidebar { display: none !important; }
 }
