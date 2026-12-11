@@ -198,10 +198,7 @@ body {
   -webkit-backdrop-filter: blur(10px);
 }
 .toolbar-desktop-only {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  flex-wrap: wrap;
+  display: contents;
 }
 .toolbar-mobile-only { display: none; }
 .toolbar-tablet-extra { display: none; }
