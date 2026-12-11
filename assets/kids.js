@@ -1,5 +1,10 @@
 (function () {
   "use strict";
+  try {
+    if (typeof window !== "undefined" && window.BilingoNative && typeof window.BilingoNative.onThemeChange === "function") {
+      window.BilingoNative.onThemeChange("light", "#fffbeb", false);
+    }
+  } catch {}
 
   const PROFILES_KEY = "bilingual_profiles_v1";
   const KIDS_PROGRESS_BASE = "bilingual_kids_stickers_v1";

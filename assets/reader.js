@@ -1847,6 +1847,109 @@
       } catch {}
     }
 
+    function notifyNativeTheme(dark, bg) {
+      try {
+        if (window.BilingoNative && typeof window.BilingoNative.onThemeChange === "function") {
+          window.BilingoNative.onThemeChange(state.mode || "auto", String(bg || ""), !!dark);
+        }
+      } catch {}
+    }
+
+    function notifyNativeAudio(playing, rowIdx) {
+      try {
+        if (!window.BilingoNative || typeof window.BilingoNative.onAudioState !== "function") return;
+        const P = curTier ? curTier.P : [];
+        let preview = "";
+        if (playing && rowIdx !== null && rowIdx >= 0 && rowIdx < P.length) {
+          preview = String(P[rowIdx][1] || "").replace(/\s+/g, " ").trim().slice(0, 96);
+        }
+        window.BilingoNative.onAudioState(JSON.stringify({
+          playing: !!playing,
+          articleNum: META.num || "",
+          titleZh: META.titleZh || "",
+          titleEn: META.titleEn || "",
+          tier: state.tier || "lv3",
+          rowIdx: rowIdx === null ? -1 : rowIdx,
+          totalRows: P.length,
+          preview
+        }));
+      } catch {}
+    }
+
+    let nativeCacheState = { status: "idle", done: 0, total: 0 };
+    function getCurrentTierAudioUrls() {
+      const P = curTier ? curTier.P : [];
+      const audioDir = curTier ? curTier.audioDir : "";
+      if (!audioDir) return [];
+      const base = audioDir.replace(/\/$/, "");
+      const urls = [];
+      for (let i = 0; i < P.length; i++) {
+        if (P[i][0] === "img") continue;
+        urls.push(resolveMediaAudioUrl(base + "/p" + String(i).padStart(3, "0") + ".mp3"));
+      }
+      return urls;
+    }
+
+    function updateNativeCacheButtons() {
+      document.querySelectorAll("[data-native-cache-btn]").forEach((btn) => {
+        if (nativeCacheState.status === "downloading") {
+          btn.textContent = "📥 缓存中 " + nativeCacheState.done + "/" + nativeCacheState.total;
+          btn.disabled = true;
+        } else if (nativeCacheState.status === "done") {
+          btn.textContent = "✓ 本档已离线";
+          btn.disabled = false;
+        } else if (nativeCacheState.status === "error") {
+          btn.textContent = "⚠ 重试离线缓存";
+          btn.disabled = false;
+        } else {
+          btn.textContent = "📥 离线本档音频";
+          btn.disabled = false;
+        }
+      });
+    }
+
+    function triggerNativeAudioCache() {
+      try {
+        if (!window.BilingoNative || typeof window.BilingoNative.cacheArticleAudio !== "function") return;
+        const urls = getCurrentTierAudioUrls();
+        if (!urls.length) return;
+        const key = (META.num || "00") + "_" + (state.tier || "lv3");
+        nativeCacheState = { status: "downloading", done: 0, total: urls.length };
+        updateNativeCacheButtons();
+        window.BilingoNative.cacheArticleAudio(key, JSON.stringify(urls));
+      } catch {}
+    }
+
+    window.__BILINGO_CACHE_PROGRESS = function (key, done, total, status) {
+      const curKey = (META.num || "00") + "_" + (state.tier || "lv3");
+      if (key && key !== curKey) return;
+      nativeCacheState = {
+        status: status || (done >= total ? "done" : "downloading"),
+        done: Number(done) || 0,
+        total: Number(total) || 0
+      };
+      updateNativeCacheButtons();
+    };
+
+    window.__BILINGO_MEDIA_CMD = function (cmd) {
+      if (cmd === "stop") {
+        stopReading(true);
+      } else if (cmd === "play_pause") {
+        if (state.speakRow !== null) stopReading(true);
+        else readParagraph(lastPlayedRow >= 0 ? lastPlayedRow : 0, "continuous");
+      } else if (cmd === "next") {
+        const base = state.speakRow !== null ? state.speakRow : lastPlayedRow;
+        readParagraph(Math.max(0, base + 1), "continuous");
+      } else if (cmd === "prev") {
+        const P = curTier ? curTier.P : [];
+        let prev = (state.speakRow !== null ? state.speakRow : lastPlayedRow) - 1;
+        while (prev > 0 && P[prev] && P[prev][0] === "img") prev--;
+        readParagraph(Math.max(0, prev), "continuous");
+      }
+    };
+
+    let lastPlayedRow = 0;
+
     function stopReading(updateUI) {
       const prev = state.speakRow;
       speakSessionId += 1;
@@ -1859,6 +1962,7 @@
       }
       state.speakRow = null;
       state.speakMode = null;
+      notifyNativeAudio(false, null);
       if (updateUI) updateSpeakingRowUI(prev, null, null);
     }
 
@@ -1897,8 +2001,10 @@
 
       state.speakRow = rowIdx;
       state.speakMode = mode;
+      lastPlayedRow = rowIdx;
       markActive();
       updateSpeakingRowUI(prevRow, rowIdx, mode);
+      notifyNativeAudio(true, rowIdx);
 
       const rowNode = document.getElementById("row-wrap-" + rowIdx);
       if (rowNode && mode === "continuous") {
@@ -1925,6 +2031,7 @@
           const old = state.speakRow;
           state.speakRow = null;
           state.speakMode = null;
+          notifyNativeAudio(false, null);
           updateSpeakingRowUI(old, null, null);
         }
       };
@@ -2408,11 +2515,25 @@
         if (vocabModal.isOpen()) { vocabModal.close(); return; }
         if (state.pop) { state.pop = null; renderWordSheet(); return; }
         if (state.drawerOpen) { state.drawerOpen = false; updateDrawerVisuals(); }
+        return;
+      }
+      const tag = e.target && e.target.tagName ? e.target.tagName.toUpperCase() : "";
+      if (tag === "INPUT" || tag === "TEXTAREA" || (e.target && e.target.isContentEditable)) return;
+      if (profileModal.isOpen() || vocabModal.isOpen()) return;
+      if (e.code === "Space" && !e.metaKey && !e.ctrlKey && !e.altKey) {
+        e.preventDefault();
+        window.__BILINGO_MEDIA_CMD("play_pause");
+      } else if (e.key === "ArrowRight" && e.altKey) {
+        e.preventDefault();
+        window.__BILINGO_MEDIA_CMD("next");
+      } else if (e.key === "ArrowLeft" && e.altKey) {
+        e.preventDefault();
+        window.__BILINGO_MEDIA_CMD("prev");
       }
     });
 
     function toggleToc() {
-      if (window.innerWidth >= 1180) {
+      if (window.innerWidth >= 960) {
         state.tocOpenDesktop = !state.tocOpenDesktop;
         persist();
         renderPage();
@@ -2441,6 +2562,7 @@
       document.body.style.background = C.bg;
       document.body.style.color = C.text;
       document.body.style.fontSize = state.fs + "px";
+      notifyNativeTheme(dark, C.bg);
 
       const bar = document.getElementById("progress-bar");
       if (bar) bar.style.background = C.accent;
@@ -2640,7 +2762,11 @@
             makeSeg(state.mode === "auto", "自", () => { state.mode = "auto"; persist(); renderPage(); renderWordSheet(); })
           ),
           el("button", { type: "button", className: "btn", style: btnStyle, onClick: () => { state.fs = Math.max(14, state.fs - 1); persist(); renderPage(); } }, "A−"),
-          el("button", { type: "button", className: "btn", style: btnStyle, onClick: () => { state.fs = Math.min(28, state.fs + 1); persist(); renderPage(); } }, "A+")
+          el("button", { type: "button", className: "btn", style: btnStyle, onClick: () => { state.fs = Math.min(28, state.fs + 1); persist(); renderPage(); } }, "A+"),
+          (typeof window !== "undefined" && window.BilingoNative && typeof window.BilingoNative.cacheArticleAudio === "function") && el("button", {
+            type: "button", className: "btn", "data-native-cache-btn": "1", style: btnStyle,
+            onClick: triggerNativeAudioCache
+          }, "📥 离线本档音频")
         )
       );
       main.appendChild(toolbar);
@@ -2667,7 +2793,11 @@
             }, state.expandAllGrammar ? "🔍 收起拆句" : "🔍 全部拆句(" + grammarCount + ")"),
             showEn && el("button", { type: "button", className: "btn", style: btnStyle, onClick: () => { state.hl = !state.hl; persist(); renderPage(); } }, state.hl ? "隐藏高亮" : "开启高亮"),
             el("button", { type: "button", className: "btn", "data-vocab-count-btn": "1", style: btnStyle, onClick: () => vocabModal.open(dueCount ? "quiz" : "list") }, "⭐ 生词本" + (vocabCount ? "(" + vocabCount + ")" : "")),
-            el("button", { type: "button", className: "btn", style: btnStyle, onClick: () => profileModal.open() }, "👤 档案与同步")
+            el("button", { type: "button", className: "btn", style: btnStyle, onClick: () => profileModal.open() }, "👤 档案与同步"),
+            (typeof window !== "undefined" && window.BilingoNative && typeof window.BilingoNative.cacheArticleAudio === "function") && el("button", {
+              type: "button", className: "btn", "data-native-cache-btn": "1", style: btnStyle,
+              onClick: triggerNativeAudioCache
+            }, "📥 离线本档音频")
           )
         );
       }
@@ -3117,6 +3247,7 @@
       app.appendChild(el("div", { className: "layout" }, sidebar, main));
       app.appendChild(fabWrap);
 
+      updateNativeCacheButtons();
       updateScrollSpyAndProgress();
     }
 

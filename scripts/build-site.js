@@ -71,7 +71,7 @@ const sharedDictJs =
 fs.writeFileSync(path.join(rootDir, "assets/shared-dict.js"), sharedDictJs, "utf8");
 new Function(sharedDictJs);
 
-const ASSET_VER = "v=7";
+const ASSET_VER = "v=8";
 
 function buildArticleHtml(data, prevItem, nextItem, totalCount) {
   const navMeta = {
@@ -106,7 +106,7 @@ function buildArticleHtml(data, prevItem, nextItem, totalCount) {
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
   <title>${data.num} · ${data.titleZh}（中英阶梯精读）</title>
   <link rel="stylesheet" href="assets/reader.css?${ASSET_VER}">
@@ -166,7 +166,7 @@ function buildIndexHtml(allData, kidsCount) {
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
   <title>中英对照阶梯精读学习站 · 从初一桥梁到母语深度长文（共 ${allData.length} 篇）</title>
   <link rel="stylesheet" href="assets/reader.css?${ASSET_VER}">
@@ -383,6 +383,11 @@ function buildIndexHtml(allData, kidsCount) {
       document.documentElement.style.colorScheme = dark ? "dark" : "light";
       document.body.style.background = C.bg;
       document.body.style.color = C.text;
+      try {
+        if (window.BilingoNative && typeof window.BilingoNative.onThemeChange === "function") {
+          window.BilingoNative.onThemeChange(mode, C.bg, !!dark);
+        }
+      } catch {}
 
       const prof = S.getActiveProfile();
       const readMap = S.loadReadMap();
@@ -669,7 +674,7 @@ if (kidsStories.length > 0) {
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>🧸 5–6 岁亲子阶梯英语童话馆（共 ${kidsStories.length} 篇 · 1星至3星）</title>
   <link rel="stylesheet" href="assets/kids.css?${ASSET_VER}">
 </head>

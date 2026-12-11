@@ -1,3 +1,9 @@
+:root {
+  --safe-top: var(--native-inset-top, env(safe-area-inset-top, 0px));
+  --safe-bottom: var(--native-inset-bottom, env(safe-area-inset-bottom, 0px));
+  --safe-left: var(--native-inset-left, env(safe-area-inset-left, 0px));
+  --safe-right: var(--native-inset-right, env(safe-area-inset-right, 0px));
+}
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 html, body { margin: 0; padding: 0; min-height: 100%; }
@@ -8,11 +14,15 @@ body {
   -webkit-text-size-adjust: 100%;
   line-height: 1.8;
   -webkit-font-smoothing: antialiased;
+  padding-top: var(--safe-top);
+  padding-bottom: var(--safe-bottom);
+  padding-left: var(--safe-left);
+  padding-right: var(--safe-right);
 }
 
 #progress-bar {
   position: fixed;
-  top: 0;
+  top: var(--safe-top);
   left: 0;
   height: 3px;
   width: 0%;
@@ -36,8 +46,8 @@ body {
   width: 272px;
   flex: 0 0 272px;
   position: sticky;
-  top: 16px;
-  max-height: calc(100vh - 32px);
+  top: calc(var(--safe-top) + 12px);
+  max-height: calc(100vh - var(--safe-top) - var(--safe-bottom) - 24px);
   display: flex;
   flex-direction: column;
   border-radius: 14px;
@@ -169,7 +179,7 @@ body {
 /* Sticky toolbar */
 .toolbar {
   position: sticky;
-  top: 0;
+  top: var(--safe-top);
   z-index: 30;
   padding: 8px 0;
   margin-bottom: 6px;
@@ -250,7 +260,13 @@ body {
   0%, 25% { background: var(--speak-bg); outline: 1.5px solid var(--accent); }
   100% { background: transparent; outline-color: transparent; }
 }
-@media (max-width: 760px) {
+@media (max-width: 760px) and (min-width: 600px) {
+  /* 8.8-inch compact tablet portrait (e.g. OPPO Pad Mini): keep crisp bilingual split */
+  .row { grid-template-columns: 1fr 1fr; gap: 14px; padding: 10px 8px; margin: 0 -8px; }
+  .layout { padding: 0 14px; }
+}
+@media (max-width: 599px) {
+  /* Phone portrait (e.g. Pixel 9a): stacked English-over-Chinese layout */
   .row { grid-template-columns: 1fr; gap: 6px; padding: 10px 6px; margin: 0 -6px; }
   .layout { padding: 0 12px; }
 }
@@ -446,9 +462,9 @@ ruby.wise-ruby rt {
 .word-sheet {
   position: fixed;
   left: 50%;
-  bottom: 14px;
+  bottom: calc(14px + var(--safe-bottom));
   transform: translateX(-50%);
-  width: min(680px, calc(100vw - 24px));
+  width: min(680px, calc(100vw - 24px - var(--safe-left) - var(--safe-right)));
   max-height: 68vh;
   overflow-y: auto;
   z-index: 55;
@@ -590,6 +606,9 @@ ruby.wise-ruby rt {
   bottom: 0;
   width: min(320px, 86vw);
   z-index: 70;
+  padding-top: var(--safe-top);
+  padding-bottom: var(--safe-bottom);
+  padding-left: var(--safe-left);
   display: flex;
   flex-direction: column;
   transform: translateX(-105%);
@@ -721,16 +740,16 @@ ruby.wise-ruby rt {
 
 .fab-wrap {
   position: fixed;
-  right: 16px;
-  bottom: 20px;
+  right: calc(16px + var(--safe-right));
+  bottom: calc(20px + var(--safe-bottom));
   z-index: 45;
   display: flex;
   flex-direction: column;
   gap: 8px;
 }
 .fab-btn {
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: 44px;
   border-radius: 999px;
   cursor: pointer;
   display: flex;
@@ -743,6 +762,18 @@ ruby.wise-ruby rt {
 .fab-btn:hover { transform: translateY(-1px); }
 .fab-btn.hidden { opacity: 0; pointer-events: none; transform: translateY(8px); }
 
-@media (max-width: 1179px) {
+/* 8.8-inch tablet landscape (e.g. OPPO Pad Mini ~960–1179px): compact sticky TOC + bilingual reader */
+@media (max-width: 1179px) and (min-width: 960px) {
+  .layout { gap: 18px; padding: 0 14px; }
+  .toc-sidebar { width: 224px; flex: 0 0 224px; }
+  .row { gap: 16px; }
+}
+@media (max-width: 959px) {
   .toc-sidebar { display: none !important; }
+}
+/* Touch & stylus ergonomics for Android tablets and phones */
+@media (pointer: coarse) {
+  .btn { min-height: 36px; padding: 6px 11px; }
+  .mini-btn { min-width: 30px; min-height: 30px; display: inline-flex; align-items: center; justify-content: center; }
+  .toc-item { padding: 8px 10px; }
 }
