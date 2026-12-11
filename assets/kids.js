@@ -304,13 +304,58 @@
       if (p && p.catch) p.catch(() => {});
     }
 
+    function notifyKidsAudio(playing, story, idx) {
+      try {
+        if (!window.BilingoNative || typeof window.BilingoNative.onAudioState !== "function") return;
+        const s = story && story.sentences ? story.sentences[idx] : null;
+        window.BilingoNative.onAudioState(JSON.stringify({
+          playing: !!playing,
+          articleNum: "童话",
+          titleZh: story ? story.titleZh : "少儿童话馆",
+          titleEn: story ? story.titleEn : "",
+          tier: story ? (story.level + "星") : "KIDS",
+          rowIdx: typeof idx === "number" ? idx : -1,
+          totalRows: story && story.sentences ? story.sentences.length : 0,
+          preview: s ? String(s.en || "").slice(0, 90) : ""
+        }));
+      } catch {}
+    }
+
     function stopAuto() {
       playSeq += 1;
       clearTimeout(autoTimer);
       autoTimer = 0;
       state.autoPlaying = false;
       stopAllAudio();
+      notifyKidsAudio(false, null, -1);
     }
+
+    window.__BILINGO_MEDIA_CMD = function (cmd) {
+      if (state.storyIdx === null) return;
+      const story = STORIES[state.storyIdx];
+      if (!story) return;
+      if (cmd === "stop") {
+        stopAuto();
+        render();
+      } else if (cmd === "play_pause") {
+        if (state.autoPlaying || curAudio) {
+          stopAuto();
+          render();
+        } else {
+          startAutoPlay(story);
+        }
+      } else if (cmd === "next") {
+        stopAuto();
+        state.pageIdx = Math.min(story.sentences.length - 1, state.pageIdx + 1);
+        render();
+        playCurrentSentence(story, state.pageIdx);
+      } else if (cmd === "prev") {
+        stopAuto();
+        state.pageIdx = Math.max(0, state.pageIdx - 1);
+        render();
+        playCurrentSentence(story, state.pageIdx);
+      }
+    };
 
     const imgValidMap = new Map();
     function buildArtNode(story, isStage) {
@@ -351,6 +396,7 @@
     function playCurrentSentence(story, idx, onEnd) {
       const s = story.sentences[idx];
       if (!s) return;
+      notifyKidsAudio(true, story, idx);
       const mp3 = story.audioDir ? story.audioDir + "/s" + idx + ".mp3" : "";
       if (story.audioDir && idx + 1 < story.sentences.length && typeof Audio !== "undefined") {
         try {
@@ -359,7 +405,10 @@
           pre.src = resolveKidsAudioUrl(story.audioDir + "/s" + (idx + 1) + ".mp3");
         } catch {}
       }
-      playAudioOrFallback(mp3, s.en, false, onEnd);
+      playAudioOrFallback(mp3, s.en, false, () => {
+        if (!state.autoPlaying) notifyKidsAudio(false, story, idx);
+        if (onEnd) onEnd();
+      });
     }
 
     function playPhonicsChant(rhymingWords) {
@@ -388,6 +437,7 @@
         if (mySeq !== playSeq) return;
         if (idx >= story.sentences.length) {
           state.autoPlaying = false;
+          notifyKidsAudio(false, story, -1);
           render();
           return;
         }

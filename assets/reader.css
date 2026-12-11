@@ -146,8 +146,15 @@ body {
   padding: 6px;
   border-radius: 12px;
 }
-@media (max-width: 680px) {
-  .tier-bar { grid-template-columns: 1fr; gap: 6px; }
+@media (max-width: 599px) {
+  .tier-bar { grid-template-columns: 1fr; gap: 5px; padding: 5px; }
+  .tier-btn { padding: 6px 10px; }
+  .tier-btn-sub { font-size: 11px; }
+}
+@media (min-width: 600px) and (max-width: 820px) {
+  .tier-btn { padding: 7px 9px; }
+  .tier-btn-title { font-size: 12.5px; }
+  .tier-btn-sub { font-size: 11px; }
 }
 .tier-btn {
   border-radius: 9px;
@@ -197,6 +204,7 @@ body {
   flex-wrap: wrap;
 }
 .toolbar-mobile-only { display: none; }
+.toolbar-tablet-extra { display: none; }
 .mobile-settings-pop {
   margin: 4px 0 10px;
   padding: 12px 14px;
@@ -212,6 +220,9 @@ body {
   .toolbar::-webkit-scrollbar { display: none; }
   .toolbar-desktop-only { display: none !important; }
   .toolbar-mobile-only { display: inline-flex !important; align-items: center; gap: 6px; }
+}
+@media (min-width: 600px) and (max-width: 820px) {
+  .toolbar-tablet-extra { display: inline-flex !important; align-items: center; gap: 6px; }
 }
 
 .seg-group {
@@ -234,6 +245,9 @@ body {
   gap: 4px;
   line-height: 1.35;
   white-space: nowrap;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
   transition: background-color 120ms ease, opacity 120ms ease, transform 100ms ease;
 }
 .btn:active { transform: scale(0.98); }
@@ -764,9 +778,19 @@ ruby.wise-ruby rt {
 
 /* 8.8-inch tablet landscape (e.g. OPPO Pad Mini ~960–1179px): compact sticky TOC + bilingual reader */
 @media (max-width: 1179px) and (min-width: 960px) {
-  .layout { gap: 18px; padding: 0 14px; }
-  .toc-sidebar { width: 224px; flex: 0 0 224px; }
+  .layout { gap: 16px; padding: 0 14px; }
+  .toc-sidebar { width: 216px; flex: 0 0 216px; }
   .row { gap: 16px; }
+  .toolbar { gap: 5px; padding: 6px 0; }
+  .toolbar-desktop-only { gap: 5px; }
+  .toolbar .btn { padding: 4px 8px; font-size: 12.5px; min-height: 32px; }
+  .fig img { max-height: 220px; width: auto; max-width: 100%; }
+}
+@media (max-width: 1179px) {
+  /* Avoid covering right-column Chinese text on tablets/phones before scrolling */
+  body:not(.scrolled-down) .fab-wrap { opacity: 0; pointer-events: none; transform: translateY(8px); }
+  .fab-wrap { transition: opacity 180ms ease, transform 180ms ease; opacity: 0.88; }
+  .fab-btn { width: 38px; height: 38px; font-size: 15px; }
 }
 @media (max-width: 959px) {
   .toc-sidebar { display: none !important; }
@@ -774,6 +798,7 @@ ruby.wise-ruby rt {
 /* Touch & stylus ergonomics for Android tablets and phones */
 @media (pointer: coarse) {
   .btn { min-height: 36px; padding: 6px 11px; }
-  .mini-btn { min-width: 30px; min-height: 30px; display: inline-flex; align-items: center; justify-content: center; }
-  .toc-item { padding: 8px 10px; }
+  .mini-btn { min-width: 30px; min-height: 30px; display: inline-flex; align-items: center; justify-content: center; user-select: none; -webkit-user-select: none; }
+  .toc-item { padding: 8px 10px; user-select: none; -webkit-user-select: none; }
+  .tier-btn, .fab-btn { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 }

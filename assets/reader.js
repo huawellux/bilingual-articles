@@ -749,9 +749,77 @@
       setMsg("已导出当前成员的完整 JSON 备份文件。", true);
     }
 
+    function setNativeSwipeLock(locked) {
+      try {
+        if (window.BilingoNative && typeof window.BilingoNative.setSwipeRefreshEnabled === "function") {
+          window.BilingoNative.setSwipeRefreshEnabled(!locked);
+        }
+      } catch {}
+    }
+
+    function buildNativeAppSection(C, btnStyle, setMsg) {
+      if (typeof window === "undefined" || !window.BilingoNative) return null;
+      let stats = { audioCount: 0, audioBytes: 0, webCount: 0, webBytes: 0 };
+      try {
+        if (typeof window.BilingoNative.getCacheStats === "function") {
+          const parsed = JSON.parse(window.BilingoNative.getCacheStats() || "{}");
+          stats = {
+            audioCount: Number(parsed.audioCount ?? parsed.count ?? 0),
+            audioBytes: Number(parsed.audioBytes ?? parsed.bytes ?? 0),
+            webCount: Number(parsed.webCount ?? 0),
+            webBytes: Number(parsed.webBytes ?? 0)
+          };
+        }
+      } catch {}
+      const totalMb = ((stats.audioBytes + stats.webBytes) / (1024 * 1024)).toFixed(1);
+      const prefs = readJson(PREF_KEY, {});
+      const keepOn = !!prefs.keepScreenOn;
+
+      return el("div", { className: "section-box", style: { background: C.card, border: "1px solid " + C.line } },
+        el("div", { style: { fontWeight: "700", marginBottom: "6px" } }, "📱 本机 App 设置与离线缓存"),
+        el("div", { style: { fontSize: "13px", color: C.muted, marginBottom: "10px" } },
+          "已离线音频 " + stats.audioCount + " 段 · 已缓存网页 " + stats.webCount + " 项 · 共占 " + totalMb + " MB（断网也可打开已缓存文章与音频）"
+        ),
+        el("div", { style: { display: "flex", gap: "8px", flexWrap: "wrap" } },
+          el("button", {
+            type: "button", className: "btn",
+            style: keepOn ? { background: C.accent, color: C.accentText, border: "none", fontWeight: "600" } : btnStyle,
+            onClick: () => {
+              const next = !keepOn;
+              const p = readJson(PREF_KEY, {});
+              p.keepScreenOn = next;
+              writeJson(PREF_KEY, p);
+              try { window.BilingoNative.setKeepScreenOn && window.BilingoNative.setKeepScreenOn(next); } catch {}
+              setMsg(next ? "已开启阅读防息屏（平板支架精读不会自动锁屏）。" : "已关闭阅读防息屏，恢复系统默认熄屏。", true);
+            }
+          }, keepOn ? "☀️ 阅读防息屏：已开启" : "🌙 阅读防息屏：关闭"),
+          el("button", {
+            type: "button", className: "btn", style: btnStyle,
+            onClick: () => {
+              try {
+                if (window.BilingoNative.clearAudioCache) window.BilingoNative.clearAudioCache();
+                setMsg("已清空本机离线音频与网页缓存。", true);
+              } catch {
+                setMsg("清理缓存失败，请稍后重试。", false);
+              }
+            }
+          }, "🧹 清空离线缓存"),
+          el("button", {
+            type: "button", className: "btn", style: btnStyle,
+            onClick: () => { window.location.reload(); }
+          }, "🔄 手动刷新页面")
+        )
+      );
+    }
+
     function renderModal() {
       let host = document.getElementById("profile-modal-host");
-      if (!pState.open) { if (host) host.remove(); return; }
+      if (!pState.open) {
+        if (host) host.remove();
+        setNativeSwipeLock(false);
+        return;
+      }
+      setNativeSwipeLock(true);
       if (!host) { host = document.createElement("div"); host.id = "profile-modal-host"; document.body.appendChild(host); }
       host.innerHTML = "";
       const { C } = getThemeFn();
@@ -909,7 +977,8 @@
             el("button", { type: "button", className: "btn", style: { background: "#16a34a", color: "#fff", border: "none", fontWeight: "600" }, onClick: () => doImport("merge") }, "合并导入（推荐）"),
             el("button", { type: "button", className: "btn", style: btnStyle, onClick: () => doImport("overwrite") }, "覆盖当前成员")
           )
-        )
+        ),
+        buildNativeAppSection(C, btnStyle, setMsg)
       );
 
       const panel = el("div", { className: "modal-panel", style: { background: C.sheet, color: C.text, border: "1px solid " + C.btnBd } },
@@ -1051,7 +1120,12 @@
 
     function renderModal() {
       let host = document.getElementById("vocab-modal-host");
-      if (!mState.open) { if (host) host.remove(); return; }
+      if (!mState.open) {
+        if (host) host.remove();
+        try { window.BilingoNative?.setSwipeRefreshEnabled?.(true); } catch {}
+        return;
+      }
+      try { window.BilingoNative?.setSwipeRefreshEnabled?.(false); } catch {}
       if (!host) { host = document.createElement("div"); host.id = "vocab-modal-host"; document.body.appendChild(host); }
       host.innerHTML = "";
       const { dark, C } = getThemeFn();
@@ -1890,6 +1964,46 @@
       return urls;
     }
 
+    function syncNativeOverlayLock() {
+      try {
+        if (!window.BilingoNative || typeof window.BilingoNative.setSwipeRefreshEnabled !== "function") return;
+        const locked = !!(state.drawerOpen || state.pop || vocabModal.isOpen() || profileModal.isOpen());
+        window.BilingoNative.setSwipeRefreshEnabled(!locked);
+      } catch {}
+    }
+
+    function syncKeepScreenOnPref() {
+      try {
+        const p = readJson(PREF_KEY, {});
+        if (window.BilingoNative && typeof window.BilingoNative.setKeepScreenOn === "function") {
+          window.BilingoNative.setKeepScreenOn(!!p.keepScreenOn);
+        }
+      } catch {}
+    }
+    syncKeepScreenOnPref();
+
+    function refreshNativeCacheStatus() {
+      const urls = getCurrentTierAudioUrls();
+      if (!urls.length || !window.BilingoNative || typeof window.BilingoNative.checkAudioCachedCount !== "function") {
+        nativeCacheState = { status: "idle", done: 0, total: urls.length };
+        updateNativeCacheButtons();
+        return;
+      }
+      try {
+        const cached = Number(window.BilingoNative.checkAudioCachedCount(JSON.stringify(urls))) || 0;
+        if (cached >= urls.length) {
+          nativeCacheState = { status: "done", done: cached, total: urls.length };
+        } else if (cached > 0) {
+          nativeCacheState = { status: "partial", done: cached, total: urls.length };
+        } else {
+          nativeCacheState = { status: "idle", done: 0, total: urls.length };
+        }
+      } catch {
+        nativeCacheState = { status: "idle", done: 0, total: urls.length };
+      }
+      updateNativeCacheButtons();
+    }
+
     function updateNativeCacheButtons() {
       document.querySelectorAll("[data-native-cache-btn]").forEach((btn) => {
         if (nativeCacheState.status === "downloading") {
@@ -1898,11 +2012,14 @@
         } else if (nativeCacheState.status === "done") {
           btn.textContent = "✓ 本档已离线";
           btn.disabled = false;
+        } else if (nativeCacheState.status === "partial") {
+          btn.textContent = "📥 离线(" + nativeCacheState.done + "/" + nativeCacheState.total + ")";
+          btn.disabled = false;
         } else if (nativeCacheState.status === "error") {
           btn.textContent = "⚠ 重试离线缓存";
           btn.disabled = false;
         } else {
-          btn.textContent = "📥 离线本档音频";
+          btn.textContent = "📥 离线本档";
           btn.disabled = false;
         }
       });
@@ -2153,7 +2270,12 @@
 
     function renderWordSheet() {
       let host = document.getElementById("word-sheet-host");
-      if (!state.pop) { if (host) host.remove(); return; }
+      if (!state.pop) {
+        if (host) host.remove();
+        syncNativeOverlayLock();
+        return;
+      }
+      syncNativeOverlayLock();
       if (!host) { host = document.createElement("div"); host.id = "word-sheet-host"; document.body.appendChild(host); }
       host.innerHTML = "";
 
@@ -2452,6 +2574,7 @@
       const dr = document.getElementById("toc-drawer");
       if (bd) bd.classList.toggle("open", state.drawerOpen);
       if (dr) dr.classList.toggle("open", state.drawerOpen);
+      syncNativeOverlayLock();
     }
 
     let lastResumeSave = 0;
@@ -2481,6 +2604,7 @@
 
       const topFab = document.getElementById("fab-top");
       if (topFab) topFab.classList.toggle("hidden", scrollTop < 320);
+      document.body.classList.toggle("scrolled-down", scrollTop >= 280);
 
       saveResumePosition(pct);
 
@@ -2699,6 +2823,25 @@
             style: isPlayingAny ? { background: C.accent, color: C.accentText, border: "1px solid " + C.accent, fontWeight: "600" } : btnStyle,
             onClick: () => { if (state.speakMode) stopReading(true); else readParagraph(0, "continuous"); }
           }, isPlayingAny ? "⏹ 停止" : "▶ 听读"),
+          el("span", { className: "toolbar-tablet-extra" },
+            showEn && el("button", {
+              type: "button", className: "btn", style: btnStyle,
+              onClick: () => {
+                state.rate = SPEEDS[(SPEEDS.indexOf(state.rate) + 1) % SPEEDS.length];
+                persist();
+                if (state.speakRow !== null) readParagraph(state.speakRow, state.speakMode);
+                else renderPage();
+              }
+            }, state.rate + "x"),
+            el("button", {
+              type: "button", className: "btn", "data-vocab-count-btn": "1", style: btnStyle,
+              onClick: () => vocabModal.open(dueCount ? "quiz" : "list")
+            }, "⭐ 生词" + (vocabCount ? "(" + vocabCount + ")" : "")),
+            (typeof window !== "undefined" && window.BilingoNative && typeof window.BilingoNative.cacheArticleAudio === "function") && el("button", {
+              type: "button", className: "btn", "data-native-cache-btn": "1", style: btnStyle,
+              onClick: triggerNativeAudioCache
+            }, "📥 离线本档")
+          ),
           el("button", {
             type: "button", className: "btn",
             style: state.mobileSettingsOpen ? { background: C.accent, color: C.accentText, border: "none" } : btnStyle,
@@ -3247,7 +3390,7 @@
       app.appendChild(el("div", { className: "layout" }, sidebar, main));
       app.appendChild(fabWrap);
 
-      updateNativeCacheButtons();
+      refreshNativeCacheStatus();
       updateScrollSpyAndProgress();
     }
 

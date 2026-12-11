@@ -71,7 +71,7 @@ const sharedDictJs =
 fs.writeFileSync(path.join(rootDir, "assets/shared-dict.js"), sharedDictJs, "utf8");
 new Function(sharedDictJs);
 
-const ASSET_VER = "v=8";
+const ASSET_VER = "v=9";
 
 function buildArticleHtml(data, prevItem, nextItem, totalCount) {
   const navMeta = {
@@ -193,7 +193,13 @@ function buildIndexHtml(allData, kidsCount) {
       padding: 8px;
       border-radius: 14px;
     }
-    @media (max-width: 720px) { .stage-selector { grid-template-columns: 1fr; } }
+    @media (max-width: 599px) { .stage-selector { grid-template-columns: 1fr; gap: 6px; } }
+    @media (min-width: 600px) and (max-width: 820px) {
+      .stage-selector { gap: 7px; padding: 6px; }
+      .stage-card-btn { padding: 8px 10px; }
+      .stage-card-btn b { font-size: 13px; }
+      .stage-card-btn span { font-size: 11px; }
+    }
     .stage-card-btn {
       padding: 10px 14px;
       border-radius: 10px;
@@ -255,8 +261,8 @@ function buildIndexHtml(allData, kidsCount) {
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
-      gap: 18px;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 16px;
     }
     .card {
       border-radius: 14px;
