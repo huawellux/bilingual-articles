@@ -71,7 +71,7 @@ const sharedDictJs =
 fs.writeFileSync(path.join(rootDir, "assets/shared-dict.js"), sharedDictJs, "utf8");
 new Function(sharedDictJs);
 
-const ASSET_VER = "v=9";
+const ASSET_VER = "v=10";
 
 function buildArticleHtml(data, prevItem, nextItem, totalCount) {
   const navMeta = {
@@ -543,6 +543,7 @@ function buildIndexHtml(allData, kidsCount) {
       );
 
       const searchBox = el("input", {
+        id: "home-search-input",
         type: "search", className: "search-input", placeholder: "🔍 搜索中英文标题 / 主题…", value: uiState.query,
         style: { background: C.card, color: C.text, border: "1px solid " + C.btnBd },
         onInput: (e) => { uiState.query = e.target.value; renderGridOnly(); }
@@ -636,7 +637,42 @@ function buildIndexHtml(allData, kidsCount) {
 
       renderGridOnly();
       root.appendChild(el("div", { className: "wrap" }, hero, stageSelector, coachBar, dash, filterBar, gridHost));
+      try {
+        if (window.BilingoNative && typeof window.BilingoNative.onPageContext === "function") {
+          window.BilingoNative.onPageContext(JSON.stringify({
+            page: "home",
+            tier: activeTier,
+            mode: mode,
+            vocabCount: vocabBook.length,
+            dueCount: dueVocab.length,
+            totalCount: CARDS.length
+          }));
+        }
+      } catch {}
     }
+
+    window.__BILINGO_ACTION = function (action, arg) {
+      if (action === "scroll_articles") {
+        const g = document.getElementById("cards-grid-host");
+        if (g) g.scrollIntoView({ behavior: "smooth", block: "start" });
+        return;
+      }
+      if (action === "focus_search") {
+        const inp = document.getElementById("home-search-input");
+        if (inp) { inp.scrollIntoView({ behavior: "smooth", block: "center" }); setTimeout(() => inp.focus(), 220); }
+        return;
+      }
+      if (action === "go_kids") { window.location.href = "kids.html"; return; }
+      if (action === "open_vocab") { vocabModal.open(S.getDueVocab().length ? "quiz" : "list"); return; }
+      if (action === "open_profile") { profileModal.open(); return; }
+      if (action === "set_tier" && ["lv1", "lv2", "lv3"].includes(arg)) {
+        activeTier = arg; savePrefPatch({ tier: arg }); render(); return;
+      }
+      if (action === "set_mode" && ["light", "dark", "auto"].includes(arg)) {
+        mode = arg; savePrefPatch({ mode: arg }); render(); return;
+      }
+      if (action === "jump_top") { window.scrollTo({ top: 0, behavior: "smooth" }); return; }
+    };
 
     render();
   </script>

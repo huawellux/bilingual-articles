@@ -1929,6 +1929,92 @@
       } catch {}
     }
 
+    function notifyNativePageContext() {
+      try {
+        if (!window.BilingoNative || typeof window.BilingoNative.onPageContext !== "function") return;
+        const vocabBook = loadVocabBook();
+        const dueCount = getDueVocab().length;
+        window.BilingoNative.onPageContext(JSON.stringify({
+          page: "article",
+          articleNum: META.num || "",
+          titleZh: META.titleZh || "",
+          tier: state.tier || "lv3",
+          hasGraded: !!HAS_GRADED,
+          view: state.view || "both",
+          rate: state.rate || 0.9,
+          fs: state.fs || 18,
+          mode: state.mode || "auto",
+          playing: state.speakRow !== null,
+          hasQuiz: !!(curTier && curTier.QUIZ && curTier.QUIZ.length > 0),
+          hasPhrases: !!(PHRASE_LIST && PHRASE_LIST.length > 0),
+          grammarCount: curTier && curTier.GRAMMAR ? Object.keys(curTier.GRAMMAR).length : 0,
+          expandAllGrammar: !!state.expandAllGrammar,
+          vocabCount: vocabBook.length,
+          dueCount: dueCount,
+          prevFile: META.prev ? META.prev.file : "",
+          prevTitle: META.prev ? META.prev.titleZh : "",
+          nextFile: META.next ? META.next.file : "",
+          nextTitle: META.next ? META.next.titleZh : "",
+          cacheStatus: nativeCacheState.status || "idle",
+          cacheDone: nativeCacheState.done || 0,
+          cacheTotal: nativeCacheState.total || 0
+        }));
+      } catch {}
+    }
+
+    window.__BILINGO_ACTION = function (action, arg) {
+      if (action === "go_home") { window.location.href = "index.html"; return; }
+      if (action === "go_kids") { window.location.href = "kids.html"; return; }
+      if (action === "toggle_toc") { toggleToc(); return; }
+      if (action === "play_pause") { window.__BILINGO_MEDIA_CMD("play_pause"); notifyNativePageContext(); return; }
+      if (action === "next_para") { window.__BILINGO_MEDIA_CMD("next"); notifyNativePageContext(); return; }
+      if (action === "prev_para") { window.__BILINGO_MEDIA_CMD("prev"); notifyNativePageContext(); return; }
+      if (action === "stop_audio") { window.__BILINGO_MEDIA_CMD("stop"); notifyNativePageContext(); return; }
+      if (action === "cycle_view") { cycleViewMobile(); return; }
+      if (action === "set_view" && ["both", "wise", "blind", "en", "zh"].includes(arg)) {
+        state.view = arg;
+        if (arg === "blind") state.revealedRows.clear();
+        if (arg === "wise") state.openWiseRows.clear();
+        if (arg === "zh") { state.pop = null; renderWordSheet(); }
+        persist();
+        renderPage();
+        return;
+      }
+      if (action === "set_tier" && ["lv1", "lv2", "lv3"].includes(arg) && HAS_GRADED) {
+        switchTier(arg);
+        return;
+      }
+      if (action === "cycle_rate") {
+        state.rate = SPEEDS[(SPEEDS.indexOf(state.rate) + 1) % SPEEDS.length];
+        persist();
+        if (state.speakRow !== null) readParagraph(state.speakRow, state.speakMode);
+        else renderPage();
+        return;
+      }
+      if (action === "font_inc") { state.fs = Math.min(28, state.fs + 1); persist(); renderPage(); return; }
+      if (action === "font_dec") { state.fs = Math.max(14, state.fs - 1); persist(); renderPage(); return; }
+      if (action === "set_mode" && ["light", "dark", "auto"].includes(arg)) {
+        state.mode = arg; persist(); renderPage(); renderWordSheet(); return;
+      }
+      if (action === "toggle_grammar") {
+        const gMap = curTier ? curTier.GRAMMAR : {};
+        state.expandAllGrammar = !state.expandAllGrammar;
+        state.openGrammarRows.clear();
+        if (state.expandAllGrammar) Object.keys(gMap).forEach((k) => state.openGrammarRows.add(Number(k)));
+        renderPage();
+        return;
+      }
+      if (action === "open_vocab") { vocabModal.open(getDueVocab().length ? "quiz" : "list"); return; }
+      if (action === "open_profile") { profileModal.open(); return; }
+      if (action === "cache_audio") { triggerNativeAudioCache(); return; }
+      if (action === "jump_top") { jumpTo("top-start"); return; }
+      if (action === "jump_quiz") { jumpTo("quiz-sec"); return; }
+      if (action === "jump_phrases") { jumpTo("phrases-sec"); return; }
+      if (action === "jump_vocab") { jumpTo("vocab"); return; }
+      if (action === "go_prev" && META.prev && META.prev.file) { window.location.href = META.prev.file; return; }
+      if (action === "go_next" && META.next && META.next.file) { window.location.href = META.next.file; return; }
+    };
+
     function notifyNativeAudio(playing, rowIdx) {
       try {
         if (!window.BilingoNative || typeof window.BilingoNative.onAudioState !== "function") return;
@@ -1947,6 +2033,7 @@
           totalRows: P.length,
           preview
         }));
+        notifyNativePageContext();
       } catch {}
     }
 
@@ -2046,6 +2133,7 @@
         total: Number(total) || 0
       };
       updateNativeCacheButtons();
+      notifyNativePageContext();
     };
 
     window.__BILINGO_MEDIA_CMD = function (cmd) {
@@ -3391,6 +3479,7 @@
       app.appendChild(fabWrap);
 
       refreshNativeCacheStatus();
+      notifyNativePageContext();
       updateScrollSpyAndProgress();
     }
 

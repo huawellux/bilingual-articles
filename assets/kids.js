@@ -304,6 +304,37 @@
       if (p && p.catch) p.catch(() => {});
     }
 
+    function notifyKidsContext() {
+      try {
+        if (!window.BilingoNative || typeof window.BilingoNative.onPageContext !== "function") return;
+        const st = state.storyIdx !== null ? STORIES[state.storyIdx] : null;
+        window.BilingoNative.onPageContext(JSON.stringify({
+          page: "kids",
+          inStory: st !== null,
+          titleZh: st ? st.titleZh : "少儿童话馆",
+          levelFilter: state.levelFilter,
+          playing: !!(state.autoPlaying || curAudio),
+          pageIdx: state.pageIdx,
+          totalRows: st && st.sentences ? st.sentences.length : 0
+        }));
+      } catch {}
+    }
+
+    window.__BILINGO_ACTION = function (action, arg) {
+      if (action === "go_home") { stopAuto(); window.location.href = "index.html"; return; }
+      if (action === "kids_back_list") {
+        stopAuto(); clearRecording(); state.storyIdx = null; state.gameMode = false; render(); return;
+      }
+      if (action === "play_pause") { window.__BILINGO_MEDIA_CMD("play_pause"); notifyKidsContext(); return; }
+      if (action === "next_para") { window.__BILINGO_MEDIA_CMD("next"); notifyKidsContext(); return; }
+      if (action === "prev_para") { window.__BILINGO_MEDIA_CMD("prev"); notifyKidsContext(); return; }
+      if (action === "set_kids_level") {
+        const lv = Number(arg) || 0;
+        stopAuto(); clearRecording(); state.storyIdx = null; state.levelFilter = lv; render(); return;
+      }
+      if (action === "jump_top") { window.scrollTo({ top: 0, behavior: "smooth" }); return; }
+    };
+
     function notifyKidsAudio(playing, story, idx) {
       try {
         if (!window.BilingoNative || typeof window.BilingoNative.onAudioState !== "function") return;
@@ -318,6 +349,7 @@
           totalRows: story && story.sentences ? story.sentences.length : 0,
           preview: s ? String(s.en || "").slice(0, 90) : ""
         }));
+        notifyKidsContext();
       } catch {}
     }
 
@@ -967,6 +999,7 @@
       } else {
         renderStory(root, STORIES[state.storyIdx]);
       }
+      notifyKidsContext();
     }
 
     render();
