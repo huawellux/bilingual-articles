@@ -789,8 +789,18 @@ ruby.wise-ruby rt {
   .fab-wrap { transition: opacity 180ms ease, transform 180ms ease; opacity: 0.88; }
   .fab-btn { width: 38px; height: 38px; font-size: 15px; }
 }
-/* Inside the native Android app, the native bottom dock replaces floating FAB buttons */
-html.in-native-app .fab-wrap { display: none !important; }
+/* Inside the native Android app, the native bottom dock & quick menu replace redundant top bars & floating FABs */
+.app-tier-pill { display: none; }
+html.in-native-app .fab-wrap,
+html.in-native-app .tier-bar,
+html.in-native-app .toolbar,
+html.in-native-app .mobile-settings-pop,
+html.in-native-app .reader-tip-line,
+html.in-native-app .top-crumb-home,
+html.in-native-app .top-crumb-profile { display: none !important; }
+html.in-native-app .app-tier-pill { display: inline-flex !important; }
+html.in-native-app .main-col { padding-top: 8px; padding-bottom: 40px; }
+html.in-native-app .top-crumb { margin-bottom: 6px; }
 @media (max-width: 959px) {
   .toc-sidebar { display: none !important; }
 }

@@ -2829,22 +2829,31 @@
 
       const main = el("main", { className: "main-col", id: "top-start" });
 
+      const tierMiniLabels = { lv1: "🌱 初一", lv2: "🌿 初三", lv3: "🌳 原版" };
       main.appendChild(
         el("div", { className: "top-crumb" },
-          el("a", { href: "index.html", style: { color: C.link, textDecoration: "none", fontWeight: "500" } }, "← 返回总目录"),
+          el("a", { className: "top-crumb-home", href: "index.html", style: { color: C.link, textDecoration: "none", fontWeight: "500" } }, "← 返回总目录"),
           el("div", { style: { display: "flex", gap: "6px", flexWrap: "wrap", alignItems: "center" } },
+            HAS_GRADED && el("button", {
+              type: "button", className: "btn app-tier-pill",
+              style: { background: C.badgeBg, color: C.accent, border: "1px solid " + C.accent, padding: "2px 9px", fontSize: "12px", fontWeight: "700", borderRadius: "999px", minHeight: "26px" },
+              onClick: () => {
+                const ord = ["lv1", "lv2", "lv3"];
+                switchTier(ord[(ord.indexOf(state.tier) + 1) % ord.length]);
+              }
+            }, tierMiniLabels[state.tier] + " ▾"),
             el("span", { className: "crumb-badge", style: { background: C.card, color: C.sub, border: "1px solid " + C.line } },
-              "第 " + META.num + "/" + META.totalCount + " 篇 · 当前档位 " + enWordCount.toLocaleString() + " 词"
+              "第 " + META.num + "/" + META.totalCount + " 篇 · " + enWordCount.toLocaleString() + " 词"
             ),
             activeChapters.length > 1 && el("span", { className: "crumb-badge", style: { background: C.card, color: doneChapCount > 0 ? "#16a34a" : C.sub, border: "1px solid " + C.line } },
-              "📑 本档进度 " + doneChapCount + "/" + activeChapters.length
+              "📑 " + doneChapCount + "/" + activeChapters.length
             ),
             el("span", { id: "article-time-badge", className: "crumb-badge", style: { background: C.card, color: C.sub, border: "1px solid " + C.line } },
-              "⏱️ 本篇已读 " + formatDuration(articleSec, true)
+              "⏱️ " + formatDuration(articleSec, true)
             ),
-            isFinished && el("span", { className: "crumb-badge", style: { background: "rgba(22,163,74,0.14)", color: "#16a34a" } }, "✓ 当前档位已通关"),
+            isFinished && el("span", { className: "crumb-badge", style: { background: "rgba(22,163,74,0.14)", color: "#16a34a" } }, "✓ 已通关"),
             el("button", {
-              type: "button", className: "btn",
+              type: "button", className: "btn top-crumb-profile",
               style: { ...btnStyle, padding: "2px 9px", fontSize: "12px", borderRadius: "999px" },
               onClick: () => profileModal.open()
             }, "👤 " + prof.name)
@@ -3069,7 +3078,7 @@
           : isBlind
             ? "盲读模式：先读英文，卡壳点模糊中文揭晓；段尾 🎙️ 可录下自己的跟读与播客原声对比。"
             : "助学提示：初一学习者推荐先读「🌱 Lv.1 初一桥梁版」并开启「💡微注(防偷看)」模式；段尾 🎙️ 支持本地录音对比原声。";
-        main.appendChild(el("div", { style: { fontSize: "12.5px", color: C.muted, margin: "2px 0 8px" } }, tip));
+        main.appendChild(el("div", { className: "reader-tip-line", style: { fontSize: "12.5px", color: C.muted, margin: "2px 0 8px" } }, tip));
       }
 
       if (COVER && COVER.src) {

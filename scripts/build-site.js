@@ -71,7 +71,8 @@ const sharedDictJs =
 fs.writeFileSync(path.join(rootDir, "assets/shared-dict.js"), sharedDictJs, "utf8");
 new Function(sharedDictJs);
 
-const ASSET_VER = "v=10";
+const ASSET_VER = "v=11";
+const NATIVE_HEAD_SNIPPET = `<script>if(/BilingoReadApp\\//.test(navigator.userAgent)||window.BilingoNative)document.documentElement.classList.add("in-native-app");</script>`;
 
 function buildArticleHtml(data, prevItem, nextItem, totalCount) {
   const navMeta = {
@@ -108,6 +109,7 @@ function buildArticleHtml(data, prevItem, nextItem, totalCount) {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
+  ${NATIVE_HEAD_SNIPPET}
   <title>${data.num} · ${data.titleZh}（中英阶梯精读）</title>
   <link rel="stylesheet" href="assets/reader.css?${ASSET_VER}">
 </head>
@@ -168,6 +170,7 @@ function buildIndexHtml(allData, kidsCount) {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
+  ${NATIVE_HEAD_SNIPPET}
   <title>中英对照阶梯精读学习站 · 从初一桥梁到母语深度长文（共 ${allData.length} 篇）</title>
   <link rel="stylesheet" href="assets/reader.css?${ASSET_VER}">
   <style>
@@ -302,6 +305,81 @@ function buildIndexHtml(allData, kidsCount) {
     .aid-tag { padding: 2px 7px; border-radius: 6px; }
     .chapters { margin: auto 0 0; padding-top: 10px; font-size: 12.5px; line-height: 1.6; }
     .chapters div { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    /* Compact title-only fast picker list */
+    .title-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 7px;
+    }
+    @media (min-width: 600px) {
+      .title-list { grid-template-columns: repeat(2, 1fr); gap: 8px 12px; }
+    }
+    .title-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 13px;
+      border-radius: 11px;
+      text-decoration: none;
+      transition: transform 100ms ease, background-color 120ms ease;
+    }
+    .title-row:active { transform: scale(0.99); }
+    .title-row-num {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 7px;
+      flex: none;
+      font-variant-numeric: tabular-nums;
+    }
+    .title-row-main {
+      flex: 1 1 auto;
+      min-width: 0;
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.38;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .title-row-meta {
+      flex: none;
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* Native Android App ultra-clean layout: remove controls already in bottom dock & quick menu */
+    .app-mini-pills { display: none; }
+    html.in-native-app .wrap { padding: 12px 14px 36px; }
+    html.in-native-app .hero {
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      align-items: center;
+      gap: 8px;
+    }
+    html.in-native-app .hero h1 { font-size: 20px; margin: 0; }
+    html.in-native-app .hero-actions,
+    html.in-native-app .stage-selector,
+    html.in-native-app .coach-bar,
+    html.in-native-app .dash { display: none !important; }
+    html.in-native-app .app-mini-pills {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    html.in-native-app .filter-bar {
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+    html.in-native-app .search-input {
+      flex: 1 1 180px;
+      min-width: 0;
+      padding: 7px 11px;
+    }
   </style>
 </head>
 <body>
@@ -314,12 +392,14 @@ function buildIndexHtml(allData, kidsCount) {
     const S = window.BilingualShared;
 
     const mql = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+    const isNativeApp = document.documentElement.classList.contains("in-native-app") || !!window.BilingoNative;
     const initPrefs = S.readJson(S.PREF_KEY, {});
     let mode = ["light", "dark", "auto"].includes(initPrefs.mode) ? initPrefs.mode : "auto";
     let activeTier = ["lv1", "lv2", "lv3"].includes(initPrefs.tier) ? initPrefs.tier : "lv1";
+    let listView = ["titles", "cards"].includes(initPrefs.listView) ? initPrefs.listView : (isNativeApp ? "titles" : "cards");
     if (mql && mql.addEventListener) mql.addEventListener("change", () => { if (mode === "auto") render(); });
 
-    const uiState = { statusFilter: "all", sortBy: "num", query: "" };
+    const uiState = { statusFilter: "all", sortBy: isNativeApp ? "latest" : "num", query: "" };
 
     function savePrefPatch(patch) {
       const p = S.readJson(S.PREF_KEY, {});
@@ -425,14 +505,43 @@ function buildIndexHtml(allData, kidsCount) {
         onClick
       }, label);
 
+      const tierShortMap = { lv1: "🌱 初一", lv2: "🌿 初三", lv3: "🌳 原版" };
+      function triggerCopyReport() {
+        const report = S.buildStudyReport(CARDS);
+        S.copyText(report).then((ok) => {
+          if (ok) {
+            reportCopied = true;
+            clearTimeout(reportTimer);
+            reportTimer = setTimeout(() => { reportCopied = false; render(); }, 2200);
+            render();
+          } else alert(report);
+        });
+      }
+
       const hero = el(
         "header",
         { className: "hero", style: { borderBottom: "1px solid " + C.line } },
         el("div", null,
-          el("h1", null, "中英对照 · 螺旋阶梯精读学习站"),
-          el("p", { style: { color: C.sub } }, "同一篇深度思想好文，自带「🌱初一桥梁 → 🌿初三进阶 → 🌳原版母语」三级成长阶梯 · 支持微注防偷看、口语跟读对比与艾宾浩斯记忆")
+          el("h1", null, isNativeApp ? "BilingoRead 精读" : "中英对照 · 螺旋阶梯精读学习站")
         ),
-        el("div", { style: { display: "flex", gap: "8px", alignItems: "center", flexWrap: "wrap" } },
+        el("div", { className: "app-mini-pills" },
+          el("button", {
+            type: "button", className: "btn",
+            style: { background: C.badgeBg, color: C.accent, border: "1px solid " + C.accent, fontWeight: "700", padding: "4px 10px", fontSize: "12.5px", borderRadius: "999px" },
+            onClick: () => {
+              const ord = ["lv1", "lv2", "lv3"];
+              activeTier = ord[(ord.indexOf(activeTier) + 1) % ord.length];
+              savePrefPatch({ tier: activeTier });
+              render();
+            }
+          }, tierShortMap[activeTier] + " ▾"),
+          el("button", {
+            type: "button", className: "btn",
+            style: { ...btnStyle, padding: "4px 10px", fontSize: "12px", borderRadius: "999px" },
+            onClick: () => profileModal.open()
+          }, "⏱" + S.formatDuration(todaySec, true) + " · " + progSummary.finishedCount + "/" + CARDS.length + "篇")
+        ),
+        el("div", { className: "hero-actions", style: { display: "flex", gap: "8px", alignItems: "center", flexWrap: "wrap" } },
           el("a", {
             className: "btn", href: "kids.html",
             style: { background: "#fef3c7", color: "#92400e", border: "1px solid #f59e0b", fontWeight: "700", padding: "7px 13px" }
@@ -445,17 +554,7 @@ function buildIndexHtml(allData, kidsCount) {
           el("button", {
             type: "button", className: "btn",
             style: reportCopied ? { background: "#16a34a", color: "#fff", border: "none", fontWeight: "700", padding: "7px 12px" } : { ...btnStyle, padding: "7px 12px" },
-            onClick: () => {
-              const report = S.buildStudyReport(CARDS);
-              S.copyText(report).then((ok) => {
-                if (ok) {
-                  reportCopied = true;
-                  clearTimeout(reportTimer);
-                  reportTimer = setTimeout(() => { reportCopied = false; render(); }, 2200);
-                  render();
-                } else alert(report);
-              });
-            }
+            onClick: triggerCopyReport
           }, reportCopied ? "✓ 已复制战报" : "📋 复制打卡战报"),
           el("button", {
             type: "button", className: "btn",
@@ -550,19 +649,26 @@ function buildIndexHtml(allData, kidsCount) {
       });
 
       const filterBar = el("div", { className: "filter-bar" },
-        el("div", { style: { display: "flex", gap: "8px", flexWrap: "wrap", alignItems: "center" } },
+        el("div", { style: { display: "flex", gap: "6px", flexWrap: "wrap", alignItems: "center", width: isNativeApp ? "100%" : "auto" } },
+          searchBox,
           el("div", { className: "seg-group", style: { border: "1px solid " + C.btnBd } },
-            makeSeg(uiState.statusFilter === "all", "全部 (" + CARDS.length + ")", () => { uiState.statusFilter = "all"; render(); }),
-            makeSeg(uiState.statusFilter === "unread", "✨ 本阶未读", () => { uiState.statusFilter = "unread"; render(); }),
-            makeSeg(uiState.statusFilter === "progress", "📖 进行中", () => { uiState.statusFilter = "progress"; render(); }),
-            makeSeg(uiState.statusFilter === "done", "✅ 本阶已通关", () => { uiState.statusFilter = "done"; render(); })
-          ),
-          el("div", { className: "seg-group", style: { border: "1px solid " + C.btnBd } },
-            makeSeg(uiState.sortBy === "num", "默认顺序", () => { uiState.sortBy = "num"; render(); }),
-            makeSeg(uiState.sortBy === "easy", "🌱 从短到长", () => { uiState.sortBy = "easy"; render(); })
+            makeSeg(listView === "titles", "📋 仅标题", () => { listView = "titles"; savePrefPatch({ listView: "titles" }); render(); }),
+            makeSeg(listView === "cards", "🖼 卡片", () => { listView = "cards"; savePrefPatch({ listView: "cards" }); render(); })
           )
         ),
-        searchBox
+        el("div", { style: { display: "flex", gap: "6px", flexWrap: "wrap", alignItems: "center" } },
+          el("div", { className: "seg-group", style: { border: "1px solid " + C.btnBd } },
+            makeSeg(uiState.statusFilter === "all", "全部(" + CARDS.length + ")", () => { uiState.statusFilter = "all"; render(); }),
+            makeSeg(uiState.statusFilter === "unread", "未读", () => { uiState.statusFilter = "unread"; render(); }),
+            makeSeg(uiState.statusFilter === "progress", "进行中", () => { uiState.statusFilter = "progress"; render(); }),
+            makeSeg(uiState.statusFilter === "done", "已通关", () => { uiState.statusFilter = "done"; render(); })
+          ),
+          el("div", { className: "seg-group", style: { border: "1px solid " + C.btnBd } },
+            makeSeg(uiState.sortBy === "latest", "🆕 最新", () => { uiState.sortBy = "latest"; render(); }),
+            makeSeg(uiState.sortBy === "num", "正序", () => { uiState.sortBy = "num"; render(); }),
+            makeSeg(uiState.sortBy === "easy", "短篇", () => { uiState.sortBy = "easy"; render(); })
+          )
+        )
       );
 
       const gridHost = el("div", { id: "cards-grid-host" });
@@ -580,10 +686,37 @@ function buildIndexHtml(allData, kidsCount) {
           return true;
         });
 
-        if (uiState.sortBy === "easy") list = list.slice().sort((a, b) => getTierWords(a) - getTierWords(b));
+        if (uiState.sortBy === "latest") list = list.slice().reverse();
+        else if (uiState.sortBy === "easy") list = list.slice().sort((a, b) => getTierWords(a) - getTierWords(b));
 
         if (!list.length) {
           gridHost.appendChild(el("div", { style: { textAlign: "center", padding: "40px 16px", color: C.muted, background: C.card, borderRadius: "14px", border: "1px solid " + C.line } }, "当前筛选下暂无文章。"));
+          return;
+        }
+
+        if (listView === "titles") {
+          gridHost.appendChild(
+            el("div", { className: "title-list" },
+              list.map((c) => {
+                const st = getCardStateForTier(c, activeTier, readMap, chapMap, resumeMap);
+                const tw = getTierWords(c);
+                const statusBadge = st.status === "done"
+                  ? el("span", { className: "title-row-meta", style: { color: "#16a34a" } }, "✓ 已读")
+                  : st.status === "progress"
+                    ? el("span", { className: "title-row-meta", style: { color: "#0284c7" } }, st.pct + "%")
+                    : el("span", { className: "title-row-meta", style: { color: C.muted, fontWeight: "500" } }, tw.toLocaleString() + "词");
+                return el("a", {
+                  className: "title-row",
+                  href: c.file + "?tier=" + activeTier,
+                  style: { background: C.card, border: "1px solid " + C.line, color: C.text }
+                },
+                  el("span", { className: "title-row-num", style: { background: C.badgeBg, color: C.accent } }, c.num),
+                  el("span", { className: "title-row-main" }, c.titleZh),
+                  statusBadge
+                );
+              })
+            )
+          );
           return;
         }
 
@@ -642,6 +775,7 @@ function buildIndexHtml(allData, kidsCount) {
           window.BilingoNative.onPageContext(JSON.stringify({
             page: "home",
             tier: activeTier,
+            listView: listView,
             mode: mode,
             vocabCount: vocabBook.length,
             dueCount: dueVocab.length,
@@ -655,6 +789,30 @@ function buildIndexHtml(allData, kidsCount) {
       if (action === "scroll_articles") {
         const g = document.getElementById("cards-grid-host");
         if (g) g.scrollIntoView({ behavior: "smooth", block: "start" });
+        return;
+      }
+      if (action === "toggle_list_view") {
+        listView = listView === "titles" ? "cards" : "titles";
+        savePrefPatch({ listView });
+        render();
+        return;
+      }
+      if (action === "set_list_view" && ["titles", "cards"].includes(arg)) {
+        listView = arg;
+        savePrefPatch({ listView });
+        render();
+        return;
+      }
+      if (action === "copy_report") {
+        const report = S.buildStudyReport(CARDS);
+        S.copyText(report).then((ok) => {
+          if (ok) {
+            reportCopied = true;
+            clearTimeout(reportTimer);
+            reportTimer = setTimeout(() => { reportCopied = false; render(); }, 2200);
+            render();
+          } else alert(report);
+        });
         return;
       }
       if (action === "focus_search") {
@@ -717,6 +875,7 @@ if (kidsStories.length > 0) {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  ${NATIVE_HEAD_SNIPPET}
   <title>🧸 5–6 岁亲子阶梯英语童话馆（共 ${kidsStories.length} 篇 · 1星至3星）</title>
   <link rel="stylesheet" href="assets/kids.css?${ASSET_VER}">
 </head>
