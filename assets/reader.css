@@ -5,7 +5,6 @@
   --safe-right: var(--native-inset-right, env(safe-area-inset-right, 0px));
 }
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
 html, body { margin: 0; padding: 0; min-height: 100%; }
 body {
   font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
@@ -25,9 +24,11 @@ body {
   top: var(--safe-top);
   left: 0;
   height: 3px;
-  width: 0%;
+  width: 100%;
+  transform-origin: left center;
+  transform: scaleX(0);
+  will-change: transform;
   z-index: 100;
-  transition: width 80ms linear;
   pointer-events: none;
 }
 
@@ -87,6 +88,12 @@ body {
   cursor: pointer;
 }
 .toc-item.lvl-3 { padding-left: 22px; font-size: 12.5px; }
+.toc-item.toc-active {
+  background: var(--toc-active-bg);
+  color: var(--accent) !important;
+  border-left-color: var(--accent);
+  font-weight: 600;
+}
 .toc-done-dot {
   font-size: 11px;
   color: #16a34a;
@@ -274,8 +281,11 @@ body {
 }
 .row.one { grid-template-columns: 1fr; max-width: 820px; }
 .row.wise-mode { grid-template-columns: 1fr; max-width: 820px; line-height: 2.2; }
-.row.is-head { padding-top: 26px; padding-bottom: 10px; line-height: 1.42; }
-.row.is-h3 { padding-top: 18px; padding-bottom: 8px; line-height: 1.48; }
+.row.is-head { padding-top: 26px; padding-bottom: 10px; line-height: 1.42; font-weight: 700; font-size: calc(var(--fs, 19px) + 3px); }
+.row.is-h3 { padding-top: 18px; padding-bottom: 8px; line-height: 1.48; font-weight: 700; font-size: calc(var(--fs, 19px) + 1.5px); }
+.row.is-cap { font-style: italic; font-size: calc(var(--fs, 19px) - 2px); text-align: right; }
+.row.is-lead { font-weight: 600; }
+.row.is-li { padding-left: 8px; }
 .row.speaking { outline: 1.5px solid var(--accent); background: var(--speak-bg); }
 .row.resume-flash { animation: flashRow 1.8s ease; }
 .en-cell { position: relative; line-height: 1.72; }
@@ -304,12 +314,15 @@ ruby.wise-ruby {
   ruby-position: over;
   cursor: pointer;
   margin: 0 1px;
+  border-bottom: 1.5px solid var(--hl-line);
+  color: var(--wise-text, inherit);
 }
 ruby.wise-ruby rt {
   font-size: 11px;
   font-weight: 600;
   line-height: 1.1;
   padding: 0 3px;
+  color: var(--accent);
   user-select: none;
   letter-spacing: 0;
 }
@@ -351,9 +364,15 @@ ruby.wise-ruby rt {
 .row.rec-open .para-tools,
 .para-tools:focus-within { opacity: 1; }
 @media (hover: none) {
-  /* Touch noise reduction: keep only subtle speak trigger until paragraph is active */
-  .para-tools { opacity: 0.72; }
+  /* Touch noise reduction: keep subtle triggers on phones; preserve play-from-here & record on tablets */
+  .para-tools { opacity: 0.76; }
   .row:not(.speaking):not(.rec-open) .para-tools .mini-secondary { display: none; }
+}
+@media (hover: none) and (min-width: 600px) {
+  .row:not(.speaking):not(.rec-open) .para-tools .mini-secondary[data-act="continuous"],
+  .row:not(.speaking):not(.rec-open) .para-tools .mini-secondary[data-act="record"] {
+    display: inline-flex;
+  }
 }
 .toc-quick-bar {
   display: grid;
@@ -454,11 +473,40 @@ ruby.wise-ruby rt {
   transition: background-color 100ms ease;
 }
 .w-plain:hover { background: var(--hover-bg); }
+.w-hl {
+  cursor: pointer;
+  color: var(--hl-text);
+  background: var(--hl-bg);
+  border-bottom: 2px solid var(--hl-line);
+  border-radius: 3px;
+  padding: 0 2px;
+  font-weight: var(--hl-weight, 400);
+}
+html.hl-off .w-hl,
+.w-hl-ul {
+  cursor: pointer;
+  color: inherit;
+  background: transparent;
+  border-bottom: 1px dashed var(--hl-line);
+  border-radius: 0;
+  padding: 0;
+  font-weight: inherit;
+}
 .w-phrase-hint {
   border-bottom: 1.5px dotted #0d9488;
 }
+.w-lookup-active {
+  background: var(--accent) !important;
+  color: var(--accent-text, #ffffff) !important;
+  border-radius: 4px;
+  padding: 0 3px;
+  box-shadow: 0 0 0 2px var(--speak-bg);
+}
+ruby.wise-ruby.w-lookup-active rt {
+  color: var(--accent-text, #ffffff);
+}
 
-/* Blind-read mode masked Chinese */
+/* Blind-read mode masked Chinese (zero offscreen GPU blur cost) */
 .zh-mask-wrap {
   position: relative;
   cursor: pointer;
@@ -468,12 +516,16 @@ ruby.wise-ruby rt {
   transition: background-color 140ms ease;
 }
 .zh-mask-wrap.masked .zh-text {
-  filter: blur(6.5px);
-  opacity: 0.42;
+  color: transparent !important;
+  text-shadow: 0 0 11px var(--zh-blur-color, rgba(90, 84, 74, 0.55));
   user-select: none;
-  transition: filter 150ms ease, opacity 150ms ease;
+  -webkit-user-select: none;
+  transition: color 140ms ease, text-shadow 140ms ease;
 }
-.zh-mask-wrap.revealed .zh-text { filter: none; opacity: 1; }
+.zh-mask-wrap.revealed .zh-text {
+  color: inherit;
+  text-shadow: none;
+}
 .zh-mask-hint {
   position: absolute;
   top: 50%;
@@ -524,6 +576,65 @@ ruby.wise-ruby rt {
 @keyframes sheetUp {
   from { opacity: 0; transform: translate(-50%, 16px); }
   to { opacity: 1; transform: translate(-50%, 0); }
+}
+/* Tablet non-blocking floating lookup card (keeps source text visible & clickable) */
+.word-sheet.tablet-float {
+  width: min(560px, calc(100vw - 32px - var(--safe-left) - var(--safe-right)));
+  max-height: 46vh;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.24);
+  animation: sheetFadeIn 130ms ease-out;
+}
+.word-sheet.tablet-float.float-top {
+  top: calc(58px + var(--safe-top));
+  bottom: auto;
+}
+html.in-native-app .word-sheet.tablet-float.float-top {
+  top: calc(12px + var(--safe-top));
+}
+.word-sheet.tablet-float.float-bottom {
+  top: auto;
+  bottom: calc(14px + var(--safe-bottom));
+}
+html.in-native-app .word-sheet.tablet-float.float-bottom {
+  bottom: calc(10px + var(--safe-bottom));
+}
+.word-sheet.tablet-float.float-corner-right {
+  left: auto;
+  right: calc(18px + var(--safe-right));
+  transform: none;
+  max-width: 460px;
+  width: min(460px, calc(44vw - 20px));
+  max-height: 54vh;
+}
+@keyframes sheetFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Deferred end-of-article sections (never apply to body .row!) */
+#phrases-sec,
+#vocab {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 600px;
+  scroll-margin-top: 76px;
+}
+
+/* E-reader subtle 1s fade-out page-turn seam reference line */
+.page-turn-guide {
+  position: fixed;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 95;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent 0%, var(--accent, #1E4E79) 14%, var(--accent, #1E4E79) 86%, transparent 100%);
+  opacity: 0.42;
+  animation: pageGuideFade 1s ease-out forwards;
+}
+@keyframes pageGuideFade {
+  0% { opacity: 0.45; }
+  35% { opacity: 0.34; }
+  100% { opacity: 0; }
 }
 .phrase-match-banner {
   margin-top: 8px;
@@ -809,21 +920,21 @@ ruby.wise-ruby rt {
 .fab-btn:hover { transform: translateY(-1px); }
 .fab-btn.hidden { opacity: 0; pointer-events: none; transform: translateY(8px); }
 
-/* 8.8-inch tablet landscape (e.g. OPPO Pad Mini ~960–1179px): compact sticky TOC + bilingual reader */
-@media (max-width: 1179px) and (min-width: 960px) {
-  .layout { gap: 16px; padding: 0 14px; }
-  .toc-sidebar { width: 216px; flex: 0 0 216px; }
-  .row { gap: 16px; }
+/* 8.8-inch tablet landscape (e.g. OPPO Pad Mini ~960–1279px): full-width 59:41 spread, drawer TOC */
+@media (max-width: 1279px) and (min-width: 960px) {
+  .layout { gap: 16px; padding: 0 16px; }
+  .row { gap: 22px; }
   .toolbar { gap: 5px; padding: 6px 0; }
   .toolbar-desktop-only { gap: 5px; }
   .toolbar .btn { padding: 4px 8px; font-size: 12.5px; min-height: 32px; }
-  .fig img { max-height: 220px; width: auto; max-width: 100%; }
+  .fig img { max-height: 240px; width: auto; max-width: 100%; }
 }
-@media (max-width: 1179px) {
+@media (max-width: 1279px) {
   /* Avoid covering right-column Chinese text on tablets/phones before scrolling */
   body:not(.scrolled-down) .fab-wrap { opacity: 0; pointer-events: none; transform: translateY(8px); }
   .fab-wrap { transition: opacity 180ms ease, transform 180ms ease; opacity: 0.88; }
   .fab-btn { width: 38px; height: 38px; font-size: 15px; }
+  .toc-sidebar { display: none !important; }
 }
 /* Inside the native Android app, the native bottom dock & quick menu replace redundant top bars & floating FABs */
 .app-tier-pill { display: none; }
@@ -837,10 +948,7 @@ html.in-native-app .top-crumb-profile { display: none !important; }
 html.in-native-app .app-tier-pill { display: inline-flex !important; }
 html.in-native-app .main-col { padding-top: 8px; padding-bottom: 40px; }
 html.in-native-app .top-crumb { margin-bottom: 6px; }
-html.in-native-app .word-sheet { bottom: calc(8px + var(--safe-bottom)); }
-@media (max-width: 959px) {
-  .toc-sidebar { display: none !important; }
-}
+html.in-native-app .word-sheet:not(.tablet-float) { bottom: calc(8px + var(--safe-bottom)); }
 /* Touch & stylus ergonomics for Android tablets and phones */
 @media (pointer: coarse) {
   .btn { min-height: 36px; padding: 6px 11px; }

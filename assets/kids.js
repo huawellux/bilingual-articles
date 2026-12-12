@@ -78,9 +78,24 @@
   }
 
   let curAudio = null;
+  let youdaoWordTimer = 0;
+  function clearYoudaoWordTimer() {
+    if (youdaoWordTimer) {
+      clearTimeout(youdaoWordTimer);
+      youdaoWordTimer = 0;
+    }
+  }
   function stopAllAudio() {
+    clearYoudaoWordTimer();
     if (curAudio) {
-      try { curAudio.pause(); curAudio.currentTime = 0; } catch {}
+      try {
+        curAudio.onplaying = null;
+        curAudio.oncanplaythrough = null;
+        curAudio.onended = null;
+        curAudio.onerror = null;
+        curAudio.pause();
+        curAudio.currentTime = 0;
+      } catch {}
       curAudio = null;
     }
     if (typeof window !== "undefined" && window.speechSynthesis) {
@@ -144,10 +159,33 @@
         const a = new Audio(yUrl);
         a.playbackRate = 0.92;
         curAudio = a;
-        a.onended = () => { if (onEnd) onEnd(); };
-        a.onerror = () => speakKidsTTS(fallbackText, 0.82, onEnd);
+        let yFell = false;
+        const onReady = () => {
+          if (curAudio === a) clearYoudaoWordTimer();
+        };
+        const yFail = () => {
+          if (yFell || curAudio !== a) return;
+          yFell = true;
+          clearYoudaoWordTimer();
+          try {
+            a.onplaying = null;
+            a.oncanplaythrough = null;
+            a.onended = null;
+            a.onerror = null;
+            a.pause();
+            a.src = "";
+          } catch {}
+          if (curAudio === a) curAudio = null;
+          speakKidsTTS(fallbackText, 0.82, onEnd);
+        };
+        a.onplaying = onReady;
+        a.oncanplaythrough = onReady;
+        a.onended = () => { clearYoudaoWordTimer(); if (onEnd) onEnd(); };
+        a.onerror = yFail;
+        // VPN 下有道超时 1200ms 自动无缝竞速回退本地 TTS
+        youdaoWordTimer = setTimeout(yFail, 1200);
         const p = a.play();
-        if (p && p.catch) p.catch(() => speakKidsTTS(fallbackText, 0.82, onEnd));
+        if (p && p.catch) p.catch(yFail);
       } else {
         speakKidsTTS(fallbackText, 0.84, onEnd);
       }
@@ -328,6 +366,17 @@
       if (action === "play_pause") { window.__BILINGO_MEDIA_CMD("play_pause"); notifyKidsContext(); return; }
       if (action === "next_para") { window.__BILINGO_MEDIA_CMD("next"); notifyKidsContext(); return; }
       if (action === "prev_para") { window.__BILINGO_MEDIA_CMD("prev"); notifyKidsContext(); return; }
+      if (action === "page_down" || action === "page_up") {
+        const dir = action === "page_down" ? 1 : -1;
+        if (state.storyIdx !== null && !state.gameMode) {
+          window.__BILINGO_MEDIA_CMD(dir > 0 ? "next" : "prev");
+          notifyKidsContext();
+        } else {
+          const step = Math.round((window.innerHeight || 600) * 0.85);
+          try { window.scrollBy({ top: dir * step, behavior: "instant" }); } catch { window.scrollBy(0, dir * step); }
+        }
+        return;
+      }
       if (action === "set_kids_level") {
         const lv = Number(arg) || 0;
         stopAuto(); clearRecording(); state.storyIdx = null; state.levelFilter = lv; render(); return;
@@ -430,12 +479,17 @@
       if (!s) return;
       notifyKidsAudio(true, story, idx);
       const mp3 = story.audioDir ? story.audioDir + "/s" + idx + ".mp3" : "";
-      if (story.audioDir && idx + 1 < story.sentences.length && typeof Audio !== "undefined") {
-        try {
-          const pre = new Audio();
-          pre.preload = "auto";
-          pre.src = resolveKidsAudioUrl(story.audioDir + "/s" + (idx + 1) + ".mp3");
-        } catch {}
+      if (story.audioDir && idx + 1 < story.sentences.length) {
+        const nextUrl = resolveKidsAudioUrl(story.audioDir + "/s" + (idx + 1) + ".mp3");
+        if (window.BilingoNative && typeof window.BilingoNative.preloadAudio === "function") {
+          try { window.BilingoNative.preloadAudio(nextUrl); } catch {}
+        } else if (typeof Audio !== "undefined") {
+          try {
+            const pre = new Audio();
+            pre.preload = "auto";
+            pre.src = nextUrl;
+          } catch {}
+        }
       }
       playAudioOrFallback(mp3, s.en, false, () => {
         if (!state.autoPlaying) notifyKidsAudio(false, story, idx);
@@ -806,27 +860,12 @@
       root.appendChild(el("div", { className: "k-wrap" }, top, box));
     }
 
-    function renderStory(root, story) {
-      const sent = story.sentences[state.pageIdx];
-      const top = el("div", { className: "k-top" },
-        el("button", { type: "button", className: "k-pill", onClick: () => { stopAuto(); clearRecording(); state.storyIdx = null; render(); } }, "← 返回 20 篇阶梯书架"),
-        el("div", { style: { display: "flex", gap: "8px", flexWrap: "wrap" } },
-          el("span", { className: "k-pill", style: { background: "#fffbeb", cursor: "default" } }, story.levelLabel || "⭐ 1星"),
-          el("button", {
-            type: "button", className: "k-pill",
-            style: { background: state.showZh ? "#fef3c7" : "#ffffff" },
-            onClick: () => { state.showZh = !state.showZh; render(); }
-          }, state.showZh ? "隐藏中文" : "显示中文"),
-          el("button", {
-            type: "button", className: "k-pill",
-            style: { background: "#dcfce7", borderColor: "#86efac", color: "#166534" },
-            onClick: () => startGame(story)
-          }, "🎮 闯关拿贴纸")
-        )
-      );
+    let mountedStory = null;
 
-      const wordNodes = sent.en.split(/([A-Za-z][A-Za-z’'-]*)/).map((tok) => {
-        if (!/[A-Za-z]/.test(tok)) return el("span", null, tok);
+    function buildSentenceNodes(enText) {
+      return String(enText || "").split(/([A-Za-z][A-Za-z’'-]*)/).map((tok) => {
+        if (!tok) return null;
+        if (!/[A-Za-z]/.test(tok)) return document.createTextNode(tok);
         return el("span", {
           className: "k-tap-word",
           title: "点一下听老师慢读这个词",
@@ -838,86 +877,166 @@
           }
         }, tok);
       });
+    }
 
+    function patchStoryStage(story) {
+      if (!mountedStory || mountedStory.storyId !== story.id) return false;
+      const sent = story.sentences[state.pageIdx];
+      if (!sent) return false;
       const isLastPage = state.pageIdx >= story.sentences.length - 1;
+
+      // 1. 顶部显示中文切换按钮
+      if (mountedStory.showZhBtn) {
+        mountedStory.showZhBtn.style.background = state.showZh ? "#fef3c7" : "#ffffff";
+        mountedStory.showZhBtn.textContent = state.showZh ? "隐藏中文" : "显示中文";
+      }
+
+      // 2. 圆点进度局部更新（不重建按钮）
+      mountedStory.dotBtns.forEach((btn, i) => {
+        const act = i === state.pageIdx;
+        btn.classList.toggle("active", act);
+        btn.style.background = act ? story.accent : "";
+      });
+
+      // 3. 句号与角色名局部更新
+      mountedStory.metaLine.textContent = story.titleEn + " · 第 " + (state.pageIdx + 1) + " / " + story.sentences.length + " 句（点任意单词都会发声）";
+      mountedStory.speakerWrap.innerHTML = "";
+      if (sent.speaker) {
+        mountedStory.speakerWrap.style.display = "";
+        mountedStory.speakerWrap.appendChild(el("span", { className: "speaker-pill" }, "🎭 " + sent.speaker));
+      } else {
+        mountedStory.speakerWrap.style.display = "none";
+      }
+
+      // 4. 英文句与中文译文局部更新
+      mountedStory.sentenceWrap.innerHTML = "";
+      buildSentenceNodes(sent.en).forEach((node) => { if (node) mountedStory.sentenceWrap.appendChild(node); });
+
+      if (state.showZh) {
+        mountedStory.zhWrap.style.display = "";
+        mountedStory.zhWrap.textContent = sent.zh || "";
+      } else {
+        mountedStory.zhWrap.style.display = "none";
+      }
+
+      // 5. 控制按钮局部更新
+      mountedStory.controlsWrap.innerHTML = "";
+      mountedStory.controlsWrap.append(
+        el("button", {
+          type: "button", className: "k-big-btn",
+          style: { background: "#f3f4f6", color: "#374151" },
+          disabled: state.pageIdx === 0,
+          onClick: () => { stopAuto(); clearRecording(); state.pageIdx = Math.max(0, state.pageIdx - 1); patchStoryStage(story); playCurrentSentence(story, state.pageIdx); }
+        }, "← 上一句"),
+        el("button", {
+          type: "button", className: "k-big-btn",
+          style: { background: story.accent, color: "#ffffff" },
+          onClick: () => { stopAuto(); playCurrentSentence(story, state.pageIdx); }
+        }, "🔊 听这一句"),
+        el("button", {
+          type: "button", className: "k-big-btn",
+          style: state.autoPlaying
+            ? { background: "#dc2626", color: "#ffffff" }
+            : { background: "#fef3c7", color: "#92400e" },
+          onClick: () => { if (state.autoPlaying) { stopAuto(); patchStoryStage(story); } else startAutoPlay(story); }
+        }, state.autoPlaying ? "⏹ 停止连播" : "▶ 自动演广播剧"),
+        !isLastPage
+          ? el("button", {
+              type: "button", className: "k-big-btn",
+              style: { background: "#16a34a", color: "#ffffff" },
+              onClick: () => { stopAuto(); clearRecording(); state.pageIdx += 1; patchStoryStage(story); playCurrentSentence(story, state.pageIdx); }
+            }, "下一句 →")
+          : el("button", {
+              type: "button", className: "k-big-btn",
+              style: { background: "#eab308", color: "#1f2937" },
+              onClick: () => startGame(story)
+            }, "🎮 闯关拿贴纸 →")
+      );
+
+      // 6. 录音区局部更新
+      mountedStory.recordStrip.innerHTML = "";
+      const recNodes = [
+        el("button", {
+          type: "button",
+          className: "k-big-btn" + (state.isRecording ? " rec-pulse" : ""),
+          style: state.isRecording
+            ? { background: "#dc2626", color: "#ffffff", fontSize: "15px", padding: "10px 18px" }
+            : { background: "#fce7f3", color: "#9d174d", border: "2px solid #f9a8d4", fontSize: "15px", padding: "9px 18px" },
+          onClick: toggleKidRecording
+        }, state.isRecording ? "⏹ 读完点这里停止" : "🎙️ 我来跟读演一遍"),
+        state.recordedBlobUrl && el("button", {
+          type: "button",
+          className: "k-big-btn",
+          style: { background: "#e0f2fe", color: "#075985", fontSize: "15px", padding: "9px 18px" },
+          onClick: () => playRecordedVoice()
+        }, "👧 听听我的声音"),
+        state.recordedBlobUrl && el("button", {
+          type: "button",
+          className: "k-big-btn",
+          style: { background: "#dcfce7", color: "#166534", fontSize: "15px", padding: "9px 18px" },
+          onClick: () => {
+            playCurrentSentence(story, state.pageIdx, () => {
+              setTimeout(() => playRecordedVoice(), 400);
+            });
+          }
+        }, "👩‍🏫 角色原声 vs 我读"),
+        state.recordHint && el("div", { style: { width: "100%", textAlign: "center", fontSize: "13.5px", color: "#9d174d", fontWeight: "700" } }, state.recordHint)
+      ].filter(Boolean);
+      recNodes.forEach((n) => mountedStory.recordStrip.appendChild(n));
+
+      // 7. 家长小抄局部展开/收起
+      if (mountedStory.parentArrow) mountedStory.parentArrow.textContent = state.showParent ? "收起 ▲" : "展开 ▼";
+      if (mountedStory.parentContent) mountedStory.parentContent.style.display = state.showParent ? "" : "none";
+
+      notifyKidsContext();
+      return true;
+    }
+
+    function renderStory(root, story) {
+      const showZhBtn = el("button", {
+        type: "button", className: "k-pill",
+        style: { background: state.showZh ? "#fef3c7" : "#ffffff" },
+        onClick: () => { state.showZh = !state.showZh; patchStoryStage(story); }
+      }, state.showZh ? "隐藏中文" : "显示中文");
+
+      const top = el("div", { className: "k-top" },
+        el("button", { type: "button", className: "k-pill", onClick: () => { stopAuto(); clearRecording(); state.storyIdx = null; render(); } }, "← 返回 20 篇阶梯书架"),
+        el("div", { style: { display: "flex", gap: "8px", flexWrap: "wrap" } },
+          el("span", { className: "k-pill", style: { background: "#fffbeb", cursor: "default" } }, story.levelLabel || "⭐ 1星"),
+          showZhBtn,
+          el("button", {
+            type: "button", className: "k-pill",
+            style: { background: "#dcfce7", borderColor: "#86efac", color: "#166534" },
+            onClick: () => startGame(story)
+          }, "🎮 闯关拿贴纸")
+        )
+      );
+
+      const dotBtns = story.sentences.map((_, i) =>
+        el("button", {
+          type: "button",
+          className: "stage-dot" + (i === state.pageIdx ? " active" : ""),
+          style: i === state.pageIdx ? { background: story.accent } : null,
+          onClick: () => { stopAuto(); clearRecording(); state.pageIdx = i; patchStoryStage(story); playCurrentSentence(story, i); }
+        })
+      );
+      const dotsWrap = el("div", { className: "stage-dots" }, dotBtns);
+      const metaLine = el("div", { style: { textAlign: "center", fontSize: "13px", fontWeight: "700", color: story.accent, marginTop: "4px" } });
+      const speakerWrap = el("div", { style: { textAlign: "center" } });
+      const sentenceWrap = el("div", { className: "stage-sentence" });
+      const zhWrap = el("div", { className: "stage-zh" });
+      const controlsWrap = el("div", { className: "stage-controls" });
+      const recordStrip = el("div", { className: "record-strip" });
+
       const stage = el("section", { className: "stage-card" },
         buildArtNode(story, true),
-        el("div", { className: "stage-dots" },
-          story.sentences.map((_, i) =>
-            el("button", {
-              type: "button",
-              className: "stage-dot" + (i === state.pageIdx ? " active" : ""),
-              style: i === state.pageIdx ? { background: story.accent } : null,
-              onClick: () => { stopAuto(); clearRecording(); state.pageIdx = i; render(); playCurrentSentence(story, i); }
-            })
-          )
-        ),
-        el("div", { style: { textAlign: "center", fontSize: "13px", fontWeight: "700", color: story.accent, marginTop: "4px" } },
-          story.titleEn + " · 第 " + (state.pageIdx + 1) + " / " + story.sentences.length + " 句（点任意单词都会发声）"
-        ),
-        sent.speaker && el("div", { style: { textAlign: "center" } },
-          el("span", { className: "speaker-pill" }, "🎭 " + sent.speaker)
-        ),
-        el("div", { className: "stage-sentence" }, wordNodes),
-        state.showZh && el("div", { className: "stage-zh" }, sent.zh),
-        el("div", { className: "stage-controls" },
-          el("button", {
-            type: "button", className: "k-big-btn",
-            style: { background: "#f3f4f6", color: "#374151" },
-            disabled: state.pageIdx === 0,
-            onClick: () => { stopAuto(); clearRecording(); state.pageIdx = Math.max(0, state.pageIdx - 1); render(); playCurrentSentence(story, state.pageIdx); }
-          }, "← 上一句"),
-          el("button", {
-            type: "button", className: "k-big-btn",
-            style: { background: story.accent, color: "#ffffff" },
-            onClick: () => { stopAuto(); playCurrentSentence(story, state.pageIdx); }
-          }, "🔊 听这一句"),
-          el("button", {
-            type: "button", className: "k-big-btn",
-            style: state.autoPlaying
-              ? { background: "#dc2626", color: "#ffffff" }
-              : { background: "#fef3c7", color: "#92400e" },
-            onClick: () => { if (state.autoPlaying) { stopAuto(); render(); } else startAutoPlay(story); }
-          }, state.autoPlaying ? "⏹ 停止连播" : "▶ 自动演广播剧"),
-          !isLastPage
-            ? el("button", {
-                type: "button", className: "k-big-btn",
-                style: { background: "#16a34a", color: "#ffffff" },
-                onClick: () => { stopAuto(); clearRecording(); state.pageIdx += 1; render(); playCurrentSentence(story, state.pageIdx); }
-              }, "下一句 →")
-            : el("button", {
-                type: "button", className: "k-big-btn",
-                style: { background: "#eab308", color: "#1f2937" },
-                onClick: () => startGame(story)
-              }, "🎮 闯关拿贴纸 →")
-        ),
-        el("div", { className: "record-strip" },
-          el("button", {
-            type: "button",
-            className: "k-big-btn" + (state.isRecording ? " rec-pulse" : ""),
-            style: state.isRecording
-              ? { background: "#dc2626", color: "#ffffff", fontSize: "15px", padding: "10px 18px" }
-              : { background: "#fce7f3", color: "#9d174d", border: "2px solid #f9a8d4", fontSize: "15px", padding: "9px 18px" },
-            onClick: toggleKidRecording
-          }, state.isRecording ? "⏹ 读完点这里停止" : "🎙️ 我来跟读演一遍"),
-          state.recordedBlobUrl && el("button", {
-            type: "button",
-            className: "k-big-btn",
-            style: { background: "#e0f2fe", color: "#075985", fontSize: "15px", padding: "9px 18px" },
-            onClick: () => playRecordedVoice()
-          }, "👧 听听我的声音"),
-          state.recordedBlobUrl && el("button", {
-            type: "button",
-            className: "k-big-btn",
-            style: { background: "#dcfce7", color: "#166534", fontSize: "15px", padding: "9px 18px" },
-            onClick: () => {
-              playCurrentSentence(story, state.pageIdx, () => {
-                setTimeout(() => playRecordedVoice(), 400);
-              });
-            }
-          }, "👩‍🏫 角色原声 vs 我读"),
-          state.recordHint && el("div", { style: { width: "100%", textAlign: "center", fontSize: "13.5px", color: "#9d174d", fontWeight: "700" } }, state.recordHint)
-        )
+        dotsWrap,
+        metaLine,
+        speakerWrap,
+        sentenceWrap,
+        zhWrap,
+        controlsWrap,
+        recordStrip
       );
 
       const wordsSection = el("div", null,
@@ -963,34 +1082,60 @@
         )
       );
 
-      const parentBox = el("section", { className: "parent-box" },
-        el("button", {
-          type: "button", className: "parent-toggle",
-          onClick: () => { state.showParent = !state.showParent; render(); }
-        },
-          el("span", null, "👨‍👩‍👧 家长伴读小抄（故事寓意 + 亲子英文提问 + 对应深度文章）"),
-          el("span", null, state.showParent ? "收起 ▲" : "展开 ▼")
-        ),
-        state.showParent && el("div", { style: { marginTop: "12px", fontSize: "14px", color: "#334155", lineHeight: "1.7" } },
-          el("div", { style: { marginBottom: "8px" } }, el("b", null, "💡 亲子寓意："), story.moralZh),
-          el("div", { style: { marginBottom: "8px" } },
-            el("b", null, "🗣️ 可以这样和孩子互动提问："),
-            el("ul", { style: { margin: "4px 0 0 18px", padding: "0" } },
-              story.parentTips.map((t) => el("li", null, t))
-            )
-          ),
-          el("div", { style: { marginTop: "10px", paddingTop: "10px", borderTop: "1px solid #e2e8f0" } },
-            "📚 对应初中/成人文章：",
-            el("a", { href: story.parentFile, style: { color: "#1d4ed8", fontWeight: "700" } }, story.parentTitle + " →")
+      const parentArrow = el("span", null, state.showParent ? "收起 ▲" : "展开 ▼");
+      const parentContent = el("div", { style: { marginTop: "12px", fontSize: "14px", color: "#334155", lineHeight: "1.7", display: state.showParent ? "" : "none" } },
+        el("div", { style: { marginBottom: "8px" } }, el("b", null, "💡 亲子寓意："), story.moralZh),
+        el("div", { style: { marginBottom: "8px" } },
+          el("b", null, "🗣️ 可以这样和孩子互动提问："),
+          el("ul", { style: { margin: "4px 0 0 18px", padding: "0" } },
+            story.parentTips.map((t) => el("li", null, t))
           )
+        ),
+        el("div", { style: { marginTop: "10px", paddingTop: "10px", borderTop: "1px solid #e2e8f0" } },
+          "📚 对应初中/成人文章：",
+          el("a", { href: story.parentFile, style: { color: "#1d4ed8", fontWeight: "700" } }, story.parentTitle + " →")
         )
       );
 
+      const parentBox = el("section", { className: "parent-box" },
+        el("button", {
+          type: "button", className: "parent-toggle",
+          onClick: () => { state.showParent = !state.showParent; patchStoryStage(story); }
+        },
+          el("span", null, "👨‍👩‍👧 家长伴读小抄（故事寓意 + 亲子英文提问 + 对应深度文章）"),
+          parentArrow
+        ),
+        parentContent
+      );
+
       root.appendChild(el("div", { className: "k-wrap" }, top, stage, wordsSection, phonicsSection, parentBox));
+      mountedStory = {
+        storyId: story.id,
+        stage,
+        showZhBtn,
+        dotBtns,
+        metaLine,
+        speakerWrap,
+        sentenceWrap,
+        zhWrap,
+        controlsWrap,
+        recordStrip,
+        parentArrow,
+        parentContent
+      };
+      patchStoryStage(story);
     }
 
     function render() {
       const root = document.getElementById("kids-root");
+      if (state.storyIdx !== null && !state.gameMode) {
+        const story = STORIES[state.storyIdx];
+        if (mountedStory && mountedStory.storyId === story.id && root.contains(mountedStory.stage)) {
+          patchStoryStage(story);
+          return;
+        }
+      }
+      mountedStory = null;
       root.innerHTML = "";
       if (state.storyIdx === null) {
         renderBookshelf(root);

@@ -71,7 +71,7 @@ const sharedDictJs =
 fs.writeFileSync(path.join(rootDir, "assets/shared-dict.js"), sharedDictJs, "utf8");
 new Function(sharedDictJs);
 
-const ASSET_VER = "v=12";
+const ASSET_VER = "v=13";
 const NATIVE_HEAD_SNIPPET = `<script>if(/BilingoReadApp\\//.test(navigator.userAgent)||window.BilingoNative)document.documentElement.classList.add("in-native-app");</script>`;
 
 function buildArticleHtml(data, prevItem, nextItem, totalCount) {
@@ -312,10 +312,10 @@ function buildIndexHtml(allData, kidsCount) {
       grid-template-columns: 1fr;
       gap: 0;
     }
-    @media (min-width: 700px) {
+    @media (min-width: 680px) {
       .title-list { grid-template-columns: repeat(2, 1fr); column-gap: 24px; }
     }
-    @media (min-width: 1024px) {
+    @media (min-width: 1360px) {
       .title-list { grid-template-columns: repeat(3, 1fr); column-gap: 24px; }
     }
     .title-row {
@@ -447,6 +447,39 @@ function buildIndexHtml(allData, kidsCount) {
     const profileModal = S.createProfileModalController(getTheme, () => render());
     let reportCopied = false;
     let reportTimer = 0;
+    const homeScrollDirReporter = S.createScrollDirectionReporter ? S.createScrollDirectionReporter() : { update() {}, suppress() {}, resetUp() {} };
+    let homeScrollRaf = 0;
+    window.addEventListener("scroll", () => {
+      if (homeScrollRaf) return;
+      homeScrollRaf = requestAnimationFrame(() => {
+        homeScrollRaf = 0;
+        homeScrollDirReporter.update(window.scrollY || document.documentElement.scrollTop || 0);
+      });
+    }, { passive: true });
+
+    function updateCopyReportBtnUI() {
+      const btn = document.getElementById("copy-report-btn");
+      if (!btn) return;
+      const { C } = getTheme();
+      btn.textContent = reportCopied ? "✓ 已复制战报" : "📋 复制打卡战报";
+      if (reportCopied) {
+        Object.assign(btn.style, { background: "#16a34a", color: "#fff", border: "none", fontWeight: "700", padding: "7px 12px" });
+      } else {
+        Object.assign(btn.style, { border: "1px solid " + C.btnBd, background: C.btnBg, color: C.text, fontWeight: "400", padding: "7px 12px" });
+      }
+    }
+
+    function triggerCopyReportGlobal() {
+      const report = S.buildStudyReport(CARDS);
+      S.copyText(report).then((ok) => {
+        if (ok) {
+          reportCopied = true;
+          clearTimeout(reportTimer);
+          updateCopyReportBtnUI();
+          reportTimer = setTimeout(() => { reportCopied = false; updateCopyReportBtnUI(); }, 2200);
+        } else alert(report);
+      });
+    }
 
     window.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
@@ -532,17 +565,6 @@ function buildIndexHtml(allData, kidsCount) {
       }, label);
 
       const tierShortMap = { lv1: "🌱 初一", lv2: "🌿 初三", lv3: "🌳 原版" };
-      function triggerCopyReport() {
-        const report = S.buildStudyReport(CARDS);
-        S.copyText(report).then((ok) => {
-          if (ok) {
-            reportCopied = true;
-            clearTimeout(reportTimer);
-            reportTimer = setTimeout(() => { reportCopied = false; render(); }, 2200);
-            render();
-          } else alert(report);
-        });
-      }
 
       const hero = el(
         "header",
@@ -578,9 +600,9 @@ function buildIndexHtml(allData, kidsCount) {
             onClick: () => profileModal.open()
           }, "👤 " + prof.name + " · 同步"),
           el("button", {
-            type: "button", className: "btn",
+            type: "button", id: "copy-report-btn", className: "btn",
             style: reportCopied ? { background: "#16a34a", color: "#fff", border: "none", fontWeight: "700", padding: "7px 12px" } : { ...btnStyle, padding: "7px 12px" },
-            onClick: triggerCopyReport
+            onClick: triggerCopyReportGlobal
           }, reportCopied ? "✓ 已复制战报" : "📋 复制打卡战报"),
           el("button", {
             type: "button", className: "btn",
@@ -866,15 +888,12 @@ function buildIndexHtml(allData, kidsCount) {
         return;
       }
       if (action === "copy_report") {
-        const report = S.buildStudyReport(CARDS);
-        S.copyText(report).then((ok) => {
-          if (ok) {
-            reportCopied = true;
-            clearTimeout(reportTimer);
-            reportTimer = setTimeout(() => { reportCopied = false; render(); }, 2200);
-            render();
-          } else alert(report);
-        });
+        triggerCopyReportGlobal();
+        return;
+      }
+      if (action === "page_down" || action === "page_up") {
+        homeScrollDirReporter.suppress(200);
+        if (S.performInstantPageTurn) S.performInstantPageTurn(action === "page_down" ? 1 : -1);
         return;
       }
       if (action === "focus_search") {
@@ -891,7 +910,7 @@ function buildIndexHtml(allData, kidsCount) {
       if (action === "set_mode" && ["light", "dark", "auto"].includes(arg)) {
         mode = arg; savePrefPatch({ mode: arg }); render(); return;
       }
-      if (action === "jump_top") { window.scrollTo({ top: 0, behavior: "smooth" }); return; }
+      if (action === "jump_top") { homeScrollDirReporter.resetUp(); window.scrollTo({ top: 0, behavior: "smooth" }); return; }
     };
 
     render();

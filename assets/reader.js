@@ -574,7 +574,15 @@
 
   // ---------- 发音引擎 ----------
   let currentAudio = null;
+  let wordAudioTimeout = 0;
   const audioUrlCache = new Map();
+
+  function clearWordAudioTimeout() {
+    if (wordAudioTimeout) {
+      clearTimeout(wordAudioTimeout);
+      wordAudioTimeout = 0;
+    }
+  }
 
   function pickNaturalVoice() {
     if (typeof window === "undefined" || !window.speechSynthesis) return null;
@@ -619,8 +627,15 @@
   }
 
   function stopWordAudio() {
+    clearWordAudioTimeout();
     if (currentAudio) {
-      try { currentAudio.pause(); currentAudio.currentTime = 0; } catch {}
+      try {
+        currentAudio.onplaying = null;
+        currentAudio.oncanplaythrough = null;
+        currentAudio.onerror = null;
+        currentAudio.pause();
+        currentAudio.currentTime = 0;
+      } catch {}
       currentAudio = null;
     }
   }
@@ -644,12 +659,28 @@
         audio.playbackRate = rate;
         currentAudio = audio;
         let fell = false;
+        const onReady = () => {
+          if (currentAudio === audio) clearWordAudioTimeout();
+        };
         const fallback = () => {
-          if (fell) return;
+          if (fell || currentAudio !== audio) return;
           fell = true;
+          clearWordAudioTimeout();
+          try {
+            audio.onplaying = null;
+            audio.oncanplaythrough = null;
+            audio.onerror = null;
+            audio.pause();
+            audio.src = "";
+          } catch {}
+          if (currentAudio === audio) currentAudio = null;
           if (!speakTTSOnce(clean, Math.min(0.95, rate)) && onUnavailable) onUnavailable();
         };
+        audio.onplaying = onReady;
+        audio.oncanplaythrough = onReady;
         audio.onerror = fallback;
+        // VPN 下有道超时 1200ms 自动无缝竞速回退本地浏览器 TTS
+        wordAudioTimeout = setTimeout(fallback, 1200);
         const p = audio.play();
         if (p && typeof p.catch === "function") p.catch(fallback);
         return true;
@@ -658,6 +689,96 @@
       }
     }
     return speakTTSOnce(clean, Math.min(0.95, rate), null, onUnavailable);
+  }
+
+  // ---------- 原生沉浸滚动方向上报（节流+状态去重）与电纸书瞬时翻屏 ----------
+  function createScrollDirectionReporter() {
+    let lastY = typeof window !== "undefined" ? (window.scrollY || 0) : 0;
+    let accum = 0;
+    let lastSent = "up";
+    let suppressUntil = 0;
+
+    function emit(dir) {
+      if (dir === lastSent) return;
+      lastSent = dir;
+      try {
+        if (window.BilingoNative && typeof window.BilingoNative.onScrollDirection === "function") {
+          window.BilingoNative.onScrollDirection(dir);
+        }
+      } catch {}
+    }
+
+    return {
+      suppress(ms) {
+        suppressUntil = Date.now() + (ms || 260);
+        lastY = typeof window !== "undefined" ? (window.scrollY || 0) : 0;
+        accum = 0;
+      },
+      resetUp() {
+        lastY = typeof window !== "undefined" ? (window.scrollY || 0) : 0;
+        accum = 0;
+        emit("up");
+      },
+      update(scrollTop) {
+        const y = Math.max(0, Number(scrollTop) || 0);
+        if (Date.now() < suppressUntil) {
+          lastY = y;
+          accum = 0;
+          return;
+        }
+        if (y <= 120) {
+          lastY = y;
+          accum = 0;
+          emit("up");
+          return;
+        }
+        const dy = y - lastY;
+        lastY = y;
+        if (Math.abs(dy) < 0.5) return;
+        if ((dy > 0 && accum < 0) || (dy < 0 && accum > 0)) accum = dy;
+        else accum += dy;
+
+        if (accum > 28) {
+          accum = 0;
+          emit("down");
+        } else if (accum < -16) {
+          accum = 0;
+          emit("up");
+        }
+      }
+    };
+  }
+
+  let pageGuideTimer = 0;
+  function performInstantPageTurn(dir) {
+    if (typeof window === "undefined") return;
+    const vh = window.innerHeight || document.documentElement.clientHeight || 600;
+    const prevY = window.scrollY || document.documentElement.scrollTop || 0;
+    const step = Math.round(vh * 0.85);
+    try {
+      window.scrollBy({ top: dir * step, behavior: "instant" });
+    } catch {
+      window.scrollBy(0, dir * step);
+    }
+    const nextY = window.scrollY || document.documentElement.scrollTop || 0;
+    const moved = Math.abs(nextY - prevY);
+    if (moved < 20) return;
+
+    const guideTop = dir > 0
+      ? Math.max(44, Math.min(vh - 44, vh - moved))
+      : Math.max(44, Math.min(vh - 44, moved));
+
+    const old = document.getElementById("bilingo-page-guide");
+    if (old) old.remove();
+    clearTimeout(pageGuideTimer);
+    const guide = document.createElement("div");
+    guide.id = "bilingo-page-guide";
+    guide.className = "page-turn-guide";
+    guide.style.top = Math.round(guideTop) + "px";
+    document.body.appendChild(guide);
+    pageGuideTimer = setTimeout(() => {
+      if (guide.parentNode) guide.remove();
+    }, 1050);
   }
 
   function el(tag, attrs, ...children) {
@@ -1420,6 +1541,8 @@
     copyText,
     buildStudyReport,
     playWord,
+    createScrollDirectionReporter,
+    performInstantPageTurn,
     createVocabModalController,
     createProfileModalController
   };
@@ -1546,7 +1669,7 @@
       mode: ["light", "dark", "auto"].includes(saved.mode) ? saved.mode : "auto",
       tocOpenDesktop: typeof saved.tocOpenDesktop === "boolean"
         ? saved.tocOpenDesktop
-        : (typeof window !== "undefined" ? window.innerWidth >= 1180 : true),
+        : (typeof window !== "undefined" ? window.innerWidth >= 1280 : true),
       rate: SPEEDS.includes(saved.rate) ? saved.rate : 0.9,
       expandAllGrammar: false,
       openGrammarRows: new Set(),
@@ -1663,6 +1786,7 @@
     let recTimer = 0;
 
     function clearShadowRecording() {
+      const prevRow = state.recRow !== null ? state.recRow : state.recRowSaved;
       clearTimeout(recTimer);
       recTimer = 0;
       if (mediaRecorder && mediaRecorder.state !== "inactive") {
@@ -1680,6 +1804,53 @@
         state.recBlobUrl = "";
       }
       state.recRowSaved = null;
+      if (prevRow !== null && prevRow !== undefined) updateRowRecUI(prevRow);
+    }
+
+    function buildShadowRecBar(rowIdx) {
+      const { C } = getTheme();
+      const btnStyle = { border: "1px solid " + C.btnBd, background: C.btnBg, color: C.text };
+      return el("div", {
+        className: "shadow-rec-bar",
+        style: { background: C.card, border: "1px solid " + C.accent, color: C.text }
+      },
+        el("span", { style: { fontWeight: "600" } }, "🎤 口语跟读已录好："),
+        el("div", { style: { display: "flex", gap: "6px", flexWrap: "wrap" } },
+          el("button", { type: "button", className: "btn", style: btnStyle, onClick: playShadowRecorded }, "▶ 听我的发音"),
+          el("button", {
+            type: "button", className: "btn",
+            style: { background: C.accent, color: C.accentText, border: "none", fontWeight: "600" },
+            onClick: () => {
+              readParagraph(rowIdx, "single", () => {
+                setTimeout(() => playShadowRecorded(), 350);
+              });
+            }
+          }, "🔄 播客原声 vs 我读"),
+          el("button", { type: "button", className: "btn", style: btnStyle, onClick: () => { clearShadowRecording(); } }, "✕")
+        )
+      );
+    }
+
+    function updateRowRecUI(rowIdx) {
+      if (rowIdx === null || rowIdx === undefined) return;
+      const rowEl = document.getElementById("row-wrap-" + rowIdx);
+      if (!rowEl) return;
+      const isRecThis = state.isRecording && state.recRow === rowIdx;
+      const hasRecSavedThis = !state.isRecording && state.recRowSaved === rowIdx && !!state.recBlobUrl;
+      rowEl.classList.toggle("rec-open", isRecThis || hasRecSavedThis);
+      const recBtn = rowEl.querySelector("[data-act='record']");
+      if (recBtn) {
+        recBtn.classList.toggle("rec-active", isRecThis);
+        recBtn.textContent = isRecThis ? "⏹停止录音" : "🎙️";
+      }
+      const existingBar = rowEl.querySelector(".shadow-rec-bar");
+      if (existingBar) existingBar.remove();
+      if (hasRecSavedThis) {
+        const gDrawer = rowEl.querySelector(".grammar-drawer");
+        const bar = buildShadowRecBar(rowIdx);
+        if (gDrawer) rowEl.insertBefore(bar, gDrawer);
+        else rowEl.appendChild(bar);
+      }
     }
 
     async function toggleParagraphRecord(rowIdx) {
@@ -1704,7 +1875,7 @@
         mediaRecorder = rec;
         state.recRow = rowIdx;
         state.isRecording = true;
-        renderPage();
+        updateRowRecUI(rowIdx);
         rec.ondataavailable = (e) => { if (e.data && e.data.size > 0) chunks.push(e.data); };
         rec.onstop = () => {
           if (mediaStream) {
@@ -1717,7 +1888,7 @@
             state.recBlobUrl = URL.createObjectURL(blob);
             state.recRowSaved = rowIdx;
           }
-          renderPage();
+          updateRowRecUI(rowIdx);
         };
         rec.start();
         recTimer = setTimeout(() => {
@@ -1729,7 +1900,7 @@
         state.isRecording = false;
         state.recRow = null;
         alert("请允许麦克风权限后再进行跟读录音。");
-        renderPage();
+        updateRowRecUI(rowIdx);
       }
     }
 
@@ -1774,11 +1945,20 @@
     }, 1000);
 
     document.addEventListener("visibilitychange", () => {
-      if (document.visibilityState === "hidden") flushReadingTime();
-      else markActive();
+      if (document.visibilityState === "hidden") {
+        flushReadingTime();
+        flushResumePosition();
+      } else {
+        markActive();
+      }
+    });
+    window.addEventListener("pagehide", () => {
+      flushReadingTime();
+      flushResumePosition();
     });
     window.addEventListener("beforeunload", () => {
       flushReadingTime();
+      flushResumePosition();
       stopReading(false);
       clearShadowRecording();
     });
@@ -1892,13 +2072,19 @@
     function preloadNextParagraphAudio(fromIdx) {
       const P = curTier.P;
       const audioDir = curTier.audioDir;
-      if (!audioDir || typeof Audio === "undefined") return;
+      if (!audioDir) return;
       let nextIdx = fromIdx + 1;
       while (nextIdx < P.length && P[nextIdx][0] === "img") nextIdx++;
       if (nextIdx >= P.length) return;
       const nextUrl = resolveMediaAudioUrl(audioDir.replace(/\/$/, "") + "/p" + String(nextIdx).padStart(3, "0") + ".mp3");
       if (preloadUrl === nextUrl) return;
       preloadUrl = nextUrl;
+      // 原生 App 内通过非阻塞异步桥预缓存，杜绝堵死 WebView 拦截线程
+      if (window.BilingoNative && typeof window.BilingoNative.preloadAudio === "function") {
+        try { window.BilingoNative.preloadAudio(nextUrl); } catch {}
+        return;
+      }
+      if (typeof Audio === "undefined") return;
       try {
         preloadAudio = new Audio();
         preloadAudio.preload = "auto";
@@ -1948,6 +2134,58 @@
       } catch {}
     }
 
+    function updateRateUI() {
+      document.querySelectorAll("[data-rate-btn]").forEach((btn) => {
+        const prefix = btn.getAttribute("data-rate-prefix") || "";
+        btn.textContent = prefix + state.rate + "x";
+      });
+      notifyNativePageContext();
+    }
+
+    function applyFontSizeLocal(nextFs) {
+      const clamped = Math.max(14, Math.min(28, nextFs));
+      if (clamped === state.fs) return;
+      captureCurrentAnchorFromDom();
+      state.fs = clamped;
+      persist();
+      document.documentElement.style.setProperty("--fs", state.fs + "px");
+      document.body.style.fontSize = state.fs + "px";
+      document.querySelectorAll("[data-fs-label]").forEach((btn) => {
+        btn.textContent = "字号− (" + state.fs + ")";
+      });
+      syncResponsiveStacking();
+      requestAnimationFrame(() => restoreReadingAnchor());
+      notifyNativePageContext();
+    }
+
+    function toggleAllGrammarLocal() {
+      const { C } = getTheme();
+      const gMap = curTier ? curTier.GRAMMAR : {};
+      const gKeys = Object.keys(gMap);
+      state.expandAllGrammar = !state.expandAllGrammar;
+      state.openGrammarRows.clear();
+      if (state.expandAllGrammar) gKeys.forEach((k) => state.openGrammarRows.add(Number(k)));
+      gKeys.forEach((k) => {
+        const drawerEl = document.getElementById("grammar-drawer-" + k);
+        if (drawerEl) drawerEl.classList.toggle("open", state.expandAllGrammar);
+        const btn = document.querySelector("[data-grammar-toggle='" + k + "']");
+        if (btn) btn.textContent = state.expandAllGrammar ? "收起拆句 ▲" : "🔍 拆句";
+      });
+      document.querySelectorAll("[data-grammar-all-btn]").forEach((btn) => {
+        const modeLabel = btn.getAttribute("data-grammar-all-btn");
+        if (modeLabel === "desktop") {
+          btn.textContent = state.expandAllGrammar ? "🔍 收起拆句" : "🔍 难句拆解(" + gKeys.length + ")";
+          btn.style.background = state.expandAllGrammar ? C.grammarBg : C.btnBg;
+          btn.style.color = state.expandAllGrammar ? C.grammarAccent : C.text;
+          btn.style.borderColor = state.expandAllGrammar ? C.grammarBd : C.btnBd;
+          btn.style.fontWeight = state.expandAllGrammar ? "700" : "400";
+        } else {
+          btn.textContent = state.expandAllGrammar ? "🔍 收起拆句" : "🔍 全部拆句(" + gKeys.length + ")";
+        }
+      });
+      notifyNativePageContext();
+    }
+
     window.__BILINGO_ACTION = function (action, arg) {
       if (action === "go_home") { window.location.href = "index.html"; return; }
       if (action === "go_kids") { window.location.href = "kids.html"; return; }
@@ -1956,12 +2194,27 @@
       if (action === "next_para") { window.__BILINGO_MEDIA_CMD("next"); notifyNativePageContext(); return; }
       if (action === "prev_para") { window.__BILINGO_MEDIA_CMD("prev"); notifyNativePageContext(); return; }
       if (action === "stop_audio") { window.__BILINGO_MEDIA_CMD("stop"); notifyNativePageContext(); return; }
+      if (action === "page_down") {
+        scrollDirReporter.suppress(200);
+        performInstantPageTurn(1);
+        return;
+      }
+      if (action === "page_up") {
+        scrollDirReporter.suppress(200);
+        performInstantPageTurn(-1);
+        return;
+      }
+      if (action === "restore_anchor") {
+        syncResponsiveStacking();
+        requestAnimationFrame(() => restoreReadingAnchor());
+        return;
+      }
       if (action === "cycle_view") { cycleViewMobile(); return; }
       if (action === "set_view" && ["both", "wise", "blind", "en", "zh"].includes(arg)) {
         state.view = arg;
         if (arg === "blind") state.revealedRows.clear();
         if (arg === "wise") state.openWiseRows.clear();
-        if (arg === "zh") { state.pop = null; renderWordSheet(); }
+        if (arg === "zh") { closeWordSheet(false); }
         persist();
         renderPage();
         return;
@@ -1974,20 +2227,16 @@
         state.rate = SPEEDS[(SPEEDS.indexOf(state.rate) + 1) % SPEEDS.length];
         persist();
         if (state.speakRow !== null) readParagraph(state.speakRow, state.speakMode);
-        else renderPage();
+        updateRateUI();
         return;
       }
-      if (action === "font_inc") { preserveReadingAnchor(() => { state.fs = Math.min(28, state.fs + 1); persist(); renderPage(); }); return; }
-      if (action === "font_dec") { preserveReadingAnchor(() => { state.fs = Math.max(14, state.fs - 1); persist(); renderPage(); }); return; }
+      if (action === "font_inc") { applyFontSizeLocal(state.fs + 1); return; }
+      if (action === "font_dec") { applyFontSizeLocal(state.fs - 1); return; }
       if (action === "set_mode" && ["light", "dark", "auto"].includes(arg)) {
         state.mode = arg; persist(); renderPage(); renderWordSheet(); return;
       }
       if (action === "toggle_grammar") {
-        const gMap = curTier ? curTier.GRAMMAR : {};
-        state.expandAllGrammar = !state.expandAllGrammar;
-        state.openGrammarRows.clear();
-        if (state.expandAllGrammar) Object.keys(gMap).forEach((k) => state.openGrammarRows.add(Number(k)));
-        renderPage();
+        toggleAllGrammarLocal();
         return;
       }
       if (action === "open_vocab") { vocabModal.open(getDueVocab().length ? "quiz" : "list"); return; }
@@ -2040,8 +2289,21 @@
     function syncNativeOverlayLock() {
       try {
         if (!window.BilingoNative || typeof window.BilingoNative.setSwipeRefreshEnabled !== "function") return;
-        const locked = !!(state.drawerOpen || state.pop || vocabModal.isOpen() || profileModal.isOpen());
+        const isTabletSheet = !!(state.pop && window.innerWidth >= 600);
+        const locked = !!(state.drawerOpen || (state.pop && !isTabletSheet) || vocabModal.isOpen() || profileModal.isOpen());
         window.BilingoNative.setSwipeRefreshEnabled(!locked);
+      } catch {}
+    }
+
+    let lastWordSheetOpen = false;
+    function notifyNativeWordSheetState(open) {
+      const next = !!open;
+      if (next === lastWordSheetOpen) return;
+      lastWordSheetOpen = next;
+      try {
+        if (window.BilingoNative && typeof window.BilingoNative.onWordSheetState === "function") {
+          window.BilingoNative.onWordSheetState(next);
+        }
       } catch {}
     }
 
@@ -2054,6 +2316,28 @@
       } catch {}
     }
     syncKeepScreenOnPref();
+
+    let idleCacheHandle = 0;
+    function scheduleIdleRefreshCache() {
+      if (typeof window === "undefined") return;
+      if (idleCacheHandle) {
+        if (typeof window.cancelIdleCallback === "function") {
+          try { window.cancelIdleCallback(idleCacheHandle); } catch {}
+        } else {
+          clearTimeout(idleCacheHandle);
+        }
+        idleCacheHandle = 0;
+      }
+      const run = () => {
+        idleCacheHandle = 0;
+        refreshNativeCacheStatus();
+      };
+      if (typeof window.requestIdleCallback === "function") {
+        idleCacheHandle = window.requestIdleCallback(run, { timeout: 600 });
+      } else {
+        idleCacheHandle = setTimeout(run, 80);
+      }
+    }
 
     function refreshNativeCacheStatus() {
       const urls = getCurrentTierAudioUrls();
@@ -2075,6 +2359,7 @@
         nativeCacheState = { status: "idle", done: 0, total: urls.length };
       }
       updateNativeCacheButtons();
+      notifyNativePageContext();
     }
 
     function updateNativeCacheButtons() {
@@ -2122,7 +2407,62 @@
       notifyNativePageContext();
     };
 
+    let anchorRowIdx = 0;
+    let anchorRowRatio = 0;
+    let anchorLockUntil = 0;
+    let lastWindowWidth = typeof window !== "undefined" ? window.innerWidth : 0;
+
+    function getAnchorTopOffset() {
+      const inNative = document.documentElement.classList.contains("in-native-app");
+      return inNative ? 18 : 68;
+    }
+
+    function captureCurrentAnchorFromDom() {
+      const topOffset = getAnchorTopOffset();
+      // 优先从 IO 追踪的可见段中精确采样，无则回退单次扫可见段
+      let bestIdx = anchorRowIdx;
+      const candidate = document.getElementById("row-wrap-" + bestIdx);
+      if (candidate) {
+        const rect = candidate.getBoundingClientRect();
+        if (rect.bottom > topOffset && rect.top < window.innerHeight) {
+          anchorRowRatio = rect.height > 1 ? Math.max(0, Math.min(0.95, (topOffset - rect.top) / rect.height)) : 0;
+          return;
+        }
+      }
+      const P = curTier ? curTier.P : [];
+      for (let i = 0; i < P.length; i++) {
+        if (P[i][0] === "img") continue;
+        const node = document.getElementById("row-wrap-" + i);
+        if (!node) continue;
+        const rect = node.getBoundingClientRect();
+        if (rect.bottom > topOffset + 8) {
+          anchorRowIdx = i;
+          anchorRowRatio = rect.height > 1 ? Math.max(0, Math.min(0.95, (topOffset - rect.top) / rect.height)) : 0;
+          return;
+        }
+      }
+    }
+
+    function restoreReadingAnchor() {
+      if ((window.scrollY || 0) < 20 && anchorRowIdx === 0 && anchorRowRatio <= 0.02) return;
+      const node = document.getElementById("row-wrap-" + anchorRowIdx);
+      if (!node) return;
+      anchorLockUntil = Date.now() + 280;
+      scrollDirReporter.suppress(320);
+      const topOffset = getAnchorTopOffset();
+      const rect = node.getBoundingClientRect();
+      const targetY = Math.max(0, Math.round(rect.top + (window.scrollY || 0) + anchorRowRatio * rect.height - topOffset));
+      try {
+        window.scrollTo({ top: targetY, behavior: "instant" });
+      } catch {
+        window.scrollTo(0, targetY);
+      }
+    }
+
     function findFirstVisibleRow() {
+      if (anchorRowIdx >= 0 && document.getElementById("row-wrap-" + anchorRowIdx)) {
+        return anchorRowIdx;
+      }
       const P = curTier ? curTier.P : [];
       for (let i = 0; i < P.length; i++) {
         if (P[i][0] === "img") continue;
@@ -2135,11 +2475,10 @@
     }
 
     function preserveReadingAnchor(fn) {
-      const anchor = findFirstVisibleRow();
+      captureCurrentAnchorFromDom();
       fn();
       requestAnimationFrame(() => {
-        const node = document.getElementById("row-wrap-" + anchor);
-        if (node) node.scrollIntoView({ behavior: "auto", block: "start" });
+        restoreReadingAnchor();
       });
     }
 
@@ -2152,8 +2491,33 @@
       document.documentElement.classList.toggle("force-stack-rows", tooNarrowForSplit);
     }
 
+    let resizeAnchorRaf = 0;
     window.addEventListener("resize", () => {
+      const curW = window.innerWidth;
+      const widthChanged = Math.abs(curW - lastWindowWidth) >= 2;
+      lastWindowWidth = curW;
       syncResponsiveStacking();
+      if (widthChanged) {
+        anchorLockUntil = Date.now() + 320;
+        if (resizeAnchorRaf) cancelAnimationFrame(resizeAnchorRaf);
+        resizeAnchorRaf = requestAnimationFrame(() => {
+          resizeAnchorRaf = 0;
+          restoreReadingAnchor();
+        });
+      }
+      if (state.pop) renderWordSheet();
+    });
+
+    window.addEventListener("orientationchange", () => {
+      anchorLockUntil = Date.now() + 420;
+      requestAnimationFrame(() => {
+        syncResponsiveStacking();
+        restoreReadingAnchor();
+      });
+      setTimeout(() => {
+        syncResponsiveStacking();
+        restoreReadingAnchor();
+      }, 140);
     });
 
     window.__BILINGO_MEDIA_CMD = function (cmd) {
@@ -2339,7 +2703,20 @@
       writeJson(ONLINE_CACHE_KEY, persistedOnlineCache);
     }
 
+    let onlineDefAbortController = null;
+    let onlineDefTimeout = 0;
+
+    function abortPendingOnlineDef() {
+      clearTimeout(onlineDefTimeout);
+      onlineDefTimeout = 0;
+      if (onlineDefAbortController) {
+        try { onlineDefAbortController.abort(); } catch {}
+        onlineDefAbortController = null;
+      }
+    }
+
     function fetchOnlineBilingualDef(word) {
+      abortPendingOnlineDef();
       const lw = word.toLowerCase();
       const cached = persistedOnlineCache[lw];
       if (cached && state.pop && state.pop.word.toLowerCase() === lw) {
@@ -2351,11 +2728,19 @@
         renderWordSheet();
         return;
       }
-      const zhPromise = fetch("https://api.mymemory.translated.net/get?q=" + encodeURIComponent(lw) + "&langpair=en|zh-CN")
+      const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+      onlineDefAbortController = controller;
+      const fetchOpts = controller ? { signal: controller.signal } : undefined;
+      if (controller) {
+        onlineDefTimeout = setTimeout(() => {
+          try { controller.abort(); } catch {}
+        }, 3500);
+      }
+      const zhPromise = fetch("https://api.mymemory.translated.net/get?q=" + encodeURIComponent(lw) + "&langpair=en|zh-CN", fetchOpts)
         .then((r) => (r.ok ? r.json() : null))
         .then((d) => { const t = d?.responseData?.translatedText || ""; return /[\u4e00-\u9fff]/.test(t) ? t.trim() : ""; })
         .catch(() => "");
-      const enPromise = fetch("https://api.dictionaryapi.dev/api/v2/entries/en/" + encodeURIComponent(lw))
+      const enPromise = fetch("https://api.dictionaryapi.dev/api/v2/entries/en/" + encodeURIComponent(lw), fetchOpts)
         .then((r) => (r.ok ? r.json() : null))
         .then((data) => {
           if (!Array.isArray(data) || !data[0]) return {};
@@ -2366,6 +2751,14 @@
         })
         .catch(() => ({}));
       Promise.all([zhPromise, enPromise]).then(([zh, enObj]) => {
+        if (onlineDefAbortController === controller) {
+          clearTimeout(onlineDefTimeout);
+          onlineDefTimeout = 0;
+          onlineDefAbortController = null;
+        }
+        if (controller && controller.signal.aborted && (!state.pop || state.pop.word.toLowerCase() !== lw)) {
+          return;
+        }
         const entry = { zh: zh || "", ipa: enObj.ipa || "", pos: enObj.pos || "", def: enObj.def || "" };
         if (entry.zh || entry.def || entry.ipa) saveOnlineCacheEntry(lw, entry);
         if (state.pop && state.pop.word.toLowerCase() === lw) {
@@ -2382,13 +2775,42 @@
       );
     }
 
+    let activeLookupEl = null;
+
+    function setLookupHighlight(elNode) {
+      if (activeLookupEl && activeLookupEl !== elNode) {
+        activeLookupEl.classList.remove("w-lookup-active");
+      }
+      activeLookupEl = elNode || null;
+      if (activeLookupEl) {
+        activeLookupEl.classList.add("w-lookup-active");
+      }
+    }
+
+    function closeWordSheet(resumeContinuous) {
+      abortPendingOnlineDef();
+      setLookupHighlight(null);
+      const resume = resumeContinuous ? pausedForLookup : null;
+      pausedForLookup = null;
+      state.pop = null;
+      renderWordSheet();
+      if (resume && resume.mode === "continuous" && state.speakRow === null) {
+        setTimeout(() => {
+          if (state.speakRow === null && !state.pop) readParagraph(resume.row, resume.mode);
+        }, 180);
+      }
+    }
+
     function renderWordSheet() {
       let host = document.getElementById("word-sheet-host");
       if (!state.pop) {
         if (host) host.remove();
+        setLookupHighlight(null);
+        notifyNativeWordSheetState(false);
         syncNativeOverlayLock();
         return;
       }
+      notifyNativeWordSheetState(true);
       syncNativeOverlayLock();
       if (!host) { host = document.createElement("div"); host.id = "word-sheet-host"; document.body.appendChild(host); }
       host.innerHTML = "";
@@ -2410,9 +2832,20 @@
       const encCount = Number(encInfo.c) || 1;
       const btnStyle = { border: "1px solid " + C.btnBd, background: C.btnBg, color: C.text };
 
+      const vw = window.innerWidth || 390;
+      const vh = window.innerHeight || 800;
+      const isTablet = vw >= 600;
+      const isWideLandscape = vw >= 900;
+      let sheetClass = "word-sheet";
+      if (isTablet) {
+        const clickedTopHalf = typeof pop.anchorY === "number" ? (pop.anchorY < vh * 0.5) : true;
+        sheetClass += " tablet-float " + (clickedTopHalf ? "float-bottom" : "float-top");
+        if (isWideLandscape) sheetClass += " float-corner-right";
+      }
+
       const sheet = el(
         "div",
-        { className: "word-sheet", style: { background: C.sheet, color: C.text, border: "1px solid " + C.btnBd } },
+        { className: sheetClass, style: { background: C.sheet, color: C.text, border: "1px solid " + C.btnBd } },
         el(
           "div",
           { style: { display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "8px" } },
@@ -2436,7 +2869,7 @@
               style: savedFlag ? { background: "#eab308", color: "#1f2328", border: "none", fontWeight: "700" } : { ...btnStyle, fontWeight: "600" },
               onClick: () => toggleSaveWord({ word: displayWord, ipa: ipaText, pos: posRaw, zh: zhMeaning || enDef, example: exampleSent })
             }, savedFlag ? "★ 已收藏" : "☆ 生词本"),
-            el("button", { type: "button", className: "btn", style: btnStyle, onClick: () => { state.pop = null; renderWordSheet(); } }, "✕")
+            el("button", { type: "button", className: "btn", style: btnStyle, onClick: () => closeWordSheet(false) }, "✕")
           )
         ),
         matchedPhrases.map((mp) => {
@@ -2490,9 +2923,7 @@
             style: { background: "#0F766E", color: "#fff", border: "none", fontWeight: "600" },
             onClick: () => {
               const resume = pausedForLookup;
-              pausedForLookup = null;
-              state.pop = null;
-              renderWordSheet();
+              closeWordSheet(false);
               if (resume) readParagraph(resume.row, resume.mode);
             }
           }, "▶ 继续听读"),
@@ -2500,18 +2931,13 @@
         )
       );
 
-      host.appendChild(el("div", {
-        className: "word-sheet-backdrop",
-        onClick: () => {
-          const resume = pausedForLookup;
-          pausedForLookup = null;
-          state.pop = null;
-          renderWordSheet();
-          if (resume && resume.mode === "continuous") {
-            setTimeout(() => readParagraph(resume.row, resume.mode), 180);
-          }
-        }
-      }));
+      // 手机端保留舒适的半透明遮罩；平板端（>=600px）去阻断遮罩，支持直接点下一个生词连续查词
+      if (!isTablet) {
+        host.appendChild(el("div", {
+          className: "word-sheet-backdrop",
+          onClick: () => closeWordSheet(true)
+        }));
+      }
       host.appendChild(sheet);
     }
 
@@ -2520,29 +2946,42 @@
 
     let pausedForLookup = null;
 
-    function handleWordClick(tok, rowIdx, enText, zhText) {
+    // 平板非阻断查词卡：点击正文空白处立即关闭（连播暂停时自动续播）
+    document.addEventListener("click", (e) => {
+      if (!state.pop || window.innerWidth < 600) return;
+      const t = e.target;
+      if (!t || !t.closest) return;
+      if (t.closest(".word-sheet") || t.closest("[data-w]")) return;
+      closeWordSheet(true);
+    });
+
+    function handleWordClick(tok, rowIdx, enText, zhText, wordNode) {
       if (state.speakRow !== null && state.speakMode) {
         pausedForLookup = { row: state.speakRow, mode: state.speakMode };
-      } else {
+      } else if (!state.pop) {
         pausedForLookup = null;
       }
-      stopReading(true);
+      if (state.speakRow !== null) stopReading(true);
       markActive();
       const normTok = tok.replace(/’/g, "'");
       const cleanWord = normTok.replace(/'s$/i, "");
       const localHit = lookupAnyLocal(normTok) || lookupAnyLocal(cleanWord);
       const speakTarget = localHit ? localHit.key : cleanWord;
+      const anchorRect = wordNode && wordNode.getBoundingClientRect ? wordNode.getBoundingClientRect() : null;
+      setLookupHighlight(wordNode);
       recordWordEncounter(speakTarget, META.num, 1);
       playWord(speakTarget, () => { state.ttsUnavailable = true; });
+      abortPendingOnlineDef();
       state.pop = {
         word: cleanWord, localHit, row: rowIdx, enText, zhText,
+        anchorY: anchorRect ? (anchorRect.top + anchorRect.bottom) / 2 : 0,
         onlineZh: "", onlineIpa: "", onlinePos: "", onlineDef: "", loading: !localHit
       };
       renderWordSheet();
       if (!localHit) fetchOnlineBilingualDef(cleanWord);
     }
 
-    function renderEnNodes(en, zh, row, dark, C) {
+    function renderEnNodes(en) {
       const rowPhraseTokens = new Set();
       for (const cp of compiledPhrases) {
         if (cp.re.test(en)) cp.tokenSet.forEach((t) => rowPhraseTokens.add(t));
@@ -2552,12 +2991,13 @@
       const wiseSeen = new Set();
 
       return en.split(/([A-Za-z]+(?:[’'][A-Za-z]+)+|[A-Za-z]+(?:-[A-Za-z]+)*|[A-Za-z]+)/).map((tok) => {
-        if (!/[A-Za-z]/.test(tok)) return el("span", null, tok);
+        if (!tok) return null;
+        if (!/[A-Za-z]/.test(tok)) return document.createTextNode(tok);
         const lowTok = tok.replace(/’/g, "'").replace(/'s$/i, "").toLowerCase();
         const inPhrase = rowPhraseTokens.has(lowTok);
         const kLocal = tok.length >= (TOKEN_MIN_LEN || 2) ? lookupInDict(G, tok) : null;
 
-        // 💡 微注导读模式：在核心难词（或 lv1/lv2 中大于等于 6 字母的非基础停用词）头顶标注 2~6 字极简词义，彻底防眼神飘向整段中文！
+        // 💡 微注导读模式：在核心难词头顶标注 2~6 字极简词义，彻底防眼神飘向整段中文！
         if (isWise && wiseSeen.size < 9 && !COMMON_STOP_WORDS.has(lowTok)) {
           let glossHit = kLocal ? parse(G[kLocal]) : null;
           let glossKey = kLocal || lowTok;
@@ -2569,33 +3009,87 @@
             wiseSeen.add(glossKey);
             const gText = shortGloss(glossHit.zh);
             if (gText) {
-              return el("ruby", {
-                className: "wise-ruby",
-                style: { borderBottom: "1.5px solid " + C.hlLine, color: dark ? C.hlText : C.text },
-                onClick: () => handleWordClick(tok, row, en, zh)
-              },
-                tok,
-                el("rt", { style: { color: C.accent } }, gText)
-              );
+              const ruby = document.createElement("ruby");
+              ruby.className = "wise-ruby";
+              ruby.setAttribute("data-w", tok);
+              ruby.appendChild(document.createTextNode(tok));
+              const rt = document.createElement("rt");
+              rt.textContent = gText;
+              ruby.appendChild(rt);
+              return ruby;
             }
           }
         }
 
+        const sp = document.createElement("span");
+        sp.setAttribute("data-w", tok);
         if (!kLocal) {
-          return el("span", {
-            className: "w-plain" + (inPhrase ? " w-phrase-hint" : ""),
-            title: inPhrase ? "点击查词并看本句固定搭配" : "点击听美音并查中文释义",
-            onClick: () => handleWordClick(tok, row, en, zh)
-          }, tok);
+          sp.className = inPhrase ? "w-plain w-phrase-hint" : "w-plain";
+        } else {
+          sp.className = "w-hl";
         }
-        const st = state.hl
-          ? {
-              cursor: "pointer", color: C.hlText, background: C.hlBg,
-              borderBottom: "2px solid " + C.hlLine, borderRadius: "3px",
-              padding: "0 2px", fontWeight: dark ? "500" : "400"
-            }
-          : { cursor: "pointer", borderBottom: "1px dashed " + C.hlLine };
-        return el("span", { style: st, onClick: () => handleWordClick(tok, row, en, zh) }, tok);
+        sp.textContent = tok;
+        return sp;
+      });
+    }
+
+    function updateChapterAndCheckinUI() {
+      const { C } = getTheme();
+      const btnStyle = { border: "1px solid " + C.btnBd, background: C.btnBg, color: C.text };
+      const readMap = loadReadMap();
+      const isFinished = !!readMap[curTier.progressKey];
+      const artCh = loadChapterMap()[curTier.progressKey] || {};
+      const activeChapters = curTier.activeChapters;
+      const doneChapCount = isFinished ? activeChapters.length : activeChapters.filter((s) => !!artCh[s.secId]).length;
+
+      // 1. 更新小节打卡条
+      document.querySelectorAll(".chapter-meta-bar[data-sec-id]").forEach((bar) => {
+        const secId = bar.getAttribute("data-sec-id");
+        const words = Number(bar.getAttribute("data-sec-words")) || 0;
+        const done = isFinished || !!artCh[secId];
+        bar.style.background = done ? "rgba(22,163,74,0.09)" : C.card;
+        bar.style.borderColor = done ? "rgba(22,163,74,0.35)" : C.line;
+        const btn = bar.querySelector("button[data-chap-btn]");
+        if (btn) {
+          btn.textContent = done ? "✓ 本节已读 (+" + words + "词)" : "○ 读完本节打卡";
+          if (done) {
+            Object.assign(btn.style, { background: "#16a34a", color: "#fff", border: "none", fontWeight: "700" });
+          } else {
+            Object.assign(btn.style, { ...btnStyle, fontWeight: "600" });
+          }
+        }
+      });
+
+      // 2. 更新顶部章节进度与通关徽章
+      const chapBadge = document.getElementById("chap-progress-badge");
+      if (chapBadge) {
+        chapBadge.textContent = "📑 " + doneChapCount + "/" + activeChapters.length;
+        chapBadge.style.color = doneChapCount > 0 ? "#16a34a" : C.sub;
+      }
+      const finBadge = document.getElementById("finished-crumb-badge");
+      if (finBadge) {
+        finBadge.style.display = isFinished ? "" : "none";
+      }
+
+      // 3. 更新目录（侧边栏 + 抽屉）中的勾选状态
+      document.querySelectorAll("[data-toc-sec-check]").forEach((a) => {
+        const secId = a.getAttribute("data-toc-sec-check");
+        const done = isFinished || !!artCh[secId];
+        let dot = a.querySelector(".toc-done-dot");
+        if (done && !dot) {
+          a.appendChild(el("span", { className: "toc-done-dot" }, "✓"));
+        } else if (!done && dot) {
+          dot.remove();
+        }
+      });
+
+      // 4. 局部刷新文末打卡框与顶部阶梯按钮上的“✓ 已读”标签
+      const checkinHost = document.getElementById("checkin-box-host");
+      if (checkinHost) renderCheckinBoxInto(checkinHost);
+      document.querySelectorAll("[data-tier-done-pill]").forEach((pill) => {
+        const tk = pill.getAttribute("data-tier-done-pill");
+        const pk = tk === "lv3" ? META.file : META.file + "#" + tk;
+        pill.style.display = readMap[pk] ? "" : "none";
       });
     }
 
@@ -2623,31 +3117,42 @@
           saveReadMap(rm);
         }
       }
-      renderPage();
+      updateChapterAndCheckinUI();
     }
 
     function switchTier(nextTier) {
       if (state.tier === nextTier) return;
+      flushResumePosition();
       stopReading(false);
       clearShadowRecording();
+      closeWordSheet(false);
       state.tier = nextTier;
       state.openGrammarRows.clear();
       state.openWiseRows.clear();
       state.revealedRows.clear();
       state.quizAnswers = {};
       state.expandAllGrammar = false;
+      anchorRowIdx = 0;
+      anchorRowRatio = 0;
+      lastSavedResumeRow = -1;
+      lastSavedResumePct = -1;
       curTier = computeTierStructure();
       const res = loadResumeMap()[curTier.progressKey];
       state.resumeInfo = res && res.pct >= 5 && res.pct < 96 ? res : null;
       persist();
       renderPage();
+      scrollDirReporter.resetUp();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     function jumpTo(id) {
       state.drawerOpen = false;
       updateDrawerVisuals();
-      if (id === "top-start" || id === "sec-intro") { window.scrollTo({ top: 0, behavior: "smooth" }); return; }
+      if (id === "top-start" || id === "sec-intro") {
+        scrollDirReporter.resetUp();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
+      }
       const target = document.getElementById(id);
       if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
     }
@@ -2659,7 +3164,7 @@
 
       const items = [
         el("a", {
-          className: "toc-item", "data-toc-id": "top-start", href: "#top-start", style: { color: C.sub },
+          className: "toc-item", "data-toc-id": "top-start", "data-toc-sec-check": "sec-intro", href: "#top-start", style: { color: C.sub },
           onClick: (e) => { e.preventDefault(); jumpTo("top-start"); }
         },
           el("span", null, useEnTitle ? "Introduction" : "开篇导言"),
@@ -2668,7 +3173,9 @@
         ...curTier.TOC.map((item) =>
           el("a", {
             className: "toc-item" + (item.level === 3 ? " lvl-3" : ""),
-            "data-toc-id": item.id, href: "#" + item.id, style: { color: C.sub },
+            "data-toc-id": item.id,
+            ...(item.level === 2 ? { "data-toc-sec-check": item.id } : {}),
+            href: "#" + item.id, style: { color: C.sub },
             onClick: (e) => { e.preventDefault(); jumpTo(item.id); }
           },
             el("span", null, useEnTitle ? item.en : item.zh),
@@ -2707,6 +3214,19 @@
         }, "词汇(" + curTier.usedWords.length + ")")
       ].filter(Boolean);
 
+      const tocListNav = el("nav", { className: "toc-list", "aria-label": "章节目录" }, items);
+      // 横屏侧边目录 / 抽屉目录触摸滚动期间锁定原生下拉刷新，避免误触刷新
+      const lockSwipeForToc = () => {
+        try {
+          if (window.BilingoNative && typeof window.BilingoNative.setSwipeRefreshEnabled === "function") {
+            window.BilingoNative.setSwipeRefreshEnabled(false);
+          }
+        } catch {}
+      };
+      tocListNav.addEventListener("touchstart", lockSwipeForToc, { passive: true });
+      tocListNav.addEventListener("touchend", () => { syncNativeOverlayLock(); }, { passive: true });
+      tocListNav.addEventListener("touchcancel", () => { syncNativeOverlayLock(); }, { passive: true });
+
       return [
         el("div", { className: "toc-header", style: { borderBottom: "1px solid " + C.line, color: C.text } },
           el("span", null, "章节目录（" + curTier.TOC.length + "）"),
@@ -2715,12 +3235,12 @@
             style: { padding: "2px 7px", fontSize: "12px", border: "1px solid " + C.btnBd, background: C.btnBg, color: C.muted },
             onClick: () => {
               if (isDrawer) { state.drawerOpen = false; updateDrawerVisuals(); }
-              else { state.tocOpenDesktop = false; persist(); renderPage(); }
+              else { toggleToc(); }
             }
           }, isDrawer ? "✕" : "收起")
         ),
         quickChips.length > 0 && el("div", { className: "toc-quick-bar", style: { borderBottom: "1px solid " + C.line } }, ...quickChips),
-        el("nav", { className: "toc-list", "aria-label": "章节目录" }, items),
+        tocListNav,
         el("div", { className: "toc-footer", style: { borderTop: "1px solid " + C.line } },
           el("a", { className: "toc-foot-link", href: "index.html", style: { color: C.link, background: C.card } }, "📚 全部文章"),
           el("a", {
@@ -2739,21 +3259,156 @@
       syncNativeOverlayLock();
     }
 
-    let lastResumeSave = 0;
-    function saveResumePosition(pct) {
-      const now = Date.now();
-      if (now - lastResumeSave < 1800) return;
-      lastResumeSave = now;
-      if (pct < 3) return;
-      let visibleRow = 0;
-      for (let i = 0; i < curTier.P.length; i++) {
-        const node = document.getElementById("row-wrap-" + i);
-        if (!node) continue;
-        if (node.getBoundingClientRect().top >= 60) { visibleRow = i; break; }
+    // ---------- 120Hz 零回流滚动管道 + IntersectionObserver 章节/锚点追踪 ----------
+    const scrollDirReporter = createScrollDirectionReporter();
+    let rowObserver = null;
+    let tailObserver = null;
+    const visibleRowsMap = new Map();
+    const visibleTailMap = new Map();
+    let tocElsById = new Map();
+    let lastActiveTocId = null;
+    let lastTopFabHidden = null;
+    let lastScrolledDown = null;
+    let latestScrollPct = 0;
+    let resumeDebounceTimer = 0;
+    let lastSavedResumeRow = -1;
+    let lastSavedResumePct = -1;
+
+    function setActiveToc(nextId) {
+      if (!nextId || nextId === lastActiveTocId) return;
+      if (lastActiveTocId && tocElsById.has(lastActiveTocId)) {
+        tocElsById.get(lastActiveTocId).forEach((elNode) => elNode.classList.remove("toc-active"));
       }
+      lastActiveTocId = nextId;
+      state.activeSec = nextId;
+      if (tocElsById.has(nextId)) {
+        tocElsById.get(nextId).forEach((elNode) => elNode.classList.add("toc-active"));
+      }
+    }
+
+    function computeActiveSecFromMemory() {
+      const vh = window.innerHeight || 800;
+      const tailOrder = ["vocab", "phrases-sec", "quiz-sec"];
+      for (const tid of tailOrder) {
+        const info = visibleTailMap.get(tid);
+        if (info && info.top <= Math.min(200, vh * 0.45)) return tid;
+      }
+      const tocList = curTier ? curTier.TOC : [];
+      let current = "top-start";
+      for (let i = 0; i < tocList.length; i++) {
+        if (tocList[i].row <= anchorRowIdx) current = tocList[i].id;
+        else break;
+      }
+      return current;
+    }
+
+    function setupScrollObservers() {
+      if (rowObserver) { try { rowObserver.disconnect(); } catch {} rowObserver = null; }
+      if (tailObserver) { try { tailObserver.disconnect(); } catch {} tailObserver = null; }
+      visibleRowsMap.clear();
+      visibleTailMap.clear();
+      tocElsById = new Map();
+      lastActiveTocId = null;
+      lastTopFabHidden = null;
+      lastScrolledDown = null;
+
+      document.querySelectorAll("[data-toc-id]").forEach((a) => {
+        const id = a.getAttribute("data-toc-id");
+        if (!id) return;
+        if (!tocElsById.has(id)) tocElsById.set(id, []);
+        tocElsById.get(id).push(a);
+      });
+
+      if (typeof IntersectionObserver !== "undefined") {
+        rowObserver = new IntersectionObserver((entries) => {
+          const topOffset = getAnchorTopOffset();
+          for (let i = 0; i < entries.length; i++) {
+            const entry = entries[i];
+            const idx = Number(entry.target.getAttribute("data-row-idx"));
+            if (Number.isNaN(idx)) continue;
+            if (entry.isIntersecting) {
+              const r = entry.boundingClientRect;
+              visibleRowsMap.set(idx, { top: r.top, bottom: r.bottom, height: r.height });
+            } else {
+              visibleRowsMap.delete(idx);
+            }
+          }
+          if (Date.now() < anchorLockUntil) return;
+          if (visibleRowsMap.size > 0) {
+            let bestIdx = -1;
+            let bestTop = Infinity;
+            let bestInfo = null;
+            visibleRowsMap.forEach((info, idx) => {
+              if (info.bottom > topOffset && info.top < bestTop) {
+                bestTop = info.top;
+                bestIdx = idx;
+                bestInfo = info;
+              }
+            });
+            if (bestIdx === -1) {
+              visibleRowsMap.forEach((info, idx) => {
+                if (idx < bestIdx || bestIdx === -1) {
+                  bestIdx = idx;
+                  bestInfo = info;
+                }
+              });
+            }
+            if (bestIdx >= 0 && bestInfo) {
+              anchorRowIdx = bestIdx;
+              anchorRowRatio = bestInfo.height > 1
+                ? Math.max(0, Math.min(0.95, (topOffset - bestInfo.top) / bestInfo.height))
+                : 0;
+            }
+          }
+          setActiveToc(computeActiveSecFromMemory());
+        }, { threshold: [0, 0.25, 0.5, 0.75, 1] });
+
+        document.querySelectorAll(".row[data-row-idx]").forEach((r) => rowObserver.observe(r));
+
+        tailObserver = new IntersectionObserver((entries) => {
+          for (let i = 0; i < entries.length; i++) {
+            const entry = entries[i];
+            const id = entry.target.id;
+            if (entry.isIntersecting) {
+              visibleTailMap.set(id, { top: entry.boundingClientRect.top });
+            } else {
+              visibleTailMap.delete(id);
+            }
+          }
+          setActiveToc(computeActiveSecFromMemory());
+        }, { threshold: [0, 0.1] });
+
+        ["quiz-sec", "phrases-sec", "vocab"].forEach((id) => {
+          const node = document.getElementById(id);
+          if (node) tailObserver.observe(node);
+        });
+      }
+
+      setActiveToc(computeActiveSecFromMemory());
+    }
+
+    function flushResumePosition() {
+      clearTimeout(resumeDebounceTimer);
+      resumeDebounceTimer = 0;
+      const pctRounded = Math.round(latestScrollPct);
+      if (pctRounded < 3) return;
+      if (anchorRowIdx === lastSavedResumeRow && pctRounded === lastSavedResumePct) return;
+      lastSavedResumeRow = anchorRowIdx;
+      lastSavedResumePct = pctRounded;
       const rm = loadResumeMap();
-      rm[curTier.progressKey] = { rowIdx: visibleRow, pct: Math.round(pct), updatedAt: now };
+      rm[curTier.progressKey] = { rowIdx: anchorRowIdx, pct: pctRounded, updatedAt: Date.now() };
       saveResumeMap(rm);
+    }
+
+    function scheduleResumeSave(pct) {
+      latestScrollPct = pct;
+      if (pct < 3) return;
+      clearTimeout(resumeDebounceTimer);
+      resumeDebounceTimer = setTimeout(() => {
+        resumeDebounceTimer = 0;
+        if (Date.now() >= anchorLockUntil) captureCurrentAnchorFromDom();
+        flushResumePosition();
+      }, 800);
     }
 
     function updateScrollSpyAndProgress() {
@@ -2762,31 +3417,30 @@
       const maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight);
       const pct = Math.min(100, Math.max(0, (scrollTop / maxScroll) * 100));
       const bar = document.getElementById("progress-bar");
-      if (bar) bar.style.width = pct.toFixed(1) + "%";
+      if (bar) bar.style.transform = "scaleX(" + (pct / 100).toFixed(4) + ")";
 
-      const topFab = document.getElementById("fab-top");
-      if (topFab) topFab.classList.toggle("hidden", scrollTop < 320);
-      document.body.classList.toggle("scrolled-down", scrollTop >= 280);
-
-      saveResumePosition(pct);
-
-      const targets = ["top-start", ...curTier.TOC.map((t) => t.id), "quiz-sec", "phrases-sec", "vocab"];
-      let current = targets[0];
-      for (const id of targets) {
-        const node = document.getElementById(id);
-        if (!node) continue;
-        if (node.getBoundingClientRect().top <= 130) current = id;
+      const hideTopFab = scrollTop < 320;
+      if (hideTopFab !== lastTopFabHidden) {
+        lastTopFabHidden = hideTopFab;
+        const topFab = document.getElementById("fab-top");
+        if (topFab) topFab.classList.toggle("hidden", hideTopFab);
       }
-      if (scrollTop + window.innerHeight >= doc.scrollHeight - 40) current = "vocab";
-      state.activeSec = current;
-      const { C } = getTheme();
-      document.querySelectorAll("[data-toc-id]").forEach((a) => {
-        const isActive = a.getAttribute("data-toc-id") === current;
-        a.style.background = isActive ? C.tocActiveBg : "transparent";
-        a.style.color = isActive ? C.accent : C.sub;
-        a.style.borderLeftColor = isActive ? C.accent : "transparent";
-        a.style.fontWeight = isActive ? "600" : "400";
-      });
+      const isScrolledDown = scrollTop >= 280;
+      if (isScrolledDown !== lastScrolledDown) {
+        lastScrolledDown = isScrolledDown;
+        document.body.classList.toggle("scrolled-down", isScrolledDown);
+      }
+
+      scrollDirReporter.update(scrollTop);
+      scheduleResumeSave(pct);
+
+      if (scrollTop + window.innerHeight >= doc.scrollHeight - 40) {
+        setActiveToc("vocab");
+      } else if (scrollTop < 40) {
+        anchorRowIdx = 0;
+        anchorRowRatio = 0;
+        setActiveToc("top-start");
+      }
     }
 
     let scrollRaf = 0;
@@ -2799,7 +3453,7 @@
       if (e.key === "Escape") {
         if (profileModal.isOpen()) { profileModal.close(); return; }
         if (vocabModal.isOpen()) { vocabModal.close(); return; }
-        if (state.pop) { state.pop = null; renderWordSheet(); return; }
+        if (state.pop) { closeWordSheet(false); return; }
         if (state.drawerOpen) { state.drawerOpen = false; updateDrawerVisuals(); }
         return;
       }
@@ -2819,10 +3473,18 @@
     });
 
     function toggleToc() {
-      if (window.innerWidth >= 960) {
+      if (window.innerWidth >= 1280) {
+        captureCurrentAnchorFromDom();
         state.tocOpenDesktop = !state.tocOpenDesktop;
         persist();
-        renderPage();
+        const sb = document.querySelector(".toc-sidebar");
+        if (sb) {
+          sb.classList.toggle("collapsed", !state.tocOpenDesktop);
+          syncResponsiveStacking();
+          requestAnimationFrame(() => restoreReadingAnchor());
+        } else {
+          renderPage();
+        }
       } else {
         state.drawerOpen = !state.drawerOpen;
         updateDrawerVisuals();
@@ -2834,17 +3496,157 @@
       const next = order[(order.indexOf(state.view) + 1) % order.length];
       state.view = next;
       if (next === "blind") state.revealedRows.clear();
-      if (next === "zh") { state.pop = null; renderWordSheet(); }
+      if (next === "zh") { closeWordSheet(false); }
       persist();
       renderPage();
     }
 
+    function renderCheckinBoxInto(host) {
+      if (!host) return;
+      host.innerHTML = "";
+      const { C } = getTheme();
+      const btnStyle = { border: "1px solid " + C.btnBd, background: C.btnBg, color: C.text };
+      const readMap = loadReadMap();
+      const isFinished = !!readMap[curTier.progressKey];
+      const enWordCount = curTier.enWordCount;
+      const prof = getActiveProfile();
+      const articleSec = (Number(loadTimeStats().byArticle[META.file]) || 0) + pendingSec;
+      const tierNames = { lv1: "🌱 Lv.1 初一桥梁版", lv2: "🌿 Lv.2 初三进阶版", lv3: "🌳 Lv.3 原版深度长文" };
+      const nextTierKey = state.tier === "lv1" ? "lv2" : state.tier === "lv2" ? "lv3" : null;
+
+      host.appendChild(
+        el("div", {
+          className: "checkin-box",
+          style: { background: isFinished ? "rgba(22,163,74,0.10)" : C.card, border: "1px solid " + (isFinished ? "#16a34a" : C.line) }
+        },
+          el("div", null,
+            el("div", { style: { fontSize: "16px", fontWeight: "700", color: isFinished ? "#16a34a" : C.text } },
+              isFinished
+                ? "🎉 已通关【" + tierNames[state.tier] + "】（+" + enWordCount.toLocaleString() + " 英文词）！"
+                : "读完【" + tierNames[state.tier] + "】了吗？打卡记录你的阶梯阅读量！"
+            ),
+            el("div", { style: { fontSize: "13.5px", color: C.sub, marginTop: "3px" } },
+              isFinished && nextTierKey && HAS_GRADED
+                ? "💡 趁热打铁：核心思想已经读懂啦，要不要点右边按钮往上跳一级挑战【" + tierNames[nextTierKey] + "】？"
+                : "当前成员：" + prof.name + " · 本档共 " + enWordCount.toLocaleString() + " 词 · 累计精读 " + formatDuration(articleSec, true)
+            )
+          ),
+          el("div", { style: { display: "flex", gap: "8px", flexWrap: "wrap" } },
+            isFinished && nextTierKey && HAS_GRADED && el("button", {
+              type: "button", className: "btn",
+              style: { background: C.accent, color: C.accentText, border: "none", fontWeight: "700", padding: "9px 16px" },
+              onClick: () => switchTier(nextTierKey)
+            }, "🚀 进阶挑战 " + (nextTierKey === "lv2" ? "Lv.2 初三版" : "Lv.3 原版") + " →"),
+            el("button", {
+              type: "button", className: "btn",
+              style: isFinished ? { ...btnStyle, padding: "8px 16px" } : { background: "#16a34a", color: "#fff", border: "none", fontWeight: "700", padding: "9px 18px", fontSize: "14px" },
+              onClick: () => {
+                flushReadingTime();
+                const rm = loadReadMap();
+                if (rm[curTier.progressKey]) {
+                  delete rm[curTier.progressKey];
+                } else {
+                  rm[curTier.progressKey] = { wordCount: enWordCount, finishedAt: Date.now() };
+                  recordBatchEncounters(curTier.usedWords, META.num + "-" + state.tier);
+                }
+                saveReadMap(rm);
+                updateChapterAndCheckinUI();
+              }
+            }, isFinished ? "取消本档已读" : "✅ 打卡通关本档位")
+          )
+        )
+      );
+    }
+
+    function renderQuizSectionInto(secEl) {
+      if (!secEl) return;
+      const QUIZ_LIST = curTier.QUIZ;
+      if (!QUIZ_LIST || !QUIZ_LIST.length) return;
+      secEl.innerHTML = "";
+      const { C } = getTheme();
+      const btnStyle = { border: "1px solid " + C.btnBd, background: C.btnBg, color: C.text };
+      const savedQuiz = loadQuizMap()[curTier.progressKey];
+      const answeredCount = Object.keys(state.quizAnswers).length;
+      const correctCount = QUIZ_LIST.reduce((acc, q, idx) => acc + (state.quizAnswers[idx] === q.answer ? 1 : 0), 0);
+
+      secEl.appendChild(
+        el("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "8px" } },
+          el("div", null,
+            el("h2", { style: { margin: "0", fontSize: "19px", color: C.text } }, "🧠 30 秒读懂自测（匹配当前 " + state.tier.toUpperCase() + " 难度阶梯）"),
+            el("div", { style: { fontSize: "13px", color: C.muted, marginTop: "2px" } },
+              savedQuiz ? "本档上次最佳成绩：" + savedQuiz.score + " / " + savedQuiz.total + " 题正确" : "检验是否真正靠英文读懂了文章逻辑"
+            )
+          ),
+          el("button", {
+            type: "button", className: "btn", style: btnStyle,
+            onClick: () => { state.quizShowZh = !state.quizShowZh; renderQuizSectionInto(secEl); }
+          }, state.quizShowZh ? "隐藏中文题干" : "显示中文题干")
+        )
+      );
+
+      QUIZ_LIST.forEach((q, qIdx) => {
+        const picked = state.quizAnswers[qIdx];
+        const isAnswered = picked !== undefined;
+        secEl.appendChild(
+          el("div", { className: "quiz-card", style: { background: C.bg, border: "1px solid " + C.line } },
+            el("div", { style: { fontWeight: "700", fontSize: "15.5px", color: C.text } }, (qIdx + 1) + ". " + q.qEn),
+            (state.quizShowZh || isAnswered) && q.qZh && el("div", { style: { fontSize: "13.5px", color: C.sub, marginTop: "3px" } }, q.qZh),
+            el("div", { style: { marginTop: "6px" } },
+              q.options.map((opt, oIdx) => {
+                let bg = C.btnBg, bd = C.btnBd, col = C.text;
+                if (isAnswered) {
+                  if (oIdx === q.answer) { bg = "rgba(22,163,74,0.14)"; bd = "#16a34a"; col = "#16a34a"; }
+                  else if (oIdx === picked) { bg = "rgba(220,38,38,0.12)"; bd = "#dc2626"; col = "#dc2626"; }
+                }
+                return el("button", {
+                  type: "button", className: "quiz-opt",
+                  style: { background: bg, border: "1px solid " + bd, color: col, fontWeight: isAnswered && oIdx === q.answer ? "700" : "400" },
+                  onClick: () => {
+                    state.quizAnswers[qIdx] = oIdx;
+                    if (Object.keys(state.quizAnswers).length === QUIZ_LIST.length) {
+                      const sc = QUIZ_LIST.reduce((s, item, k) => s + (state.quizAnswers[k] === item.answer ? 1 : 0), 0);
+                      const qm = loadQuizMap();
+                      qm[curTier.progressKey] = { score: sc, total: QUIZ_LIST.length, completedAt: Date.now() };
+                      saveQuizMap(qm);
+                    }
+                    renderQuizSectionInto(secEl);
+                  }
+                }, String.fromCharCode(65 + oIdx) + ". " + opt + (isAnswered && oIdx === q.answer ? "  ✓" : ""));
+              })
+            ),
+            isAnswered && q.explainZh && el("div", {
+              style: { marginTop: "8px", fontSize: "13px", color: picked === q.answer ? "#16a34a" : C.sub, padding: "6px 10px", borderRadius: "8px", background: C.card }
+            }, (picked === q.answer ? "🎉 答对啦！" : "💡 解析：") + q.explainZh)
+          )
+        );
+      });
+
+      if (answeredCount === QUIZ_LIST.length) {
+        secEl.appendChild(
+          el("div", { style: { marginTop: "12px", textAlign: "center", fontWeight: "700", color: correctCount === QUIZ_LIST.length ? "#16a34a" : C.accent } },
+            "本轮自测得分：" + correctCount + " / " + QUIZ_LIST.length + (correctCount === QUIZ_LIST.length ? " 🌟 满分通关！" : "")
+          )
+        );
+      }
+    }
+
     function renderPage() {
       const { dark, C } = getTheme();
-      document.documentElement.style.colorScheme = dark ? "dark" : "light";
-      document.documentElement.style.setProperty("--accent", C.accent);
-      document.documentElement.style.setProperty("--hover-bg", C.hoverBg);
-      document.documentElement.style.setProperty("--speak-bg", C.speakBg);
+      const rootEl = document.documentElement;
+      rootEl.style.colorScheme = dark ? "dark" : "light";
+      rootEl.style.setProperty("--accent", C.accent);
+      rootEl.style.setProperty("--accent-text", C.accentText);
+      rootEl.style.setProperty("--hover-bg", C.hoverBg);
+      rootEl.style.setProperty("--speak-bg", C.speakBg);
+      rootEl.style.setProperty("--toc-active-bg", C.tocActiveBg);
+      rootEl.style.setProperty("--hl-text", C.hlText);
+      rootEl.style.setProperty("--hl-bg", C.hlBg);
+      rootEl.style.setProperty("--hl-line", C.hlLine);
+      rootEl.style.setProperty("--hl-weight", dark ? "500" : "400");
+      rootEl.style.setProperty("--wise-text", dark ? C.hlText : C.text);
+      rootEl.style.setProperty("--zh-blur-color", dark ? "rgba(159, 155, 145, 0.58)" : "rgba(90, 84, 74, 0.55)");
+      rootEl.style.setProperty("--fs", state.fs + "px");
+      rootEl.classList.toggle("hl-off", !state.hl);
       document.body.style.background = C.bg;
       document.body.style.color = C.text;
       document.body.style.fontSize = state.fs + "px";
@@ -2855,6 +3657,7 @@
 
       const app = document.getElementById("app");
       app.innerHTML = "";
+      activeLookupEl = null;
 
       const P = curTier.P;
       const GRAMMAR_MAP = curTier.GRAMMAR;
@@ -2902,6 +3705,17 @@
       }, ...buildTocContent(C, true));
 
       const main = el("main", { className: "main-col", id: "top-start" });
+      // 全文章仅 1 个事件委托 click 监听器（取代 7,000+ 单词独立闭包，同时完整兼容微注 <ruby>/<rt>）
+      main.addEventListener("click", (e) => {
+        const wordNode = e.target && e.target.closest ? e.target.closest("[data-w]") : null;
+        if (!wordNode || !main.contains(wordNode)) return;
+        const rowEl = wordNode.closest(".row[data-row-idx]");
+        if (!rowEl) return;
+        const rowIdx = Number(rowEl.getAttribute("data-row-idx"));
+        const rowData = curTier && curTier.P ? curTier.P[rowIdx] : null;
+        if (!rowData) return;
+        handleWordClick(wordNode.getAttribute("data-w") || "", rowIdx, rowData[1], rowData[2], wordNode);
+      });
 
       const tierMiniLabels = { lv1: "🌱 初一", lv2: "🌿 初三", lv3: "🌳 原版" };
       main.appendChild(
@@ -2919,13 +3733,13 @@
             el("span", { className: "crumb-badge", style: { background: C.card, color: C.sub, border: "1px solid " + C.line } },
               "第 " + META.num + "/" + META.totalCount + " 篇 · " + enWordCount.toLocaleString() + " 词"
             ),
-            activeChapters.length > 1 && el("span", { className: "crumb-badge", style: { background: C.card, color: doneChapCount > 0 ? "#16a34a" : C.sub, border: "1px solid " + C.line } },
+            activeChapters.length > 1 && el("span", { id: "chap-progress-badge", className: "crumb-badge", style: { background: C.card, color: doneChapCount > 0 ? "#16a34a" : C.sub, border: "1px solid " + C.line } },
               "📑 " + doneChapCount + "/" + activeChapters.length
             ),
             el("span", { id: "article-time-badge", className: "crumb-badge", style: { background: C.card, color: C.sub, border: "1px solid " + C.line } },
               "⏱️ " + formatDuration(articleSec, true)
             ),
-            isFinished && el("span", { className: "crumb-badge", style: { background: "rgba(22,163,74,0.14)", color: "#16a34a" } }, "✓ 已通关"),
+            el("span", { id: "finished-crumb-badge", className: "crumb-badge", style: { background: "rgba(22,163,74,0.14)", color: "#16a34a", display: isFinished ? "" : "none" } }, "✓ 已通关"),
             el("button", {
               type: "button", className: "btn top-crumb-profile",
               style: { ...btnStyle, padding: "2px 9px", fontSize: "12px", borderRadius: "999px" },
@@ -2964,7 +3778,7 @@
           },
             el("div", { className: "tier-btn-title" },
               el("span", null, iconLabel + "（" + tierWordCounts[tKey].toLocaleString() + "词）"),
-              tierDone && el("span", { style: { fontSize: "11.5px", padding: "1px 6px", borderRadius: "999px", background: active ? "rgba(255,255,255,0.25)" : "rgba(22,163,74,0.15)", color: active ? C.accentText : "#16a34a" } }, "✓ 已读")
+              el("span", { "data-tier-done-pill": tKey, style: { display: tierDone ? "" : "none", fontSize: "11.5px", padding: "1px 6px", borderRadius: "999px", background: active ? "rgba(255,255,255,0.25)" : "rgba(22,163,74,0.15)", color: active ? C.accentText : "#16a34a" } }, "✓ 已读")
             ),
             el("div", { className: "tier-btn-sub" }, subDesc)
           );
@@ -2996,12 +3810,12 @@
           }, isPlayingAny ? "⏹ 停止" : "▶ 听读"),
           el("span", { className: "toolbar-tablet-extra" },
             showEn && el("button", {
-              type: "button", className: "btn", style: btnStyle,
+              type: "button", className: "btn", "data-rate-btn": "1", "data-rate-prefix": "", style: btnStyle,
               onClick: () => {
                 state.rate = SPEEDS[(SPEEDS.indexOf(state.rate) + 1) % SPEEDS.length];
                 persist();
                 if (state.speakRow !== null) readParagraph(state.speakRow, state.speakMode);
-                else renderPage();
+                updateRateUI();
               }
             }, state.rate + "x"),
             el("button", {
@@ -3014,9 +3828,18 @@
             }, "📥 离线本档")
           ),
           el("button", {
-            type: "button", className: "btn",
+            type: "button", id: "mobile-settings-btn", className: "btn",
             style: state.mobileSettingsOpen ? { background: C.accent, color: C.accentText, border: "none" } : btnStyle,
-            onClick: () => { state.mobileSettingsOpen = !state.mobileSettingsOpen; renderPage(); }
+            onClick: function () {
+              state.mobileSettingsOpen = !state.mobileSettingsOpen;
+              const popEl = document.getElementById("mobile-settings-pop");
+              if (popEl) popEl.style.display = state.mobileSettingsOpen ? "flex" : "none";
+              if (state.mobileSettingsOpen) {
+                Object.assign(this.style, { background: C.accent, color: C.accentText, border: "none" });
+              } else {
+                Object.assign(this.style, btnStyle);
+              }
+            }
           }, "⚙ 设置")
         ),
 
@@ -3026,11 +3849,11 @@
             makeSeg(state.view === "wise", "💡微注(防偷看)", () => { state.view = "wise"; state.openWiseRows.clear(); persist(); renderPage(); }),
             makeSeg(state.view === "blind", "盲读(点看)", () => { state.view = "blind"; state.revealedRows.clear(); persist(); renderPage(); }),
             makeSeg(state.view === "en", "纯英文", () => { state.view = "en"; persist(); renderPage(); }),
-            makeSeg(state.view === "zh", "纯中文", () => { state.view = "zh"; state.pop = null; renderWordSheet(); persist(); renderPage(); })
+            makeSeg(state.view === "zh", "纯中文", () => { state.view = "zh"; closeWordSheet(false); persist(); renderPage(); })
           ),
           isBlind && el("button", {
             type: "button", className: "btn", style: btnStyle,
-            onClick: () => {
+            onClick: function () {
               const revealAll = state.revealedRows.size === 0;
               state.revealedRows.clear();
               document.querySelectorAll(".zh-mask-wrap").forEach((wrap) => {
@@ -3039,7 +3862,7 @@
                 wrap.classList.toggle("revealed", revealAll);
                 wrap.classList.toggle("masked", !revealAll);
               });
-              renderPage();
+              this.textContent = revealAll ? "全部遮住" : "全部揭晓";
             }
           }, state.revealedRows.size > 0 ? "全部遮住" : "全部揭晓"),
           showEn && el("button", {
@@ -3048,23 +3871,18 @@
             onClick: () => { if (state.speakMode) stopReading(true); else readParagraph(0, "continuous"); }
           }, isPlayingAny ? "⏹ 停止" : "▶ 听读"),
           showEn && el("button", {
-            type: "button", className: "btn", style: btnStyle,
+            type: "button", className: "btn", "data-rate-btn": "1", "data-rate-prefix": "", style: btnStyle,
             onClick: () => {
               state.rate = SPEEDS[(SPEEDS.indexOf(state.rate) + 1) % SPEEDS.length];
               persist();
               if (state.speakRow !== null) readParagraph(state.speakRow, state.speakMode);
-              else renderPage();
+              updateRateUI();
             }
           }, state.rate + "x"),
           showEn && grammarCount > 0 && el("button", {
-            type: "button", className: "btn",
+            type: "button", className: "btn", "data-grammar-all-btn": "desktop",
             style: state.expandAllGrammar ? { background: C.grammarBg, color: C.grammarAccent, border: "1px solid " + C.grammarBd, fontWeight: "700" } : btnStyle,
-            onClick: () => {
-              state.expandAllGrammar = !state.expandAllGrammar;
-              state.openGrammarRows.clear();
-              if (state.expandAllGrammar) Object.keys(GRAMMAR_MAP).forEach((k) => state.openGrammarRows.add(Number(k)));
-              renderPage();
-            }
+            onClick: toggleAllGrammarLocal
           }, state.expandAllGrammar ? "🔍 收起拆句" : "🔍 难句拆解(" + grammarCount + ")"),
           el("button", {
             type: "button", className: "btn", "data-vocab-count-btn": "1", style: btnStyle,
@@ -3075,8 +3893,8 @@
             makeSeg(state.mode === "dark", "深", () => { state.mode = "dark"; persist(); renderPage(); renderWordSheet(); }),
             makeSeg(state.mode === "auto", "自", () => { state.mode = "auto"; persist(); renderPage(); renderWordSheet(); })
           ),
-          el("button", { type: "button", className: "btn", style: btnStyle, onClick: () => { state.fs = Math.max(14, state.fs - 1); persist(); renderPage(); } }, "A−"),
-          el("button", { type: "button", className: "btn", style: btnStyle, onClick: () => { state.fs = Math.min(28, state.fs + 1); persist(); renderPage(); } }, "A+"),
+          el("button", { type: "button", className: "btn", style: btnStyle, onClick: () => applyFontSizeLocal(state.fs - 1) }, "A−"),
+          el("button", { type: "button", className: "btn", style: btnStyle, onClick: () => applyFontSizeLocal(state.fs + 1) }, "A+"),
           (typeof window !== "undefined" && window.BilingoNative && typeof window.BilingoNative.cacheArticleAudio === "function") && el("button", {
             type: "button", className: "btn", "data-native-cache-btn": "1", style: btnStyle,
             onClick: triggerNativeAudioCache
@@ -3085,36 +3903,49 @@
       );
       main.appendChild(toolbar);
 
-      if (state.mobileSettingsOpen) {
-        main.appendChild(
-          el("div", { className: "mobile-settings-pop", style: { background: C.card, border: "1px solid " + C.line } },
-            el("span", { className: "seg-group", style: { border: "1px solid " + C.btnBd } },
-              makeSeg(state.mode === "light", "浅色", () => { state.mode = "light"; persist(); renderPage(); renderWordSheet(); }),
-              makeSeg(state.mode === "dark", "深色", () => { state.mode = "dark"; persist(); renderPage(); renderWordSheet(); }),
-              makeSeg(state.mode === "auto", "自动", () => { state.mode = "auto"; persist(); renderPage(); renderWordSheet(); })
-            ),
-            el("button", { type: "button", className: "btn", style: btnStyle, onClick: () => { state.fs = Math.max(14, state.fs - 1); persist(); renderPage(); } }, "字号− (" + state.fs + ")"),
-            el("button", { type: "button", className: "btn", style: btnStyle, onClick: () => { state.fs = Math.min(28, state.fs + 1); persist(); renderPage(); } }, "字号+"),
-            showEn && el("button", { type: "button", className: "btn", style: btnStyle, onClick: () => { state.rate = SPEEDS[(SPEEDS.indexOf(state.rate) + 1) % SPEEDS.length]; persist(); renderPage(); } }, "语速 " + state.rate + "x"),
-            showEn && grammarCount > 0 && el("button", {
-              type: "button", className: "btn", style: btnStyle,
-              onClick: () => {
-                state.expandAllGrammar = !state.expandAllGrammar;
-                state.openGrammarRows.clear();
-                if (state.expandAllGrammar) Object.keys(GRAMMAR_MAP).forEach((k) => state.openGrammarRows.add(Number(k)));
-                renderPage();
-              }
-            }, state.expandAllGrammar ? "🔍 收起拆句" : "🔍 全部拆句(" + grammarCount + ")"),
-            showEn && el("button", { type: "button", className: "btn", style: btnStyle, onClick: () => { state.hl = !state.hl; persist(); renderPage(); } }, state.hl ? "隐藏高亮" : "开启高亮"),
-            el("button", { type: "button", className: "btn", "data-vocab-count-btn": "1", style: btnStyle, onClick: () => vocabModal.open(dueCount ? "quiz" : "list") }, "⭐ 生词本" + (vocabCount ? "(" + vocabCount + ")" : "")),
-            el("button", { type: "button", className: "btn", style: btnStyle, onClick: () => profileModal.open() }, "👤 档案与同步"),
-            (typeof window !== "undefined" && window.BilingoNative && typeof window.BilingoNative.cacheArticleAudio === "function") && el("button", {
-              type: "button", className: "btn", "data-native-cache-btn": "1", style: btnStyle,
-              onClick: triggerNativeAudioCache
-            }, "📥 离线本档音频")
-          )
-        );
-      }
+      main.appendChild(
+        el("div", {
+          id: "mobile-settings-pop",
+          className: "mobile-settings-pop",
+          style: { background: C.card, border: "1px solid " + C.line, display: state.mobileSettingsOpen ? "flex" : "none" }
+        },
+          el("span", { className: "seg-group", style: { border: "1px solid " + C.btnBd } },
+            makeSeg(state.mode === "light", "浅色", () => { state.mode = "light"; persist(); renderPage(); renderWordSheet(); }),
+            makeSeg(state.mode === "dark", "深色", () => { state.mode = "dark"; persist(); renderPage(); renderWordSheet(); }),
+            makeSeg(state.mode === "auto", "自动", () => { state.mode = "auto"; persist(); renderPage(); renderWordSheet(); })
+          ),
+          el("button", { type: "button", className: "btn", "data-fs-label": "1", style: btnStyle, onClick: () => applyFontSizeLocal(state.fs - 1) }, "字号− (" + state.fs + ")"),
+          el("button", { type: "button", className: "btn", style: btnStyle, onClick: () => applyFontSizeLocal(state.fs + 1) }, "字号+"),
+          showEn && el("button", {
+            type: "button", className: "btn", "data-rate-btn": "1", "data-rate-prefix": "语速 ", style: btnStyle,
+            onClick: () => {
+              state.rate = SPEEDS[(SPEEDS.indexOf(state.rate) + 1) % SPEEDS.length];
+              persist();
+              if (state.speakRow !== null) readParagraph(state.speakRow, state.speakMode);
+              updateRateUI();
+            }
+          }, "语速 " + state.rate + "x"),
+          showEn && grammarCount > 0 && el("button", {
+            type: "button", className: "btn", "data-grammar-all-btn": "mobile", style: btnStyle,
+            onClick: toggleAllGrammarLocal
+          }, state.expandAllGrammar ? "🔍 收起拆句" : "🔍 全部拆句(" + grammarCount + ")"),
+          showEn && el("button", {
+            type: "button", className: "btn", style: btnStyle,
+            onClick: function () {
+              state.hl = !state.hl;
+              persist();
+              document.documentElement.classList.toggle("hl-off", !state.hl);
+              this.textContent = state.hl ? "隐藏高亮" : "开启高亮";
+            }
+          }, state.hl ? "隐藏高亮" : "开启高亮"),
+          el("button", { type: "button", className: "btn", "data-vocab-count-btn": "1", style: btnStyle, onClick: () => vocabModal.open(dueCount ? "quiz" : "list") }, "⭐ 生词本" + (vocabCount ? "(" + vocabCount + ")" : "")),
+          el("button", { type: "button", className: "btn", style: btnStyle, onClick: () => profileModal.open() }, "👤 档案与同步"),
+          (typeof window !== "undefined" && window.BilingoNative && typeof window.BilingoNative.cacheArticleAudio === "function") && el("button", {
+            type: "button", className: "btn", "data-native-cache-btn": "1", style: btnStyle,
+            onClick: triggerNativeAudioCache
+          }, "📥 离线本档音频")
+        )
+      );
 
       if (state.resumeInfo) {
         const ri = state.resumeInfo;
@@ -3165,6 +3996,8 @@
         const estMin = Math.max(1, Math.round(sec.words / 140));
         return el("div", {
           className: "chapter-meta-bar",
+          "data-sec-id": sec.secId,
+          "data-sec-words": String(sec.words),
           style: {
             background: done ? "rgba(22,163,74,0.09)" : C.card,
             border: "1px solid " + (done ? "rgba(22,163,74,0.35)" : C.line),
@@ -3173,7 +4006,7 @@
         },
           el("span", null, "📑 第 " + sec.order + "/" + activeChapters.length + " 节 · 约 " + sec.words + " 词（约 " + estMin + " 分钟）"),
           el("button", {
-            type: "button", className: "btn",
+            type: "button", className: "btn", "data-chap-btn": "1",
             style: done
               ? { background: "#16a34a", color: "#fff", border: "none", padding: "3px 10px", fontSize: "12px", fontWeight: "700" }
               : { ...btnStyle, padding: "3px 10px", fontSize: "12px", fontWeight: "600" },
@@ -3202,11 +4035,8 @@
         const hasRecSavedThis = !state.isRecording && state.recRowSaved === i && !!state.recBlobUrl;
 
         const rowStyle = {
-          ...(isH ? { fontWeight: "700", fontSize: state.fs + 3 + "px", borderTop: i > 0 ? "1px solid " + C.line : "none", marginTop: i > 0 ? "10px" : "0" } : {}),
-          ...(isH3 ? { fontWeight: "700", fontSize: state.fs + 1.5 + "px" } : {}),
-          ...(kind === "lead" ? { fontWeight: "600" } : {}),
-          ...(kind === "li" ? { paddingLeft: "8px" } : {}),
-          ...(kind === "cap" ? { fontStyle: "italic", color: C.sub, fontSize: state.fs - 2 + "px", textAlign: "right" } : {})
+          ...(isH && i > 0 ? { borderTop: "1px solid " + C.line, marginTop: "10px" } : {}),
+          ...(kind === "cap" ? { color: C.sub } : {})
         };
 
         const isRevealed = !isBlind || state.revealedRows.has(i);
@@ -3249,27 +4079,7 @@
             )
           : null;
 
-        const shadowRecBar = hasRecSavedThis
-          ? el("div", {
-              className: "shadow-rec-bar",
-              style: { background: C.card, border: "1px solid " + C.accent, color: C.text }
-            },
-              el("span", { style: { fontWeight: "600" } }, "🎤 口语跟读已录好："),
-              el("div", { style: { display: "flex", gap: "6px", flexWrap: "wrap" } },
-                el("button", { type: "button", className: "btn", style: btnStyle, onClick: playShadowRecorded }, "▶ 听我的发音"),
-                el("button", {
-                  type: "button", className: "btn",
-                  style: { background: C.accent, color: C.accentText, border: "none", fontWeight: "600" },
-                  onClick: () => {
-                    readParagraph(i, "single", () => {
-                      setTimeout(() => playShadowRecorded(), 350);
-                    });
-                  }
-                }, "🔄 播客原声 vs 我读"),
-                el("button", { type: "button", className: "btn", style: btnStyle, onClick: () => { clearShadowRecording(); renderPage(); } }, "✕")
-              )
-            )
-          : null;
+        const shadowRecBar = hasRecSavedThis ? buildShadowRecBar(i) : null;
 
         const paraTools = showEn
           ? el("span", { className: "para-tools" },
@@ -3293,6 +4103,7 @@
               !isH && !isH3 && el("button", {
                 type: "button",
                 className: "mini-btn mini-secondary" + (isRecThis ? " rec-active" : ""),
+                "data-act": "record",
                 title: "录下自己的口语跟读并与原声对比",
                 onClick: (e) => { e.stopPropagation(); toggleParagraphRecord(i); }
               }, isRecThis ? "⏹停止录音" : "🎙️"),
@@ -3314,6 +4125,7 @@
               gNote && el("button", {
                 type: "button",
                 className: "grammar-chip-btn",
+                "data-grammar-toggle": String(i),
                 style: { background: C.grammarBg, color: C.grammarAccent, border: "1px solid " + C.grammarBd },
                 onClick: function (e) {
                   e.stopPropagation();
@@ -3331,14 +4143,18 @@
         const rowClass = "row" +
           (isWise ? " wise-mode" : (showEn && showZh ? "" : " one")) +
           (isH ? " is-head" : isH3 ? " is-h3" : "") +
-          (isSpeakingThis ? " speaking" : "");
+          (kind === "lead" ? " is-lead" : "") +
+          (kind === "li" ? " is-li" : "") +
+          (kind === "cap" ? " is-cap" : "") +
+          (isSpeakingThis ? " speaking" : "") +
+          (isRecThis || hasRecSavedThis ? " rec-open" : "");
 
         const rowDiv = el(
           "div",
-          { id: "row-wrap-" + i, className: rowClass, style: rowStyle },
+          { id: "row-wrap-" + i, className: rowClass, "data-row-idx": String(i), style: rowStyle },
           showEn && el("div", { className: "en-cell" },
             kind === "li" ? el("span", { style: { color: C.muted } }, "• ") : null,
-            renderEnNodes(en, zh, i, dark, C),
+            renderEnNodes(en),
             paraTools
           ),
           zhNode,
@@ -3360,117 +4176,21 @@
         }
       });
 
-      // 文末 3 道阅读理解题（随当前选择的 Lv.1 / Lv.2 / Lv.3 动态切换难度！）
+      // 文末 3 道阅读理解题（局部刷新，零全页重建）
       if (QUIZ_LIST.length > 0) {
-        const savedQuiz = loadQuizMap()[curTier.progressKey];
-        const answeredCount = Object.keys(state.quizAnswers).length;
-        const correctCount = QUIZ_LIST.reduce((acc, q, idx) => acc + (state.quizAnswers[idx] === q.answer ? 1 : 0), 0);
-
-        main.appendChild(
-          el("section", {
-            id: "quiz-sec",
-            className: "quiz-section",
-            style: { background: C.card, border: "1px solid " + C.line, scrollMarginTop: "76px" }
-          },
-            el("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "8px" } },
-              el("div", null,
-                el("h2", { style: { margin: "0", fontSize: "19px", color: C.text } }, "🧠 30 秒读懂自测（匹配当前 " + state.tier.toUpperCase() + " 难度阶梯）"),
-                el("div", { style: { fontSize: "13px", color: C.muted, marginTop: "2px" } },
-                  savedQuiz ? "本档上次最佳成绩：" + savedQuiz.score + " / " + savedQuiz.total + " 题正确" : "检验是否真正靠英文读懂了文章逻辑"
-                )
-              ),
-              el("button", {
-                type: "button", className: "btn", style: btnStyle,
-                onClick: () => { state.quizShowZh = !state.quizShowZh; renderPage(); }
-              }, state.quizShowZh ? "隐藏中文题干" : "显示中文题干")
-            ),
-            QUIZ_LIST.map((q, qIdx) => {
-              const picked = state.quizAnswers[qIdx];
-              const isAnswered = picked !== undefined;
-              return el("div", { className: "quiz-card", style: { background: C.bg, border: "1px solid " + C.line } },
-                el("div", { style: { fontWeight: "700", fontSize: "15.5px", color: C.text } }, (qIdx + 1) + ". " + q.qEn),
-                (state.quizShowZh || isAnswered) && q.qZh && el("div", { style: { fontSize: "13.5px", color: C.sub, marginTop: "3px" } }, q.qZh),
-                el("div", { style: { marginTop: "6px" } },
-                  q.options.map((opt, oIdx) => {
-                    let bg = C.btnBg, bd = C.btnBd, col = C.text;
-                    if (isAnswered) {
-                      if (oIdx === q.answer) { bg = "rgba(22,163,74,0.14)"; bd = "#16a34a"; col = "#16a34a"; }
-                      else if (oIdx === picked) { bg = "rgba(220,38,38,0.12)"; bd = "#dc2626"; col = "#dc2626"; }
-                    }
-                    return el("button", {
-                      type: "button", className: "quiz-opt",
-                      style: { background: bg, border: "1px solid " + bd, color: col, fontWeight: isAnswered && oIdx === q.answer ? "700" : "400" },
-                      onClick: () => {
-                        state.quizAnswers[qIdx] = oIdx;
-                        if (Object.keys(state.quizAnswers).length === QUIZ_LIST.length) {
-                          const sc = QUIZ_LIST.reduce((s, item, k) => s + (state.quizAnswers[k] === item.answer ? 1 : 0), 0);
-                          const qm = loadQuizMap();
-                          qm[curTier.progressKey] = { score: sc, total: QUIZ_LIST.length, completedAt: Date.now() };
-                          saveQuizMap(qm);
-                        }
-                        renderPage();
-                      }
-                    }, String.fromCharCode(65 + oIdx) + ". " + opt + (isAnswered && oIdx === q.answer ? "  ✓" : ""));
-                  })
-                ),
-                isAnswered && q.explainZh && el("div", {
-                  style: { marginTop: "8px", fontSize: "13px", color: picked === q.answer ? "#16a34a" : C.sub, padding: "6px 10px", borderRadius: "8px", background: C.card }
-                }, (picked === q.answer ? "🎉 答对啦！" : "💡 解析：") + q.explainZh)
-              );
-            }),
-            answeredCount === QUIZ_LIST.length && el("div", { style: { marginTop: "12px", textAlign: "center", fontWeight: "700", color: correctCount === QUIZ_LIST.length ? "#16a34a" : C.accent } },
-              "本轮自测得分：" + correctCount + " / " + QUIZ_LIST.length + (correctCount === QUIZ_LIST.length ? " 🌟 满分通关！" : "")
-            )
-          )
-        );
+        const quizSecEl = el("section", {
+          id: "quiz-sec",
+          className: "quiz-section",
+          style: { background: C.card, border: "1px solid " + C.line, scrollMarginTop: "76px" }
+        });
+        renderQuizSectionInto(quizSecEl);
+        main.appendChild(quizSecEl);
       }
 
-      // 当前档位打卡与晋级引导框
-      const tierNames = { lv1: "🌱 Lv.1 初一桥梁版", lv2: "🌿 Lv.2 初三进阶版", lv3: "🌳 Lv.3 原版深度长文" };
-      const nextTierKey = state.tier === "lv1" ? "lv2" : state.tier === "lv2" ? "lv3" : null;
-
-      main.appendChild(
-        el("div", {
-          className: "checkin-box",
-          style: { background: isFinished ? "rgba(22,163,74,0.10)" : C.card, border: "1px solid " + (isFinished ? "#16a34a" : C.line) }
-        },
-          el("div", null,
-            el("div", { style: { fontSize: "16px", fontWeight: "700", color: isFinished ? "#16a34a" : C.text } },
-              isFinished
-                ? "🎉 已通关【" + tierNames[state.tier] + "】（+" + enWordCount.toLocaleString() + " 英文词）！"
-                : "读完【" + tierNames[state.tier] + "】了吗？打卡记录你的阶梯阅读量！"
-            ),
-            el("div", { style: { fontSize: "13.5px", color: C.sub, marginTop: "3px" } },
-              isFinished && nextTierKey && HAS_GRADED
-                ? "💡 趁热打铁：核心思想已经读懂啦，要不要点右边按钮往上跳一级挑战【" + tierNames[nextTierKey] + "】？"
-                : "当前成员：" + prof.name + " · 本档共 " + enWordCount.toLocaleString() + " 词 · 累计精读 " + formatDuration(articleSec, true)
-            )
-          ),
-          el("div", { style: { display: "flex", gap: "8px", flexWrap: "wrap" } },
-            isFinished && nextTierKey && HAS_GRADED && el("button", {
-              type: "button", className: "btn",
-              style: { background: C.accent, color: C.accentText, border: "none", fontWeight: "700", padding: "9px 16px" },
-              onClick: () => switchTier(nextTierKey)
-            }, "🚀 进阶挑战 " + (nextTierKey === "lv2" ? "Lv.2 初三版" : "Lv.3 原版") + " →"),
-            el("button", {
-              type: "button", className: "btn",
-              style: isFinished ? { ...btnStyle, padding: "8px 16px" } : { background: "#16a34a", color: "#fff", border: "none", fontWeight: "700", padding: "9px 18px", fontSize: "14px" },
-              onClick: () => {
-                flushReadingTime();
-                const rm = loadReadMap();
-                if (rm[curTier.progressKey]) {
-                  delete rm[curTier.progressKey];
-                } else {
-                  rm[curTier.progressKey] = { wordCount: enWordCount, finishedAt: Date.now() };
-                  recordBatchEncounters(curTier.usedWords, META.num + "-" + state.tier);
-                }
-                saveReadMap(rm);
-                renderPage();
-              }
-            }, isFinished ? "取消本档已读" : "✅ 打卡通关本档位")
-          )
-        )
-      );
+      // 当前档位打卡与晋级引导框（局部刷新）
+      const checkinHost = el("div", { id: "checkin-box-host" });
+      renderCheckinBoxInto(checkinHost);
+      main.appendChild(checkinHost);
 
       main.appendChild(
         el("nav", { className: "article-nav", style: { borderTop: "1px solid " + C.line }, "aria-label": "文章切换" },
@@ -3494,58 +4214,58 @@
 
       if (PHRASE_LIST.length > 0) {
         main.appendChild(
-          el("h2", { id: "phrases-sec", style: { marginTop: "36px", color: C.text, fontSize: state.fs + 4 + "px", scrollMarginTop: "76px" } },
-            "🔗 本篇高频固定短语搭配（共 " + PHRASE_LIST.length + " 组）"
-          )
-        );
-        main.appendChild(
-          el("div", { className: "phrase-grid" },
-            PHRASE_LIST.map((p) => {
-              const savedFlag = isWordSaved(p.phrase);
-              return el("div", { className: "vocab-card", style: { border: "1px solid " + C.line, background: C.card, color: C.text } },
-                el("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "center", gap: "6px" } },
-                  el("b", { style: { color: C.grammarAccent, fontSize: "15px" } }, p.phrase),
-                  el("div", { style: { display: "flex", gap: "4px" } },
-                    el("button", { type: "button", className: "btn", style: { ...btnStyle, padding: "0 6px", fontSize: "12px" }, onClick: () => playWord(p.phrase) }, "🔊"),
-                    el("button", {
-                      type: "button", className: "btn", "data-vocab-star": p.phrase,
-                      style: { ...btnStyle, padding: "0 6px", fontSize: "12px", color: savedFlag ? "#eab308" : C.muted },
-                      onClick: () => toggleSaveWord({ word: p.phrase, ipa: "", pos: "phr.", zh: p.zh + (p.tip ? "（" + p.tip + "）" : ""), example: "" })
-                    }, savedFlag ? "★" : "☆")
-                  )
-                ),
-                el("div", { style: { marginTop: "3px", fontWeight: "600" } }, p.zh),
-                p.tip && el("div", { style: { fontSize: "12px", color: C.muted, marginTop: "2px" } }, p.tip)
-              );
-            })
+          el("section", { id: "phrases-sec", style: { marginTop: "36px" } },
+            el("h2", { style: { margin: "0 0 14px", color: C.text, fontSize: "calc(var(--fs, 19px) + 4px)" } },
+              "🔗 本篇高频固定短语搭配（共 " + PHRASE_LIST.length + " 组）"
+            ),
+            el("div", { className: "phrase-grid" },
+              PHRASE_LIST.map((p) => {
+                const savedFlag = isWordSaved(p.phrase);
+                return el("div", { className: "vocab-card", style: { border: "1px solid " + C.line, background: C.card, color: C.text } },
+                  el("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "center", gap: "6px" } },
+                    el("b", { style: { color: C.grammarAccent, fontSize: "15px" } }, p.phrase),
+                    el("div", { style: { display: "flex", gap: "4px" } },
+                      el("button", { type: "button", className: "btn", style: { ...btnStyle, padding: "0 6px", fontSize: "12px" }, onClick: () => playWord(p.phrase) }, "🔊"),
+                      el("button", {
+                        type: "button", className: "btn", "data-vocab-star": p.phrase,
+                        style: { ...btnStyle, padding: "0 6px", fontSize: "12px", color: savedFlag ? "#eab308" : C.muted },
+                        onClick: () => toggleSaveWord({ word: p.phrase, ipa: "", pos: "phr.", zh: p.zh + (p.tip ? "（" + p.tip + "）" : ""), example: "" })
+                      }, savedFlag ? "★" : "☆")
+                    )
+                  ),
+                  el("div", { style: { marginTop: "3px", fontWeight: "600" } }, p.zh),
+                  p.tip && el("div", { style: { fontSize: "12px", color: C.muted, marginTop: "2px" } }, p.tip)
+                );
+              })
+            )
           )
         );
       }
 
       main.appendChild(
-        el("h2", { id: "vocab", style: { marginTop: "32px", color: C.text, fontSize: state.fs + 4 + "px", scrollMarginTop: "76px" } },
-          "📖 当前档位核心词汇表（共 " + curTier.usedWords.length + " 词）"
-        )
-      );
-      main.appendChild(
-        el("div", { className: "vocab-grid" },
-          curTier.usedWords.map((k) => {
-            const d = parse(G[k]);
-            const savedFlag = isWordSaved(k);
-            return el("div", { className: "vocab-card", style: { border: "1px solid " + C.line, background: C.card, color: C.text } },
-              el("b", { style: { color: dark ? C.hlText : C.text } }, k), " ",
-              el("span", { style: { color: C.muted } }, "/" + d.ipa + "/"), " ",
-              el("button", { type: "button", className: "btn", style: { ...btnStyle, padding: "0 6px", fontSize: "12px" }, onClick: () => playWord(k) }, "🔊"), " ",
-              el("button", { type: "button", className: "btn", style: { ...btnStyle, padding: "0 5px", fontSize: "12px" }, onClick: () => playWord(k, { rate: 0.72 }) }, "🐢"), " ",
-              el("button", {
-                type: "button", className: "btn", "data-vocab-star": k,
-                style: { ...btnStyle, padding: "0 6px", fontSize: "12px", color: savedFlag ? "#eab308" : C.muted },
-                onClick: () => toggleSaveWord({ word: k, ipa: d.ipa, pos: d.pos, zh: d.zh, example: "" })
-              }, savedFlag ? "★" : "☆"),
-              el("br"),
-              el("span", { style: { color: C.pos, fontSize: "12.5px" } }, formatPos(d.pos)), " ", d.zh
-            );
-          })
+        el("section", { id: "vocab", style: { marginTop: "32px" } },
+          el("h2", { style: { margin: "0 0 14px", color: C.text, fontSize: "calc(var(--fs, 19px) + 4px)" } },
+            "📖 当前档位核心词汇表（共 " + curTier.usedWords.length + " 词）"
+          ),
+          el("div", { className: "vocab-grid" },
+            curTier.usedWords.map((k) => {
+              const d = parse(G[k]);
+              const savedFlag = isWordSaved(k);
+              return el("div", { className: "vocab-card", style: { border: "1px solid " + C.line, background: C.card, color: C.text } },
+                el("b", { style: { color: dark ? C.hlText : C.text } }, k), " ",
+                el("span", { style: { color: C.muted } }, "/" + d.ipa + "/"), " ",
+                el("button", { type: "button", className: "btn", style: { ...btnStyle, padding: "0 6px", fontSize: "12px" }, onClick: () => playWord(k) }, "🔊"), " ",
+                el("button", { type: "button", className: "btn", style: { ...btnStyle, padding: "0 5px", fontSize: "12px" }, onClick: () => playWord(k, { rate: 0.72 }) }, "🐢"), " ",
+                el("button", {
+                  type: "button", className: "btn", "data-vocab-star": k,
+                  style: { ...btnStyle, padding: "0 6px", fontSize: "12px", color: savedFlag ? "#eab308" : C.muted },
+                  onClick: () => toggleSaveWord({ word: k, ipa: d.ipa, pos: d.pos, zh: d.zh, example: "" })
+                }, savedFlag ? "★" : "☆"),
+                el("br"),
+                el("span", { style: { color: C.pos, fontSize: "12.5px" } }, formatPos(d.pos)), " ", d.zh
+              );
+            })
+          )
         )
       );
 
@@ -3560,7 +4280,8 @@
       app.appendChild(el("div", { className: "layout" }, sidebar, main));
       app.appendChild(fabWrap);
 
-      refreshNativeCacheStatus();
+      setupScrollObservers();
+      scheduleIdleRefreshCache();
       notifyNativePageContext();
       syncResponsiveStacking();
       updateScrollSpyAndProgress();
