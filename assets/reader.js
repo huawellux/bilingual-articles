@@ -754,7 +754,13 @@
     if (typeof window === "undefined") return;
     const vh = window.innerHeight || document.documentElement.clientHeight || 600;
     const prevY = window.scrollY || document.documentElement.scrollTop || 0;
-    const step = Math.round(vh * 0.85);
+    const inNative = document.documentElement.classList.contains("in-native-app");
+    const focus = document.documentElement.classList.contains("pad-focus");
+    const inset = (name) => parseFloat(document.documentElement.style.getPropertyValue(name)) || 0;
+    const toolbarH = inNative ? 0 : (document.querySelector(".toolbar")?.offsetHeight || 52);
+    const turnReserve = document.querySelector(".focus-turn") ? (inNative ? 56 : 64) : 0;
+    const reserved = inset("--native-inset-top") + inset("--native-inset-bottom") + toolbarH + turnReserve;
+    const step = Math.round(focus ? Math.max(180, vh - reserved - 56) : Math.max(180, (vh - toolbarH) * 0.85));
     try {
       window.scrollBy({ top: dir * step, behavior: "instant" });
     } catch {
@@ -1658,14 +1664,66 @@
     };
 
     const saved = readJson(PREF_KEY, {});
+    // Tri-platform capability & per-slot layout preferences (Android App / iPad / Desktop Web)
+    const uaStr = typeof navigator !== "undefined" ? (navigator.userAgent || "") : "";
+    const isNativeApp = document.documentElement.classList.contains("in-native-app")
+      || /BilingoReadApp\//i.test(uaStr)
+      || !!window.BilingoNative;
+    const isIPad = /\biPad\b/i.test(uaStr)
+      || (/Macintosh/i.test(uaStr) && typeof navigator !== "undefined" && Number(navigator.maxTouchPoints) > 1);
+    const isAndroidTabletWeb = !isNativeApp && !isIPad
+      && /Android/i.test(uaStr)
+      && Math.min(window.screen?.width || 0, window.screen?.height || 0) >= 600;
+    const basicViews = ["both", "wise", "blind", "en", "zh"];
+    const padKey = "bilingual_pad_layout_v1";
+    function isTabletLike() {
+      return (isNativeApp && Math.min(window.innerWidth, window.innerHeight) >= 540)
+        || isIPad
+        || isAndroidTabletWeb;
+    }
+    function canStudyView() {
+      return window.innerWidth >= 820 && window.innerWidth > window.innerHeight && window.innerHeight >= 440;
+    }
+    function canFocusView() {
+      return window.innerWidth >= 600 && window.innerHeight >= 440;
+    }
+    function windowKind() {
+      const cs = canStudyView();
+      const cf = canFocusView();
+      const tab = isTabletLike();
+      if (tab && cs) return "pad-wide";
+      if (tab && !cs && cf) return "pad-narrow";
+      if (!tab && cs) return "desktop";
+      return "compact";
+    }
+    let kind = windowKind();
+    function availableViews() {
+      const views = [];
+      if (canStudyView()) views.push("study");
+      if (canFocusView()) views.push("focus");
+      return [...views, ...basicViews];
+    }
+    function layoutPrefs() {
+      const allPad = readJson(padKey, {});
+      const legacySlot = kind === "pad-wide" ? allPad.wide : (kind === "pad-narrow" ? allPad.narrow : null);
+      const stored = kind === "compact" ? readJson(PREF_KEY, {}) : (allPad[kind] || legacySlot || {});
+      const defaultView = kind === "pad-wide" ? "study" : (kind === "pad-narrow" ? "focus" : "both");
+      const avail = availableViews();
+      const fs = stored.fs ?? saved.fs;
+      return {
+        view: avail.includes(stored.view) ? stored.view : defaultView,
+        fs: typeof fs === "number" && fs >= 14 && fs <= 28 ? fs : 19,
+        columnLayout: ["split", "stack"].includes(stored.columnLayout) ? stored.columnLayout : "auto",
+        tapPages: !!stored.tapPages
+      };
+    }
     const urlTier = new URLSearchParams(window.location.search || "").get("tier");
     const initTier = HAS_GRADED && ["lv1", "lv2", "lv3"].includes(urlTier || saved.tier) ? (urlTier || saved.tier) : "lv3";
 
     const state = {
       tier: initTier,
-      view: ["both", "wise", "blind", "en", "zh"].includes(saved.view) ? saved.view : "both",
+      ...layoutPrefs(),
       hl: typeof saved.hl === "boolean" ? saved.hl : true,
-      fs: typeof saved.fs === "number" && saved.fs >= 14 && saved.fs <= 28 ? saved.fs : 19,
       mode: ["light", "dark", "auto"].includes(saved.mode) ? saved.mode : "auto",
       tocOpenDesktop: typeof saved.tocOpenDesktop === "boolean"
         ? saved.tocOpenDesktop
@@ -1835,6 +1893,7 @@
       if (rowIdx === null || rowIdx === undefined) return;
       const rowEl = document.getElementById("row-wrap-" + rowIdx);
       if (!rowEl) return;
+      if (state.view === "study") { studyTab = "听练"; selectStudy(rowIdx); return; }
       const isRecThis = state.isRecording && state.recRow === rowIdx;
       const hasRecSavedThis = !state.isRecording && state.recRowSaved === rowIdx && !!state.recBlobUrl;
       rowEl.classList.toggle("rec-open", isRecThis || hasRecSavedThis);
@@ -1878,6 +1937,8 @@
         updateRowRecUI(rowIdx);
         rec.ondataavailable = (e) => { if (e.data && e.data.size > 0) chunks.push(e.data); };
         rec.onstop = () => {
+          if (mediaRecorder !== rec) return;
+          clearTimeout(recTimer);
           if (mediaStream) {
             try { mediaStream.getTracks().forEach((t) => t.stop()); } catch {}
             mediaStream = null;
@@ -1964,13 +2025,16 @@
     });
 
     function persist() {
+      if (kind !== "compact") {
+        const {view, fs, columnLayout, tapPages} = state;
+        writeJson(padKey, {...readJson(padKey, {}), [kind]: {view, fs, columnLayout, tapPages}});
+      }
       const prev = readJson(PREF_KEY, {});
       writeJson(PREF_KEY, {
         ...prev,
+        ...(kind === "compact" ? { view: state.view, fs: state.fs } : {}),
         tier: state.tier,
-        view: state.view,
         hl: state.hl,
-        fs: state.fs,
         mode: state.mode,
         tocOpenDesktop: state.tocOpenDesktop,
         rate: state.rate
@@ -2050,6 +2114,10 @@
           btnLoop.style.fontWeight = active && mode === "loop" ? "700" : "";
         }
       };
+      if (state.view === "study") {
+        if (nextRow !== null) selectStudy(nextRow);
+        else paintStudy();
+      }
       applyRow(prevRow, false, null);
       applyRow(nextRow, nextRow !== null, nextMode);
 
@@ -2113,6 +2181,10 @@
           tier: state.tier || "lv3",
           hasGraded: !!HAS_GRADED,
           view: state.view || "both",
+          canStudy: canStudyView(),
+          canFocus: canFocusView(),
+          columnLayout: state.columnLayout,
+          tapPages: state.tapPages,
           rate: state.rate || 0.9,
           fs: state.fs || 18,
           mode: state.mode || "auto",
@@ -2210,13 +2282,16 @@
         return;
       }
       if (action === "cycle_view") { cycleViewMobile(); return; }
-      if (action === "set_view" && ["both", "wise", "blind", "en", "zh"].includes(arg)) {
-        state.view = arg;
-        if (arg === "blind") state.revealedRows.clear();
-        if (arg === "wise") state.openWiseRows.clear();
-        if (arg === "zh") { closeWordSheet(false); }
+      if (action === "set_view") { changeView(arg); return; }
+      if (action === "set_columns" && canFocusView() && ["auto", "split", "stack"].includes(arg)) {
+        state.columnLayout = arg;
+        changeView("both");
+        return;
+      }
+      if (action === "tap_pages" && state.view === "focus") {
+        state.tapPages = arg === "on";
         persist();
-        renderPage();
+        preserveReadingAnchor(renderPage);
         return;
       }
       if (action === "set_tier" && ["lv1", "lv2", "lv3"].includes(arg) && HAS_GRADED) {
@@ -2228,6 +2303,7 @@
         persist();
         if (state.speakRow !== null) readParagraph(state.speakRow, state.speakMode);
         updateRateUI();
+        if (state.view === "study") paintStudy();
         return;
       }
       if (action === "font_inc") { applyFontSizeLocal(state.fs + 1); return; }
@@ -2414,33 +2490,37 @@
 
     function getAnchorTopOffset() {
       const inNative = document.documentElement.classList.contains("in-native-app");
-      return inNative ? 18 : 68;
+      const safeTop = parseFloat(document.documentElement.style.getPropertyValue("--native-inset-top")) || 0;
+      if (inNative) return Math.max(18, safeTop + 3);
+      const toolbarH = document.querySelector(".toolbar")?.offsetHeight || 52;
+      return safeTop + toolbarH + 12;
     }
 
     function captureCurrentAnchorFromDom() {
       const topOffset = getAnchorTopOffset();
-      // 优先从 IO 追踪的可见段中精确采样，无则回退单次扫可见段
+      if (window.scrollY < 20) { anchorRowIdx = 0; anchorRowRatio = 0; return; }
+      // 优先读取可见段落，再按屏幕位置二分定位。
       let bestIdx = anchorRowIdx;
       const candidate = document.getElementById("row-wrap-" + bestIdx);
       if (candidate) {
         const rect = candidate.getBoundingClientRect();
-        if (rect.bottom > topOffset && rect.top < window.innerHeight) {
+        if (rect.bottom > topOffset + 6 && rect.top <= topOffset + 6) {
           anchorRowRatio = rect.height > 1 ? Math.max(0, Math.min(0.95, (topOffset - rect.top) / rect.height)) : 0;
           return;
         }
       }
-      const P = curTier ? curTier.P : [];
-      for (let i = 0; i < P.length; i++) {
-        if (P[i][0] === "img") continue;
-        const node = document.getElementById("row-wrap-" + i);
-        if (!node) continue;
-        const rect = node.getBoundingClientRect();
-        if (rect.bottom > topOffset + 8) {
-          anchorRowIdx = i;
-          anchorRowRatio = rect.height > 1 ? Math.max(0, Math.min(0.95, (topOffset - rect.top) / rect.height)) : 0;
-          return;
-        }
+      // A settled scroll or explicit view switch needs current geometry, not old observer entries.
+      const rows = document.querySelectorAll(".row[data-row-idx]");
+      let lo = 0, hi = rows.length;
+      while (lo < hi) {
+        const mid = (lo + hi) >> 1;
+        if (rows[mid].getBoundingClientRect().bottom <= topOffset + 6) lo = mid + 1;
+        else hi = mid;
       }
+      if (lo >= rows.length) return;
+      const rect = rows[lo].getBoundingClientRect();
+      anchorRowIdx = Number(rows[lo].dataset.rowIdx);
+      anchorRowRatio = Math.max(0, Math.min(0.95, (topOffset - rect.top) / Math.max(1, rect.height)));
     }
 
     function restoreReadingAnchor() {
@@ -2476,10 +2556,24 @@
 
     function preserveReadingAnchor(fn) {
       captureCurrentAnchorFromDom();
+      const row = document.getElementById("row-wrap-" + anchorRowIdx);
+      const rect = row?.getBoundingClientRect();
+      const offset = getAnchorTopOffset();
+      const y = scrollY;
+      const tail = ["quiz-sec", "phrases-sec", "vocab"].map(id => document.getElementById(id))
+        .find(n => n && n.getBoundingClientRect().top <= offset && n.getBoundingClientRect().bottom > offset);
+      const tailY = tail?.getBoundingClientRect().top;
+      anchorLockUntil = Date.now() + 320;
       fn();
-      requestAnimationFrame(() => {
-        restoreReadingAnchor();
-      });
+      scrollDirReporter.suppress(320);
+      if (tail && document.getElementById(tail.id)) {
+        window.scrollBy({top: document.getElementById(tail.id).getBoundingClientRect().top - tailY, behavior:"instant"});
+      } else if (y < 20 || !rect || rect.top >= innerHeight) {
+        window.scrollTo({top: y, behavior:"instant"});
+      } else if (rect.top > offset) {
+        const newRow = document.getElementById("row-wrap-" + anchorRowIdx);
+        if (newRow) window.scrollBy({top: newRow.getBoundingClientRect().top - rect.top, behavior:"instant"});
+      } else restoreReadingAnchor();
     }
 
     function syncResponsiveStacking() {
@@ -2487,7 +2581,8 @@
       if (!main) return;
       const w = main.clientWidth || window.innerWidth;
       // Protect English line length (~38+ chars) when font size is enlarged on 8.8" portrait
-      const tooNarrowForSplit = (w * 0.56) / Math.max(14, state.fs) < 17.5;
+      const limit = state.columnLayout === "split" ? 12 : (kind === "pad-narrow" ? 15 : 17.5);
+      const tooNarrowForSplit = state.columnLayout === "stack" || (w * 0.56) / Math.max(14, state.fs) < limit;
       document.documentElement.classList.toggle("force-stack-rows", tooNarrowForSplit);
     }
 
@@ -2496,6 +2591,18 @@
       const curW = window.innerWidth;
       const widthChanged = Math.abs(curW - lastWindowWidth) >= 2;
       lastWindowWidth = curW;
+      const nextKind = windowKind();
+      if (nextKind !== kind) {
+        if (state.pop) closeWordSheet(false);
+        kind = nextKind;
+        Object.assign(state, layoutPrefs());
+        studyRow = anchorRowIdx;
+        studyTab = "译文";
+        anchorLockUntil = Date.now() + 400;
+        renderPage();
+        requestAnimationFrame(restoreReadingAnchor);
+        return;
+      }
       syncResponsiveStacking();
       if (widthChanged) {
         anchorLockUntil = Date.now() + 320;
@@ -2521,6 +2628,7 @@
     });
 
     window.__BILINGO_MEDIA_CMD = function (cmd) {
+      if (state.isRecording && cmd !== "stop") return;
       if (cmd === "stop") {
         pausedForLookup = null;
         stopReading(true);
@@ -2803,16 +2911,20 @@
 
     function renderWordSheet() {
       let host = document.getElementById("word-sheet-host");
+      const inline = state.view === "study" && document.getElementById("study-content");
       if (!state.pop) {
         if (host) host.remove();
+        if (inline) paintStudy();
         setLookupHighlight(null);
         notifyNativeWordSheetState(false);
         syncNativeOverlayLock();
         return;
       }
-      notifyNativeWordSheetState(true);
+      notifyNativeWordSheetState(!inline);
       syncNativeOverlayLock();
-      if (!host) { host = document.createElement("div"); host.id = "word-sheet-host"; document.body.appendChild(host); }
+      if (!host) { host = document.createElement("div"); host.id = "word-sheet-host"; }
+      if (inline) inline.replaceChildren(host);
+      else document.body.appendChild(host);
       host.innerHTML = "";
 
       const { dark, C } = getTheme();
@@ -2951,7 +3063,7 @@
       if (!state.pop || window.innerWidth < 600) return;
       const t = e.target;
       if (!t || !t.closest) return;
-      if (t.closest(".word-sheet") || t.closest("[data-w]")) return;
+      if (t.closest(".word-sheet, [data-w], #study-panel")) return;
       closeWordSheet(true);
     });
 
@@ -3126,6 +3238,8 @@
       stopReading(false);
       clearShadowRecording();
       closeWordSheet(false);
+      studyRow = 0;
+      studyTab = "译文";
       state.tier = nextTier;
       state.openGrammarRows.clear();
       state.openWiseRows.clear();
@@ -3445,6 +3559,10 @@
 
     let scrollRaf = 0;
     window.addEventListener("scroll", () => {
+      if (nativeReader) {
+        clearTimeout(settledTimer);
+        settledTimer = setTimeout(settleReadingRow, 160);
+      }
       if (scrollRaf) return;
       scrollRaf = requestAnimationFrame(() => { scrollRaf = 0; updateScrollSpyAndProgress(); });
     }, { passive: true });
@@ -3473,7 +3591,7 @@
     });
 
     function toggleToc() {
-      if (window.innerWidth >= 1280) {
+      if (window.innerWidth >= 1280 && state.view !== "study") {
         captureCurrentAnchorFromDom();
         state.tocOpenDesktop = !state.tocOpenDesktop;
         persist();
@@ -3492,13 +3610,8 @@
     }
 
     function cycleViewMobile() {
-      const order = ["both", "wise", "blind", "en", "zh"];
-      const next = order[(order.indexOf(state.view) + 1) % order.length];
-      state.view = next;
-      if (next === "blind") state.revealedRows.clear();
-      if (next === "zh") { closeWordSheet(false); }
-      persist();
-      renderPage();
+      const order = availableViews();
+      changeView(order[(order.indexOf(state.view) + 1) % order.length]);
     }
 
     function renderCheckinBoxInto(host) {
@@ -3630,10 +3743,136 @@
       }
     }
 
+    let studyRow = 0;
+    let studyTab = "译文";
+    let selectedNode = null;
+    function selectStudy(idx) {
+      if (state.isRecording && state.recRow !== idx) return;
+      if (state.view !== "study" || !curTier.P[idx] || curTier.P[idx][0] === "img") return;
+      const row = document.getElementById("row-wrap-" + idx);
+      if (!row) return;
+      if (selectedNode !== row) {
+        selectedNode?.classList.remove("study-selected");
+        selectedNode = row;
+        row.classList.add("study-selected");
+        studyRow = idx;
+      }
+      paintStudy();
+    }
+
+    function studyButton(label, fn, active = false) {
+      return el("button", { type: "button", className: "study-button" + (active ? " chosen" : ""), onClick: fn }, label);
+    }
+
+    function paintStudy() {
+      const pane = document.getElementById("study-panel");
+      if (!pane) return;
+      const row = curTier.P[studyRow];
+      if (!row || row[0] === "img") return;
+      const [, en, zh] = row;
+      const { C } = getTheme();
+      const speaking = state.speakRow === studyRow;
+      const recording = state.isRecording && state.recRow === studyRow;
+      const play = (mode) => {
+        if (state.isRecording) return;
+        if (speaking && state.speakMode === mode) stopReading(true);
+        else readParagraph(studyRow, mode);
+      };
+      const tabs = el("div", { className: "study-tabs" }, ["译文", "词句", "听练"].map(name =>
+        studyButton(name, () => {
+          if (state.isRecording) return;
+          if (state.pop) closeWordSheet(false);
+          studyTab = name;
+          paintStudy();
+        }, name === studyTab)));
+      const body = el("div", { id: "study-content" });
+      const footer = el("div", { className: "study-actions" },
+        recording ? studyButton("停止录音", () => toggleParagraphRecord(studyRow), true) :
+        studyButton(speaking ? "停止播放" : "▶ 听本段", () => speaking ? stopReading(true) : play("single"), true),
+        studyButton(state.rate + " × 语速", () => {
+          window.__BILINGO_ACTION("cycle_rate");
+        }));
+      if (recording) {
+        footer.lastElementChild.disabled = true;
+        for (const btn of tabs.children) btn.disabled = true;
+      }
+      pane.replaceChildren(tabs, body, footer);
+      if (studyTab === "译文") {
+        body.append(el("div", { className: "study-label" }, "当前段落"),
+          el("div", { className: "study-translation" }, zh || en),
+          el("p", { className: "study-note" }, "点左侧段落切换译文，点英文单词查词。"));
+      } else if (studyTab === "词句") {
+        if (state.pop) { renderWordSheet(); return; }
+        const note = curTier.GRAMMAR[String(studyRow)];
+        const phrases = findPhrasesInText(en);
+        body.append(el("div", { className: "study-label" }, "点左侧单词查看释义与搭配"));
+        for (const phrase of phrases) {
+          body.append(el("p", {}, el("strong", {style:{color:C.accent}}, phrase.phrase), "　", phrase.zh));
+        }
+        if (note) {
+          body.append(el("strong", {}, "句子主干"), el("p", {}, note.trunk));
+          for (const part of note.parts || []) body.append(el("p", {}, part));
+        } else {
+          const words = new Set();
+          for (const word of selectedNode.querySelectorAll(".w-hl")) {
+            const hit = lookupAnyLocal(word.textContent);
+            if (!hit || words.has(hit.key)) continue;
+            words.add(hit.key);
+            body.append(studyButton(hit.key + "　" + hit.zh, () => word.click()));
+            if (words.size >= 6) break;
+          }
+          if (!words.size && !phrases.length) body.append(el("p", {}, en));
+        }
+      } else {
+        body.append(el("div", { className: "study-label" }, "先听原声，再用自己的话复述"),
+          el("p", {lang:"en"}, en),
+          recording ? el("p", {role:"status"}, "正在录音，最长 45 秒。") :
+          el("div", { className: "study-actions" },
+            studyButton(speaking && state.speakMode === "loop" ? "停止循环" : "循环本段", () => play("loop")),
+            studyButton("录音跟读", () => toggleParagraphRecord(studyRow))));
+        if (state.recRowSaved === studyRow && state.recBlobUrl && !state.isRecording) body.append(buildShadowRecBar(studyRow));
+        body.append(el("details", {}, el("summary", {}, "核对译文"), el("p", {}, zh || en)));
+        if (curTier.QUIZ.length) body.append(studyButton("全文理解自测 →", () => jumpTo("quiz-sec")));
+      }
+    }
+
+    function changeView(next) {
+      if (!availableViews().includes(next) || state.isRecording) return;
+      if (state.pop) closeWordSheet(false);
+      preserveReadingAnchor(() => {
+        state.view = next;
+        state.revealedRows.clear();
+        state.openWiseRows.clear();
+        studyRow = anchorRowIdx;
+        studyTab = "译文";
+        persist();
+        renderPage();
+      });
+    }
+
+    // Only follow the viewport once a scroll settles. Explicit selections stay until scrolled away.
+    let settledTimer = 0;
+    function settleReadingRow() {
+      if (Date.now() < anchorLockUntil) {
+        settledTimer = setTimeout(settleReadingRow, 160);
+        return;
+      }
+      captureCurrentAnchorFromDom();
+      if (state.view !== "study" || state.pop || state.isRecording || state.speakRow !== null) return;
+      const box = selectedNode?.getBoundingClientRect();
+      if (!box || box.bottom < 40 || box.top > innerHeight - 90) selectStudy(anchorRowIdx);
+    }
+
     function renderPage() {
+      const study = state.view === "study";
+      const focus = state.view === "focus";
+      document.documentElement.classList.toggle("pad-study", study);
+      document.documentElement.classList.toggle("pad-focus", focus);
+      selectedNode = null;
       const { dark, C } = getTheme();
       const rootEl = document.documentElement;
       rootEl.style.colorScheme = dark ? "dark" : "light";
+      rootEl.style.setProperty("--page-paper", C.bg);
       rootEl.style.setProperty("--accent", C.accent);
       rootEl.style.setProperty("--accent-text", C.accentText);
       rootEl.style.setProperty("--hover-bg", C.hoverBg);
@@ -3708,12 +3947,30 @@
       // 全文章仅 1 个事件委托 click 监听器（取代 7,000+ 单词独立闭包，同时完整兼容微注 <ruby>/<rt>）
       main.addEventListener("click", (e) => {
         const wordNode = e.target && e.target.closest ? e.target.closest("[data-w]") : null;
+        if (study && state.isRecording) return;
+        if (study && !wordNode) {
+          const target = e.target.closest(".row");
+          if (target && !e.target.closest("a,button")) {
+            if (state.pop) closeWordSheet(false);
+            studyTab = "译文";
+            selectStudy(Number(target.dataset.rowIdx));
+          }
+        }
+        if (focus && !wordNode && !e.target.closest("button,a")) {
+          scrollDirReporter.resetUp();
+          const target = e.target.closest(".row");
+          if (target && !state.pop) target.querySelector(".focus-translate")?.click();
+        }
         if (!wordNode || !main.contains(wordNode)) return;
         const rowEl = wordNode.closest(".row[data-row-idx]");
         if (!rowEl) return;
         const rowIdx = Number(rowEl.getAttribute("data-row-idx"));
         const rowData = curTier && curTier.P ? curTier.P[rowIdx] : null;
         if (!rowData) return;
+        if (study) {
+          studyTab = "词句";
+          selectStudy(rowIdx);
+        }
         handleWordClick(wordNode.getAttribute("data-w") || "", rowIdx, rowData[1], rowData[2], wordNode);
       });
 
@@ -3793,7 +4050,7 @@
         );
       }
 
-      const viewNames = { both: "中英对照", wise: "💡微注(防偷看)", blind: "盲读(点看)", en: "纯英文", zh: "纯中文" };
+      const viewNames = { study: "横屏精读", focus: "沉浸阅读", both: "中英对照", wise: "💡微注(防偷看)", blind: "盲读(点看)", en: "纯英文", zh: "纯中文" };
       const isPlayingAny = state.speakRow !== null;
 
       const toolbar = el(
@@ -3845,11 +4102,36 @@
 
         el("span", { className: "toolbar-desktop-only" },
           el("span", { className: "seg-group", style: { border: "1px solid " + C.btnBd } },
-            makeSeg(state.view === "both", "中英对照", () => { state.view = "both"; persist(); renderPage(); }),
-            makeSeg(state.view === "wise", "💡微注(防偷看)", () => { state.view = "wise"; state.openWiseRows.clear(); persist(); renderPage(); }),
-            makeSeg(state.view === "blind", "盲读(点看)", () => { state.view = "blind"; state.revealedRows.clear(); persist(); renderPage(); }),
-            makeSeg(state.view === "en", "纯英文", () => { state.view = "en"; persist(); renderPage(); }),
-            makeSeg(state.view === "zh", "纯中文", () => { state.view = "zh"; closeWordSheet(false); persist(); renderPage(); })
+            canStudyView() && makeSeg(state.view === "study", "精读", () => changeView("study")),
+            canFocusView() && makeSeg(state.view === "focus", "沉浸", () => changeView("focus")),
+            makeSeg(state.view === "both", "对照", () => changeView("both")),
+            makeSeg(state.view === "wise", "微注", () => changeView("wise")),
+            makeSeg(state.view === "blind", "盲读", () => changeView("blind")),
+            makeSeg(state.view === "en", "纯英", () => changeView("en")),
+            makeSeg(state.view === "zh", "纯中", () => changeView("zh"))
+          ),
+          state.view === "focus" && el("button", {
+            type: "button", className: "btn",
+            style: state.tapPages ? { background: C.accent, color: C.accentText, border: "1px solid " + C.accent, fontWeight: "600" } : btnStyle,
+            onClick: () => window.__BILINGO_ACTION("tap_pages", state.tapPages ? "off" : "on")
+          }, state.tapPages ? "翻屏: 开" : "翻屏: 关"),
+          state.view === "both" && canFocusView() && el("span", { className: "seg-group", style: { border: "1px solid " + C.btnBd } },
+            makeSeg(state.columnLayout !== "stack", "双栏", () => {
+              captureCurrentAnchorFromDom();
+              state.columnLayout = "split";
+              persist();
+              syncResponsiveStacking();
+              requestAnimationFrame(() => restoreReadingAnchor());
+              renderPage();
+            }),
+            makeSeg(state.columnLayout === "stack", "上下", () => {
+              captureCurrentAnchorFromDom();
+              state.columnLayout = "stack";
+              persist();
+              syncResponsiveStacking();
+              requestAnimationFrame(() => restoreReadingAnchor());
+              renderPage();
+            })
           ),
           isBlind && el("button", {
             type: "button", className: "btn", style: btnStyle,
@@ -3938,6 +4220,23 @@
               this.textContent = state.hl ? "隐藏高亮" : "开启高亮";
             }
           }, state.hl ? "隐藏高亮" : "开启高亮"),
+          state.view === "focus" && el("button", {
+            type: "button", className: "btn",
+            style: state.tapPages ? { background: C.accent, color: C.accentText, border: "none", fontWeight: "600" } : btnStyle,
+            onClick: () => window.__BILINGO_ACTION("tap_pages", state.tapPages ? "off" : "on")
+          }, state.tapPages ? "翻屏: 开" : "翻屏: 关"),
+          state.view === "both" && canFocusView() && el("span", { className: "seg-group", style: { border: "1px solid " + C.btnBd } },
+            makeSeg(state.columnLayout !== "stack", "双栏", () => {
+              state.columnLayout = "split";
+              persist();
+              preserveReadingAnchor(renderPage);
+            }),
+            makeSeg(state.columnLayout === "stack", "上下", () => {
+              state.columnLayout = "stack";
+              persist();
+              preserveReadingAnchor(renderPage);
+            })
+          ),
           el("button", { type: "button", className: "btn", "data-vocab-count-btn": "1", style: btnStyle, onClick: () => vocabModal.open(dueCount ? "quiz" : "list") }, "⭐ 生词本" + (vocabCount ? "(" + vocabCount + ")" : "")),
           el("button", { type: "button", className: "btn", style: btnStyle, onClick: () => profileModal.open() }, "👤 档案与同步"),
           (typeof window !== "undefined" && window.BilingoNative && typeof window.BilingoNative.cacheArticleAudio === "function") && el("button", {
@@ -4060,7 +4359,7 @@
             : el("div", { className: "zh-col", style: { color: isH || isH3 ? C.text : C.zh } }, kind === "li" ? "• " : "", zh)
           : null;
 
-        const wiseZhDrawer = isWise && zh
+        const wiseZhDrawer = (isWise || focus) && zh
           ? el("div", {
               id: "wise-zh-" + i,
               className: "wise-zh-drawer" + (isWiseZhOpen ? " open" : ""),
@@ -4107,9 +4406,9 @@
                 title: "录下自己的口语跟读并与原声对比",
                 onClick: (e) => { e.stopPropagation(); toggleParagraphRecord(i); }
               }, isRecThis ? "⏹停止录音" : "🎙️"),
-              isWise && zh && el("button", {
+              (isWise || focus) && zh && el("button", {
                 type: "button",
-                className: "grammar-chip-btn",
+                className: "grammar-chip-btn focus-translate",
                 style: { background: C.card, color: C.sub, border: "1px solid " + C.btnBd },
                 title: "展开/收起本段整句译文",
                 onClick: function (e) {
@@ -4155,7 +4454,12 @@
           showEn && el("div", { className: "en-cell" },
             kind === "li" ? el("span", { style: { color: C.muted } }, "• ") : null,
             renderEnNodes(en),
-            paraTools
+            study ? el("button", {type: "button", className: "study-select", onClick: () => {
+              if (state.isRecording) return;
+              if (state.pop) closeWordSheet(false);
+              studyTab = "译文";
+              selectStudy(i);
+            }}, "译 →") : paraTools
           ),
           zhNode,
           wiseZhDrawer,
@@ -4277,7 +4581,24 @@
 
       app.appendChild(backdrop);
       app.appendChild(drawer);
-      app.appendChild(el("div", { className: "layout" }, sidebar, main));
+      const pane = study && el("aside", {
+        id: "study-panel", "aria-label": "精读助手",
+        style: {background: C.card, border: "1px solid " + C.line},
+        onTouchstart: () => window.BilingoNative?.setSwipeRefreshEnabled?.(false),
+        onTouchend: syncNativeOverlayLock, onTouchcancel: syncNativeOverlayLock
+      });
+      app.appendChild(el("div", { className: "layout" }, sidebar, main, pane));
+      if (study) {
+        if (state.isRecording) studyTab = "听练";
+        const candidate = (state.isRecording ? state.recRow : state.speakRow) ?? studyRow;
+        selectStudy(P[candidate] && P[candidate][0] !== "img" ? candidate : P.findIndex(r => r[0] !== "img"));
+      }
+      if (focus && state.tapPages) {
+        for (const [label, action, side] of [["↑ 上一屏", "page_up", "prev"], ["下一屏 ↓", "page_down", "next"]]) {
+          app.appendChild(el("button", {className: "focus-turn " + side, type: "button",
+            style: {background: C.card, color: C.accent}, onClick: () => window.__BILINGO_ACTION(action)}, label));
+        }
+      }
       app.appendChild(fabWrap);
 
       setupScrollObservers();

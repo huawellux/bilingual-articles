@@ -499,7 +499,6 @@ html.hl-off .w-hl,
   background: var(--accent) !important;
   color: var(--accent-text, #ffffff) !important;
   border-radius: 4px;
-  padding: 0 3px;
   box-shadow: 0 0 0 2px var(--speak-bg);
 }
 ruby.wise-ruby.w-lookup-active rt {
@@ -920,6 +919,10 @@ html.in-native-app .word-sheet.tablet-float.float-bottom {
 .fab-btn:hover { transform: translateY(-1px); }
 .fab-btn.hidden { opacity: 0; pointer-events: none; transform: translateY(8px); }
 
+@media (min-width: 821px) and (max-width: 1140px) {
+  .toolbar { gap: 4px; padding: 6px 0; }
+  .toolbar .btn { padding: 5px 8px; font-size: 12px; }
+}
 /* 8.8-inch tablet landscape (e.g. OPPO Pad Mini ~960–1279px): full-width 59:41 spread, drawer TOC */
 @media (max-width: 1279px) and (min-width: 960px) {
   .layout { gap: 16px; padding: 0 16px; }
@@ -956,3 +959,65 @@ html.in-native-app .word-sheet:not(.tablet-float) { bottom: calc(8px + var(--saf
   .toc-item { padding: 8px 10px; user-select: none; -webkit-user-select: none; }
   .tier-btn, .fab-btn { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 }
+
+/* Native tablet reading. The right column is independent of the scrolling article. */
+.pad-study .layout { max-width: 1300px; gap: 18px; align-items: flex-start; }
+.pad-study .main-col { width: auto; flex: 1 1 0; }
+.pad-study .toc-sidebar { display:none !important; }
+.pad-study .row { padding: 14px 12px; border-left: 3px solid transparent; }
+.pad-study .study-selected { background: var(--speak-bg); border-left-color: var(--accent); border-radius: 0 12px 12px 0; }
+.pad-study .row .para-tools, .pad-study .row > .shadow-rec-bar { display: none; }
+.pad-study .study-select { font: inherit; font-size: 13px; color: var(--accent); background: transparent; border: 0; padding: 6px 10px; border-radius: 8px; }
+#study-panel {
+  box-sizing: border-box;
+  flex: 0 0 40%; min-width: 0; position: sticky; top: calc(var(--safe-top) + 12px);
+  margin-top: 10px;
+  height: calc(100vh - var(--safe-top) - var(--safe-bottom) - 24px);
+  height: calc(100dvh - var(--safe-top) - var(--safe-bottom) - 24px);
+  display: flex; flex-direction: column; gap: 12px; padding: 14px;
+  border-radius: 16px; font-size: 16px; line-height: 1.65;
+}
+.study-tabs, .study-actions { display: flex; gap: 6px; }
+.study-tabs { border-radius: 12px; background: var(--hover-bg); padding: 4px; }
+.study-button { flex: 1; border: 0; background: var(--hover-bg); border-radius: 10px; color: inherit;
+  font: inherit; font-weight: 550; line-height: 1.4; padding: 9px; min-height: 43px; cursor: pointer; }
+.study-tabs .study-button:not(.chosen) { background: transparent; }
+.study-button.chosen { background: var(--accent); color: var(--accent-text); }
+#study-content { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 2px 4px; }
+.study-label { font-size: 14px; font-weight: 600; color: var(--accent); margin-bottom: 12px; }
+.study-translation { font-size: clamp(17px, var(--fs), 24px); line-height: 1.85; }
+.study-note { font-size: 14px; opacity: .72; margin-top: 24px; }
+#study-content details, #study-content > button { margin: 10px 0; }
+#study-content > button { width: 100%; text-align: left; }
+#study-content .word-sheet { position: static; width: 100%; max-width: none; max-height: none; transform:none; border-radius: 12px; box-shadow: none; padding: 12px; animation: none; }
+#study-content .shadow-rec-bar { padding: 10px; }
+.pad-focus .row { margin: auto; padding: 14px 16px; line-height: 1.8; }
+.pad-focus .en-cell { line-height: 1.88; }
+.pad-focus .wise-zh-drawer { font-size: .94em; }
+.pad-focus .row:not(.speaking):not(.rec-open) .para-tools [data-act] { display: none !important; }
+.pad-focus .grammar-chip-btn { min-height: 34px; padding: 4px 12px; font-size: 14px; }
+.pad-focus .para-tools { opacity: 1; }
+.focus-turn { position: fixed; bottom: calc(var(--safe-bottom) + 8px); z-index: 8; border-radius: 24px; border: 1px solid var(--accent);
+  font-size: 17px; padding: 9px 16px; min-height: 46px; }
+html.in-native-app .focus-turn { bottom: calc(var(--safe-bottom) + 4px); }
+.focus-turn.prev { left: calc(var(--safe-left) + 12px); }
+.focus-turn.next { right: calc(var(--safe-right) + 12px); }
+.pad-focus .main-col { padding-bottom: 110px !important; }
+
+/* Keep the edge of the page clear of the system bars and page controls. */
+html.in-native-app body:has(.main-col)::before {
+  content:""; position:fixed; top:0; left:0; right:0; height:var(--safe-top);
+  background:var(--page-paper); pointer-events:none; z-index:29;
+}
+.pad-focus:has(.focus-turn) body::after {
+  content:""; position:fixed; z-index:7; bottom:0; left:0; right:0;
+  height:calc(var(--safe-bottom) + 62px); border-top:1px solid var(--hover-bg);
+  background:var(--page-paper); pointer-events:none;
+}
+html.in-native-app.pad-focus:has(.focus-turn) body::after { display: none; }
+.pad-study .en-cell, .pad-focus .en-cell { font-family: Georgia, "Noto Serif", serif; font-size: 1.065em; }
+.pad-study .study-select { min-height:36px; min-width:48px; }
+.pad-study .study-selected .study-select { background:var(--speak-bg); font-weight:bold; }
+.pad-study .study-tabs, .pad-study .study-actions { flex-shrink:0; }
+.pad-study .study-actions button:disabled { opacity:.6; }
+#study-content .word-sheet .ctx-box { font-size:14px; }

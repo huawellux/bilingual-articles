@@ -71,8 +71,12 @@ const sharedDictJs =
 fs.writeFileSync(path.join(rootDir, "assets/shared-dict.js"), sharedDictJs, "utf8");
 new Function(sharedDictJs);
 
-const ASSET_VER = "v=13";
+const ASSET_VER = "v=14";
 const NATIVE_HEAD_SNIPPET = `<script>if(/BilingoReadApp\\//.test(navigator.userAgent)||window.BilingoNative)document.documentElement.classList.add("in-native-app");</script>`;
+const IOS_PWA_HEAD_SNIPPET = `<meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="BilingoRead">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">`;
 
 function buildArticleHtml(data, prevItem, nextItem, totalCount) {
   const navMeta = {
@@ -109,6 +113,7 @@ function buildArticleHtml(data, prevItem, nextItem, totalCount) {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
+  ${IOS_PWA_HEAD_SNIPPET}
   ${NATIVE_HEAD_SNIPPET}
   <title>${data.num} · ${data.titleZh}（中英阶梯精读）</title>
   <link rel="stylesheet" href="assets/reader.css?${ASSET_VER}">
@@ -170,6 +175,7 @@ function buildIndexHtml(allData, kidsCount) {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
+  ${IOS_PWA_HEAD_SNIPPET}
   ${NATIVE_HEAD_SNIPPET}
   <title>中英对照阶梯精读学习站 · 从初一桥梁到母语深度长文（共 ${allData.length} 篇）</title>
   <link rel="stylesheet" href="assets/reader.css?${ASSET_VER}">
@@ -956,6 +962,7 @@ if (kidsStories.length > 0) {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  ${IOS_PWA_HEAD_SNIPPET}
   ${NATIVE_HEAD_SNIPPET}
   <title>🧸 5–6 岁亲子阶梯英语童话馆（共 ${kidsStories.length} 篇 · 1星至3星）</title>
   <link rel="stylesheet" href="assets/kids.css?${ASSET_VER}">

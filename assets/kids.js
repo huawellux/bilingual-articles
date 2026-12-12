@@ -427,11 +427,13 @@
         }
       } else if (cmd === "next") {
         stopAuto();
+        clearRecording();
         state.pageIdx = Math.min(story.sentences.length - 1, state.pageIdx + 1);
         render();
         playCurrentSentence(story, state.pageIdx);
       } else if (cmd === "prev") {
         stopAuto();
+        clearRecording();
         state.pageIdx = Math.max(0, state.pageIdx - 1);
         render();
         playCurrentSentence(story, state.pageIdx);
@@ -909,6 +911,10 @@
       }
 
       // 4. 英文句与中文译文局部更新
+      if (mountedStory.sentenceWrap.dataset.page !== String(state.pageIdx)) {
+        mountedStory.sentenceWrap.dataset.page = String(state.pageIdx);
+        mountedStory.sentenceWrap.parentElement.scrollTop = 0;
+      }
       mountedStory.sentenceWrap.innerHTML = "";
       buildSentenceNodes(sent.en).forEach((node) => { if (node) mountedStory.sentenceWrap.appendChild(node); });
 
@@ -999,8 +1005,19 @@
         onClick: () => { state.showZh = !state.showZh; patchStoryStage(story); }
       }, state.showZh ? "隐藏中文" : "显示中文");
 
-      const top = el("div", { className: "k-top" },
-        el("button", { type: "button", className: "k-pill", onClick: () => { stopAuto(); clearRecording(); state.storyIdx = null; render(); } }, "← 返回 20 篇阶梯书架"),
+      const solo = el("button", { type: "button", className: "k-pill solo-toggle",
+        onClick: () => {
+          if (state.isRecording) return;
+          if (state.autoPlaying) { stopAuto(); patchStoryStage(story); }
+          const stage = document.querySelector(".stage-card");
+          const active = stage.classList.toggle("story-solo");
+          solo.textContent = active ? "亲子共读" : "自主点读";
+          solo.setAttribute("aria-pressed", String(active));
+        }
+      }, "自主点读");
+      const top = el("div", { className: "k-top story-top" },
+        el("button", { type: "button", className: "k-pill", onClick: () => { stopAuto(); clearRecording(); state.storyIdx = null; render(); } }, "← 返回书架"),
+        solo,
         el("div", { style: { display: "flex", gap: "8px", flexWrap: "wrap" } },
           el("span", { className: "k-pill", style: { background: "#fffbeb", cursor: "default" } }, story.levelLabel || "⭐ 1星"),
           showZhBtn,
@@ -1030,13 +1047,11 @@
 
       const stage = el("section", { className: "stage-card" },
         buildArtNode(story, true),
-        dotsWrap,
-        metaLine,
-        speakerWrap,
-        sentenceWrap,
-        zhWrap,
-        controlsWrap,
-        recordStrip
+        el("div", { className: "story-page" },
+          el("div", { className: "story-copy" }, dotsWrap, metaLine, speakerWrap, sentenceWrap, zhWrap),
+          controlsWrap,
+          recordStrip
+        )
       );
 
       const wordsSection = el("div", null,

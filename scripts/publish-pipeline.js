@@ -11,7 +11,7 @@
  * 用法：
  *   bilingo-publish [--dry-run] [--article 16 | --articles 15,16] [--skip-audio] [--json]
  *   bilingo-publish --apply [--article 16] [--skip-audio]
- *   bilingo-publish --apply --deploy [--skip-audio]   # 禁止与 --article/--articles 同用（须先提交本地生成结果，再全站部署）
+ *   bilingo-publish --apply --deploy (--audio 16 | --skip-audio)   # 禁止与 --article/--articles 同用（须先提交本地生成结果，再全站部署）
  */
 
 "use strict";
@@ -20,6 +20,7 @@ const fs = require("fs");
 const path = require("path");
 const { execFileSync } = require("child_process");
 
+const { parseAudioArgs, planAudio } = require("./sync-r2-audio");
 const { verifySite, formatHumanReport, normalizeArticleId } = require("./verify-site");
 const { resolveFfmpegBin } = require("./generate-openai-audio");
 const {
@@ -35,6 +36,7 @@ function parseCliArgs(argv) {
   const opts = {
     rootDir: DEFAULT_ROOT,
     articles: [],
+    audioArgs: [],
     skipAudio: false,
     explicitDryRun: false,
     apply: false,
@@ -53,6 +55,10 @@ function parseCliArgs(argv) {
       opts.apply = true;
     } else if (arg === "--deploy") {
       opts.deploy = true;
+    } else if (arg === "--audio") {
+      opts.audioArgs.push(arg, argv[++i]);
+    } else if (arg === "--replace-audio") {
+      opts.audioArgs.push(arg);
     } else if (arg === "--skip-audio") {
       opts.skipAudio = true;
     } else if (arg === "--json") {
@@ -102,10 +108,16 @@ function parseCliArgs(argv) {
 
   if (opts.deploy && opts.articles.length > 0) {
     throw new Error(
-      "安全拦截：禁止将 --deploy 与 --article/--articles 同用！请先运行 `bilingo-publish --article <NN> --apply` 完成本地生成并执行 git commit，再单独运行 `bilingo-publish --apply --deploy` 部署全站（避免重复调用计费 API 或弄脏工作区）。"
+      "安全拦截：禁止将 --deploy 与 --article/--articles 同用！请先运行 `bilingo-publish --article <NN> --apply` 完成本地生成并执行 git commit，再单独运行 `bilingo-publish --apply --deploy --audio <NN>` 部署全站（避免重复调用计费 API 或弄脏工作区）。"
     );
   }
 
+  if (opts.audioArgs.length && (!opts.deploy || opts.skipAudio)) {
+    throw new Error("音频范围仅用于 --deploy，不能与 --skip-audio 同用");
+  }
+  if (opts.audioArgs.length || (opts.deploy && opts.apply && !opts.skipAudio)) {
+    parseAudioArgs(opts.audioArgs);
+  }
   opts.dryRun = !opts.apply;
   return opts;
 }
@@ -338,10 +350,10 @@ function buildExecutionPlan(opts, wranglerInfo) {
       phase: "deploy",
       label: "增量同步新增 MP3 音频至 Cloudflare R2 (bilingoread-audio)",
       cmd: nodeBin,
-      args: ["scripts/sync-r2-audio.js"],
-      displayCmd: "node scripts/sync-r2-audio.js",
-      skipped: opts.skipAudio,
-      skipReason: opts.skipAudio ? "--skip-audio" : null
+      args: ["scripts/sync-r2-audio.js", ...opts.audioArgs],
+      displayCmd: ["node scripts/sync-r2-audio.js", ...opts.audioArgs].join(" "),
+      skipped: !opts.audioArgs.length,
+      skipReason: opts.skipAudio ? "--skip-audio" : opts.audioArgs.length ? null : "未指定本次音频范围，仅演习"
     });
 
     const lockedBin = wranglerInfo
@@ -486,6 +498,14 @@ function runPipeline(opts) {
   // 4. 如传入 --deploy，强制检查 git 工作区干净 + 预演白名单打包与敏感内容深度扫描
   if (opts.deploy) {
     preflight.push(preflightGitClean(opts.rootDir));
+    if (!opts.skipAudio && (opts.apply || opts.audioArgs.length)) {
+      try {
+        const { pending } = planAudio(opts.rootDir, opts.audioArgs);
+        preflight.push({ id: "audio_scope", ok: true, detail: `本次待上传 ${pending.length} 个音频文件` });
+      } catch (err) {
+        preflight.push({ id: "audio_scope", ok: false, detail: err.message });
+      }
+    }
     try {
       const staged = stagePagesBundle(opts.rootDir);
       const count = staged.files.length;
@@ -686,7 +706,7 @@ function printHelp() {
                         且禁止与 --article/--articles 同用；搭配 --dry-run --deploy 可只读演习部署前全部门禁校验）
   --article <id>        指定单篇文章编号（如 --article 16）
   --articles <1,2,3>    指定多篇文章编号（逗号分隔）
-  --skip-audio          跳过音频生成与 R2 音频同步
+  --audio 16,kids-02    仅同步指定篇目的登记音频，部署时与 --skip-audio 二选一\n  --replace-audio       仅用于授权重做指定篇目的历史音频，不覆盖共享词音\n  --skip-audio          跳过音频生成与 R2 音频同步
   --json                以 JSON 格式输出预检、计划步骤与质检结果
   --root <dir>          指定站点根目录（默认自动定位 /Users/leo/bilingual-articles）
   -h, --help            显示此帮助信息
@@ -695,6 +715,7 @@ function printHelp() {
 
 module.exports = {
   parseCliArgs,
+  buildExecutionPlan,
   runPipeline,
   preflightFfmpeg,
   preflightArticleInputs,
