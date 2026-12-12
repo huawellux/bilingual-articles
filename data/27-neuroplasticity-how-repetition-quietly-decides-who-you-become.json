@@ -1,0 +1,996 @@
+{
+  "num": "27",
+  "slug": "neuroplasticity-how-repetition-quietly-decides-who-you-become",
+  "file": "27-neuroplasticity-how-repetition-quietly-decides-who-you-become.html",
+  "titleZh": "神经可塑性：重复如何悄然决定你会成为什么样的人",
+  "titleEn": "Neuroplasticity: How Repetition Quietly Decides Who You Become",
+  "author": "alexei（@alexeixbt）",
+  "metaAuthor": "作者：alexei（@alexeixbt） · 发布于 2026年8月8日 19:25（北京时间，UTC+8） · ",
+  "origUrl": "https://x.com/alexeixbt/status/2086051211271196886",
+  "linkText": "查看 X 原文",
+  "tag": "神经科学 · 习惯重塑与意志力训练",
+  "cover": {
+    "src": "assets/27/cover.jpg",
+    "alt": "文章封面：Neuroplasticity: How Repetition Quietly Decides Who You Become"
+  },
+  "tokenMinLen": 2,
+  "audioDir": "assets/audio/27",
+  "P": [
+    [
+      "lead",
+      "Somewhere out there is a version of you that's wealthier, calmer, more confident, better with people, more disciplined, less afraid. And here's the part almost nobody explains properly: the gap between you and that person isn't talent, luck, or genetics. It's wiring. Literal, physical wiring inside your skull. And wiring can change.",
+      "在这世上的某个角落，存在着另一个版本的你：更富足、更沉着、更自信、更擅长与人打交道、更自律，也更无所畏惧。而几乎没人把最关键的一点讲透——你与那个自己之间的差距，既不是天赋，也不是运气或基因，而是神经布线。是你颅骨之内真实存在的物理连线。而布线，是可以改变的。",
+      ""
+    ],
+    [
+      "p",
+      "That's neuroplasticity. Once you actually understand how it works, you stop seeing it as a cute science fact and start seeing it for what it is: the single mechanism sitting underneath every transformation a human being has ever made. Every person who went from broke to wealthy, anxious to calm, weak to strong, undisciplined to relentless, did it through this exact process, whether they knew the name for it or not. And the same mechanism, running in reverse, is why people stay stuck in the exact patterns that are ruining their lives. Same tool. Opposite outcomes. It just depends on what you feed it.",
+      "这就是神经可塑性。一旦真正弄懂它的运转方式，你就不会再把它当成一条有趣的科普冷知识，而是会看清它的真面目：它正是人类有史以来每一次蜕变背后唯一共通的底层机制。每一个从一贫如洗走向富足、从焦虑走向沉静、从软弱走向强韧、从散漫走向极致自律的人，无论他们知不知道这个名词，靠的都是这套完全相同的过程。而同样的机制反向运转，也正是人们深陷毁掉自己生活的旧模式、久久无法脱身的原因。工具完全一样，结果截然相反，全看你拿什么去喂养它。",
+      ""
+    ],
+    [
+      "h",
+      "The Century Science Got Wrong",
+      "科学界搞错了一整世纪的定论",
+      ""
+    ],
+    [
+      "p",
+      "For most of the 1900s, the accepted scientific position was brutal: the adult brain was finished. You got a certain number of neurons, you slowly lost them, and whatever wiring you had by your twenties was basically your ceiling for life. Early neuroanatomists like Santiago Ramón y Cajal, the man who laid the groundwork for modern neuroscience, believed that in a mature brain, once damaged, connections simply couldn't come back. That line got treated as gospel for decades. Doctors told stroke patients to accept whatever function they had left. Teachers assumed the \"slow\" seven year old would be a slow adult. An entire century of medicine, education, and self-improvement got built on top of an assumption that turned out to be flat wrong.",
+      "在 20 世纪的大多数时间里，科学界公认的观点既冷酷又绝望：成年人的大脑已经彻底定型。你生来只有固定数量的神经元，随后便慢慢流失；二十来岁时脑子里长成什么布线，基本就是你这辈子的天花板。现代神经科学的奠基人、早期神经解剖学家圣地亚哥·拉蒙-卡哈尔（Santiago Ramón y Cajal）曾断定，成熟大脑的神经连接一旦受损，便再也无法再生。这句话被奉为金科玉律整整几十年。医生劝中风患者认命，能保住多少功能算多少；老师笃定七岁时“反应慢”的孩子，长大后注定也是个迟钝的成年人。整整一个世纪的医学、教育与个人成长观念，都建立在了一个事后证明大错特错的假设之上。",
+      ""
+    ],
+    [
+      "p",
+      "Hints of the truth showed up way earlier than people realize. Philosopher William James floated the idea of an adaptable brain all the way back in 1890. But it had no name and no proof, just a hunch. The term \"neural plasticity\" wasn't formally coined until 1948, by Polish neuroscientist Jerzy Konorski. A year later, psychologist Donald Hebb published the line that would become neuroscience's most repeated sentence: neurons that fire together, wire together. Hebb had handed the field its first real theory of how learning physically happens in the brain, decades before the scanning technology existed to prove he was right.",
+      "真相的端倪，其实远比人们以为的出现得更早。早在 1890 年，哲学家威廉·詹姆斯（William James）就曾提出大脑具备适应与可塑能力的设想，只是当时既无专名，也无实证，纯粹是一种直觉。直到 1948 年，波兰神经科学家耶日·科诺尔斯基（Jerzy Konorski）才正式造出“神经可塑性”这一术语。一年后，心理学家唐纳德·赫布（Donald Hebb）写下了后来在神经科学界被引用最多的一句话：共同激活的神经元，会连接在一起。早在脑成像扫描技术足以证实他之前几十年，赫布就已经为这一领域奠定了第一套真正解释“学习如何在大脑中产生物理变化”的理论。",
+      ""
+    ],
+    [
+      "p",
+      "It took until brain imaging finally caught up, late in the 20th century and into the 21st, for neuroplasticity to go from fringe idea to accepted fact. The old \"fixed brain\" model didn't collapse because someone argued it into the ground. It collapsed because scientists started scanning real brains and watching them change in real time.",
+      "直到 20 世纪末至 21 世纪初，脑成像技术终于迎头赶上，神经可塑性才从边缘假说一跃成为学界共识。陈旧的“大脑定型论”并非被人用口舌辩倒，而是因为科学家们开始直接扫描活体大脑，亲眼见证了它在实时发生改变。",
+      ""
+    ],
+    [
+      "h",
+      "What Neuroplasticity Actually Is",
+      "神经可塑性究竟是什么",
+      ""
+    ],
+    [
+      "p",
+      "Neuroplasticity is your brain's ability to physically reorganize itself, structurally and functionally, for your entire life. Not a metaphor. Not a self-help buzzword wearing a lab coat. When you learn something, practice a skill, recover from injury, or change a habitual thought, real physical changes happen inside your head. New connections form between neurons. Existing ones get stronger or weaker. In certain regions, entirely new neurons get born.",
+      "神经可塑性，是指你的大脑在一生当中持续从结构与功能上对自身进行物理重组的能力。这不是比喻，也不是披着白大褂的鸡汤热词。每当你学到新知识、练习一项技能、从损伤中康复，或是扭转一个习惯性的念头，你的颅内都在发生实打实的物理改变：神经元之间会搭起新的连接，原有的连接会随之增强或减弱，而在某些脑区，甚至会有全新的神经元诞生。",
+      ""
+    ],
+    [
+      "p",
+      "And here's the part that matters most: this happens whether you're paying attention or not. Every skill you have, every habit you've built, every fear you carry, is neuroplasticity already at work. Your brain doesn't care if the wiring serves you or wrecks you. It just responds to repetition. That's the whole game, and it's why this is a cheat code rather than a nice fact. You already have the tool. The only question is whether you're using it on purpose.",
+      "最要紧的一点在于：不管你有没有留心，这件事每时每刻都在发生。你掌握的每一项技能、养成的每一个习惯、背负的每一种恐惧，全都是神经可塑性早已运转的结果。你的大脑才不在乎这些布线是在成就你还是在毁掉你，它只对“重复”做出响应。这就是整场游戏的底层法则，也是为什么它不只是一则好玩的科学常识，而是一串人生作弊码。工具早就握在你手里了，唯一的问题只是：你有没有在有意识地驾驭它。",
+      ""
+    ],
+    [
+      "h",
+      "The Mechanics: How the Rewiring Actually Happens",
+      "底层机制：大脑究竟如何完成“重新布线”",
+      ""
+    ],
+    [
+      "p",
+      "Three processes do the heavy lifting.",
+      "真正挑大梁的，是以下三个过程。",
+      ""
+    ],
+    [
+      "p",
+      "Synaptic plasticity is the moment to moment layer. Connections between neurons, called synapses, get stronger with repeated use through a process called long-term potentiation, and weaker with disuse through long-term depression. This is the direct biological basis of \"practice makes permanent.\" Fire a pathway once, it's easier to fire again. Fire it a thousand times, it becomes close to automatic.",
+      "突触可塑性是分秒之间就在运作的微观层。神经元之间的连接点称为突触：反复使用时，它会通过“长时程增强”变得愈发稳固；长期闲置时，则会通过“长时程抑制”逐渐退化。这正是“熟能生固”最直接的生物学基础。一条通路激活一次，下一次就更容易被点亮；激活一千次，它就几乎成了不假思索的本能反应。",
+      ""
+    ],
+    [
+      "p",
+      "Structural plasticity is slower and shows up on an actual scan. Neurons physically grow new branches, called dendrites, to connect with other neurons, or prune away branches they no longer use. Do something long enough and the brain literally reshapes the physical real estate devoted to it.",
+      "结构可塑性见效更慢，但在脑部扫描图上清晰可见。神经元会实打实地长出被称为“树突”的新分支去牵手其他神经元，也会修剪掉不再派上用场的枝杈。只要你把一件事坚持得足够久，大脑就会毫不夸张地重新划分分配给它的物理“地盘”。",
+      ""
+    ],
+    [
+      "p",
+      "Neurogenesis, the birth of brand new neurons, was once believed to stop entirely after childhood. It doesn't. Research shows it continues in specific regions of the adult brain, especially the hippocampus, the structure central to memory and spatial learning. When this was first discovered it directly contradicted a century of dogma about a fixed number of neurons, and a lot of scientists didn't want to believe it.",
+      "神经发生——也就是全新神经元的诞生——曾被认为在童年结束后就彻底画上句号。事实并非如此。研究表明，它在成年大脑的特定区域仍在继续，尤其是主管记忆与空间学习的核心结构——海马体。这一发现刚公布时，直接推翻了延续百年的“神经元数量恒定”教条，当时许多科学家甚至根本不愿相信。",
+      ""
+    ],
+    [
+      "p",
+      "Together these three processes mean your brain is never a finished product. It's a permanent construction site, and you're the foreman, whether you show up to manage the site or not.",
+      "这三大过程合在一起说明了一件事：你的大脑永远不是一件完工的成品，而是一座永不停工的建筑工地。无论你到不到场管事，你都是这座工地的总工头。",
+      ""
+    ],
+    [
+      "img",
+      "assets/27/figure-01.gif",
+      "图示 1：大脑神经回路重塑与突触连接动图",
+      "640/360"
+    ],
+    [
+      "h",
+      "The Proof Isn't Theoretical. It's On Brain Scans.",
+      "证据不是纸上谈兵，全印在脑部扫描片上",
+      ""
+    ],
+    [
+      "p",
+      "This isn't abstract. It's measured, photographed, and compared against control groups.",
+      "这不是玄虚的理论，而是经过精确测量、影像拍录，并与对照组反复比对的硬证据。",
+      ""
+    ],
+    [
+      "p",
+      "The famous case is London's taxi drivers. To get licensed, they have to pass a brutal exam called \"The Knowledge,\" memorizing roughly 25,000 streets and thousands of landmarks, a process that takes years. Researchers scanned their brains and found something wild: their hippocampi, the region tied to spatial memory, were measurably larger than in non-drivers. The longer someone had been driving, the bigger the difference. Their brains physically grew around the demand placed on them.",
+      "最著名的案例当属伦敦出租车司机。想要拿到执照，他们必须通过一场堪称残酷的考试——“城市知识测试”（The Knowledge），死磕背下约 25,000 条街道和数千处地标，往往耗时数年。研究者扫描他们的大脑后，发现了令人惊叹的结果：他们负责空间记忆的海马体，体积明显大于普通人，而且驾龄越长，差距越大。为了扛住外界施加的高强度需求，他们的大脑真的发生了物理扩容。",
+      ""
+    ],
+    [
+      "p",
+      "Musicians show something similar. Studies on professional string players found expanded regions of the sensory cortex mapped to the fingers of the left hand, the hand doing the intricate fingering work on a violin or cello neck. Years of deliberate repetition reshaped the brain's own internal map of the body.",
+      "音乐家身上也呈现出如出一辙的现象。针对职业弦乐演奏者的研究发现，他们大脑体感皮层中对应左手手指的区域显著扩大——因为正是左手在小提琴或大提琴指板上完成精细复杂的按弦动作。经年累月的刻意重复，亲手改写了大脑内部绘制的身体地图。",
+      ""
+    ],
+    [
+      "p",
+      "And the most powerful evidence comes from rehab clinics. Stroke patients using a treatment called constraint-induced movement therapy have their unaffected limb deliberately restrained, forcing the brain to reroute motor function through the damaged side. Patients have regained real motor function years after doctors told them recovery had plateaued. The brain didn't just cope with the damage. It built a new map around it.",
+      "而最具震撼力的证据，则来自康复诊所。采用“强制性诱导运动疗法”的中风患者，会被刻意束缚住健全的那一侧肢体，倒逼大脑将运动控制功能重新改道至受损区域。许多患者在被医生宣告康复早已触顶多年之后，依然重新找回了实实在在的肢体运动能力。大脑不只是被动适应损伤，它绕过废墟，生生画出了一张新地图。",
+      ""
+    ],
+    [
+      "h",
+      "The Part Nobody Tells You: You Can Grow Willpower Like a Muscle",
+      "没人告诉你的真相：意志力也能像肌肉一样练大",
+      ""
+    ],
+    [
+      "p",
+      "Here's where this stops being trivia and starts being personal.",
+      "讲到这里，这件事就不再只是谈资，而是直接关乎你自己的命运了。",
+      ""
+    ],
+    [
+      "p",
+      "There's a small region deep in your brain called the anterior midcingulate cortex. Neuroscientist Andrew Huberman and former Navy SEAL David Goggins broke down the research on it in a conversation that's since traveled everywhere, and the finding is almost too good to be true: this region physically grows when you do things you don't want to do.",
+      "大脑深处有一块很小的区域，名叫前中扣带皮层（anterior midcingulate cortex）。神经科学家安德鲁·胡伯曼（Andrew Huberman）与前海豹突击队员大卫·戈金斯（David Goggins）曾在一次传遍全网的对谈中剖析过关于它的研究，结论简直好得让人不敢相信：每当你逼自己去做不想做的事时，这块脑区就会在物理上变大。",
+      ""
+    ],
+    [
+      "p",
+      "Not things you enjoy. Not things that come easy. The tasks that create friction. Resisting a temptation. Forcing yourself through a workout you dread. Sticking with a diet when the craving hits. Studies cited in that conversation show this brain region is measurably smaller in people who consistently avoid discomfort, and measurably larger in athletes, people who've pushed through serious adversity, and people who live unusually long. It's also linked to preventing the kind of cognitive decline that shows up later in life. Older adults who perform exceptionally well on cognitive testing tend to have a larger version of this same structure.",
+      "不是做你喜欢的事，也不是做顺手轻松的事，而是那些自带阻力与摩擦的事：顶住诱惑、咬牙撑完一场最打怵的训练、馋虫上来时守住饮食计划。那场对谈引用的研究表明，长期回避不适的人，这一脑区明显更小；而运动员、熬过重大逆境的人以及格外长寿的人，这一脑区则显著更大。它还与抵御晚年认知衰退息息相关——在认知测试中表现格外优异的老年人，往往都拥有更大体积的同一脑区。",
+      ""
+    ],
+    [
+      "p",
+      "Goggins put it about as plainly as it can be put: there's no hack for this. No shortcut. You build it the same way you build any muscle, by loading it with resistance over and over until it adapts. The \"suck\" isn't a side effect of building willpower. It's the mechanism.",
+      "戈金斯把话说得直白得不能再直白：这事没有窍门，也没有捷径。练出它的方式跟练任何一块肌肉毫无二致——一遍又一遍给它上阻力、加负荷，直到它被迫适应生长。那种“难熬的煎熬感”，绝不是锻造意志力的副产品，它本身就是起效的机制。",
+      ""
+    ],
+    [
+      "p",
+      "This is the part that should genuinely change how you see your own potential. Confidence, discipline, grit, the ability to keep showing up when everything in you wants to quit, none of that is a fixed personality trait some people are born with and others aren't. It's a muscle with a name and a location, and it responds to training exactly like any other muscle does.",
+      "正是这一点，理应彻底改写你对自己潜能的认知。自信、自律、坚毅，以及浑身上下都在叫嚣放弃时仍能坚持到场的能力——没有哪一样是某些人与生俱来、另一些人天生缺货的固定性格标签。它是一块有名字、有精确解剖位置的“肌肉”，你练它，它就会像身上其他任何肌肉一样给出回报。",
+      ""
+    ],
+    [
+      "h",
+      "The Chemical Switch That Turns Learning On",
+      "一键开启学习模式的化学开关",
+      ""
+    ],
+    [
+      "p",
+      "There's a second piece from that same research world worth knowing, because it's immediately usable.",
+      "同一批神经科学研究里，还有第二条同样值得掌握，因为它今天就能立刻派上用场。",
+      ""
+    ],
+    [
+      "p",
+      "Huberman has explained that adult neuroplasticity depends heavily on a brain chemical called acetylcholine, released from a structure called the nucleus basalis. Acetylcholine is what opens the biological \"window\" that makes new learning possible. Without enough of it, your brain can be sitting right in front of new information and barely absorb any of it.",
+      "胡伯曼曾解释过，成年人的神经可塑性高度依赖一种名为“乙酰胆碱”的神经递质，它由大脑中的基底核分泌。正是乙酰胆碱推开了让新学习得以发生的生物学“窗口”。如果它的浓度不够，就算新知识就摆在眼前，你的大脑也几乎吸收不进去分毫。",
+      ""
+    ],
+    [
+      "p",
+      "The practical hack: brief, high-intensity physical movement triggers a release of acetylcholine and norepinephrine that creates a sharp, alert, focused state, the exact state your brain needs to be in for rewiring to happen efficiently. This is part of why people who exercise before or during a learning session often retain more than people who sit still the whole time. It's also why, according to this research, doing focused learning in the few hours after intense exercise (not exhausted, just alert) tends to work better than trying to learn while flat and sluggish. Sleep matters just as much on the back end, since a large portion of the actual structural rewiring gets consolidated while you're asleep.",
+      "落地的实操窍门很简单：短时间的高强度身体运动，会触发乙酰胆碱与去甲肾上腺素的分泌，把你迅速带入敏锐、警觉、高度专注的状态——这恰恰是大脑高效重塑布线最需要的状态。这也在一定程度上解释了，为什么学习前或学习间隙活动一下的人，记住的东西往往比全程枯坐不动的人多得多。照此研究，在高强度运动后（不是力竭虚脱，而是精神抖擞）的几个小时里做深度专注学习，效果往往远胜于昏沉乏力时硬啃书本。而在后端，睡眠同样举足轻重，因为真正发生结构性重塑的大头工作，都是在你熟睡之后才巩固定型的。",
+      ""
+    ],
+    [
+      "p",
+      "Put those two together and you get an actual protocol, not a vague suggestion: move hard for a few minutes, then learn or practice the thing you're trying to build, then protect your sleep that night. That's not motivational poster advice. That's the chemistry.",
+      "把这两端拼起来，你就得到了一套实打实的执行方案，而不是空泛的建议：先痛快地高强度动上几分钟，接着投入学习或操练你想打造的技能，晚上再好好守护自己的睡眠。这不是贴在墙上的励志标语，而是写死在大脑里的生物化学。",
+      ""
+    ],
+    [
+      "h",
+      "Why Struggle Is the Point, Not the Obstacle",
+      "为什么“吃力”才是重点，而不是绊脚石",
+      ""
+    ],
+    [
+      "p",
+      "Neuroscientist Lara Boyd, who studies stroke recovery and neuroplasticity at the University of British Columbia, has made a point that upends how most people think about learning: the more you struggle while practicing a skill, the more your brain physically changes and the more you actually learn. Comfortable, easy repetition barely moves the needle. Practice that pushes you past your comfort zone drives real structural change.",
+      "在不列颠哥伦比亚大学专门研究脑卒中康复与神经可塑性的神经科学家拉拉·博伊德（Lara Boyd），曾提出一个颠覆大众直觉的观点：练习一项技能时你越觉得吃力、越在挣扎，大脑发生的物理改变就越大，你真正学到的东西也就越多。舒舒服服、毫不费力的重复几乎撼动不了大脑分毫；唯有把你推出舒适区的练习，才能真正撬动结构性的重塑。",
+      ""
+    ],
+    [
+      "p",
+      "This also explains why cookie cutter advice so often falls flat. Because people's brains are wired differently based on their individual history, the same instruction or the same recovery protocol can work beautifully for one person and do almost nothing for another. That's not a flaw in the science. It's the whole point. Personalized effort beats generic effort, every time.",
+      "这也顺带解释了为什么千篇一律的模板建议常常失灵。每个人的过往经历不同，大脑布线各异，同一套教法或同一套康复方案，在一个人身上奇效斐然，换到另一个人身上可能毫无波澜。这绝非科学规律有漏洞，恰恰是规律的核心所在：量身定制的投入，永远胜过照搬套路的盲目努力。",
+      ""
+    ],
+    [
+      "h",
+      "The Simplest Way to Picture What's Happening",
+      "看懂这一切最简单的一幅画面",
+      ""
+    ],
+    [
+      "p",
+      "All of this gets abstract fast, so it helps to have one clean image in your head. A widely used explainer describes the brain as a dynamic, connected power grid, with billions of pathways lighting up every time you think, feel, or act.",
+      "这些概念一展开很快就会变得抽象，因此在脑海里留住一幅干净利落的画面格外有用。一个广为流传的比喻，把大脑比作一张动态互联的庞大电网：每当你思考、感受或行动，亿万条通路就会随之点亮。",
+      ""
+    ],
+    [
+      "p",
+      "When you think about something differently, learn a new task, or choose a different emotional response, you're carving a new road through that grid. Travel that road enough times and your brain starts favoring it. The new way of thinking or doing becomes the default, while the old pathway, used less and less, gradually fades. That's the entire mechanism in one image: new roads get built through repetition, old ones decay through neglect.",
+      "每当你换个角度看问题、学一项新任务，或刻意选了一种不同的情绪反应，你就像是在这张电网里辟出一条新路。这条路走得次数够多，大脑就会开始偏爱它。新的思维或行为方式渐渐变成默认选项，而越走越少的旧通路则会悄然荒废。整套机制用一句话就能画出来：新路靠重复踏平，旧路靠冷落荒芜。",
+      ""
+    ],
+    [
+      "p",
+      "It's a simplification obviously, real neurons don't look like a highway map, but it lines up cleanly with the actual biology. Synaptic strengthening is the road getting wider and faster. Disuse-driven weakening is the road falling apart from lack of traffic. This framing has traveled far past neuroscience classrooms. It's used in chronic pain treatment to explain why persistent pain can become a kind of learned pathway that outlives the original injury, and why that same plasticity can also unwind it. It's used in workplace safety training to explain how repeated unsafe habits get grooved into automatic behavior, and how practicing safer routines on purpose can replace them.",
+      "这显然是个简化模型——真实的神经元可不像高速公路网——但它与底层生物学严丝合缝。突触强化，就像马路越修越宽、通车越来越快；用进废退导致的弱化，就像车流断绝后路面渐渐破败。这套心智模型早已走出神经科学课堂：在慢性疼痛治疗中，它用来解释为什么顽固痛感会演变成一条“学出来的神经通路”，甚至在原初伤口愈合后仍阴魂不散，同时也解释了为何同一套可塑性也能把它解开；在职场安全培训中，它则用来说明危险动作如何通过反复重复刻成自动本能，以及如何靠刻意演练安全流程将其取而代之。",
+      ""
+    ],
+    [
+      "h",
+      "The Case That Shows Just How Far This Goes",
+      "一桩令人瞠目的病例：大脑的兜底能力到底有多强",
+      ""
+    ],
+    [
+      "p",
+      "If you want a real jaw drop, consider a case out of China that circulated widely in neuroscience circles. A woman in her twenties was admitted to a hospital after complaining of dizziness and nausea. Scans revealed something almost unheard of: she had lived her entire life without a cerebellum, the part of the brain responsible for balance, coordinated movement, and parts of speech. She walked a little unsteadily, her speech was mildly affected, but she had gotten married, held a job, and raised a child, all without a structure doctors consider essential for basic motor function.",
+      "如果你想真正见识什么叫惊掉下巴，不妨看看曾在全球神经科学界广为流传的一桩中国病例。一名二十多岁的年轻女性因头晕、恶心入院检查，脑部扫描揭开了一个近乎闻所未闻的真相：她这辈子根本就没有小脑——也就是负责平衡、协调运动及部分语言功能的关键脑区。她走路只是略显不稳，说话略有影响，却照样结了婚、有工作、养育了孩子，全程缺少的，竟是医生眼中维持基本运动功能不可或缺的结构。",
+      ""
+    ],
+    [
+      "p",
+      "What filled the gap was neuroplasticity. Other regions of her brain had spent decades quietly rerouting around the missing structure, taking on jobs they were never originally built for. It's an extreme example, and nobody is claiming you can casually build a whole new \"you\" the way her brain built a workaround for a missing cerebellum. But it's a genuinely useful data point for just how far the brain's rerouting capacity can stretch when it has no other option. If a brain missing an entire structure can still find a way to function, the wiring standing between you and the version of yourself you want to become is a much smaller problem than it feels like at 11pm when you're deciding whether to hit snooze again.",
+      "填补这片空白的，正是神经可塑性。几十年来，她大脑里的其他区域默默绕开缺失的部位重新接线，揽下了原本根本不属于它们的活计。这诚然是一个极端孤例，没人会吹嘘你能像她的大脑代偿缺失小脑那样轻轻松松再造一个全新的自己。但它提供了一个极具分量的参照坐标，让你看清大脑在退无可退时，改道重连的潜能究竟能拉伸到何种地步。如果一颗整块结构缺失的大脑都能硬生生找出运转之道，那么横亘在你与理想自我之间的那点神经布线，远没有晚上十一点你纠结明早要不要再按一次贪睡闹钟时显得那么高不可攀。",
+      ""
+    ],
+    [
+      "h",
+      "Why \"I'm Just Built This Way\" Doesn't Hold Up Anymore",
+      "为什么“我天生就是这副德行”再也站不住脚",
+      ""
+    ],
+    [
+      "p",
+      "Almost everyone has a sentence like this somewhere in their head. I'm just not a numbers person. I've always been anxious. I've never had discipline. That's just who I am.",
+      "几乎每个人的脑海里，都藏着几句类似的话：我天生对数字不敏感；我从小就容易焦虑；我从来就没自律过；我这人就是这样。",
+      ""
+    ],
+    [
+      "p",
+      "Neuroplasticity doesn't erase the fact that these patterns are real and often feel completely involuntary. It does something more useful: it reclassifies them. Every one of those sentences is describing your brain's current wiring, built through years of repetition you mostly didn't choose on purpose. It was built by whatever you were exposed to, whatever you practiced by accident, whatever got reinforced by your environment, your fears, or your habits. None of that makes it permanent. It just makes it the wiring you happen to have right now.",
+      "神经可塑性并不会抹杀这些模式的真实性，也不否认它们发作时往往完全不受主观控制。它做了一件更有用的事：给它们重新归了类。上面每一句话，其实都只是在描述你大脑“当下”的布线——那是你多年来大多并非刻意选择、日复一日重复叠加的结果：你常年接触的环境、阴差阳错反复练出来的反应、被恐惧与旧习惯不断强化的回路。这一切都不意味着它铁板一块、永世不变，它只是你此刻恰好装着的那一套旧线路罢了。",
+      ""
+    ],
+    [
+      "p",
+      "This is a genuinely different way to relate to your own limitations. Instead of \"that's just my personality,\" it becomes \"that's the pathway I've reinforced the most.\" One of those is a life sentence. The other is a maintenance problem, and maintenance problems have solutions. Wealth, confidence, discipline, calm under pressure, none of these are handed out at birth to a lucky few. They're the observable output of specific pathways getting strengthened over specific periods of time through specific repeated behavior. Anyone willing to put in that repetition is working with the same biological toolkit as the people who already have what they want.",
+      "这为你看待自身局限提供了一种截然不同的视角。不再是“我性格天生如此”，而是“那只是我过去强化得最多的一条神经通路”。前者是一纸无期徒刑，后者则是一道维护检修题——而检修题总有解法。财富、自信、自律、高压之下的从容，没有哪一样是出生时随机派发给少数幸运儿的奖品。它们不过是特定行为在特定时间跨度里反复执行、把特定神经通路越筑越牢后，呈现在外表的可见结果。只要你愿意投入同等的重复，你手头动用的，就与那些早已如愿以偿的人是同一套生物工具箱。",
+      ""
+    ],
+    [
+      "h",
+      "The Uncomfortable Part: This Cuts Both Directions",
+      "扎心的另一面：这把刀双向皆利",
+      ""
+    ],
+    [
+      "p",
+      "Neuroplasticity doesn't have a moral compass. It doesn't care whether what you're repeating is good for you. Anxious spirals, procrastination, self-doubt, doom scrolling, every time you run one of those loops you are, in a very literal biological sense, training your brain to run it faster and easier next time. The exact mechanism that grows a taxi driver's hippocampus is the mechanism strengthening whatever pattern you keep repeating, good or bad.",
+      "神经可塑性没有道德罗盘，也从不在乎你重复的东西对你是好是坏。陷入焦虑漩涡、拖延摆烂、自我怀疑、漫无目的地狂刷坏消息——每把这些循环跑上一遍，从最字面的生物学意义上讲，你都在亲手训练大脑下次跑得更快、更顺滑。那个把出租车司机海马体练大的机制，与此刻正在加固你身上每一个好习惯或坏毛病的机制，分毫不差、同出一源。",
+      ""
+    ],
+    [
+      "p",
+      "There's a quote from Huberman worth sitting with here: at the end of the day, the only thing you can truly control is where you place your attention and where you place your effort. That's it. That's the entire lever. Not motivation, not talent, not luck. Attention and effort, repeated, become wiring. Wiring becomes identity. Identity becomes your life.",
+      "胡伯曼有句话，值得放在这里细细咀嚼：说到底，你真正能牢牢掌控的，只有两件事——你把注意力投向哪里，以及你把精力花在哪里。仅此而已，这就是全部的杠杆。不是三分钟热度的激情，不是天赋，也不是运气。注意力与努力不断重复，便凝成神经布线；布线日久，便长成你的身份认同；而身份认同，最终铺就你的一生。",
+      ""
+    ],
+    [
+      "h",
+      "How to Actually Use This",
+      "如何真正把它用起来",
+      ""
+    ],
+    [
+      "p",
+      "Knowing the mechanism only matters if it changes what you do. Here's the practical version, grounded directly in the biology above:",
+      "懂原理本身毫无价值，除非它能改变你的行动。下面这套实操清单，每一条都直接扎根于前文的生物学规律：",
+      ""
+    ],
+    [
+      "li",
+      "Frequency beats intensity. Because synaptic strengthening depends on repeated activation, short and consistent practice reliably beats rare marathon sessions. Five focused minutes daily will outbuild one exhausted three hour session a week.",
+      "频次胜过单次猛冲。由于突触强化依赖反复激活，短促而稳定的日常练习，稳稳胜过偶尔一次的马拉松式突击。每天全神贯注练五分钟，效果远超每周硬撑一次精疲力竭的三小时。",
+      ""
+    ],
+    [
+      "li",
+      "Load the resistance on purpose. If you want to build real willpower, stop looking for a hack and start doing the specific thing you don't want to do. That discomfort is the input the anterior midcingulate cortex is designed to respond to.",
+      "刻意给自己上阻力。想练出货真价实的意志力，别再四处找捷径，直接动手去做那件你最不想做的具体小事。那股不舒服的阻力，正是前中扣带皮层天生用来响应的生长信号。",
+      ""
+    ],
+    [
+      "li",
+      "Move before you learn. Short bursts of intense movement prime your brain chemically for the learning that follows. Use that window instead of ignoring it.",
+      "先动起来，再去学。短时高强度的身体活动会从化学层面为接下来的学习做好预热。好好利用这扇黄金窗口，别白白浪费。",
+      ""
+    ],
+    [
+      "li",
+      "Protect your sleep. Structural rewiring gets locked in while you're asleep. Cutting sleep while trying to build a skill is fighting your own biology.",
+      "守住你的睡眠。大脑结构性的重新布线是在熟睡时锁死定型的。一边熬夜压缩睡眠，一边指望练成新技能，无异于跟自己的生理机制对着干。",
+      ""
+    ],
+    [
+      "li",
+      "Interrupt the loops you don't want. Rumination and self-criticism strengthen the same way any other pathway does. Catching the loop and redirecting it, even imperfectly, weakens it a little more each time.",
+      "果断打断你不想要的死循环。精神内耗与自我苛责，跟其他任何神经通路一样，越跑越强。哪怕做不到滴水不漏，只要及时察觉并把注意力拨回正轨，每打断一次，旧回路就会再削弱一分。",
+      ""
+    ],
+    [
+      "li",
+      "Expect proportional timelines. Undoing a two week old habit and undoing a twenty year old pattern are not the same task biologically. Both are possible. Neither happens overnight, and expecting instant results is one of the most common reasons people quit right before the change would have taken hold.",
+      "给足合乎比例的时间周期。从生物学上看，改掉两周的新毛病与扭转二十年的老模式，根本不是同等量级的工程。两者都办得到，但都不可能一夜见效；幻想立竿见影，恰恰是大多数人在蜕变即将扎根的前一秒半途而废的最常见原因。",
+      ""
+    ],
+    [
+      "h",
+      "A Few Myths Worth Killing",
+      "几个值得顺手戳破的常见误区",
+      ""
+    ],
+    [
+      "p",
+      "Neuroplasticity does not mean you can rewire your brain overnight through sheer willpower alone. The mechanisms above, synaptic strengthening, structural remodeling, neurogenesis, take sustained repetition over weeks and months, not a single motivated Monday.",
+      "神经可塑性并不意味着单靠一腔硬扛的意志力，就能在一夜之间把大脑彻底翻新。前面提到的三大机制——突触强化、结构重塑、神经发生——全都需要跨越数周乃至数月的持续重复，绝不是靠某个热血沸腾的星期一就能一蹴而就的。",
+      ""
+    ],
+    [
+      "p",
+      "It also doesn't mean your brain is infinitely malleable at every age in the exact same way. Plasticity is highest in early childhood and takes more deliberate effort as you get older, but \"more effort required\" is a world away from \"impossible,\" which is what the old model claimed.",
+      "它同样不意味着大脑在每个年龄段都具备完全一致、毫无上限的可塑性。童年早期确实是可塑性的巅峰期，年纪越长，改写布线就需要越刻意、越专注的投入——但“需要多费些力气”与旧理论宣称的“绝无可能”，中间隔着天壤之别。",
+      ""
+    ],
+    [
+      "h",
+      "The Real Takeaway",
+      "真正值得带走的核心启示",
+      ""
+    ],
+    [
+      "p",
+      "Here's the uncomfortable truth hiding underneath all of this: your brain is being shaped right now, today, by whatever you're repeating, on purpose or completely by accident. Neuroplasticity isn't a special power reserved for elite athletes or Navy SEALs or people doing intensive cognitive training. It's simply how the organ works, constantly, in the background, whether you're steering it or not.",
+      "藏在整篇文章底下的，是一个略显刺耳却无比真实的事实：就在今天、就在此刻，你的大脑正被你反复重复的一切默默塑形，无论你是刻意为之，还是纯属无心。神经可塑性绝不是留给顶尖运动员、海豹突击队员或高强度脑力训练者的特异功能；它不过是这颗器官在后台日夜不息的默认工作方式，不管你握没握着方向盘，车都在往前开。",
+      ""
+    ],
+    [
+      "p",
+      "The taxi driver didn't set out to grow a bigger hippocampus. The musician didn't consciously decide to expand their sensory cortex. Both outcomes were side effects of repetition aimed at something else entirely. That's the real cheat code hiding inside the science. You don't need to understand the neurobiology to benefit from it. You just need to be deliberate about what you repeat, because your brain is going to rebuild itself around it either way, whether that's the version of you who's wealthy, confident, and disciplined, or the version stuck exactly where they are.",
+      "伦敦出租车司机考驾照时，并不是奔着“把海马体练大”去的；音乐家练琴时，也没存心要扩大体感皮层。这两种惊人变化，都不过是奔着别的目标日复一日重复所带来的副产品。这才是藏在这门科学背后真正的作弊码：你根本不需要读懂神经生物学也能从中受益。你唯一要做的，是对自己每天重复的事多一份清醒与刻意——因为不管你重复什么，大脑都会围着它把自己重新搭一遍；至于最后搭出来的，是那个富足、自信、自律的自己，还是永远困在原地的自己，全凭你选。",
+      ""
+    ],
+    [
+      "p",
+      "The tool was never missing. It's been running this whole time. The only real choice you get is whether the repetition is intentional.",
+      "工具从来就没有缺席过，它一直都在默默运转。你手里唯一真正握着的选择权，只是决定这场重复究竟是浑浑噩噩，还是出于本意。",
+      ""
+    ]
+  ],
+  "G": {
+    "neuroplasticity": "ˌnjʊərəʊplæˈstɪsəti|n.|神经可塑性",
+    "wiring": "ˈwaɪərɪŋ|n.|神经布线，回路连接",
+    "relentless": "rɪˈlentləs|adj.|坚持不懈的，毫不松懈的",
+    "neuron": "ˈnjʊərɒn|n.|神经元，神经细胞",
+    "ceiling": "ˈsiːlɪŋ|n.|天花板，上限",
+    "gospel": "ˈɡɒspəl|n.|绝对真理，金科玉律",
+    "hunch": "hʌntʃ|n.|直觉，预感",
+    "fringe": "frɪndʒ|adj.|边缘的，非主流的",
+    "reorganize": "riːˈɔːɡənaɪz|v.|重组，重新组织",
+    "synapse": "ˈsɪnæps|n.|（神经）突触",
+    "synaptic": "sɪˈnæptɪk|adj.|突触的",
+    "potentiation": "pəˌtenʃiˈeɪʃən|n.|增强作用，长时程增强",
+    "dendrite": "ˈdendraɪt|n.|（神经元）树突",
+    "prune": "pruːn|v.|修剪，裁剪掉",
+    "neurogenesis": "ˌnjʊərəʊˈdʒenəsɪs|n.|神经发生（新神经元生成）",
+    "hippocampus": "ˌhɪpəˈkæmpəs|n.|（大脑）海马体",
+    "dogma": "ˈdɒɡmə|n.|教条，陈规信条",
+    "foreman": "ˈfɔːmən|n.|工头，领班",
+    "intricate": "ˈɪntrɪkət|adj.|精细复杂的，错综的",
+    "restrain": "rɪˈstreɪn|v.|束缚，限制",
+    "reroute": "ˌriːˈruːt|v.|改道，重新规划路径",
+    "plateau": "ˈplætəʊ|v.|停滞不前，进入平台期",
+    "trivia": "ˈtrɪviə|n.|冷知识，琐碎谈资",
+    "friction": "ˈfrɪkʃən|n.|阻力，摩擦",
+    "craving": "ˈkreɪvɪŋ|n.|强烈渴望，瘾头",
+    "adversity": "ədˈvɜːsəti|n.|逆境，困境",
+    "cognitive": "ˈkɒɡnətɪv|adj.|认知的",
+    "grit": "ɡrɪt|n.|坚毅，韧劲",
+    "acetylcholine": "əˌsiːtəlˈkəʊliːn|n.|乙酰胆碱（神经递质）",
+    "norepinephrine": "ˌnɔːrepɪˈnefrɪn|n.|去甲肾上腺素",
+    "sluggish": "ˈslʌɡɪʃ|adj.|迟缓的，昏沉乏力的",
+    "consolidate": "kənˈsɒlɪdeɪt|v.|巩固，强化定型",
+    "protocol": "ˈprəʊtəkɒl|n.|方案，操作规程",
+    "upend": "ʌpˈend|v.|颠覆，彻底扭转",
+    "cerebellum": "ˌserəˈbeləm|n.|小脑",
+    "workaround": "ˈwɜːkəraʊnd|n.|变通方案，替代解法",
+    "involuntary": "ɪnˈvɒləntəri|adj.|不自觉的，非自主的",
+    "procrastination": "prəˌkræstɪˈneɪʃən|n.|拖延，拖延症",
+    "rumination": "ˌruːmɪˈneɪʃən|n.|反刍思维，反复内耗",
+    "proportional": "prəˈpɔːʃənəl|adj.|成比例的，相称的",
+    "malleable": "ˈmæliəbəl|adj.|可塑的，易被塑造的",
+    "deliberate": "dɪˈlɪbərət|adj.|刻意的，有意识的"
+  },
+  "LEVELS": {
+    "lv1": {
+      "audioDir": "assets/audio/27-lv1",
+      "P": [
+        [
+          "h",
+          "1. Your Brain Can Change",
+          "一、大脑能够改变"
+        ],
+        [
+          "p",
+          "Have you ever said, “I am just not good at math,” or “I cannot stay calm”? These words can feel true. But your brain is not fixed like a stone. It changes as you learn and practice. Scientists call this change neuroplasticity. It means the brain can build and change its connections throughout life.",
+          "你是否说过：“我就是不擅长数学”，或“我没法保持冷静”？这些话听起来可能很真实。但大脑并不像石头一样一成不变。学习和练习时，它会发生变化。科学家把这种变化称为神经可塑性。它的意思是，大脑一生中都能建立并改变连接。"
+        ],
+        [
+          "p",
+          "For a long time, many scientists thought that an adult brain could not change much. They believed people mostly kept the brain connections they had when young. Later, brain scans showed a different story. Learning and practice can make real changes inside the brain. The brain is more like a growing garden than a finished building.",
+          "很长一段时间里，许多科学家认为成年人的大脑变化不大。他们相信，人们基本会保留年轻时已有的大脑连接。后来，脑部扫描揭示了不同的情况：学习和练习能够真正改变大脑。大脑更像一座不断生长的花园，而不是一栋已经完工的房子。"
+        ],
+        [
+          "h",
+          "2. Repetition Builds Brain Roads",
+          "二、重复会铺出大脑道路"
+        ],
+        [
+          "p",
+          "Brain cells send messages to one another through tiny connections. When you use the same connection again and again, it can become stronger. When you rarely use it, it may become weaker. Think of your brain as a city with many roads. The roads you travel often become easier to follow.",
+          "脑细胞通过细小的连接彼此传递信息。当你一次又一次使用同一条连接时，它可能变得更强。很少使用的连接则可能变弱。把大脑想象成一座有许多道路的城市吧。经常走的路会变得更好走。"
+        ],
+        [
+          "p",
+          "This is why practice matters. A child who reads a little every day may slowly find reading easier. A musician who repeats a piece learns to move the fingers with less thought. Scientists have also studied London taxi drivers, who learn many streets. Their brains showed changes linked to memory and finding places.",
+          "这就是练习重要的原因。每天读一点书的孩子，慢慢会觉得阅读更容易。反复练习一首乐曲的音乐家，也会逐渐不必多想就能灵活移动手指。科学家还研究过伦敦出租车司机，他们要记住许多街道。研究发现，他们的大脑出现了与记忆和辨认地点有关的变化。"
+        ],
+        [
+          "p",
+          "The brain does not decide whether a repeated habit is good or bad. If you keep putting off your work, that pattern may become easier to repeat. If you practice a new skill, that path can grow stronger instead. So small choices matter. What you do often helps shape what feels natural later.",
+          "大脑不会判断一个重复的习惯是好是坏。如果你总是拖延，拖延的模式可能会越来越容易重复。如果你练习一项新技能，那条大脑道路就可能变得更强。所以，小小的选择也很重要。你常做的事，会影响以后什么事情让你觉得顺手。"
+        ],
+        [
+          "h",
+          "3. A Little Challenge Helps",
+          "三、一点挑战能带来帮助"
+        ],
+        [
+          "p",
+          "Learning is not always easy, and that is not a problem. A task that is a little hard can ask your brain to work in a new way. For example, try reading a book that has a few new words. You can look them up and read the page again. That effort gives your brain practice.",
+          "学习并不总是轻松的，这没有关系。稍微有些难度的任务，能让大脑尝试新的工作方式。比如，读一本有几个生词的书。你可以查出它们的意思，再把那一页读一遍。这样的努力能让大脑得到练习。"
+        ],
+        [
+          "p",
+          "You can also get ready to learn by moving your body. A short, active walk or a few minutes of exercise may help you feel awake and ready to focus. Then practice the skill you want to build. After that, get enough sleep. Sleep helps the brain keep and organize what you learned.",
+          "你也可以先活动身体，为学习做好准备。短时间快走，或锻炼几分钟，可能会让你更清醒、更容易集中注意力。接下来，练习你想掌握的本领。之后要保证充足睡眠。睡眠能帮助大脑保留并整理所学内容。"
+        ],
+        [
+          "h",
+          "4. Choose the Path You Want",
+          "四、选择你想走的道路"
+        ],
+        [
+          "p",
+          "You do not need to change your whole life in one day. Choose one small action and repeat it often. Read for ten minutes, practice a sport, or pause before answering when you feel angry. If you miss a day, begin again. Regular effort can build a stronger brain path over time.",
+          "你不必在一天之内改变整个生活。选一个小行动，并经常重复它。读十分钟书，练一练运动，或者生气时先停一停再回答。如果有一天没做到，就重新开始。长期坚持，能逐渐铺出更牢固的大脑道路。"
+        ],
+        [
+          "p",
+          "Neuroplasticity does not promise that every goal will be easy. It does show that a hard feeling or an old habit does not have to last forever. Your brain is always responding to what you do. Give it practice that helps you grow, and let patience do its quiet work.",
+          "神经可塑性并不意味着每个目标都能轻松实现。但它说明，困难的感受或旧习惯不必永远持续。大脑始终会回应你的行动。给它有助于成长的练习，再耐心坚持，让改变悄悄发生。"
+        ]
+      ],
+      "GRAMMAR": {
+        "1": {
+          "trunk": "It changes → 它会改变",
+          "parts": [
+            "changes 是一般现在时，表示经常发生或普遍存在的情况。这里的 It 指前一句的 brain。"
+          ]
+        },
+        "3": {
+          "trunk": "When you use the same connection again and again, it can become stronger → 当你一次又一次使用同一条连接时，它可能变得更强",
+          "parts": [
+            "When 引导时间状语从句，说明“什么时候”。主句里的 can 表示“可能、能够”。"
+          ]
+        },
+        "6": {
+          "trunk": "A task that is a little hard can ask your brain to work in a new way → 稍微有些难度的任务能让大脑尝试新的工作方式",
+          "parts": [
+            "that is a little hard 用来补充说明 task，意思是“有一点难的任务”。can ask somebody to do something 表示“能让某人做某事”。"
+          ]
+        },
+        "9": {
+          "trunk": "It does show that a hard feeling or an old habit does not have to last forever → 它确实说明，困难的感受或旧习惯不必永远持续",
+          "parts": [
+            "does show 中的 does 用来加强语气，表示“确实说明”。that 后面接的是 show 的内容。"
+          ]
+        }
+      },
+      "QUIZ": [
+        {
+          "qEn": "What does neuroplasticity mean?",
+          "qZh": "神经可塑性是什么意思？",
+          "options": [
+            "The brain can change its connections.",
+            "The brain never learns new things.",
+            "The brain only works when we sleep.",
+            "The brain is the same as a stone."
+          ],
+          "answer": 0,
+          "explainZh": "文章说，大脑能够在学习和练习时建立并改变连接。"
+        },
+        {
+          "qEn": "Why can a little challenge help learning?",
+          "qZh": "为什么一点挑战能帮助学习？",
+          "options": [
+            "It makes the task disappear.",
+            "It asks the brain to work in a new way.",
+            "It means practice is not needed.",
+            "It helps people avoid new words."
+          ],
+          "answer": 1,
+          "explainZh": "文中提到，稍有难度的任务能让大脑尝试新的工作方式。"
+        },
+        {
+          "qEn": "What should you do if you miss a day of practice?",
+          "qZh": "如果有一天没练习，应该怎么办？",
+          "options": [
+            "Stop trying forever.",
+            "Choose a much harder goal.",
+            "Begin again.",
+            "Wait until you feel perfect."
+          ],
+          "answer": 2,
+          "explainZh": "文章建议，如果有一天没做到，就重新开始，并坚持小行动。"
+        }
+      ]
+    },
+    "lv2": {
+      "audioDir": "assets/audio/27-lv2",
+      "P": [
+        [
+          "h",
+          "1. The Brain Is Not Finished",
+          "一、大脑并非定型"
+        ],
+        [
+          "p",
+          "For much of the twentieth century, many scientists believed that an adult brain could not seriously change. People were thought to lose brain cells over time, while the connections they had formed by early adulthood were treated as almost permanent. This belief shaped schools and hospitals: a child seen as a weak learner might be expected to remain one, and a stroke patient might be told to accept lasting limits. Later research challenged this fixed picture.",
+          "在二十世纪的大部分时间里，许多科学家认为成年人的大脑不会发生明显变化。人们被认为会逐渐失去脑细胞，而成年早期形成的连接则几乎不会改变。这种看法影响了学校和医院：被视为学习能力较弱的孩子，可能被认为会一直如此；中风患者也可能被告知要接受永久的功能限制。后来，新的研究挑战了这种“大脑定型”的观点。"
+        ],
+        [
+          "p",
+          "The change in thinking did not come from one dramatic discovery. In 1890, philosopher William James suggested that the brain might adapt, although he had little evidence. In 1948, scientist Jerzy Konorski introduced the term “neural plasticity.” A year later, Donald Hebb proposed that connections grow stronger when the same nerve cells are active together. Much later, brain scans gave researchers a way to watch these changes, helping turn an unusual idea into accepted science.",
+          "这种观念的转变并非源于某一个惊天发现。哲学家威廉·詹姆斯在1890年提出，大脑或许能够适应变化，尽管当时他缺少证据。1948年，科学家耶日·孔诺尔斯基提出了“神经可塑性”一词。一年后，唐纳德·赫布提出，如果同一组神经细胞反复共同活动，它们之间的连接就会增强。很久以后，脑部扫描让研究人员得以观察这些变化，使这个曾经不寻常的观点逐渐成为公认的科学事实。"
+        ],
+        [
+          "h",
+          "2. How Repetition Rebuilds the Brain",
+          "二、重复如何重塑大脑"
+        ],
+        [
+          "p",
+          "Neuroplasticity is the brain’s ability to change its structure and activity throughout life. Learning a language, practicing a sport, or recovering after an injury can all lead to physical changes. Connections between nerve cells may strengthen or weaken, and branches may grow or disappear. Some new cells also form in certain brain areas. These changes do not happen only when people plan them: repeated thoughts and actions shape the brain, whether or not the pattern is helpful.",
+          "神经可塑性是指大脑在人的一生中改变其结构与活动方式的能力。学习一门语言、练习一项运动，或在受伤后进行康复，都可能带来真实的生理变化。神经细胞之间的连接可能增强或减弱，细胞分支也可能生长或消失。大脑的某些区域还会产生新的细胞。这些变化并非只在有意训练时才发生：无论某种模式是否有益，反复出现的想法和行动都会塑造大脑。"
+        ],
+        [
+          "p",
+          "Scientists describe several kinds of change. Repeated use can strengthen a connection between nerve cells, making a pathway easier to activate next time; without use, that connection may weaken. Over a longer period, brain cells can grow branches or remove ones they no longer need. Researchers have also found that new nerve cells can form in a few adult brain regions. Together, these processes show why the brain is better pictured as a changing system than as a finished machine.",
+          "科学家将大脑的变化分为几种类型。反复使用会增强神经细胞之间的连接，使某条通路下次更容易被激活；如果长期不用，这种连接就可能减弱。经过更长时间，大脑细胞会长出新的分支，也会修剪不再需要的分支。研究人员还发现，成年人大脑的少数区域能够产生新的神经细胞。这些过程共同说明，与其把大脑看作一台已完工的机器，不如把它看作一个不断变化的系统。"
+        ],
+        [
+          "p",
+          "Examples make the idea easier to see. London taxi drivers must learn thousands of streets and landmarks before they can earn a license. In brain scans, researchers found that their hippocampi, which help with memory and navigation, differed from those of people who did not drive taxis. Professional string musicians also showed changes in brain areas that represent the fingers they use for complex movements. In both cases, years of practice were linked with measurable differences.",
+          "具体案例能让这一观点更容易理解。伦敦出租车司机在取得执照前，必须记住数千条街道和地标。脑部扫描显示，他们负责记忆与导航的海马体，与不驾驶出租车的人有所不同。专业弦乐演奏者的大脑中，负责表征手指的区域也出现了变化；这些手指要完成复杂的动作。在这两类案例中，多年的练习都与可测量的差异相关。"
+        ],
+        [
+          "h",
+          "3. Practice, Effort, and Recovery",
+          "三、练习、努力与康复"
+        ],
+        [
+          "p",
+          "Neuroplasticity can matter after injury, too. In one type of stroke therapy, a patient’s stronger arm is briefly restricted so that the weaker arm has to work. This encourages the brain to find ways to support movement. Some patients regain abilities even after their progress once seemed to stop. The method does not promise the same result for everyone, because each brain and injury is different; it does show, however, that recovery may continue.",
+          "神经可塑性在受伤后的康复中同样重要。在一种中风治疗方法中，患者较强的一侧手臂会受到短暂限制，迫使较弱的一侧参与活动。这会促使大脑寻找支持运动的方式。有些患者即使曾被认为康复停滞，仍重新获得了部分能力。但这种方法无法保证人人都取得相同效果，因为每个人的大脑和损伤情况都不一样；不过，它确实说明康复仍有可能继续。"
+        ],
+        [
+          "p",
+          "Effort may also shape the brain in ways that support persistence. Researchers have studied a region called the anterior midcingulate cortex, which is involved in responding to challenge. Some evidence links this region with demanding activities and with people who keep working through difficulty. The careful lesson is not that one hard workout instantly creates willpower. Rather, repeatedly choosing a worthwhile task when it feels uncomfortable may help build habits of effort, just as regular practice builds a skill.",
+          "努力也可能以有助于坚持的方式塑造大脑。研究人员关注一个名为前中扣带皮层的区域，它参与应对挑战。一些证据表明，这个区域与高要求的活动，以及那些面对困难仍持续行动的人有关。我们应谨慎理解这一点：并不是一次艰苦训练就能立刻造就意志力。更合理的结论是，当一件值得做的事令人不适时，反复选择去做，可能有助于形成努力的习惯，就像规律练习能够培养技能一样。"
+        ],
+        [
+          "p",
+          "The way we practice matters. If a task is always easy, we may learn little; if it is far beyond our ability, we may become frustrated and quit. A useful challenge sits between those extremes. Short, focused sessions repeated over time can be more effective than a rare, exhausting marathon, because the brain gets repeated chances to work on the skill. Since people learn differently, a plan that helps one student may need changes for another.",
+          "练习的方式很重要。如果任务总是轻而易举，我们可能学不到多少；但如果任务远远超出能力范围，我们又可能感到沮丧，最终放弃。有效的挑战应处在这两个极端之间。与其偶尔进行一次令人筋疲力尽的马拉松式练习，不如长期坚持短时、专注的训练，因为大脑能反复获得练习技能的机会。每个人的学习方式都不同，因此适合一名学生的计划，可能需要为另一名学生作出调整。"
+        ],
+        [
+          "h",
+          "4. Choosing the Path You Strengthen",
+          "四、选择你要强化的道路"
+        ],
+        [
+          "p",
+          "A simple image can help explain the process: imagine the brain as a network of roads. Each time we repeat a thought or action, we send more traffic along one route. With use, that route can become easier to travel; routes we rarely use may grow weaker. Real brain cells are far more complex than roads, but the picture helps explain why practice can make a response feel automatic. It also explains how an old habit may be replaced.",
+          "我们可以用一个简单的画面来理解这一过程：把大脑想象成由道路组成的网络。每当我们重复一种想法或行动，就会让更多“车流”经过某条路线。随着使用，这条路线可能变得更容易通行；很少使用的路线则可能逐渐减弱。真实的脑细胞远比道路复杂，但这个比喻有助于说明为什么练习会让某种反应变得自动化，也能解释旧习惯为何可能被替换。"
+        ],
+        [
+          "p",
+          "This ability works in both directions. Repeating a helpful routine may strengthen it, while repeatedly putting off work or following anxious thoughts may make those patterns easier to repeat. That does not mean people can simply choose to stop feeling fear, or that hardship is their fault. It means that a label such as “I am just bad at maths” may describe a current pattern, not an unchangeable identity. Support and steady practice can open other possibilities.",
+          "这种能力会朝两个方向发挥作用。反复坚持有益的习惯，可能使它更牢固；一再拖延或顺着焦虑的想法走，也可能让这些模式更容易重现。这并不意味着人们只要作出选择，就能立刻不再害怕；也不意味着遭遇困境是个人的错。它说明，“我就是不擅长数学”这样的标签，描述的也许只是当前的模式，而非无法改变的身份。在支持与持续练习的帮助下，人们仍有机会探索其他可能。"
+        ],
+        [
+          "p",
+          "A practical approach is to choose one small skill, practise it often, and make the task challenging but manageable. A brief walk or other movement before studying may help some learners feel more alert, while sleep supports the brain as it stores what was learned. Neither step is a magic solution, and evidence does not mean every person will respond in the same way. Still, these choices can create better conditions for learning—and repetition gives change time to grow.",
+          "一种切实可行的方法是：选定一项小技能，经常练习，并让任务既有挑战性又力所能及。学习前短暂散步或做些其他运动，可能让一些学习者更加专注；睡眠则有助于大脑巩固所学内容。这些做法都不是灵丹妙药，研究证据也不意味着人人都会有相同反应。不过，这些选择能为学习创造更好的条件，而反复练习则能给改变成长的时间。"
+        ]
+      ],
+      "GRAMMAR": {
+        "1": {
+          "trunk": "Later research challenged this fixed picture. → 后来的研究挑战了这种定型观念。",
+          "parts": [
+            "although he had little evidence：although 引导让步状语从句，意为“尽管他缺少证据”。"
+          ]
+        },
+        "2": {
+          "trunk": "Repeated use can strengthen a connection. → 反复使用能够增强连接。",
+          "parts": [
+            "making a pathway easier to activate next time：现在分词短语作结果状语，说明连接增强后的结果；they no longer need：省略关系代词的定语从句，修饰 ones。"
+          ]
+        },
+        "3": {
+          "trunk": "The method does not promise the same result for everyone. → 这种方法无法保证人人都取得相同结果。",
+          "parts": [
+            "because each brain and injury is different：because 引导原因状语从句；that recovery may continue：that 引导宾语从句，作 show 的宾语。"
+          ]
+        },
+        "4": {
+          "trunk": "The way we practice matters. → 我们练习的方式很重要。",
+          "parts": [
+            "we practice：省略关系代词 that 的定语从句，修饰 way；If a task is always easy：if 引导条件状语从句；because the brain gets repeated chances：because 引导原因状语从句。"
+          ]
+        },
+        "5": {
+          "trunk": "Repeating a helpful routine may strengthen it. → 反复坚持有益的习惯可能使它更牢固。",
+          "parts": [
+            "Repeating a helpful routine：动名词短语作主语；while repeatedly putting off work or following anxious thoughts：while 引导对比状语从句，其中动名词短语作主语；that those patterns may make those patterns easier to repeat：本段原句意为反复拖延或顺着焦虑思路走，可能让这些模式更容易重现。"
+          ]
+        }
+      },
+      "QUIZ": [
+        {
+          "qEn": "What do the taxi-driver and musician examples mainly show?",
+          "qZh": "出租车司机和音乐家的案例主要说明了什么？",
+          "options": [
+            "Practice can be linked to measurable changes in the brain.",
+            "Only children’s brains can change through learning.",
+            "Memory depends on one brain region alone.",
+            "Professional training always improves every skill."
+          ],
+          "answer": 0,
+          "explainZh": "两类案例都显示，长期练习与大脑可测量的变化相关；文章并未声称大脑只在儿童时期变化，也没有说训练必然提升所有技能。"
+        },
+        {
+          "qEn": "Why does the passage recommend a challenge that is manageable?",
+          "qZh": "文章为什么建议选择力所能及的挑战？",
+          "options": [
+            "Because easy tasks permanently damage brain cells.",
+            "Because impossible tasks always produce faster learning.",
+            "Because a suitable challenge can support continued practice without overwhelming the learner.",
+            "Because everyone learns best from the same plan."
+          ],
+          "answer": 2,
+          "explainZh": "文章指出，任务太容易可能学不到多少，远超能力又可能令人沮丧；适度挑战更有利于持续练习。"
+        },
+        {
+          "qEn": "Which statement best reflects the passage’s view of habits and identity?",
+          "qZh": "哪一项最能体现文章对习惯与身份的看法？",
+          "options": [
+            "A repeated pattern may change, although change requires practice and support.",
+            "People can remove fear immediately if they choose to.",
+            "Every difficulty is caused by a person’s own habits.",
+            "Current abilities reveal a person’s permanent limits."
+          ],
+          "answer": 0,
+          "explainZh": "文章认为，反复形成的模式并不等同于无法改变的身份；改变需要持续练习与支持，同时也明确表示困难并非都由个人造成。"
+        }
+      ]
+    }
+  },
+  "PHRASES": [
+    {
+      "phrase": "go from",
+      "zh": "从……转变为……",
+      "tip": "常接两个状态，表示变化的起点和终点。"
+    },
+    {
+      "phrase": "stay stuck",
+      "zh": "困在……中，停滞不前",
+      "tip": "stuck 后常接 in，表示被困在某种状态里。"
+    },
+    {
+      "phrase": "show up",
+      "zh": "出现；到场",
+      "tip": "既可指事物出现，也可指人到场。"
+    },
+    {
+      "phrase": "catch up",
+      "zh": "赶上",
+      "tip": "catch up with 可表示赶上某人或某事。"
+    },
+    {
+      "phrase": "go from fringe idea",
+      "zh": "从边缘观点变成……",
+      "tip": "原文中后接 to accepted fact，注意 go from A to B。"
+    },
+    {
+      "phrase": "in real time",
+      "zh": "实时地",
+      "tip": "强调事情发生时同步观察或处理。"
+    },
+    {
+      "phrase": "pay attention",
+      "zh": "留心；注意",
+      "tip": "pay attention to 后接关注的对象。"
+    },
+    {
+      "phrase": "respond to",
+      "zh": "对……作出反应",
+      "tip": "to 是介词，后面接名词或动名词。"
+    },
+    {
+      "phrase": "with repeated use",
+      "zh": "随着反复使用",
+      "tip": "with 在这里表示伴随某种情况发生。"
+    },
+    {
+      "phrase": "show up on",
+      "zh": "在……上显现出来",
+      "tip": "常用来描述变化能在图像或结果中看见。"
+    },
+    {
+      "phrase": "prune away",
+      "zh": "修剪掉",
+      "tip": "原本指剪去枝条，也可比喻删减不用的部分。"
+    },
+    {
+      "phrase": "be tied to",
+      "zh": "与……有关；关联于",
+      "tip": "常用于说明某种能力或现象和什么相关。"
+    },
+    {
+      "phrase": "push through",
+      "zh": "咬牙坚持完成；挺过",
+      "tip": "常用于困难、训练或逆境的语境。"
+    },
+    {
+      "phrase": "load it with",
+      "zh": "用……给它施加负荷",
+      "tip": "load A with B 表示让 A 承受 B。"
+    },
+    {
+      "phrase": "depend heavily on",
+      "zh": "高度依赖……",
+      "tip": "heavily 加强 depend on 的程度。"
+    },
+    {
+      "phrase": "sit right in front of",
+      "zh": "就在……眼前",
+      "tip": "原文用来强调信息明明近在眼前。"
+    },
+    {
+      "phrase": "move the needle",
+      "zh": "带来明显变化",
+      "tip": "常用于描述某种做法是否产生实质影响。"
+    },
+    {
+      "phrase": "fall flat",
+      "zh": "不起作用；效果不佳",
+      "tip": "可形容建议、笑话或尝试没有达到效果。"
+    },
+    {
+      "phrase": "line up with",
+      "zh": "与……相符",
+      "tip": "常用来说明观点或证据彼此吻合。"
+    },
+    {
+      "phrase": "on purpose",
+      "zh": "有意地；刻意地",
+      "tip": "表示不是偶然发生，而是有意识去做。"
+    }
+  ],
+  "GRAMMAR": {
+    "1": {
+      "trunk": "You stop seeing it as a cute science fact and start seeing it for what it is. → 你不再把它当作有趣的科学冷知识，而开始看清它的真实本质。",
+      "parts": [
+        "【主干】Once you actually understand how it works 是开头的条件，意思是“一旦你真正明白它如何运作”。",
+        "【并列动作】主句是 you stop seeing... and start seeing...：stop 和 start 并列，说明看法从“不再当作……”转为“开始看作……”。",
+        "【嵌入内容】what it is 表示“它真实的样子”；后面的冒号是在解释它的本质：支撑人类改变的底层机制。"
+      ]
+    },
+    "3": {
+      "trunk": "The accepted scientific position was brutal: the adult brain was finished. → 当时公认的科学观点很残酷：成年人的大脑已经定型。",
+      "parts": [
+        "【主干】For most of the 1900s 是时间背景；主干是 the accepted scientific position was brutal。",
+        "【冒号解释】冒号后具体说明这种观点是什么：大脑成年后就不再改变。",
+        "【人物插入说明】the man who laid the groundwork for modern neuroscience 是 Santiago Ramón y Cajal 的补充介绍，不是句子的主干。"
+      ]
+    },
+    "4": {
+      "trunk": "Hebb had handed the field its first real theory. → 赫布为这一领域提供了第一套真正的理论。",
+      "parts": [
+        "【主干】Hebb had handed the field its first real theory；had handed 表示在后面提到的时间之前已经完成。",
+        "【后置说明】of how learning physically happens in the brain 修饰 theory，说明这套理论讲的是学习如何在大脑中产生物理变化。",
+        "【时间补充】decades before the scanning technology existed... 表示早在扫描技术出现并能证明他正确之前几十年；to prove he was right 是“用来证明他正确”。"
+      ]
+    },
+    "5": {
+      "trunk": "It took until brain imaging caught up for neuroplasticity to go from a fringe idea to an accepted fact. → 直到脑成像技术赶上来，神经可塑性才从边缘观点成为公认事实。",
+      "parts": [
+        "【主干结构】It took until... for... to... 可理解为“直到……，……才……”；真正发生变化的是神经可塑性的地位。",
+        "【时间插入】late in the 20th century and into the 21st 补充说明脑成像技术赶上的时间。",
+        "【后句对比】didn't collapse because... but collapsed because... 意思不是因为有人争辩才推翻，而是因为科学家扫描真实大脑并看见变化。"
+      ]
+    },
+    "8": {
+      "trunk": "This happens whether you're paying attention or not. → 不管你有没有留心，这件事都会发生。",
+      "parts": [
+        "【主干】this 指前文说的神经可塑性持续运作；whether...or not 表示“无论……还是不……”。",
+        "【并列举例】Every skill..., every habit..., every fear... 并列举出技能、习惯和恐惧，说明它们都是神经可塑性在起作用。",
+        "【对照关系】doesn't care if... It just responds to repetition 表示大脑不判断布线好坏，只会对重复作出反应。"
+      ]
+    },
+    "11": {
+      "trunk": "Connections get stronger with repeated use and weaker with disuse. → 反复使用会让神经连接增强，不使用则会让它减弱。",
+      "parts": [
+        "【主干】Connections between neurons 是主语；called synapses 是插入说明，告诉读者这些连接叫作突触。",
+        "【并列变化】get stronger... and weaker... 描述连接增强或减弱；with repeated use 和 with disuse 分别说明发生这些变化的条件。",
+        "【后两句】Fire a pathway 是“激活一条通路”；后面的 it 指这条通路，说明重复激活会让它越来越容易启动，最后近乎自动。"
+      ]
+    },
+    "13": {
+      "trunk": "Research shows it continues in specific regions of the adult brain. → 研究显示，神经发生会在成年大脑的特定区域继续。",
+      "parts": [
+        "【主干】Research shows... 是“研究显示……”；it 指前面提到的神经发生。",
+        "【举例补充】especially the hippocampus 是补充例子，指出海马体尤其重要；the structure central to... 继续解释海马体与记忆和空间学习有关。",
+        "【后句关系】When this was first discovered 是时间状语；it 指这项发现，后面说它与沿袭百年的旧观念直接矛盾。"
+      ]
+    },
+    "14": {
+      "trunk": "These three processes mean your brain is never a finished product. → 这三种过程意味着你的大脑永远不会定型。",
+      "parts": [
+        "【主干】Together these three processes mean... 表示把前面三种过程合起来看，它们说明了后面的结论。",
+        "【比喻补充】It's a permanent construction site 把大脑比作一直在施工的工地。",
+        "【让步式补充】whether you show up to manage the site or not 表示“不管你来不来管理工地”，都不影响你是工头这个比喻。"
+      ]
+    },
+    "20": {
+      "trunk": "Patients have regained real motor function years after doctors told them recovery had plateaued. → 医生说康复已经停滞多年后，患者仍恢复了真正的运动功能。",
+      "parts": [
+        "【主干】Patients have regained real motor function；现在完成时强调患者已经重新获得运动能力。",
+        "【时间补充】years after... 表示“在……多年之后”；doctors told them 后面省略了 that，接着说明医生当时告诉患者的内容。",
+        "【前句因果】forcing the brain... 是前面“限制未受损肢体”带来的结果，意思是迫使大脑把运动功能改道经过受损的一侧。"
+      ]
+    },
+    "24": {
+      "trunk": "You build it the same way you build any muscle. → 你用和练其他肌肉一样的方式来锻炼它。",
+      "parts": [
+        "【引语主干】Goggins put it... 是引出戈金斯的说法；后面的直接引语先强调没有窍门、没有捷径。",
+        "【方式说明】by loading it with resistance over and over 是说明怎么练：一遍遍施加阻力；until it adapts 表示一直到它适应为止。",
+        "【强调结论】isn't a side effect... It's the mechanism 意思是“难受”不是副作用，而正是发挥作用的机制。"
+      ]
+    },
+    "29": {
+      "trunk": "Brief, high-intensity physical movement triggers a release of chemicals that creates an alert, focused state. → 短时间的高强度运动会促使化学物质释放，使人进入警觉、专注的状态。",
+      "parts": [
+        "【主干】The practical hack 是提示主题；真正主句是 brief... movement triggers a release。",
+        "【后置说明】of acetylcholine and norepinephrine 说明释放什么；that creates... 修饰 release，说明这种释放会带来什么状态。",
+        "【补充解释】the exact state... 是对前面状态的强调；后文再说明运动前后学习、睡眠与大脑重塑的关系。"
+      ]
+    },
+    "30": {
+      "trunk": "You get an actual protocol, not a vague suggestion. → 你得到的是一套实际可执行的方案，而不是空泛建议。",
+      "parts": [
+        "【主干】Put those two together and you get... 是“把前面两点结合起来，就能得到……”。",
+        "【冒号后步骤】冒号后列出方案：先运动，再学习或练习，最后保护好当晚的睡眠。",
+        "【定语从句】you're trying to build 修饰 the thing，意思是“你正努力培养的那项能力或技能”。"
+      ]
+    },
+    "33": {
+      "trunk": "The same instruction or recovery protocol can work for one person and do almost nothing for another. → 同一种指导或康复方案可能对一个人有效，对另一个人却几乎无效。",
+      "parts": [
+        "【主干】This explains why... 表示“这也解释了为什么……”；cookie cutter advice 指千篇一律的建议。",
+        "【原因说明】Because... 引出原因：每个人的经历不同，所以大脑布线也不同。",
+        "【对比结果】work beautifully for one person 和 do almost nothing for another 对比说明同一方案在不同人身上效果不同。"
+      ]
+    },
+    "37": {
+      "trunk": "This framing has traveled far past neuroscience classrooms. → 这种理解方式早已走出神经科学课堂。",
+      "parts": [
+        "【开头转折】It's a simplification... but... 先承认这是简化的比喻，再说明它仍与真实生物学相符。",
+        "【两个比喻】Synaptic strengthening is... 和 Disuse-driven weakening is... 分别把连接增强比作道路变宽，把不用导致的减弱比作道路荒废。",
+        "【应用举例】It's used... to explain... 两次说明这种理解如何用于慢性疼痛治疗和职场安全培训；why 引出的部分是需要解释的现象。"
+      ]
+    },
+    "38": {
+      "trunk": "This framing is used to explain how repeated habits become automatic and how safer routines can replace them. → 这种理解方式被用来解释重复习惯如何变成自动反应，以及更安全的做法如何取代它们。",
+      "parts": [
+        "【简化与对应】real neurons don't look like a highway map 是提醒读者比喻不等于真实样子；but it lines up with... 表示比喻仍与真实生物学吻合。",
+        "【过去分词修饰】Disuse-driven weakening 中，Disuse-driven 表示“由不使用造成的”；后面用道路缺少车流来比喻连接变弱。",
+        "【并列用途】It's used in... 两次引出应用场景；to explain 后分别说明疼痛通路会延续、可塑性也能改变它，以及安全练习如何替代危险习惯。"
+      ]
+    }
+  },
+  "QUIZ": [
+    {
+      "qEn": "According to the article, what most directly shapes the brain's wiring?",
+      "qZh": "根据文章，什么最直接地塑造大脑的神经布线？",
+      "options": [
+        "Repeated experiences and actions",
+        "A person's genes alone",
+        "One strong burst of motivation",
+        "The number of years a person has lived"
+      ],
+      "answer": 0,
+      "explainZh": "文章指出，大脑会对重复作出反应；重复的行为和经历会强化相应通路。"
+    },
+    {
+      "qEn": "Why can the same learning or recovery plan work differently for different people?",
+      "qZh": "为什么同一种学习或康复方案对不同的人效果可能不同？",
+      "options": [
+        "The brain cannot change after childhood.",
+        "People's brains are wired differently because of their individual histories.",
+        "Only professional athletes can benefit from practice.",
+        "The plan works only when people avoid difficulty."
+      ],
+      "answer": 1,
+      "explainZh": "文章说明，每个人的经历不同，大脑布线也不同，所以量身定制的努力往往比通用方案更有效。"
+    },
+    {
+      "qEn": "What does the article suggest about practicing a skill?",
+      "qZh": "文章建议我们如何练习一项技能？",
+      "options": [
+        "Practice only when it feels easy.",
+        "Rely on one intense session instead of regular practice.",
+        "Use consistent repetition and allow some challenging effort.",
+        "Expect the brain to change completely overnight."
+      ],
+      "answer": 2,
+      "explainZh": "文章强调，持续重复很重要；适度的挣扎和走出舒适区也能推动大脑发生真实变化，改变不会一夜完成。"
+    }
+  ]
+}
