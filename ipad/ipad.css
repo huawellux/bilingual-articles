@@ -1,0 +1,636 @@
+/* BilingoRead iPad Pro 12.9 M1 Self-Use PWA Adaptation */
+
+html.ipad-pwa {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html.ipad-pwa body:has(#kids-root)::before {
+  background: #fffbeb;
+}
+
+/* Prevent iPadOS Safari auto-zoom on input focus */
+html.ipad-pwa input[type="text"],
+html.ipad-pwa input[type="search"],
+html.ipad-pwa textarea,
+html.ipad-pwa .input-text,
+html.ipad-pwa .sync-textarea {
+  font-size: 16px;
+}
+
+html.ipad-pwa .modal-backdrop {
+  padding: max(16px, var(--safe-top)) max(16px, var(--safe-right)) max(16px, var(--safe-bottom)) max(16px, var(--safe-left));
+}
+
+/* =========================================================
+   1. Home Bookshelf: Continue Reading, Levels, Search, Vocab & Kids
+   ========================================================= */
+html.ipad-pwa .ipad-home-wrap {
+  max-width: 1320px;
+  padding: 20px max(22px, var(--safe-right)) calc(68px + var(--safe-bottom)) max(22px, var(--safe-left));
+}
+
+html.ipad-pwa .ipad-home-hero {
+  align-items: center;
+  padding-bottom: 16px;
+  margin-bottom: 18px;
+  gap: 14px;
+}
+
+html.ipad-pwa .ipad-brand-block h1 {
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  margin: 0 0 4px;
+}
+
+html.ipad-pwa .ipad-hero-stats {
+  font-size: 13.5px;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+}
+
+html.ipad-pwa .ipad-hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+html.ipad-pwa .ipad-hero-actions .btn {
+  min-height: 40px;
+  padding: 7px 14px;
+  font-size: 14px;
+  border-radius: 10px;
+}
+
+html.ipad-pwa .ipad-hero-actions .seg-group {
+  border-radius: 10px;
+}
+
+html.ipad-pwa .ipad-hero-actions .seg-group .btn {
+  border-radius: 0;
+  padding: 7px 12px;
+}
+
+html.ipad-pwa .ipad-kids-btn {
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px solid #f59e0b;
+  font-weight: 700;
+}
+
+html.ipad-pwa[style*="dark"] .ipad-kids-btn {
+  background: rgba(245, 158, 11, 0.16);
+  color: #fcd34d;
+  border-color: rgba(245, 158, 11, 0.42);
+}
+
+/* Prominent Continue Reading Hero Card */
+html.ipad-pwa .ipad-resume-card {
+  border-radius: 18px;
+  padding: 14px 18px;
+  margin-bottom: 16px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.04);
+  transition: transform 140ms ease, box-shadow 140ms ease;
+}
+
+html.ipad-pwa .ipad-resume-card:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.07);
+}
+
+html.ipad-pwa .ipad-resume-main {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  text-decoration: none;
+}
+
+html.ipad-pwa .ipad-resume-thumb {
+  width: 136px;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 11px;
+  flex: none;
+  display: block;
+}
+
+html.ipad-pwa .ipad-resume-thumb-fallback {
+  background: #1C2533;
+  color: #F4EFE6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+html.ipad-pwa .ipad-resume-info {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+html.ipad-pwa .ipad-resume-kicker {
+  font-size: 12.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+html.ipad-pwa .ipad-resume-title {
+  font-size: 19px;
+  font-weight: 750;
+  line-height: 1.35;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+html.ipad-pwa .ipad-resume-sub {
+  font-size: 13.5px;
+  line-height: 1.35;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+html.ipad-pwa .ipad-resume-track {
+  height: 5px;
+  border-radius: 999px;
+  overflow: hidden;
+  margin-top: 6px;
+  max-width: 420px;
+}
+
+html.ipad-pwa .ipad-resume-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 240ms ease;
+}
+
+html.ipad-pwa .ipad-resume-cta {
+  flex: none;
+  min-height: 42px;
+  padding: 9px 18px;
+  font-size: 14.5px;
+  border-radius: 11px;
+}
+
+/* Integrated Level Switcher + Search + Filters */
+html.ipad-pwa .ipad-shelf-bar {
+  border-radius: 16px;
+  padding: 12px 14px;
+  margin-bottom: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+html.ipad-pwa .ipad-shelf-row-primary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+html.ipad-pwa .ipad-tier-group {
+  border-radius: 10px;
+}
+
+html.ipad-pwa .ipad-tier-group .btn {
+  min-height: 40px;
+  padding: 7px 16px;
+  font-size: 14px;
+}
+
+html.ipad-pwa .ipad-search-box {
+  position: relative;
+  flex: 1 1 260px;
+  display: flex;
+  align-items: center;
+}
+
+html.ipad-pwa .ipad-search-box .search-input {
+  width: 100%;
+  min-width: 0;
+  min-height: 40px;
+  padding: 7px 36px 7px 14px;
+  border-radius: 10px;
+}
+
+html.ipad-pwa .ipad-search-clear {
+  position: absolute;
+  right: 8px;
+  width: 26px;
+  height: 26px;
+  border: none;
+  background: transparent;
+  border-radius: 999px;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+}
+
+html.ipad-pwa .ipad-shelf-row-secondary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+html.ipad-pwa .ipad-shelf-right-tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+html.ipad-pwa .ipad-shelf-row-secondary .seg-group {
+  border-radius: 9px;
+}
+
+html.ipad-pwa .ipad-shelf-row-secondary .btn {
+  min-height: 36px;
+  padding: 5px 12px;
+  font-size: 13px;
+}
+
+html.ipad-pwa .grid {
+  grid-template-columns: repeat(auto-fill, minmax(294px, 1fr));
+  gap: 16px;
+}
+
+@media (max-width: 680px) {
+  html.ipad-pwa .ipad-resume-main {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  html.ipad-pwa .ipad-resume-thumb {
+    width: 96px;
+  }
+  html.ipad-pwa .ipad-resume-title {
+    white-space: normal;
+    font-size: 17px;
+  }
+  html.ipad-pwa .ipad-resume-cta {
+    width: 100%;
+  }
+  html.ipad-pwa .ipad-tier-group {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+  html.ipad-pwa .ipad-tier-group .btn {
+    padding: 7px 6px;
+    font-size: 13px;
+  }
+}
+
+/* =========================================================
+   2. Article Reader: Clean Controls & 3-Tier Responsive Layout
+   ========================================================= */
+html.ipad-pwa .ipad-tier-bar {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  padding: 5px;
+  border-radius: 12px;
+  margin: 8px 0 6px;
+}
+
+html.ipad-pwa .ipad-tier-pill {
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 10px;
+  min-height: 38px;
+  border-radius: 9px;
+  font-size: 13.5px;
+  font-weight: 650;
+  text-align: center;
+}
+
+html.ipad-pwa .ipad-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: nowrap;
+  padding: 8px 0;
+  margin-bottom: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+html.ipad-pwa .ipad-toolbar::-webkit-scrollbar {
+  display: none;
+}
+
+html.ipad-pwa .ipad-tb-left,
+html.ipad-pwa .ipad-tb-right {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: nowrap;
+  flex: none;
+}
+
+html.ipad-pwa .ipad-toolbar .btn {
+  min-height: 38px;
+  padding: 6px 11px;
+  font-size: 13.5px;
+  border-radius: 9px;
+}
+
+html.ipad-pwa .ipad-toolbar .seg-group {
+  border-radius: 9px;
+}
+
+html.ipad-pwa .ipad-toolbar .seg-group .btn {
+  border-radius: 0;
+  padding: 6px 10px;
+}
+
+html.ipad-pwa .ipad-view-cycle-narrow,
+html.ipad-pwa .ipad-view-seg-narrow {
+  display: none !important;
+}
+
+@media (max-width: 879px) {
+  html.ipad-pwa .ipad-view-seg-wide {
+    display: none !important;
+  }
+  html.ipad-pwa .ipad-view-cycle-narrow {
+    display: inline-flex !important;
+  }
+  html.ipad-pwa .ipad-view-seg-narrow {
+    display: inline-flex !important;
+    flex-wrap: wrap;
+  }
+}
+
+html.ipad-pwa .ipad-aa-popover {
+  border-radius: 14px;
+  padding: 11px 14px;
+  margin: 2px 0 12px;
+  gap: 10px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+}
+
+html.ipad-pwa .ipad-aa-popover .btn {
+  min-height: 36px;
+}
+
+/* --- A. iPad Pro 12.9 Landscape (1366x1024, >=1180px): 3-Column Intensive Study --- */
+@media (min-width: 1180px) {
+  html.ipad-pwa .layout {
+    max-width: 1440px;
+    padding: 0 max(20px, var(--safe-right)) 0 max(20px, var(--safe-left));
+    gap: 20px;
+    align-items: flex-start;
+  }
+
+  html.ipad-pwa .toc-sidebar {
+    width: 230px;
+    flex: 0 0 230px;
+    top: calc(var(--safe-top) + 12px);
+    max-height: calc(100dvh - var(--safe-top) - var(--safe-bottom) - 24px);
+    border-radius: 16px;
+    margin-top: 16px;
+  }
+
+  html.ipad-pwa .toc-sidebar.collapsed {
+    display: none !important;
+  }
+
+  html.ipad-pwa.pad-study .main-col {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  html.ipad-pwa.pad-study #study-panel {
+    flex: 0 0 clamp(324px, 26.5vw, 372px);
+    top: calc(var(--safe-top) + 12px);
+    margin-top: 16px;
+    height: calc(100dvh - var(--safe-top) - var(--safe-bottom) - 24px);
+    border-radius: 16px;
+  }
+
+  html.ipad-pwa.pad-study .layout:has(.toc-sidebar.collapsed) #study-panel {
+    flex: 0 0 clamp(360px, 32vw, 430px);
+  }
+}
+
+/* --- B. iPad Pro 12.9 Portrait (1024x1366, 740px-1179px): Comfortable Dual-Column + Optional Focus/Study --- */
+@media (min-width: 740px) and (max-width: 1179px) {
+  html.ipad-pwa .toc-sidebar {
+    display: none !important;
+  }
+
+  html.ipad-pwa .layout {
+    padding: 0 max(22px, var(--safe-right)) 0 max(22px, var(--safe-left));
+    gap: 18px;
+  }
+
+  html.ipad-pwa:not(.pad-study):not(.pad-focus) .row:not(.one):not(.wise-mode) {
+    grid-template-columns: minmax(0, 1.26fr) minmax(0, 0.88fr);
+    gap: 24px;
+    padding: 12px 10px;
+  }
+
+  html.ipad-pwa.pad-focus .main-col {
+    max-width: 760px;
+    margin: 0 auto;
+  }
+
+  html.ipad-pwa.pad-study #study-panel {
+    flex: 0 0 clamp(320px, 36vw, 376px);
+    top: calc(var(--safe-top) + 12px);
+    margin-top: 16px;
+    height: calc(100dvh - var(--safe-top) - var(--safe-bottom) - 24px);
+    border-radius: 16px;
+  }
+}
+
+/* --- C. Split View / Slide Over (500-700px, <=739px): Single Column & Bottom Study Drawer --- */
+@media (max-width: 739px) {
+  html.ipad-pwa .toc-sidebar {
+    display: none !important;
+  }
+
+  html.ipad-pwa .layout {
+    display: block;
+    padding: 0 max(16px, var(--safe-right)) 0 max(16px, var(--safe-left));
+  }
+
+  html.ipad-pwa .main-col {
+    padding-bottom: calc(96px + var(--safe-bottom));
+  }
+
+  html.ipad-pwa .row {
+    grid-template-columns: 1fr !important;
+    gap: 8px !important;
+    padding: 11px 6px;
+  }
+
+  html.ipad-pwa .row::before {
+    display: none !important;
+  }
+
+  html.ipad-pwa .ipad-tier-bar {
+    gap: 5px;
+    padding: 4px;
+  }
+
+  html.ipad-pwa .ipad-tier-pill {
+    font-size: 12px;
+    padding: 6px 6px;
+    min-height: 36px;
+  }
+
+  html.ipad-pwa.pad-study .main-col {
+    padding-bottom: calc(360px + var(--safe-bottom));
+  }
+
+  html.ipad-pwa.pad-study:has(#study-panel.study-drawer-collapsed) .main-col {
+    padding-bottom: calc(96px + var(--safe-bottom));
+  }
+
+  html.ipad-pwa #study-panel.study-drawer-sheet {
+    position: fixed;
+    left: max(12px, var(--safe-left));
+    right: max(12px, var(--safe-right));
+    bottom: max(10px, var(--safe-bottom));
+    top: auto;
+    width: auto;
+    height: min(42dvh, 340px);
+    margin: 0;
+    z-index: 48;
+    border-radius: 18px;
+    box-shadow: 0 -10px 32px rgba(0, 0, 0, 0.20);
+  }
+
+  html.ipad-pwa #study-panel.study-drawer-sheet.study-drawer-collapsed {
+    height: auto;
+    padding: 10px 14px;
+    gap: 0;
+  }
+}
+
+.study-drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 8px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+#study-panel.study-drawer-collapsed .study-drawer-head {
+  padding-bottom: 0;
+}
+
+/* Keep top-scroll FAB clear of right-column study-panel action buttons */
+@media (min-width: 740px) {
+  html.ipad-pwa.pad-study .fab-wrap {
+    right: calc(400px + var(--safe-right));
+  }
+}
+
+/* =========================================================
+   3. Kids Picture Books: Landscape Split & Portrait Zero-Crop
+   ========================================================= */
+html.ipad-pwa .k-wrap {
+  max-width: 1280px;
+  padding: 18px max(20px, var(--safe-right)) calc(68px + var(--safe-bottom)) max(20px, var(--safe-left));
+}
+
+html.ipad-pwa .solo-toggle {
+  display: inline-flex;
+  margin-right: auto;
+  color: #92400e;
+  background: #fef3c7;
+}
+
+/* Zero-crop bookshelf cover thumbnails */
+html.ipad-pwa .k-card-art {
+  aspect-ratio: 3 / 2;
+}
+
+html.ipad-pwa .k-card-art img {
+  object-fit: contain;
+}
+
+/* Portrait & Split-View stage: full uncropped illustration + solo reading support */
+html.ipad-pwa .stage-art {
+  max-height: none;
+  min-height: 200px;
+  padding: 14px;
+}
+
+html.ipad-pwa .stage-art.has-img {
+  padding: 12px 14px 4px;
+}
+
+html.ipad-pwa .stage-art img {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: min(48dvh, 560px);
+  object-fit: contain;
+  margin: 0 auto;
+  border-radius: 18px;
+}
+
+html.ipad-pwa .stage-card.story-solo .record-strip,
+html.ipad-pwa .stage-card.story-solo .stage-controls button:nth-child(3) {
+  display: none;
+}
+
+html.ipad-pwa .stage-card.story-solo .stage-sentence {
+  font-size: clamp(26px, 3.6vw, 36px);
+}
+
+/* Landscape (1366x1024): spacious left-illustration / right-text book spread */
+@media (min-width: 820px) and (min-height: 440px) and (orientation: landscape) {
+  html.ipad-pwa .k-wrap:has(.stage-card) {
+    padding: 12px max(20px, var(--safe-right)) calc(24px + var(--safe-bottom)) max(20px, var(--safe-left));
+  }
+
+  html.ipad-pwa .stage-card {
+    height: clamp(380px, calc(100dvh - var(--safe-top) - var(--safe-bottom) - 88px), 760px);
+    border-radius: 24px;
+  }
+
+  html.ipad-pwa .stage-art,
+  html.ipad-pwa .stage-art.has-img {
+    padding: 14px;
+    height: 100%;
+  }
+
+  html.ipad-pwa .stage-art img {
+    width: 100%;
+    height: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    border-radius: 16px;
+  }
+}
+
+/* Leave room for local notes and audio downloads at smaller widths. */
+html.ipad-pwa .ipad-toolbar,
+html.ipad-pwa .ipad-tb-left,
+html.ipad-pwa .ipad-tb-right,
+html.ipad-pwa .ipad-view-seg-wide {flex-wrap:wrap}
+html.ipad-pwa .ipad-tb-left, html.ipad-pwa .ipad-tb-right {max-width:100%;gap:5px}
+html.ipad-pwa .ipad-toolbar .btn {min-height:42px; padding:6px 10px}
+html.ipad-pwa .ipad-tier-pill {min-width:0}
+html.ipad-pwa .ipad-kids-btn {text-decoration:none}
+@media(max-width:900px) {html.ipad-pwa .story-top {flex-wrap:wrap!important}}

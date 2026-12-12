@@ -1,0 +1,40 @@
+#br-downloads { border:1px solid #8b918333; width:min(470px,92vw); max-height:85dvh; box-sizing:border-box; padding:22px 24px; border-radius:22px; background:#fffdf8; color:#213444; font:16px/1.6 system-ui,sans-serif; box-shadow:0 14px 60px #10233325; }
+#br-downloads::backdrop { background:#11223970; }
+#br-downloads form,#br-downloads section>div {display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:space-between}
+#br-downloads h2,#br-downloads h3 {margin:0;font-size:21px}
+#br-downloads h3 {font-size:16px}
+#br-downloads section,#br-downloads small {border-top:1px solid #8b918342;padding-top:14px;margin-top:14px}
+#br-downloads small {display:block;font-size:13px;opacity:.8}
+#br-downloads p {font-size:15px;margin:6px 0 10px}
+#br-downloads button {padding:9px 15px; background:#7483931a;color:inherit;border:0;border-radius:12px;font-size:15px;min-height:44px;cursor:pointer}
+#br-downloads #br-save {background:#194c6f;color:white}
+#br-downloads button:disabled {opacity:.6}
+#br-downloads progress {width:100%;accent-color:#1d7564}
+@media(prefers-color-scheme:dark){#br-downloads{background:#1b2128;color:#efe9df}}
+#br-notes { width:min(680px,94vw); border:0; background:#faf8f2;color:#1c3647; max-height:90dvh; border-radius:20px; padding:22px; font:16px/1.55 system-ui,sans-serif; box-sizing:border-box; }
+#br-notes::backdrop{background:#091c3188}
+#br-notes header,#br-notes footer,.br-pens { display:flex; gap:6px; align-items:center; flex-wrap:wrap; justify-content:space-between; }
+#br-notes b {font-size:21px}
+#br-notes button,#br-notes select,#br-notes textarea {font:inherit;border-radius:10px;color:inherit; padding:8px 11px;min-height:42px;border:1px solid #24435b26;background:#fff;}
+#br-notes textarea,#br-notes select {box-sizing:border-box;width:100%;margin:10px 0}
+#br-notes button {cursor:pointer;}
+#br-notes [aria-pressed=true],#br-notes #br-done {background:#184874;color:white}
+#br-notes [data-color="#ae471f"][aria-pressed=true]{background:#ae471f}
+#br-notes blockquote {font:19px/1.45 Georgia,serif;max-height:17vh;overflow:auto;margin:4px 0;padding:4px 14px;border-left:3px solid #ae8b53}
+#br-notes canvas {width:100%;display:block;margin:13px 0;touch-action:none;border-radius:8px;outline:1px solid #24435b26;background:repeating-linear-gradient(0deg,#fff,#fff 29px,#eef1f3 29px,#eef1f3 30px)}
+#br-notes footer {font-size:14px}
+.br-pens {justify-content:start}
+@media(prefers-color-scheme:dark){#br-notes{background:#182129;color:#f2eee7}#br-notes button,#br-notes select,#br-notes textarea{background:#303842}}
+/* Playback is in the right pane while studying. Keep its controls unobscured. */
+.ipad-pwa.pad-study .fab-wrap {display:none}
+@media(min-width:740px) {
+  .ipad-pwa.pad-study .ipad-tb-right [data-global-play-btn],
+  .ipad-pwa.pad-study .ipad-tb-right [data-rate-btn] {display:none}
+}
+.ipad-pwa .ipad-tb-right {flex-wrap:wrap}
+.ipad-pwa .ipad-toolbar {flex-wrap:wrap}
+.ipad-pwa .mobile-settings-pop.ipad-aa-popover {
+  position:sticky; z-index:16; max-height:55dvh; overflow:auto;
+  box-shadow:0 8px 30px #1b233122
+}
+.ipad-pwa .row[data-row-idx] {scroll-margin-top:110px}

@@ -26,6 +26,7 @@ const os = require("os");
 const path = require("path");
 const { execFileSync } = require("child_process");
 
+const ipad = require("./stage-ipad");
 const rootDir = path.resolve(__dirname, "..");
 
 const ALLOWED_ROOT_EXACT = new Set([
@@ -80,6 +81,7 @@ const SCANNABLE_TEXT_EXTENSIONS = new Set([
   ".xml",
   ".svg",
   ".json",
+  ".webmanifest",
   ".md",
   ".toml",
   ".yaml",
@@ -360,7 +362,11 @@ function assertSafePagesBundle(stageDir) {
       const topSegment = segments[0];
 
       if (lstat.isDirectory()) {
-        if (segments.length === 1 && topSegment !== "assets") {
+        if (topSegment === "ipad" && segments.length !== 1) {
+          violations.push(`iPad 目录禁止嵌套: ${rel}`);
+          continue;
+        }
+        if (segments.length === 1 && topSegment !== "assets" && topSegment !== "ipad") {
           violations.push(`发现非白名单顶层目录: ${rel}`);
           continue;
         }
@@ -380,6 +386,10 @@ function assertSafePagesBundle(stageDir) {
         if (!relPrefix) {
           if (!isAllowedRootFile(ent.name)) {
             violations.push(`根目录出现非白名单文件: ${rel}`);
+          }
+        } else if (topSegment === "ipad") {
+          if (segments.length !== 2 || !ipad.permitted(ent.name)) {
+            violations.push(`iPad 非白名单文件: ${rel}`);
           }
         } else if (topSegment === "assets") {
           const relFromAssets = segments.slice(1).join("/");
@@ -457,6 +467,8 @@ function stagePagesBundle(sourceRoot = rootDir) {
         baseDir: stageDir
       });
     }
+
+    ipad.stageIpad(sourceRoot, stageDir, copiedFiles);
 
     // 3. 强制执行白名单门禁与敏感凭据内容深度扫描
     const verifiedFiles = assertSafePagesBundle(stageDir);
