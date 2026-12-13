@@ -17,16 +17,17 @@
   const R2_AUDIO_ORIGIN = "https://audio.bilingoread.tech";
   const SPEEDS = [0.75, 0.9, 1.0, 1.2];
 
-  function resolveMediaAudioUrl(relPath) {
+  function resolveMediaAudioUrl(relPath, version) {
     const clean = String(relPath || "").replace(/^\/+/, "");
     if (!clean) return "";
-    if (/^https?:\/\//i.test(clean)) return clean;
+    const verSuffix = version ? ((clean.includes("?") ? "&" : "?") + "v=" + encodeURIComponent(String(version))) : "";
+    if (/^https?:\/\//i.test(clean)) return clean + verSuffix;
     if (typeof window !== "undefined" && window.location) {
       const proto = window.location.protocol;
       const host = window.location.hostname;
       if (proto === "file:" || host === "localhost" || host === "127.0.0.1") return clean;
     }
-    return R2_AUDIO_ORIGIN + "/" + clean;
+    return R2_AUDIO_ORIGIN + "/" + clean + verSuffix;
   }
   const SRS_DAYS = [0, 1, 3, 7, 15];
 
@@ -2144,7 +2145,7 @@
       let nextIdx = fromIdx + 1;
       while (nextIdx < P.length && P[nextIdx][0] === "img") nextIdx++;
       if (nextIdx >= P.length) return;
-      const nextUrl = resolveMediaAudioUrl(audioDir.replace(/\/$/, "") + "/p" + String(nextIdx).padStart(3, "0") + ".mp3");
+      const nextUrl = resolveMediaAudioUrl(audioDir.replace(/\/$/, "") + "/p" + String(nextIdx).padStart(3, "0") + ".mp3", META.audioVersion);
       if (preloadUrl === nextUrl) return;
       preloadUrl = nextUrl;
       // 原生 App 内通过非阻塞异步桥预缓存，杜绝堵死 WebView 拦截线程
@@ -2357,7 +2358,7 @@
       const urls = [];
       for (let i = 0; i < P.length; i++) {
         if (P[i][0] === "img") continue;
-        urls.push(resolveMediaAudioUrl(base + "/p" + String(i).padStart(3, "0") + ".mp3"));
+        urls.push(resolveMediaAudioUrl(base + "/p" + String(i).padStart(3, "0") + ".mp3", META.audioVersion));
       }
       return urls;
     }
@@ -2757,7 +2758,7 @@
       };
 
       if (audioDir && typeof Audio !== "undefined") {
-        const audioUrl = resolveMediaAudioUrl(audioDir.replace(/\/$/, "") + "/p" + String(rowIdx).padStart(3, "0") + ".mp3");
+        const audioUrl = resolveMediaAudioUrl(audioDir.replace(/\/$/, "") + "/p" + String(rowIdx).padStart(3, "0") + ".mp3", META.audioVersion);
         const a = (preloadAudio && preloadUrl === audioUrl) ? preloadAudio : new Audio(audioUrl);
         preloadAudio = null;
         preloadUrl = "";

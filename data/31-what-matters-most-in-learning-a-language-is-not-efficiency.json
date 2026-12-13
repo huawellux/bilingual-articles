@@ -15,6 +15,7 @@
   },
   "tokenMinLen": 2,
   "audioDir": "assets/audio/31",
+  "audioVersion": 2,
   "P": [
     [
       "lead",

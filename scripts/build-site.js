@@ -71,7 +71,7 @@ const sharedDictJs =
 fs.writeFileSync(path.join(rootDir, "assets/shared-dict.js"), sharedDictJs, "utf8");
 new Function(sharedDictJs);
 
-const ASSET_VER = "v=14";
+const ASSET_VER = "v=15";
 const NATIVE_HEAD_SNIPPET = `<script>if(/BilingoReadApp\\//.test(navigator.userAgent)||window.BilingoNative)document.documentElement.classList.add("in-native-app");</script>`;
 const IOS_PWA_HEAD_SNIPPET = `<meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -90,6 +90,7 @@ function buildArticleHtml(data, prevItem, nextItem, totalCount) {
     origUrl: data.origUrl || "",
     linkText: data.linkText || "查看原文",
     audioDir: data.audioDir || "",
+    audioVersion: data.audioVersion || "",
     prev: prevItem ? { file: prevItem.file, num: prevItem.num, titleZh: prevItem.titleZh } : null,
     next: nextItem ? { file: nextItem.file, num: nextItem.num, titleZh: nextItem.titleZh } : null
   };
