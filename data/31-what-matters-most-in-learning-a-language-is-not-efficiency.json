@@ -1,7 +1,7 @@
 {
-  "num": "32",
+  "num": "31",
   "slug": "what-matters-most-in-learning-a-language-is-not-efficiency",
-  "file": "32-what-matters-most-in-learning-a-language-is-not-efficiency.html",
+  "file": "31-what-matters-most-in-learning-a-language-is-not-efficiency.html",
   "titleZh": "学外语最重要的不是效率，而是如何「浪费」足够多的时间",
   "titleEn": "What Matters Most in Learning a Language Isn't Efficiency—It's How You \"Waste\" Enough Time",
   "author": "自由李亿freeliyi（@freeliyi）",
@@ -10,11 +10,11 @@
   "linkText": "查看 X 原文",
   "tag": "语言习得 · 长期主义与可理解输入",
   "cover": {
-    "src": "assets/32/cover.jpg",
+    "src": "assets/31/cover.jpg",
     "alt": "文章封面：What Matters Most in Learning a Language Isn't Efficiency—It's How You \"Waste\" Enough Time"
   },
   "tokenMinLen": 2,
-  "audioDir": "assets/audio/32",
+  "audioDir": "assets/audio/31",
   "P": [
     [
       "lead",
@@ -431,7 +431,7 @@
   },
   "LEVELS": {
     "lv1": {
-      "audioDir": "assets/audio/32-lv1",
+      "audioDir": "assets/audio/31-lv1",
       "P": [
         [
           "h",
@@ -570,7 +570,7 @@
       ]
     },
     "lv2": {
-      "audioDir": "assets/audio/32-lv2",
+      "audioDir": "assets/audio/31-lv2",
       "P": [
         [
           "h",
