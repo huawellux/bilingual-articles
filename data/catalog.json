@@ -184,5 +184,17 @@
     "slug": "what-matters-most-in-learning-a-language-is-not-efficiency",
     "file": "31-what-matters-most-in-learning-a-language-is-not-efficiency.html",
     "dataFile": "31-what-matters-most-in-learning-a-language-is-not-efficiency.json"
+  },
+  {
+    "num": "32",
+    "slug": "im-30-if-you-feel-lost-in-your-20s-read-this",
+    "file": "32-im-30-if-you-feel-lost-in-your-20s-read-this.html",
+    "dataFile": "32-im-30-if-you-feel-lost-in-your-20s-read-this.json"
+  },
+  {
+    "num": "33",
+    "slug": "how-to-get-dangerously-good-at-learning-anything-with-ai-agents",
+    "file": "33-how-to-get-dangerously-good-at-learning-anything-with-ai-agents.html",
+    "dataFile": "33-how-to-get-dangerously-good-at-learning-anything-with-ai-agents.json"
   }
 ]
