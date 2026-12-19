@@ -226,5 +226,17 @@
     "slug": "how-to-rewire-your-brain-in-60-days",
     "file": "38-how-to-rewire-your-brain-in-60-days.html",
     "dataFile": "38-how-to-rewire-your-brain-in-60-days.json"
+  },
+  {
+    "num": "39",
+    "slug": "human-3-0-a-map-to-reach-the-top-1-percent",
+    "file": "39-human-3-0-a-map-to-reach-the-top-1-percent.html",
+    "dataFile": "39-human-3-0-a-map-to-reach-the-top-1-percent.json"
+  },
+  {
+    "num": "40",
+    "slug": "ai-10x-acceleration-in-2027",
+    "file": "40-ai-10x-acceleration-in-2027.html",
+    "dataFile": "40-ai-10x-acceleration-in-2027.json"
   }
 ]
