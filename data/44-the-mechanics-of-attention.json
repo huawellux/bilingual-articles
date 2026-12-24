@@ -1,0 +1,2345 @@
+{
+  "num": "44",
+  "slug": "the-mechanics-of-attention",
+  "file": "44-the-mechanics-of-attention.html",
+  "titleZh": "注意力的底层机制：如何在 X 上持续撬动百万级曝光",
+  "titleEn": "The Mechanics of Attention",
+  "author": "Eliot（@CDTEliot）",
+  "metaAuthor": "作者：Eliot（@CDTEliot） · 发布于 2026年11月20日 03:07（北京时间，UTC+8） · ",
+  "origUrl": "https://x.com/CDTEliot/status/2123493376528175223",
+  "linkText": "查看 X 原文",
+  "tag": "内容增长 · X 平台传播机制与心理触发器全指南",
+  "cover": {
+    "src": "assets/44/cover.jpg",
+    "alt": "文章封面：橙红色 ASCII 字符矩阵渐层背景，中央白色无衬线英文大字写着“How to grow on X”（如何在 X 平台上实现增长）"
+  },
+  "tokenMinLen": 2,
+  "audioDir": "assets/audio/44",
+  "P": [
+    [
+      "p",
+      "Over the past 90 days, I’ve generated 7M+ impressions on X across my own account and the different brand and executive accounts I write for.",
+      "过去 90 天里，在我自己的账号以及我代笔运营的多个品牌和高管账号上，我在 X 平台累计撬动了超过 700 万次曝光。",
+      ""
+    ],
+    [
+      "p",
+      "Since joining Airwallex, I've had quite a few people reach out asking for tips on how to grow on X.",
+      "自从加入空中云汇（Airwallex）以来，陆续有不少人找我请教，问怎么在 X 上把账号做起来。",
+      ""
+    ],
+    [
+      "img",
+      "assets/44/figure-01.jpg",
+      "作者个人 X 账号过去三个月的后台数据面板：累计曝光 290 万（+3K%）、总互动 2.25 万（+2K%）、点赞 1.07 万（+1K%）、收藏 7,200 次（+4K%）、转发 560 次、主页访问 3,100 次，总粉丝 4,400 人（含 970 位蓝标认证粉丝与 2,000 位活跃粉丝）",
+      "1200/675"
+    ],
+    [
+      "cap",
+      "Stats from my personal account over the past 3 months",
+      "我个人账号过去 3 个月的后台数据统计",
+      ""
+    ],
+    [
+      "p",
+      "I figured it would be easier to put everything I know in one place, so this guide walks through the principles I’ve practiced, tactics I’ve used, and the patterns I’ve learned to recognize.",
+      "我觉得干脆把自己懂的所有东西整理到一起更省事。于是便有了这份指南，里面完整拆解了我亲身践行的原则、屡试不爽的打法，以及一路总结出来的底层规律。",
+      ""
+    ],
+    [
+      "lead",
+      "Here’s my full blueprint. Hope it helps ;)",
+      "这就是我的完整作战蓝图，希望能帮到你。",
+      ""
+    ],
+    [
+      "h",
+      "I. Welcome To The Party",
+      "一、欢迎来到这场派对",
+      ""
+    ],
+    [
+      "p",
+      "The first thing you need to understand is what X actually is (& what it isn’t).",
+      "你首先要搞清楚一件事：X 究竟是什么，以及它不是什么。",
+      ""
+    ],
+    [
+      "p",
+      "Think of X as a giant party.",
+      "把 X 想象成一场声势浩大的派对。",
+      ""
+    ],
+    [
+      "lead",
+      "The first rule of any party is simple: don’t spend the whole night talking about yourself.",
+      "任何派对的第一条铁律都很简单：别一整晚光顾着聊你自己。",
+      ""
+    ],
+    [
+      "p",
+      "Really, everyone hates that.",
+      "说真的，人人都讨厌那样。",
+      ""
+    ],
+    [
+      "cap",
+      "Post by Brad Flora (@bradflora):",
+      "引用推文 · Brad Flora（@bradflora）：",
+      ""
+    ],
+    [
+      "p",
+      "You are not the main character. Your user is the main character.",
+      "你不是主角，你的用户才是主角。",
+      ""
+    ],
+    [
+      "p",
+      "The best posters on X make the conversation bigger than themselves. They leave room for others to respond, share their own stories, disagree, laugh, or add something.",
+      "X 上最顶尖的创作者，都会把话题撑得比自己更宽广。他们会给别人留出插话的空间——让读者能接茬、讲讲自己的经历、唱唱反调、会心一笑，或者补充一点新料。",
+      ""
+    ],
+    [
+      "p",
+      "I know how tempting it is to share the event you just attended, reply to a post by saying the exact same thing happened to you, or promote the latest initiative you're working on.",
+      "我太懂那种冲动了：刚参加完一场活动就想发条动态炫一下，看到别人发帖忍不住回一句“我也遇到过一模一样的事”，或者见缝插针推销自己手头的新项目。",
+      ""
+    ],
+    [
+      "p",
+      "(And if you're just using X to keep your friends updated, that's completely fine.)",
+      "（当然，如果你上 X 只是为了跟朋友同步近况，那这么发完全没问题。）",
+      ""
+    ],
+    [
+      "p",
+      "But if your goal is to reach more people, grow an audience, and build distribution, it'll take more than that.",
+      "但如果你的目标是触达更广的人群、积累忠实受众、搭建自己的传播渠道，光靠这些远远不够。",
+      ""
+    ],
+    [
+      "p",
+      "X isn't LinkedIn. And unlike at a real-life party, where people are polite enough to pretend they're interested, people on X won’t do you this favor.",
+      "X 不是领英（LinkedIn）。而且跟现实中的派对不一样——线下大家还会出于礼貌假装听得津津有味，X 上的网友可不会给你留这份情面。",
+      ""
+    ],
+    [
+      "p",
+      "As someone greeted @PranavkSood as he joined X earlier this year:",
+      "今年早些时候 @PranavkSood 刚入驻 X 时，有位网友是这样招呼他的：",
+      ""
+    ],
+    [
+      "cap",
+      "Post by Dewy Decimal (@Buderim4556):",
+      "引用推文 · Dewy Decimal（@Buderim4556）：",
+      ""
+    ],
+    [
+      "p",
+      "@PranavkSood @airwallex Welcome to the madhouse 👌👌👌👍",
+      "@PranavkSood @airwallex 欢迎来到疯人院！",
+      ""
+    ],
+    [
+      "p",
+      "So before you post anything, ask yourself two questions:",
+      "所以，每次按下发布键之前，先问自己两个问题：",
+      ""
+    ],
+    [
+      "li",
+      "Why would anyone else want to engage with this?",
+      "别人凭什么愿意跟这条内容互动？",
+      ""
+    ],
+    [
+      "li",
+      "Is there something here for my audience, or am I simply talking about me?",
+      "这里面有能让受众带走的东西吗，还是纯粹在自说自话？",
+      ""
+    ],
+    [
+      "p",
+      "If you want a better chance of going viral than 90% of people on this app, remember one thing:",
+      "如果你想比平台上 90% 的人更有机会写出爆款，牢记这一句话就够了：",
+      ""
+    ],
+    [
+      "lead",
+      "Give people something worth stopping for.",
+      "给读者一个值得停下拇指的理由。",
+      ""
+    ],
+    [
+      "p",
+      "And now that we got that out of the way, let's (truly) get into it.",
+      "先把这条前提摊开讲清，接下来，咱们真正进入正题。",
+      ""
+    ],
+    [
+      "h",
+      "II. Going One Level Deeper",
+      "二、往深处多挖一层",
+      ""
+    ],
+    [
+      "p",
+      "Want to know a secret for going viral?",
+      "想知道内容爆火的一个秘诀吗？",
+      ""
+    ],
+    [
+      "lead",
+      "You have to tap into the zeitgeist, then go one level deeper, effectively letting the conversation carry half the distribution.",
+      "你得精准切入当下的时代热议，然后顺着它再往下深挖一层——借势让这场已经烧起来的讨论，替你扛走一半的传播力。",
+      ""
+    ],
+    [
+      "p",
+      "Amjad Masad said it best in a recent a16z interview:",
+      "Replit 创始人 Amjad Masad 最近接受 a16z 访谈时，把这件事讲得再透彻不过：",
+      ""
+    ],
+    [
+      "p",
+      "\"You have to understand the meta. Posting is not time consuming. What is time consuming is understanding what is the larger debate, because the way to go viral is to dress up your argument or worldview in the current conversation.”",
+      "“你必须摸透当下的讨论格局。发帖本身并不费时间，真正耗费精力的是弄明白大家眼下到底在争论什么大议题——因为想做出爆款，诀窍就是把你的核心论点或世界观，包裹进眼前正在发生的热门对话里。”",
+      ""
+    ],
+    [
+      "img",
+      "assets/44/figure-02.jpg",
+      "Amjad Masad 接受 a16z 访谈的视频定格画面，字幕显示：“And I think that's the thing that's more time-consuming than posting.”（我认为这才是比发帖本身更耗费时间的事）",
+      "1600/900"
+    ],
+    [
+      "cap",
+      "Video still from Amjad Masad's a16z interview.",
+      "视频定格：Amjad Masad 接受 a16z 访谈片段。",
+      ""
+    ],
+    [
+      "p",
+      "Basically, If you want to maximize the engagement on your posts:",
+      "说白了，想让帖子的互动量最大化，核心就一句话：",
+      ""
+    ],
+    [
+      "lead",
+      "Take whatever everyone is already talking about, and plug yourself into the conversation.",
+      "抓住所有人已经在聊的话题，把自己精准接入这场对话。",
+      ""
+    ],
+    [
+      "p",
+      "Not sure how do it? Let me show you 👇",
+      "拿不准具体怎么下手？下面我带你逐个拆解。",
+      ""
+    ],
+    [
+      "p",
+      "Someone said something funny that everyone is reacting to? Take the joke one step further. Show what it would actually look like, and piggyback on the conversation.",
+      "有人抛了个好笑的梗，全网都在围观接茬？那就把笑话再往前推一步，直接把它的画面具象化出来，顺势搭上这波热度的便车。",
+      ""
+    ],
+    [
+      "cap",
+      "Post by Meryem Arik (@MeryemArik9):",
+      "引用推文 · Meryem Arik（@MeryemArik9）：",
+      ""
+    ],
+    [
+      "p",
+      "Pictured: Google Deepmind CEO Demis Hassabis steps down to become chair",
+      "如图：Google DeepMind 首席执行官 Demis Hassabis 卸任 CEO，转任“Chair”（英文中既有“董事长”之意，也直指“椅子”）",
+      ""
+    ],
+    [
+      "img",
+      "assets/44/embedded-post-03-m1.jpg",
+      "创意玩梗五格连环图：穿西装的 Demis Hassabis 从站立姿态一步步下蹲变形，最终彻底化作一把深蓝色西装面料的椅子（谐音双关新闻标题中的“chair”）",
+      "1172/664"
+    ],
+    [
+      "cap",
+      "Quoted post by Financial Times (@FT):",
+      "转引原帖 · 金融时报（@FT）：",
+      ""
+    ],
+    [
+      "p",
+      "Google DeepMind CEO Demis Hassabis steps down to become chair",
+      "Google DeepMind 首席执行官 Demis Hassabis 卸任，转任董事长",
+      ""
+    ],
+    [
+      "cap",
+      "Post by DJ BBQ (@stepheniscowboy) quoting Jonathan Fine (@jonathanbfine):",
+      "引用推文 · DJ BBQ（@stepheniscowboy）配图转引 Jonathan Fine（@jonathanbfine）：",
+      ""
+    ],
+    [
+      "img",
+      "assets/44/embedded-post-04-m1.jpg",
+      "经典文学名著《白鲸》第一章首句“Call me Ishmael.”被蓝色荧光笔重重涂满，旁边还一本正经地手写标注了“His name”（他的名字），形成强烈喜剧反差",
+      "1000/630"
+    ],
+    [
+      "p",
+      "sometimes you can tell from a person’s underlining in a used book that they aren’t going to make it",
+      "有时候，光看一个人在二手书里划的重点，你就知道这人八成成不了气候",
+      ""
+    ],
+    [
+      "p",
+      "Someone shares a stat everyone is talking about? Find the chart behind it, add context, and explain what it actually means.",
+      "有人抛出一组全网疯传的数据？去把背后的原始走势图挖出来，补上完整上下文，拆穿它究竟意味着什么。",
+      ""
+    ],
+    [
+      "cap",
+      "Post by Can Vardar (@icanvardar):",
+      "引用推文 · Can Vardar（@icanvardar）：",
+      ""
+    ],
+    [
+      "p",
+      "we are so back",
+      "我们真的王者归来了（反讽语调）",
+      ""
+    ],
+    [
+      "img",
+      "assets/44/embedded-post-05-m1.jpg",
+      "美国圣路易斯联储 FRED 曲线图：Indeed 美国软件开发岗位招聘指数从 2022 年初逾 230 的高位断崖跌至 60 左右的谷底，作者用大红圈和红箭头标出 2026 年初末端几乎看不见的微小上翘",
+      "1320/465"
+    ],
+    [
+      "cap",
+      "Quoted post by Kalshi (@Kalshi):",
+      "转引原帖 · Kalshi（@Kalshi）：",
+      ""
+    ],
+    [
+      "p",
+      "JUST IN: Job postings for software engineers on Indeed reach new 6-month high",
+      "快讯：Indeed 平台上的软件工程师招聘岗位数量创下近 6 个月新高",
+      ""
+    ],
+    [
+      "p",
+      "Everyone is debating whether the billboards are real or AI? Find the video of them actually putting the billboards up.",
+      "全网都在争论这些户外广告牌到底是实拍还是 AI 合成的？直接把施工队现场安装广告牌的视频找出来。",
+      ""
+    ],
+    [
+      "cap",
+      "Post by Eliot (@CDTEliot):",
+      "引用推文 · Eliot（@CDTEliot，原推附现场施工视频）：",
+      ""
+    ],
+    [
+      "p",
+      "you can tell openai’s billboards were made by someone who has actually been outside in the last 6 months",
+      "一眼就能看出来，OpenAI 这批广告牌的创作者，过去半年里是真的出过门逛过街的",
+      ""
+    ],
+    [
+      "cap",
+      "Quoted post by Karine Hsu (@karine_hsu):",
+      "转引原帖 · Karine Hsu（@karine_hsu）：",
+      ""
+    ],
+    [
+      "p",
+      "wow sick new billboards from openai",
+      "哇，OpenAI 这波新上的户外广告牌太炸了",
+      ""
+    ],
+    [
+      "img",
+      "assets/44/embedded-post-06-q1.jpg",
+      "OpenAI ChatGPT Images 创意户外广告牌之一：市中心白色大楼整面外墙呈现巨型大理石人像雕塑与一名悬绳攀登者，上下印有“Reimagined with ChatGPT Images”字样",
+      "1080/1350"
+    ],
+    [
+      "img",
+      "assets/44/embedded-post-06-q2.jpg",
+      "OpenAI ChatGPT Images 创意户外广告牌之二：老式红砖楼外墙中嵌入一座逼真的拱形隧道，一列车头标着 2.0 的复古地铁仿佛破墙驶出",
+      "1080/1350"
+    ],
+    [
+      "img",
+      "assets/44/embedded-post-06-q3.jpg",
+      "OpenAI ChatGPT Images 创意户外广告牌之三：洛杉矶转角弧形玻璃幕墙大屏展示高空擦窗工人搅动天际云彩水波纹，上下拼图呈现蓝天白昼与橙紫晚霞双景",
+      "1080/1350"
+    ],
+    [
+      "img",
+      "assets/44/embedded-post-06-q4.jpg",
+      "OpenAI ChatGPT Images 创意户外广告牌之四：城市高架桥旁的巨幅广告牌上，一名像素风滑板少年正腾空跃过与现实无缝衔接的钢铁大桥",
+      "1080/1350"
+    ],
+    [
+      "p",
+      "There’s a new job posting? Go find the salary band, then make the joke everyone was already thinking.",
+      "某家明星公司发了新招聘帖？顺藤摸瓜查出它的薪资区间，再把大家心里早就想吐槽的那个笑话替他们讲出来。",
+      ""
+    ],
+    [
+      "cap",
+      "Post by “paula” (@paularambles):",
+      "引用推文 · “paula”（@paularambles）：",
+      ""
+    ],
+    [
+      "p",
+      "$65k to help build the future of biology in san francisco. the first experiment is whether you can survive on that",
+      "在旧金山拿 6.5 万美元年薪去“开创生物学的未来”——入职后的第一场实验，大概就是看你能不能靠这点钱活下来",
+      ""
+    ],
+    [
+      "img",
+      "assets/44/embedded-post-07-m1.png",
+      "招聘页面薪资截图：白底黑字写着“Annual Salary: $65,000 - $85,000 USD”（年薪区间 6.5 万至 8.5 万美元）",
+      "412/150"
+    ],
+    [
+      "cap",
+      "Quoted post by Matt Durrant (@mgdurrant):",
+      "转引原帖 · Matt Durrant（@mgdurrant）：",
+      ""
+    ],
+    [
+      "p",
+      "We are hiring scientists to come work with our team at Anthropic! Feel free to mention me specifically when you apply so we make sure it's routed correctly. Links to job posts below in 🧵:",
+      "我们正在为 Anthropic 团队招募科学家！投递申请时可以专门注明我的名字，确保简历能准确转到我这里。具体岗位链接见下方长帖：",
+      ""
+    ],
+    [
+      "p",
+      "One of my favorite, and funniest, examples of this:",
+      "再看一个我最喜欢、也最好笑的案例：",
+      ""
+    ],
+    [
+      "p",
+      "When Jensen Huang and Dwarkesh Patel had their heated argument and everyone was talking about it, someone made a fake video of Jensen literally beating Dwarkesh in a fight.",
+      "当时黄仁勋（Jensen Huang）和播客主理人 Dwarkesh Patel 发生了一场火药味十足的激烈争论，全网都在热议。结果有位网友直接用 AI 做了段假视频，画面里黄仁勋真刀真枪地把 Dwarkesh 摁在地上揍了一顿。",
+      ""
+    ],
+    [
+      "p",
+      "The conversation was already happening. This post simply took it one level deeper and let the existing attention carry half the distribution. Instant viral post, with very little extra effort.",
+      "话题热度原本就烧得正旺，这条帖子只是顺着情绪再往下戳了一层，借现成的注意力扛走了一半传播量——没费多少额外工夫，瞬间引爆全网。",
+      ""
+    ],
+    [
+      "cap",
+      "Post by Phil Trubey (@PTrubey):",
+      "引用推文 · Phil Trubey（@PTrubey，原推附 AI 恶搞格斗视频）：",
+      ""
+    ],
+    [
+      "p",
+      "Sorry, but it just had to be done.",
+      "实在抱歉，但这个视频非做不可。",
+      ""
+    ],
+    [
+      "h",
+      "III. The Denial of some Truths",
+      "三、推翻某些习以为常的“真理”",
+      ""
+    ],
+    [
+      "p",
+      "What you want to talk about, unfortunately, won’t always be the topic everyone is already discussing.",
+      "可惜的是，你想聊的内容，并不总是大家眼下正在热议的话题。",
+      ""
+    ],
+    [
+      "p",
+      "So how do you keep attracting attention to your own ideas?",
+      "那你要怎么持续为自己的原创观点吸睛呢？",
+      ""
+    ],
+    [
+      "p",
+      "There's a 1971 MIT paper by Murray Davis called \"That's Interesting!\" which has found that interesting ideas deny assumptions their audience holds, while boring ones affirm them.",
+      "社会学家 Murray Davis 在 1971 年发表过一篇经典论文《这真有意思！》（That's Interesting!），书中点破了一个本质规律：真正令人拍案叫绝的观点，都在推翻受众内心固有的预设；而无聊乏味的观点，则只是在重复印证他们原本就深信不疑的共识。",
+      ""
+    ],
+    [
+      "img",
+      "assets/44/figure-03.png",
+      "Murray S. Davis 1971 年经典论文《That's Interesting!》首页摘要扫描图，核心论断指出：有趣的理论否定受众的既有假设，而无趣的理论则肯定这些假设",
+      "1200/977"
+    ],
+    [
+      "p",
+      "Said differently:",
+      "换句话说：",
+      ""
+    ],
+    [
+      "lead",
+      "If you give someone a fact they didn’t know, you first have to convince them to care. Start with something they’ve always believed to be true, then show them it isn’t, and you skip that step entirely.",
+      "如果你抛给别人一个他们压根不知道的新事实，你还得先费力说服他们在乎这件事；但如果你从他们向来深信不疑的常识切入，再当场证明它是错的，你就直接省掉了“让人在乎”这一步。",
+      ""
+    ],
+    [
+      "p",
+      "Here’s what this looks like in practice:",
+      "来看看实战中长什么样：",
+      ""
+    ],
+    [
+      "li",
+      "What most people think: You don't have a moat because you're a ChatGPT wrapper. You have a moat if you own the underlying model.",
+      "大多数人的固有看法：你只是套了个 ChatGPT 的壳，所以没有护城河；只有手握底层大模型，才算拥有护城河。",
+      ""
+    ],
+    [
+      "li",
+      "What will get their attention: LLMs are hard to create a moat around",
+      "真正能抓住眼球的观点：大语言模型本身其实很难筑起护城河。",
+      ""
+    ],
+    [
+      "cap",
+      "Post by dax (@thdxr):",
+      "引用推文 · dax（@thdxr）：",
+      ""
+    ],
+    [
+      "p",
+      "LLMs are hard to create a moat around. it's stateless compute that you can switch overnight when a better/cheaper option shows up. all the commotion you see is downstream of this fact as companies flail around trying to fight this",
+      "围绕大语言模型很难建立护城河。它本质上是无状态算力——只要市面上冒出更好或更便宜的选项，你一夜之间就能切走。你眼下看到的所有喧嚣与折腾，归根结底都是各大公司拼命挣扎着对抗这一现实的下游产物。",
+      ""
+    ],
+    [
+      "p",
+      "Another one:",
+      "再看另一个例子：",
+      ""
+    ],
+    [
+      "li",
+      "What most people think: Whenever possible, you should try to avoid looking stupid.",
+      "大多数人的固有看法：只要能避免，就千万别让自己显得愚蠢。",
+      ""
+    ],
+    [
+      "li",
+      "What will get their attention: A willingness to look stupid is the most underrated moat in doing creative work",
+      "真正能抓住眼球的观点：甘愿让自己看起来像个傻瓜，是创意工作中最被低估的护城河。",
+      ""
+    ],
+    [
+      "cap",
+      "Post by Sharif Shameem (@sharifshameem):",
+      "引用推文 · Sharif Shameem（@sharifshameem）：",
+      ""
+    ],
+    [
+      "p",
+      "A willingness to look stupid is the most underrated moat in doing creative work",
+      "甘愿出丑、不怕显得愚蠢，是做创意工作时最被低估的一道护城河。",
+      ""
+    ],
+    [
+      "img",
+      "assets/44/embedded-post-10-m1.jpg",
+      "Sharif Shameem 的配图文字：讲述几周前和朋友 Aadil 在 Whole Foods 买生日蛋糕时苦思冥想写不出好贺词，Aadil 提议“不如把一堆烂点子大声说出来，好逼出好点子”，结果大家轮番吐槽了一通蠢主意后，反而灵光一闪想出了基于朋友老邮箱地址的绝妙双关语",
+      "1260/888"
+    ],
+    [
+      "p",
+      "John Coogan from TBPN summarized this phenomenon well:",
+      "科技播客 TBPN 主持人 John Coogan 把这种现象总结得十分精辟：",
+      ""
+    ],
+    [
+      "p",
+      "\"There's this thing where every possible take gets enumerated. Because once someone says one thing, there's no Alpha anymore, so there has to be the contrarian take, and then the contrarian take of the contrarian take, etc.\"",
+      "“网上有一种规律：每一种可能的观点最终都会被穷举殆尽。因为只要有人抢先抛出了一个观点，那个角度就再也没有超额红利（Alpha）了，于是必然会有人站出来唱反调，紧接着又会冒出专门反驳那个反调的‘反反调’，循环往复。”",
+      ""
+    ],
+    [
+      "img",
+      "assets/44/figure-04.jpg",
+      "John Coogan 在 TBPN 节目中谈论舆论反调周期的视频定格画面，字幕显示：“there's not any more alpha and so there has to be the contrarian”（已经没有超额红利了，所以必然会出现唱反调的观点）",
+      "1600/900"
+    ],
+    [
+      "cap",
+      "Video still from John Coogan on TBPN.",
+      "视频定格：John Coogan 在 TBPN 访谈中的片段。",
+      ""
+    ],
+    [
+      "p",
+      "A quick note, though: there’s a fine line between challenging an accepted truth and chasing fake alpha by being contrarian for its own sake. A little tension is useful. Too much of it just makes you annoying. Don’t become the person who says the opposite of everyone else simply because everyone else is saying it.",
+      "不过得顺嘴提醒一句：质疑公认的常识，和为了装高深而刻意杠精式地唱反调，两者之间只隔着一线。恰到好处的认知张力能引爆思考，用力过猛只会让人觉得你很招烦。千万别沦为那种“别人说东、我就偏要说西”的纯粹杠精。",
+      ""
+    ],
+    [
+      "h",
+      "IV. Making Your Followers' Life Easier",
+      "四、替你的粉丝省力气",
+      ""
+    ],
+    [
+      "p",
+      "On X, people decide in seconds whether something is worth their attention.",
+      "在 X 上，人们只需要几秒钟，就会判定一条内容值不值得自己花时间。",
+      ""
+    ],
+    [
+      "p",
+      "Your goal:",
+      "你的目标只有一个：",
+      ""
+    ],
+    [
+      "lead",
+      "Make your point easy to understand in under five seconds.",
+      "让读者在五秒以内就能一眼看懂你想表达什么。",
+      ""
+    ],
+    [
+      "p",
+      "That means doing the extra work yourself so your audience doesn’t have to. Because every bit of friction costs you a Like.",
+      "这意味着你要自己先多干一步苦活，替受众省去麻烦。因为哪怕多一丁点儿阅读阻力，都会让你白白丢掉一个赞。",
+      ""
+    ],
+    [
+      "p",
+      "Let me share a story here 👇",
+      "来给你讲个我亲身经历的小故事。",
+      ""
+    ],
+    [
+      "p",
+      "Recently, I saw this tweet on my timeline:",
+      "前阵子，我在信息流里刷到这样一条推文：",
+      ""
+    ],
+    [
+      "cap",
+      "Post by karthikeya (@karthikeyam):",
+      "引用推文 · karthikeya（@karthikeyam）：",
+      ""
+    ],
+    [
+      "p",
+      "must watch if you are launching soon or planning your gtm, @samdblond is goated",
+      "如果你近期准备发布产品或规划市场进入策略（GTM），这期视频必看，@samdblond 简直封神了",
+      ""
+    ],
+    [
+      "img",
+      "assets/44/embedded-post-11-m1.jpg",
+      "YouTube 播客《The Peel with Turner Novak》节目截图：访谈 Monaco 联合创始人兼 CEO Sam Blond，标题为《The AI-Native GTM Playbook》，发布一天仅 1.1K 播放量、9 个点赞",
+      "2214/1692"
+    ],
+    [
+      "p",
+      "It sounded interesting, but I sure wasn’t ready to donate two hours of my life based solely on the recommendation of a stranger on the internet.",
+      "听上去确实挺有意思，但我绝不可能光凭网上某个陌生人的一句推荐，就拱手献出自己宝贵的两小时生命。",
+      ""
+    ],
+    [
+      "p",
+      "Then, on a Sunday, after spending five hours dissolving my attention span on TikTok, I decided it was probably time to reconnect two neurons and learn something. So I gave it a shot.",
+      "直到某个周日，我在 TikTok 上连刷五个小时、把注意力彻底熬成一滩浆糊之后，终于觉得该重新接通两根神经元、学点正经东西了。于是我点开试了试。",
+      ""
+    ],
+    [
+      "p",
+      "Annoyingly, it was really good.",
+      "气人的是，这期节目居然真的干货满满。",
+      ""
+    ],
+    [
+      "p",
+      "So I:",
+      "于是我做了三件事：",
+      ""
+    ],
+    [
+      "li",
+      "Turned the best section into a seven-minute clip",
+      "把最精华的片段剪成了一段 7 分钟的视频",
+      ""
+    ],
+    [
+      "li",
+      "Uploaded it directly to X instead of linking to YouTube",
+      "直接把视频原生上传到 X，而不是丢一个 YouTube 外链",
+      ""
+    ],
+    [
+      "li",
+      "And summarized the key insights for anyone who wanted to skim",
+      "顺手提炼出核心要点，方便只想快速扫读的人直接看",
+      ""
+    ],
+    [
+      "p",
+      "Here’s what I ended up posting:",
+      "下面就是我最后发出去的那条帖子：",
+      ""
+    ],
+    [
+      "cap",
+      "Post by Eliot (@CDTEliot):",
+      "引用推文 · Eliot（@CDTEliot，原推附 7 分钟原生精华切片）：",
+      ""
+    ],
+    [
+      "p",
+      "really like how @samdblond basically walked through monaco’s gtm + launch playbook for free. if you’re launching soon or trying to fix gtm, this is one of the better deep dives to learn from",
+      "太喜欢 @samdblond 几乎毫无保留地免费拆解了 Monaco 的全套 GTM 与发布打法。如果你近期准备发布产品或正头疼市场推广，这是最值得精学的一期深度对谈之一：",
+      ""
+    ],
+    [
+      "li",
+      "1/ go from zero to 100 (not 0 → 30 → 60): they stayed in real stealth for ~a year (site said “coming soon,” linkedins said “company in stealth”). then they stacked everything on one day: launch video, fundraise announcement, outbound waves, etc. the goal was to go from “no one has heard of us” to “i’m seeing this everywhere” in a few days.",
+      "1/ 直接从 0 拉爆到 100（别走 0 → 30 → 60 的慢吞吞路线）：他们真刀真枪隐身打磨了约一年（官网只写着“敬请期待”，领英全员标注“隐身模式公司”），随后把所有大招压在同一天齐发——发布视频、融资官宣、外呼触达潮同步启动，目标是在短短几天内，从“无人听闻”直接跃升到“怎么到处都是他们”。",
+      ""
+    ],
+    [
+      "li",
+      "2/ favor a “big bang” over a slow, leaky launch: if you drip small announcements for months, people acclimate and tune out. you lose the “this came out of nowhere and is suddenly everywhere” effect. a concentrated launch creates a step-change in awareness and a steeper early growth curve.",
+      "2/ 宁可“大爆炸式”集中引爆，不要拖拖拉拉挤牙膏：如果几个月里零零碎碎放小消息，受众早就习以为常、自动屏蔽了，你会彻底失去“横空出世、一夜霸屏”的冲击力。集中爆发才能带来认知度的阶梯式跃升和更陡峭的早期增长曲线。",
+      ""
+    ],
+    [
+      "li",
+      "3/ treat launch distribution as a real project: make a genuinely good product video that shows the product clearly. build a simple distribution spreadsheet with 4 tabs: employees, investors, friends of the firm, customers. coordinate outreach the day before and the day of launch across all 4 groups. content matters, but distribution is equally important.",
+      "3/ 把“发布传播”当作一个正经项目来抓：拍一支真正过硬、能把产品讲清楚的宣传视频；拉一张极简传播协同表，分 4 个页签——员工、投资人、公司好友、客户；在发布前一天和当天统一协同这四波人对外扩散。内容固然重要，但分发渠道同等关键。",
+      ""
+    ],
+    [
+      "li",
+      "4/ design the distribution spreadsheet to extend your reach: ask every employee for “3–5 most influential people” in their network (by relationship or following). add those names to your “friends of the firm” list. give each group specific instructions and assets (copy, video link, timing) so you’re not relying on people to improvise.",
+      "4/ 精心设计传播表以放大触达半径：让每位员工列出自己人脉圈里“最有影响力的 3–5 个人”（按铁磁关系或粉丝量算），统统纳入“公司好友”名单；提前给每组人配好明确指引与现成物料（文案、视频链接、发布时间），绝不指望大家临场自由发挥。",
+      ""
+    ],
+    [
+      "li",
+      "5/ plan 2–3 simple stunts or campaigns ahead of launch: ~45 days before launch, form a small launch committee (around 5 people). weekend homework: each person brings 2–3 ideas that are creative but within budget. whiteboard everything, then pick the 3–4 best ideas you can realistically execute. bias toward ideas that feel a bit unusual but are operationally doable for your team.",
+      "5/ 发布前提前筹划 2–3 个轻量级创意事件或营销奇招：发布前约 45 天拉起一个 5 人左右的发布小组，布置周末作业——每人带 2–3 个有创意又在预算内的点子；全部写上白板碰撞，挑出 3–4 个最落地的好方案，优先押注那些听起来有点出奇、但团队执行力完全兜得住的招数。",
+      ""
+    ],
+    [
+      "li",
+      "6/ treat “launch” as a repeatable motion, not a one-time event: each milestone is its own launch with distinct content and distribution: beta → public → GA; fundraises: seed, A, B, etc. every one of these is another chance to build momentum and rerun the playbook with a new angle and a slightly different audience.",
+      "6/ 把“发布”当作可复用的常态动作，而非一锤子买卖：每个关键里程碑都是一场独立发布，配有专属内容与分发节奏——内测、公测、正式版上线；种子轮、A 轮、B 轮融资……每一次都是积蓄势能、换个新切角面向略有差异的受众重跑这套剧本的绝佳契机。",
+      ""
+    ],
+    [
+      "li",
+      "7/ for budget-constrained teams, favor creative over paid: assume billboards and big paid campaigns are off the table. every month, force at least one creative idea, even if it’s small. prefer things that are operationally hard but cheap over things that are easy but ad-platform expensive. a small in-office comedy show or sending $100 poker sets to 100 ideal customers can beat tens of thousands in google/linkedin ads.",
+      "7/ 预算吃紧的团队，多用创意、少砸硬广：默认大牌广告位和烧钱投放都不在选项里；每个月硬性逼自己落地至少一个创意点子，再小也行；宁可选“执行费劲但花钱少”的事，也别碰“省心但广告平台死贵”的买量——在办公室办一场小型脱口秀，或者给 100 位精准客户寄去价值 100 美元的定制扑克礼盒，效果往往吊打花掉几万美元的谷歌或领英广告。",
+      ""
+    ],
+    [
+      "p",
+      "In a few hours, this tweet got 180+ likes and 580+ bookmarks. The original tweet got 18 likes.",
+      "短短几个小时内，这条推文就收获了 180 多个赞和 580 多次收藏；而最初那条原推，只拿到 18 个赞。",
+      ""
+    ],
+    [
+      "lead",
+      "More than 10x the likes of the original post.",
+      "点赞数直接飙到了原帖的 10 倍以上。",
+      ""
+    ],
+    [
+      "p",
+      "Same source material, a fraction of the friction.",
+      "一模一样的源素材，但阅读门槛被砍到了原来的零头。",
+      ""
+    ],
+    [
+      "p",
+      "With my tweet, readers knew exactly what they would get from the first line:",
+      "看我那条推文时，读者从第一行就一清二楚自己能收获什么：",
+      ""
+    ],
+    [
+      "p",
+      "“If you’re launching soon or trying to fix GTM, this is one of the better deep dives to learn from.”",
+      "“如果你近期准备发布产品，或者正想理顺市场推广打法，这是最值得精学的一期深度拆解之一。”",
+      ""
+    ],
+    [
+      "p",
+      "They could skim the key points in five seconds, then decide whether the seven-minute clip was worth watching. That’s a much easier commitment than a two-hour episode.",
+      "他们只需五秒就能扫完核心干货，再决定要不要点开那段 7 分钟的切片。相比一口气承诺付出两小时，这个心理门槛低太多了。",
+      ""
+    ],
+    [
+      "p",
+      "And this applies to everything.",
+      "而且这条法则放之四海皆准。",
+      ""
+    ],
+    [
+      "p",
+      "When sharing a full podcast episode, remove as much friction as possible. Upload it directly to X, break it into chapters, and add timestamps so people can jump to the topics they care about in seconds.",
+      "分享完整播客时，同样要把阻力降到最低：直接把视频原生上传到 X，拆好清晰章节并标上时间戳，让读者几秒钟就能精准空降到自己最关心的话题。",
+      ""
+    ],
+    [
+      "cap",
+      "Post by Jack Zhang (@awxjack):",
+      "引用推文 · 空中云汇创始人 Jack Zhang（@awxjack，原推附完整播客视频）：",
+      ""
+    ],
+    [
+      "p",
+      "My conversation with @ZBrownCEO, CEO of @McLarenF1, on how to build a winning team.",
+      "我与迈凯伦 F1 车队首席执行官 @ZBrownCEO 的深度对谈：如何打造一支常胜之师。",
+      ""
+    ],
+    [
+      "cap",
+      "00:00 Intro · 01:51 From F1 to CEO · 04:43 Fixing culture first · 07:15 Starting with the fan · 08:52 Picking the right partners · 11:20 Designing for performance · 14:16 Making work worth showing up for · 16:38 Building a winning mindset · 17:30 How race weekend runs · 19:37 Deciding with data · 21:30 Where AI fits · 23:47 The power of marginal gains · 24:49 Staying hungry after success",
+      "00:00 开场导语 · 01:51 从 F1 赛场走向 CEO · 04:43 重塑团队文化先行 · 07:15 一切从车迷出发 · 08:52 挑对合作伙伴 · 11:20 以极致性能为导向的设计 · 14:16 让每一天上班都值得奔赴 · 16:38 锻造冠军心态 · 17:30 比赛周末如何运转 · 19:37 用数据做决策 · 21:30 AI 的落点在哪里 · 23:47 边际改善的复利威力 · 24:49 成功之后如何保持饥渴感",
+      ""
+    ],
+    [
+      "p",
+      "Here's a great example of Lance (T:0's founder) putting this into practice. In both cases, he’s re-sharing an article:",
+      "再看一个 T:0 创始人 Lance 把这套方法落地得极好的对照案例。两次他都在转发别人的长文：",
+      ""
+    ],
+    [
+      "cap",
+      "Post by Lance (@lancectk) quoting Harry Partridge (@part_harry_) on \"GLM 5.2 With Vision\":",
+      "引用推文 1 · Lance（@lancectk）转引 Harry Partridge（@part_harry_）关于《GLM 5.2 With Vision》一文：",
+      ""
+    ],
+    [
+      "p",
+      "Headline a bit misleading given you used a pretrained vision tower but cool nonetheless @part_harry_ ! Also props to post facto restoring reasoning via RL",
+      "既然用了预训练视觉编码器，这标题多少有点误导性，但总体依然很酷 @part_harry_！另外给你们事后通过强化学习（RL）恢复推理能力的操作点个赞",
+      ""
+    ],
+    [
+      "cap",
+      "Post by Lance (@lancectk) quoting Katelyn Lesse (@katelyn_lesse) on \"You can't avoid the hard part\":",
+      "引用推文 2 · Lance（@lancectk）转引 Katelyn Lesse（@katelyn_lesse）关于《你绕不开最难的那一步》一文：",
+      ""
+    ],
+    [
+      "p",
+      "Really good advice for founders who want their team to take risky swings:",
+      "给所有希望团队敢于放手一搏、挑战高风险大目标的创始人的绝佳建议：",
+      ""
+    ],
+    [
+      "img",
+      "assets/44/embedded-post-15-m1.png",
+      "文章核心段落高亮截图：用黄色荧光笔标出两段关键建议——第一，你需要真正为挑战热血沸腾的人，不必追求全员共识；第二，作为领导者必须亲自担责并为团队兜底，做好承担一切后果的准备",
+      "1200/844"
+    ],
+    [
+      "p",
+      "In hist first post, he simply co-signs it without making the reader’s life any easier.",
+      "在第一条帖子里，他只是随口评价附和了一下，丝毫没有替读者降低理解门槛。",
+      ""
+    ],
+    [
+      "p",
+      "In his second post, he clearly explains what readers will get, screenshots the exact passage, and even highlights the two sentences containing the most value.",
+      "而在第二条帖子里，他先一句话点明读者能收获什么，把原文最精华的段落直接截出来，甚至贴心地用荧光笔标亮了含金量最高的两句话。",
+      ""
+    ],
+    [
+      "p",
+      "His first post got 1 likes. The second got 12.",
+      "第一条帖子只拿到 1 个赞，第二条拿到了 12 个赞。",
+      ""
+    ],
+    [
+      "lead",
+      "A 12× increase in engagement, just by making the value easier to see.",
+      "互动量直接暴涨 12 倍——仅仅是因为把价值摊开在了读者眼前。",
+      ""
+    ],
+    [
+      "p",
+      "In other words: Don't waste people's time. Better yet, make your worldview so easy to engage with that they can't help but do it.",
+      "换句话说：别浪费别人的时间。更高级的做法是，把你的观点打磨得极其容易接话、毫无门槛，让读者根本忍不住要停下来互动。",
+      ""
+    ],
+    [
+      "h",
+      "V. The Five Psychological Triggers",
+      "五、引爆传播的五大心理触发器",
+      ""
+    ],
+    [
+      "p",
+      "While going viral is more art than science, there are hidden patterns that have worked time and time again. These unwritten rules are grounded in human psychology, and nearly every viral post I’ve studied or created pulls on at least one of them.",
+      "尽管打造爆款更偏向艺术而非精密科学，但背后依然藏着几条屡试不爽的隐形规律。这些不成文的法则深深扎根于人性心理——我拆解过或亲手写出的爆款帖，几乎每一条都至少拨动了其中一根弦。",
+      ""
+    ],
+    [
+      "p",
+      "There are five main psychological triggers you should try to activate:",
+      "最核心的心理触发器共有五个，你写内容时应该刻意去激活它们：",
+      ""
+    ],
+    [
+      "li",
+      "1. Identity validation",
+      "1. 身份认同（被一眼看穿、感同身受）",
+      ""
+    ],
+    [
+      "li",
+      "2. Status signaling",
+      "2. 身份信号（借转发彰显自身段位）",
+      ""
+    ],
+    [
+      "li",
+      "3. Tribal belonging",
+      "3. 圈层归属感（划线站队、寻找同类）",
+      ""
+    ],
+    [
+      "li",
+      "4. Productive discomfort",
+      "4. 建设性不适（扎心刺痛、触发反驳或反思）",
+      ""
+    ],
+    [
+      "li",
+      "5. Aspiration",
+      "5. 向上向往（让人看见触手可及的可能）",
+      ""
+    ],
+    [
+      "p",
+      "Let’s get into each of them 👇",
+      "下面我们把这五个触发器逐一拆透。",
+      ""
+    ],
+    [
+      "h3",
+      "Trigger #1: identity validation",
+      "触发器一：身份认同",
+      ""
+    ],
+    [
+      "p",
+      "The strongest emotional trigger on any platform is making someone feel seen.",
+      "在任何内容平台上，最强劲的情绪开关，都是让读者觉得“你真正看见了我”。",
+      ""
+    ],
+    [
+      "p",
+      "When you put words to something a reader has thought but never said out loud, they feel a rush of recognition that's impossible not to respond to.",
+      "当你把读者心里早就想过无数次、却一直没说出口的感受一语道破时，那种瞬间涌上心头的强烈共鸣，会让他们根本按捺不住回应的冲动。",
+      ""
+    ],
+    [
+      "cap",
+      "Post by Blake Robbins (@blakeir):",
+      "引用推文 · Blake Robbins（@blakeir）：",
+      ""
+    ],
+    [
+      "p",
+      "i have no idea why or how this happened, but i use ChatGPT for personal and Claude for work.",
+      "真不知道怎么莫名其妙就演变成这样了，但我现在私人琐事全问 ChatGPT，干正经工作全用 Claude。",
+      ""
+    ],
+    [
+      "p",
+      "The goal is to post something that makes people think:",
+      "你的目标，就是发出那种让读者一看就心里暗喊的帖子：",
+      ""
+    ],
+    [
+      "li",
+      "\"Wait, that's so true\"",
+      "“等等，说得也太准了吧！”",
+      ""
+    ],
+    [
+      "li",
+      "\"That's exactly me\"",
+      "“这简直就是在演我！”",
+      ""
+    ],
+    [
+      "p",
+      "Something they wish they had said themselves. Something that perfectly matches their worldview or they fully agree with.",
+      "一种他们恨不得是自己亲口说出来的话，精准严丝合缝地契合了他们的世界观，让他们举双手赞同。",
+      ""
+    ],
+    [
+      "cap",
+      "Post by Jay (@jayhinz):",
+      "引用推文 · Jay（@jayhinz）：",
+      ""
+    ],
+    [
+      "p",
+      "every startups culture is downstream of its founders personality",
+      "每一家创业公司的企业文化，都是创始人性格顺流而下的产物",
+      ""
+    ],
+    [
+      "p",
+      "They'll reply to co-sign it, or jump into the conversation to add their own perspective.",
+      "于是他们就会在评论区留言附和背书，或者直接下场补充自己的独到见解。",
+      ""
+    ],
+    [
+      "h3",
+      "Trigger #2: status signaling",
+      "触发器二：身份信号",
+      ""
+    ],
+    [
+      "p",
+      "People don't share content because it's good. They share it because sharing it says something about them.",
+      "人们转发一条内容，往往不只是因为它写得好；而是因为“转发它”这个动作本身，能向外界传递关于他们自己的信号。",
+      ""
+    ],
+    [
+      "lead",
+      "The most shareable posts give people a way to signal something about themselves without having to say it outright.",
+      "最容易被疯转的帖子，能帮读者体面地亮出自己的身份与品位，又不必自己厚着脸皮直说。",
+      ""
+    ],
+    [
+      "p",
+      "Writers share posts that explain why writing is one of the hardest jobs in the world. Founders share posts that reinforce how they think about building companies.",
+      "写作者爱转那些论证“写作是世上最艰难的脑力活之一”的帖子；创始人爱转那些印证自己带队创业心法的文章。",
+      ""
+    ],
+    [
+      "cap",
+      "Post by Ivan Burazin (@ivanburazin):",
+      "引用推文 · Ivan Burazin（@ivanburazin）：",
+      ""
+    ],
+    [
+      "p",
+      "As a founder, your number one job is to eat shit.",
+      "作为创始人，你的头号职责就是吞下所有烂摊子。",
+      ""
+    ],
+    [
+      "p",
+      "You're on the call with the upset customer. You need to fire people by telling them directly. You're listening to the engineer who wants to quit due to burnout. You have to read the 40-page vendor contract, which is a nightmare to go through.",
+      "安抚怒气冲冲的客户电话得你去接；辞退员工得你当面亲口开口；工程师累到精疲力竭想离职，得你坐下来耐心倾听；那份读起来堪比噩梦的 40 页供应商合同，也得你硬着头皮啃完。",
+      ""
+    ],
+    [
+      "p",
+      "Every hard, uncomfortable thing lands on your desk. That's the whole job. You're here to absorb the bad stuff so everyone else can keep moving.",
+      "所有棘手又让人如坐针毡的破事，最后全会落到你的办公桌上。这就是这份工作的全部真相：你站在这里，就是为了替大家扛下所有糟心事，让团队里的其他人能心无旁骛地继续往前冲。",
+      ""
+    ],
+    [
+      "p",
+      "When readers engage with you post, they rarely share your story or idea. They share themselves through your story.",
+      "当读者与你的帖子互动时，他们真正在分享的很少是“你的故事”或“你的想法”——他们是在借你的故事，展示他们自己。",
+      ""
+    ],
+    [
+      "h3",
+      "Trigger #3: tribal belonging",
+      "触发器三：圈层归属感",
+      ""
+    ],
+    [
+      "p",
+      "Some of the highest-engagement content draws a clear line around who it’s for and who it’s not.",
+      "互动率最高的那批内容，往往会利落地划出一道分界线：写给谁看、不写给谁看，泾渭分明。",
+      ""
+    ],
+    [
+      "p",
+      "When you write, “This is for founders who…,” you’re not just targeting an audience. You’re creating an identity people want to belong to.",
+      "当你写下“这条献给那些……的创始人”时，你不只在做受众筛选，更是在塑造一个让人心生向往、渴望归属的身份阵营。",
+      ""
+    ],
+    [
+      "cap",
+      "Post by Codie Sanchez (@Codie_Sanchez):",
+      "引用推文 · Codie Sanchez（@Codie_Sanchez）：",
+      ""
+    ],
+    [
+      "p",
+      "Two types of people building businesses right now: 1) The ones optimizing for async, AI-first, everything remote. 2) The ones with in-person office policies, human-first, doing the unscalable things everyone else is automating away. Guess which one I'm betting on.",
+      "眼下创业的人分成截然不同的两派：第一类一门心思追求异步协作、AI 优先、全员远程；第二类坚持线下同室办公、以人为本，甘愿去干那些别人都急着用自动化替代掉的“笨功夫”。猜猜我把筹码押在哪一派？",
+      ""
+    ],
+    [
+      "p",
+      "That’s why posts like “If you’re not doing X, you’re ngmi” work so well. They give people a side to choose and a group to identify with. People engage because agreeing with the post says something about who they are.",
+      "这就是为什么“如果你还没在做 X，那你注定没戏（ngmi）”这类句式屡试不爽。它们逼着人们选边站队，并顺手递上了一张阵营入场券。读者愿意互动，是因为赞同你的观点，本身就在宣示“我属于哪一类人”。",
+      ""
+    ],
+    [
+      "h3",
+      "Trigger #4: productive discomfort",
+      "触发器四：建设性不适",
+      ""
+    ],
+    [
+      "p",
+      "This one runs on cognitive dissonance. Show someone that their current behavior conflicts with their self-image as smart and competent, and the resulting tension demands resolution. Usually, the resolution is a reply or a bookmark.",
+      "这一招靠的是认知失调。当你当面点破某人眼下的做法，与他心目中“聪明能干的自己”自相矛盾时，内心骤然升起的张力会迫使他立刻寻找出口——而最常见的出口，就是发条回复，或者默默点下收藏。",
+      ""
+    ],
+    [
+      "cap",
+      "Post by dante (@dantefofante):",
+      "引用推文 · dante（@dantefofante）：",
+      ""
+    ],
+    [
+      "p",
+      "youll never find a job you actually care about by slinging your resume around on linkedin.",
+      "靠在领英上到处海投简历，你这辈子都找不到一份真正让你热爱的体面工作。",
+      ""
+    ],
+    [
+      "p",
+      "in a world world where artificial intelligence can tailor a resume to perfection, the s-tier cover letter is the furthest thing from differentiating. everyone has a degree, fun extracurriculars, and unique experience. being well rounded is default.",
+      "在一个 AI 能把每份简历都打磨到无懈可击的世界里，写得再天花乱坠的顶级求职信，也根本拉不开任何差距。谁没个体面文凭、亮眼课外活动和几段独特履历？“全面发展”早已只是最基本的标配。",
+      ""
+    ],
+    [
+      "p",
+      "to land a job that wont have you looking for another a year later, the only option is to think outside the box. to put in real elbow grease. to level up yourself. to plant seeds, have real conversations, sling emails to the right people, and be patient.",
+      "想拿到一份不会让你干满一年就想跳槽的好工作，唯一的出路就是跳出常规套路：肯下实打实的笨功夫、硬核提升自己、提前埋下人脉种子、展开真诚对话、把邮件精准发给关键人物，然后沉住气等待。",
+      ""
+    ],
+    [
+      "p",
+      "to find the job you actually want, you need to get yourself in the room before youre in it.",
+      "想赢得你梦寐以求的职位，人还没真正跨进门槛，就得先让自己在牌桌上占有一席之地。",
+      ""
+    ],
+    [
+      "p",
+      "This works because people feel compelled to defend their behavior, explain why you’re wrong, or reconsider what they’re doing. Either way, it creates a strong emotional reaction and gets people to engage with your post.",
+      "这一招之所以灵验，是因为人们会本能地想为自己的做法辩护、反驳你哪里说错了，或者停下来重新审视自己正在走的路。无论走向哪一种，它都激起了强烈的情绪波澜，顺理成章地带动了互动。",
+      ""
+    ],
+    [
+      "cap",
+      "Post by Justin Welsh (@thejustinwelsh):",
+      "引用推文 · Justin Welsh（@thejustinwelsh）：",
+      ""
+    ],
+    [
+      "p",
+      "Every paycheck you get is evidence that someone else figured out how to monetize your skills better than you did.",
+      "你领到的每一张工资条，都是铁证——证明别人比你更懂得怎么把你的一身本事变成钱。",
+      ""
+    ],
+    [
+      "h3",
+      "Trigger #5: aspiration",
+      "触发器五：向上向往",
+      ""
+    ],
+    [
+      "p",
+      "The last trigger is pure fuel: making people believe something they want is actually possible for them.",
+      "最后一个触发器堪称纯粹的助燃剂：让读者真切地相信，他们心底渴望的东西，自己其实也够得着。",
+      ""
+    ],
+    [
+      "cap",
+      "Post by Marc Lou (@marclou):",
+      "引用推文 · Marc Lou（@marclou）：",
+      ""
+    ],
+    [
+      "p",
+      ".@mntruell launched Cursor 8 times, and nobody cared. Don't give up.",
+      "创始人 @mntruell 先后把 Cursor 发布了整整 8 次，前几次根本没人搭理。千万别轻言放弃。",
+      ""
+    ],
+    [
+      "img",
+      "assets/44/embedded-post-22-m1.jpg",
+      "Hacker News 历史帖子列表截图：显示 Cursor 创始人 mntruell 从 2022 年 1 月到 2025 年 1 月先后 8 次发帖推广产品（从 AI 邮件助手迭代至 AI 代码编辑器），大多数帖子仅获得 1 到 14 分、几乎无人问津",
+      "840/708"
+    ],
+    [
+      "p",
+      "Show a result they want, make it feel reachable, and they mentally project themselves into that future. That projection creates emotional investment. The recipe: outcomes that feel achievable, timeframes that feel realistic (90 days, not overnight), methods that feel accessible (LinkedIn, not VC connections), and proof that feels real (specific numbers, not vague claims).",
+      "把他们渴望的结果摊在面前，再让它显得触手可及，他们就会情不自禁地在脑海里把自己代入那个未来——而这种心理投射，立刻会催生强烈的情感投入。配方很简单：结果要够得着，周期要真实可信（比如 90 天，而不是一夜暴富），路径要平民可复制（比如靠领英冷启动，而不是拼风投顶级人脉），证据要扎实具体（亮出精确数字，而非空洞画饼）。",
+      ""
+    ],
+    [
+      "cap",
+      "Post by ashe (@ashebytes):",
+      "引用推文 · ashe（@ashebytes）：",
+      ""
+    ],
+    [
+      "p",
+      "I started tracking my follower count in October. I don't do rage bait, I don't do take downs, I don't do negative sentiment, I don't do gatekeeping, I don't do complaining, I don't do \"permanent underclass\" fomo. you can grow on this platform from a place of joy, aesthetic sensitivity, and connection 🤍",
+      "我从十月起开始记录自己的涨粉曲线。我不写引战钓鱼帖，不搞拉踩抨击，不贩卖负面情绪，不居高临下设门槛，不发牢骚抱怨，也不渲染什么“沦为永久底层”的错失焦虑。在这个平台上，你完全可以凭着喜悦、审美感知和真诚联结，一步步把账号做大。",
+      ""
+    ],
+    [
+      "img",
+      "assets/44/embedded-post-23-m1.jpg",
+      "ashe 的 X 平台粉丝增长曲线图：从 2025 年 10 月 21 日的 3,782 名粉丝稳步爬升，至 2026 年 7 月 13 日陡然突破 2 万粉丝大关",
+      "1286/670"
+    ],
+    [
+      "h",
+      "VI. Making Every Post Visual",
+      "六、让每一条帖子都具备视觉冲击力",
+      ""
+    ],
+    [
+      "p",
+      "Have you noticed anything about the examples I’ve shared so far?",
+      "你有没有发现前面我分享的这一连串案例，有个共同特点？",
+      ""
+    ],
+    [
+      "p",
+      "It might not be obvious from how Notion displays them, but they all rely heavily on visuals to help the idea travel further.",
+      "在笔记排版里乍一看或许不算显眼，但它们无一例外都重度借助了视觉元素，才让背后的观点传得更远。",
+      ""
+    ],
+    [
+      "p",
+      "So here’s another rule worth remembering:",
+      "因此，这里还有一条值得刻在心里的硬规矩：",
+      ""
+    ],
+    [
+      "lead",
+      "Text alone might not stop someone from scrolling. An image or video will.",
+      "单靠纯文字，未必拦得住快速下滑的拇指；但一张好图或一段视频可以。",
+      ""
+    ],
+    [
+      "p",
+      "Take whatever is already part of the conversation, or any idea that challenges an accepted truth, and turn it into something people can understand in seconds.",
+      "抓住眼下已经在热议的话题，或是任何一个颠覆常识的观点，把它转译成让人几秒钟就能秒懂的视觉画面。",
+      ""
+    ],
+    [
+      "p",
+      "A few examples 👇",
+      "来看几个绝妙示范：",
+      ""
+    ],
+    [
+      "p",
+      "Someone shares an article that readers are reacting to? Find the image in there that best summarizes its point and resurface it.",
+      "有人分享了一篇引发热议的长文？钻进去挑出最能一图胜千言的那张核心配图，把它单独拎出来重新抛到台前。",
+      ""
+    ],
+    [
+      "cap",
+      "Post by Oren Ben-Joseph (@orenbj): \"👀\"",
+      "引用推文 · Oren Ben-Joseph（@orenbj）仅配一个“👀”表情包和效果图：",
+      ""
+    ],
+    [
+      "img",
+      "assets/44/embedded-post-24-m1.jpg",
+      "旧金山三大巨型高层开发集群航拍效果图：以醒目的黄色立体块标出 1 号 Transbay Terminal、2 号 Central SOMA、3 号 The Hub at Market and Van Ness 三大片区高耸入云的建筑体量",
+      "1400/872"
+    ],
+    [
+      "cap",
+      "Quoted post by SFist (@SFist):",
+      "转引原帖 · SFist（@SFist）：",
+      ""
+    ],
+    [
+      "p",
+      "A proposed development so massive that Caltrain and developer Prologis seem afraid to show people, just yet, how big the buildings would be, gets a few more renderings this week, as the transit agency submits its application for the long-discussed Railyards project.",
+      "随着交通部门正式提交酝酿已久的铁路编组场（Railyards）开发申请，这周又流出了几张新效果图——这个规划项目体量庞大到连加州列车（Caltrain）和开发商普洛斯（Prologis）眼下似乎都不太敢直接让市民看清这批大楼究竟有多巨无霸。",
+      ""
+    ],
+    [
+      "p",
+      "Someone shares a stat that seems impressive? Find the video that perfectly captures what everyone is already thinking.",
+      "有人发了一条看着惊人的数据？去配一段能把所有人心里那点儿潜台词演得活灵活现的短视频或动图。",
+      ""
+    ],
+    [
+      "cap",
+      "Post by Just a Dude Who Invests (@DudeWhoInvests):",
+      "引用推文 · Just a Dude Who Invests（@DudeWhoInvests，原推配搞笑反应视频）：",
+      ""
+    ],
+    [
+      "p",
+      "“The average job opening now receives 242 applications.”",
+      "“如今平均每个空缺岗位都会收到 242 份求职申请。”",
+      ""
+    ],
+    [
+      "cap",
+      "Quoted post by unusual_whales (@unusual_whales):",
+      "转引原帖 · unusual_whales（@unusual_whales）：",
+      ""
+    ],
+    [
+      "p",
+      "The average job opening now receives 242 applications, triple the 2017 average, per CNBC",
+      "据 CNBC 报道，目前平均每个招聘岗位会收到 242 份申请，是 2017 年平均水平的三倍",
+      ""
+    ],
+    [
+      "p",
+      "Paul Graham shares a list of his favorite brands, and you have no idea what half of them actually do? Make an image and show people instead.",
+      "硅谷创业教父 Paul Graham 晒出一份私藏爱用品牌清单，你一看有一大半根本不知道是干啥的？那就干脆自己做一张图鉴，直接画出来给大家看。",
+      ""
+    ],
+    [
+      "cap",
+      "Post by Chris Albon (@chrisalbon):",
+      "引用推文 · Chris Albon（@chrisalbon）：",
+      ""
+    ],
+    [
+      "p",
+      "In case, like me, you were wondering what the brands made.",
+      "如果你也跟我一样好奇清单里这些品牌到底都是造什么的，这张图直接帮大家整理好了。",
+      ""
+    ],
+    [
+      "img",
+      "assets/44/embedded-post-26-m1.jpg",
+      "25 宫格极简插画信息图《BRANDS I LOVE: 25 products that define quality》，将 Paul Graham 列出的 Lego 积木、Leuchtturm 笔记本、Pentel 笔、Braun 腕表、Herman Miller 人体工学椅、Rimowa 行李箱等 25 个品牌及经典单品逐一配图注解",
+      "1440/1660"
+    ],
+    [
+      "cap",
+      "Quoted post by Paul Graham (@paulg):",
+      "转引原帖 · Paul Graham（@paulg）：",
+      ""
+    ],
+    [
+      "p",
+      "Brands I love: Lego, Leuchtturm, Oxford University Press, Pentel, Schöffel, Aqualung, Paradores, Staedtler, Birkenstock, Braun, Knoll, Patagonia, Herman Miller, Iittala, L.A. Burdick, Artemide, Aman, Thames & Hudson, Yeti, Rimowa, L.L.Bean, Timbuk2, Eschenbach, Ridge, Maui Jim.",
+      "我钟爱的品牌：乐高（Lego）、灯塔笔记本（Leuchtturm）、牛津大学出版社、派通（Pentel）、Schöffel、Aqualung、Paradores、施德楼（Staedtler）、勃肯（Birkenstock）、博朗（Braun）、Knoll、巴塔哥尼亚（Patagonia）、赫曼米勒（Herman Miller）、Iittala、L.A. Burdick、Artemide、安缦（Aman）、Thames & Hudson、Yeti、日默瓦（Rimowa）、L.L.Bean、Timbuk2、宜视宝（Eschenbach）、Ridge、Maui Jim。",
+      ""
+    ],
+    [
+      "p",
+      "If you were at a party, you'd be the person making it easy for someone who just joined the conversation to understand what everyone is talking about. And everyone loves this person.",
+      "回到派对的比喻：这么做，你就成了全场最贴心的那个人——每当有人刚凑过来加入聊天，你都能三言两语帮他立刻接上大家的梗。而这种人，走到哪儿都最受欢迎。",
+      ""
+    ],
+    [
+      "h",
+      "VII. Clipping And Quoting Interesting Bits",
+      "七、精准剪辑与摘录高光金句",
+      ""
+    ],
+    [
+      "p",
+      "One question I know many people wonder often: “What makes people engage with a clip or quote on X?”",
+      "我知道很多人心里常犯嘀咕：“究竟什么样的视频切片或金句摘录，才能让 X 上的读者忍不住互动？”",
+      ""
+    ],
+    [
+      "p",
+      "When I'm digging through interviews for potential clips, or articles for potential quotes, there are a few things I look for:",
+      "每次我翻找长访谈挑切片，或者刷深度文章摘金句时，盯紧的通常是下面这五类东西：",
+      ""
+    ],
+    [
+      "li",
+      "Contrarian takes that challenge conventional wisdom",
+      "挑战主流共识的反常识见解",
+      ""
+    ],
+    [
+      "li",
+      "Specific predictions with concrete, testable claims",
+      "断言清晰、经得起事后检验的具体预测",
+      ""
+    ],
+    [
+      "li",
+      "Deleted-work moments that show what people no longer need to do",
+      "“直接砍掉旧工序”的高光瞬间——展示大家以后再也不用干哪些苦活了",
+      ""
+    ],
+    [
+      "li",
+      "Concrete proof backed by specific numbers or outcomes",
+      "有确凿数字或真实战绩撑腰的硬核证据",
+      ""
+    ],
+    [
+      "li",
+      "Clear explanations of complex ideas in under 30 seconds",
+      "在 30 秒内把复杂概念讲得明明白白的通透解释",
+      ""
+    ],
+    [
+      "p",
+      "Most of the viral clips from my favorite podcasters fall into one of these categories. A few quick examples 👇",
+      "我最喜欢的那些播客主理人炮制出的爆款切片，绝大多数都精准踩中了这五类里的某一条。迅速看几个例子：",
+      ""
+    ],
+    [
+      "p",
+      "A contrarian takes that challenge conventional wisdom.",
+      "第一类：挑战主流常识的反直觉观点。",
+      ""
+    ],
+    [
+      "cap",
+      "Post by David Senra (@davidsenra):",
+      "引用推文 · David Senra（@davidsenra，原推附访谈切片视频）：",
+      ""
+    ],
+    [
+      "p",
+      ".@danawhite says one of the keys to longevity is to block out all negativity:",
+      "UFC 总裁白大拿（@danawhite）谈到保持长青的关键之一，就是把一切负面声音彻底屏蔽在外：",
+      ""
+    ],
+    [
+      "p",
+      "“It never even crosses my mind that something's not going to work. I just keep going until it does work.”",
+      "“‘这事儿万一干不成怎么办’——这种念头压根不会在我脑子里过一遍。我只管死磕到底，直到把它做成。”",
+      ""
+    ],
+    [
+      "p",
+      "“There's this Bruce Lee quote where he says, ‘Never say negative things about yourself or what you're working on even if you're joking, because your body doesn't know the difference.’”",
+      "“李小龙说过一句话：‘千万别拿自己或自己正在干的事说丧气话，哪怕是开玩笑也不行——因为你的身体分不清你是不是在开玩笑。’”",
+      ""
+    ],
+    [
+      "p",
+      "“I never take in any negativity.”",
+      "“我绝不往心里装任何负能量。”",
+      ""
+    ],
+    [
+      "p",
+      "Clear explanations of complex concepts in under 30 seconds.",
+      "第二类：30 秒内把复杂硬核的方法论讲透。",
+      ""
+    ],
+    [
+      "cap",
+      "Post by David Senra (@davidsenra):",
+      "引用推文 · David Senra（@davidsenra，原推附访谈切片视频）：",
+      ""
+    ],
+    [
+      "p",
+      "How @elonmusk fixed Starlink: “Starlink was a mess. It was 10X too expensive and they were building 1/10 of how many they needed. Elon’s like I've had it. This is now the bottleneck. I'm fixing this.",
+      "马斯克（@elonmusk）当年是如何救活星链（Starlink）的：“星链当时简直一团糟——成本贵了整整 10 倍，产能却只有需求量的十分之一。埃隆彻底忍无可忍了：‘眼下这就是最大瓶颈，我来亲自解决。’",
+      ""
+    ],
+    [
+      "p",
+      "He grabs a team of engineers that he trusts and they fly up to Seattle. They fire the entire Starlink leadership team. They sit down in a war room and they start running the algorithm.",
+      "他直接拉上一帮最信赖的工程师飞赴西雅图，把星链原来的整个管理层一锅端全炒了，随后一头扎进作战室，开始严格跑他那套‘五步工作法（the algorithm）’。",
+      ""
+    ],
+    [
+      "li",
+      "What is the first principles of satellite design?",
+      "卫星设计的第一性原理到底是什么？",
+      ""
+    ],
+    [
+      "li",
+      "How simple can we make this thing?",
+      "我们最多能把这玩意儿简化到什么地步？",
+      ""
+    ],
+    [
+      "li",
+      "Why does this exist?",
+      "这个部件到底为什么存在？",
+      ""
+    ],
+    [
+      "li",
+      "Why are these two things so far apart?",
+      "这两个零件之间为什么要隔这么远？",
+      ""
+    ],
+    [
+      "li",
+      "Why do we need this much energy?",
+      "我们为什么非得消耗这么多能量？",
+      ""
+    ],
+    [
+      "li",
+      "Why do we need this manufacturing process?",
+      "我们为什么非得走这道制造工序？",
+      ""
+    ],
+    [
+      "p",
+      "And over the course of a few months they make a two order of magnitude leap. These people had never encountered this design before, but just by applying the algorithm and working with maniacal urgency towards this extremely high design bar, they created this product that's now —if it was a standalone business —would be worth tens of billions of dollars [or more].”",
+      "结果短短几个月内，他们硬生生实现了整整两个数量级的跨越。这群人以前压根没碰过这种卫星架构，可仅仅靠严格套用这套工作法，带着近乎偏执的紧迫感死磕极高的设计标准，他们硬是造出了一款如今如果拆出来独立运营、估值动辄数百亿美元甚至更高的王牌产品。”",
+      ""
+    ],
+    [
+      "cap",
+      "Quoted post by David Senra (@davidsenra): My conversation with @EricJorgenson, author of The Book of Elon (@elonmusk).",
+      "转引原帖 · David Senra（@davidsenra）：我与《埃隆之书》（The Book of Elon）作者 @EricJorgenson 的完整长谈（含播客全章节时间轴）：",
+      ""
+    ],
+    [
+      "cap",
+      "0:00 Book Reveal · 0:39 Build Useful Things · 2:19 Engineering Talent Edge · 4:26 Wired for War · 6:47 Tip of the Spear · 8:47 Burn the Boats · 13:13 Facing Fear · 15:16 Origin Story Myths · 18:19 Know Business A to Z · 22:17 Simplify and Fail Fast · 25:35 Reality and Physics",
+      "0:00 新书揭晓 · 0:39 打造有用的东西 · 2:19 工程人才优势 · 4:26 天生为战斗而生 · 6:47 冲锋的矛尖 · 8:47 破釜沉舟 · 13:13 直面恐惧 · 15:16 创业起源的神话 · 18:19 从头到尾吃透生意 · 22:17 化繁为简与快速试错 · 25:35 现实与物理学边界",
+      ""
+    ],
+    [
+      "cap",
+      "28:18 The Algorithm Begins · 30:34 Delete and Simplify · 34:25 Starlink War Room · 36:52 Repetition as OS · 38:18 Step Three Simplify Optimize · 38:43 Question Every Requirement · 39:13 Tesla Battery Pack Delete · 40:43 Repetition Installs Ideas · 42:02 Step Four Accelerate · 43:26 Design Org for Speed",
+      "28:18 “五步工作法”登场 · 30:34 删除与极简 · 34:25 星链作战室 · 36:52 把重复当作操作系统 · 38:18 第三步：简化与优化 · 38:43 质疑每一项需求 · 39:13 特斯拉电池包删减案 · 40:43 靠不断重复植入理念 · 42:02 第四步：加速 · 43:26 为极致速度设计组织",
+      ""
+    ],
+    [
+      "cap",
+      "46:06 Step Five Automate · 46:29 Control and Clean Sheet · 48:54 Vertical Integration and Costs · 50:47 SpaceX Incentives and Mars · 57:11 Frontier Unlocks Starlink · 1:00:26 Time as True Currency · 1:03:58 Speed Triage and Bottlenecks · 1:10:11 Internalized Responsibility · 1:12:56 Avoid Serialized Dependencies · 1:14:31 Aligning the Team",
+      "46:06 第五步：自动化 · 46:29 掌控全局与白纸重来 · 48:54 垂直整合与成本控制 · 50:47 SpaceX 激励机制与火星愿景 · 57:11 探索前沿反哺星链 · 1:00:26 时间才是真正的硬通货 · 1:03:58 极速分诊与定位瓶颈 · 1:10:11 把责任内化于己 · 1:12:56 避开串行依赖 · 1:14:31 让全队目标对齐",
+      ""
+    ],
+    [
+      "cap",
+      "1:15:07 Time Is the Constraint · 1:16:00 One Metric Focus · 1:18:03 Directional Predictions · 1:19:06 We Must Make Stuff · 1:25:39 Manufacturing as Moat · 1:26:23 Speed and Direct to Customer · 1:28:41 SpaceX Feasibility Study · 1:33:07 Edge of Sanity Leadership · 1:37:10 Bottlenecks and Integration · 1:40:01 Design and Simplify · 1:45:15 Catch the Rocket · 1:48:14 Capitalism and Closing · Includes paid partnerships.",
+      "1:15:07 时间是硬约束 · 1:16:00 聚焦单一核心指标 · 1:18:03 方向性预判 · 1:19:06 我们必须亲手造出实体 · 1:25:39 把制造业做成护城河 · 1:26:23 速度与直面客户 · 1:28:41 SpaceX 可行性研究 · 1:33:07 游走于疯狂边缘的领导力 · 1:37:10 瓶颈与系统整合 · 1:40:01 设计与简化 · 1:45:15 筷子夹火箭 · 1:48:14 资本主义与尾声（本集含商业赞助合作）。",
+      ""
+    ],
+    [
+      "p",
+      "Concrete proof with specific numbers or outcomes.",
+      "第三类：拿确凿数字或震撼事实说话的硬核论据。",
+      ""
+    ],
+    [
+      "cap",
+      "Post by Sourcery with Molly O'Shea (@sourceryy):",
+      "引用推文 · Sourcery with Molly O'Shea（@sourceryy，原推附访谈切片视频）：",
+      ""
+    ],
+    [
+      "p",
+      "Palantir CEO Dr. Alex Karp: “In the last 2 years, more people died of fentanyl than every single soldier that’s died since WWII.”",
+      "Palantir 首席执行官 Alex Karp 博士直言：“过去两年里，死于芬太尼的美国人，比二战以来阵亡的所有美国士兵加起来还要多。”",
+      ""
+    ],
+    [
+      "p",
+      "“Look at the US Army. Look who fought and died for our rights today. It was working class people from what the elite class calls ‘flyover states.’”",
+      "“看看美国陆军吧，看看究竟是谁为了捍卫我们今天的权利浴血奋战、献出生命——正是那些来自精英阶层轻蔑地称之为‘飞越州’（美国中部腹地）的普通工薪阶层。”",
+      ""
+    ],
+    [
+      "p",
+      "These are just a few examples, but you can check out by yourself, starting with a few accounts that share clips almost daily: @davidsenra, @jacksondahl, @sourceryy, etc.",
+      "以上只是冰山一角，你完全可以自己去顺藤摸瓜刷一刷。建议从这几个几乎天天发高能切片的账号看起：@davidsenra、@jacksondahl、@sourceryy 等等。",
+      ""
+    ],
+    [
+      "h",
+      "VII. Memeable, Additive, True, Talkable [MATT]",
+      "八、MATT 检验法则：易玩梗、有增量、真实、有谈资",
+      ""
+    ],
+    [
+      "p",
+      "There’s also a mental model I picked up while working at Stripe called MATT, which stands for Memeable, Additive, True, Talkable.",
+      "我在 Stripe 工作时还学到过一个极好用的心智模型，叫 MATT，分别是 Memeable（易玩梗传播）、Additive（有信息增量）、True（真实可信）、Talkable（自带谈资）四个词的首字母缩写。",
+      ""
+    ],
+    [
+      "p",
+      "I use it as a quick test for whether an idea or piece of content is actually worth sharing:",
+      "现在我拿它当成快速体检表，用来判定一个点子或一条内容到底值不值得发：",
+      ""
+    ],
+    [
+      "li",
+      "Memeable: Is it easy to remember, remix, or quote?",
+      "易玩梗传播（Memeable）：是不是好记、容易二创，或者拿来就能当金句引用？",
+      ""
+    ],
+    [
+      "li",
+      "Additive: Does it add something? Or repeat what everyone knows?",
+      "有信息增量（Additive）：它有没有提供新东西，还是只在复读人尽皆知的车轱辘话？",
+      ""
+    ],
+    [
+      "li",
+      "True: Is it accurate and grounded in reality?",
+      "真实可信（True）：立论是否准确、扎根于客观现实？",
+      ""
+    ],
+    [
+      "li",
+      "Talkable: Will it naturally start conversations / make people share it?",
+      "自带谈资（Talkable）：它能不能自然挑起讨论，或者让人忍不住转发给朋友？",
+      ""
+    ],
+    [
+      "p",
+      "The best content usually passes all four. If it only passes three, I usually don’t post it. One missing element is often enough to make the whole thing fall flat.",
+      "最顶级的爆款内容，通常四项全过。要是只过了三项，我一般干脆就不发了——往往缺了那临门一脚，整条帖子就会彻底哑火。",
+      ""
+    ],
+    [
+      "p",
+      "And this is it. You made it to the end, congrats!",
+      "好了，核心干货都在这儿了。恭喜你一路读到了最后！",
+      ""
+    ],
+    [
+      "p",
+      "You now know a few of the tactics I use when posting on X or writing for founders.",
+      "现在，你已经掌握了我在 X 上亲自发帖以及替各位创始人操刀代笔时的几套核心打法。",
+      ""
+    ],
+    [
+      "p",
+      "As a summary:",
+      "最后来复盘一遍核心清单：",
+      ""
+    ],
+    [
+      "li",
+      "Don’t just talk about yourself. Make the post useful to others.",
+      "别光顾着聊自己，让帖子真正对别人有用。",
+      ""
+    ],
+    [
+      "li",
+      "Use the five psychological triggers.",
+      "善用五大心理触发器。",
+      ""
+    ],
+    [
+      "li",
+      "Always go one level deeper.",
+      "永远顺着热点再往下多挖一层。",
+      ""
+    ],
+    [
+      "li",
+      "Make every post visual.",
+      "让每一条帖子都配上有冲击力的视觉画面。",
+      ""
+    ],
+    [
+      "li",
+      "Make your followers’ lives easier.",
+      "替粉丝省力气，把阅读阻力降到最低。",
+      ""
+    ],
+    [
+      "li",
+      "Clip and quote the most interesting moments.",
+      "精准剪辑并摘录最精彩的高光片段与金句。",
+      ""
+    ],
+    [
+      "li",
+      "Make sure your posts pass the MATT test.",
+      "发布前，确保内容经得起 MATT 四项检验。",
+      ""
+    ],
+    [
+      "p",
+      "One final piece of advice for you:",
+      "临别再送你最后一条忠告：",
+      ""
+    ],
+    [
+      "lead",
+      "Curate your feed.",
+      "精心打理你的信息流。",
+      ""
+    ],
+    [
+      "p",
+      "To stay on top of the latest conversations, discover interesting podcast episodes and articles, and find things worth reacting to, you need to follow, and unfollow, the right accounts.",
+      "要想始终踩在最新鲜的热议浪尖上、挖出有意思的播客和好文章、随时捕捉值得接茬的素材，你必须精准关注对的人，同时果断取关不对的人。",
+      ""
+    ],
+    [
+      "lead",
+      "When your feed consistently gives you interesting ideas to pull from, it becomes much easier to avoid writer’s block and post more often.",
+      "当你的信息流源源不断地往外冒有意思的点子时，告别写作卡壳、保持高频更新就会变得轻而易举。",
+      ""
+    ],
+    [
+      "p",
+      "Best of luck :) — Eliot",
+      "祝你好运！—— Eliot",
+      ""
+    ]
+  ],
+  "G": {
+    "mechanics": "məˈkænɪks|n.|运作机制，底层原理",
+    "impressions": "ɪmˈprɛʃənz|n.|曝光量，展示次数（社媒核心流量指标）",
+    "airwallex": "ˈɛrwɔːlɛks|n.|空中云汇（全球跨境支付与金融科技公司）",
+    "blueprint": "ˈbluːprɪnt|n.|蓝图，完整行动方案",
+    "tempting": "ˈtɛmptɪŋ|adj.|诱人的，让人忍不住想做的",
+    "initiative": "ɪˈnɪʃətɪv|n.|新举措，正在推进的项目计划",
+    "distribution": "ˌdɪstrɪˈbjuːʃən|n.|分发渠道，内容传播触达力",
+    "madhouse": "ˈmædhaʊs|n.|疯人院，喧嚣混乱之地",
+    "viral": "ˈvaɪrəl|adj.|病毒式爆火的，全网疯传的",
+    "zeitgeist": "ˈzaɪtɡaɪst|n.|时代精神，当下主流思潮与热议风向",
+    "meta": "ˈmɛtə|n.|元语境，当下的主流讨论格局或“版本答案”",
+    "piggyback": "ˈpɪɡibæk|v.|搭便车，借势依托已有热度传播",
+    "chair": "tʃɛr|n.|董事长，主席；椅子（文中借此制造双关梗）",
+    "billboard": "ˈbɪlbɔːrd|n.|大型户外广告牌",
+    "heated": "ˈhiːtɪd|adj.|激烈的，火药味十足的",
+    "denial": "dɪˈnaɪəl|n.|否定，推翻",
+    "assumption": "əˈsʌmpʃən|n.|假设，未经检验的固有预设",
+    "affirm": "əˈfɜːrm|v.|肯定，印证，强化既有认知",
+    "moat": "moʊt|n.|护城河，难以被对手复制的商业壁垒",
+    "wrapper": "ˈræpər|n.|套壳应用，外层包装",
+    "underlying": "ˌʌndərˈlaɪɪŋ|adj.|底层的，根本的",
+    "stateless": "ˈsteɪtləs|adj.|无状态的（计算术语，指不保留历史上下文、可随时替换）",
+    "compute": "kəmˈpjuːt|n.|算力，计算资源",
+    "commotion": "kəˈmoʊʃən|n.|喧嚣，骚动，大张旗鼓的折腾",
+    "downstream": "ˈdaʊnstriːm|adj./adv.|下游的，作为某种根因顺流引发的后续结果",
+    "flail": "fleɪl|v.|慌乱挣扎，四处乱扑腾",
+    "underrated": "ˌʌndəˈreɪtɪd|adj.|被低估的",
+    "enumerate": "ɪˈnuːməreɪt|v.|逐一列举，穷举",
+    "alpha": "ˈælfə|n.|超额收益，稀缺的信息优势或独特洞察红利",
+    "contrarian": "kənˈtrɛriən|adj./n.|唱反调的，逆向思考者",
+    "friction": "ˈfrɪkʃən|n.|阻力，门槛，用户体验中的麻烦环节",
+    "gtm": "ˌdʒiːtiːˈɛm|n.|市场进入策略（Go-To-Market 缩写）",
+    "goated": "ˈɡoʊtɪd|adj.|封神的，史上最佳的（源自 GOAT: Greatest Of All Time）",
+    "dissolve": "dɪˈzɑːlv|v.|瓦解，消融，使涣散",
+    "neuron": "ˈnʊrɑːn|n.|神经元，脑神经细胞",
+    "skim": "skɪm|v.|略读，快速浏览抓重点",
+    "playbook": "ˈpleɪbʊk|n.|实战手册，一套可复用的打法剧本",
+    "stealth": "stɛlθ|n.|隐身模式，保密研发阶段",
+    "outbound": "ˈaʊtbaʊnd|adj.|主动外呼触达的，对外拓展的",
+    "acclimate": "ˈækləmeɪt|v.|习以为常，逐渐适应而失去新鲜感",
+    "outreach": "ˈaʊtriːtʃ|n.|对外联络，主动触达推广",
+    "improvise": "ˈɪmprəvaɪz|v.|即兴发挥，临时编造",
+    "stunt": "stʌnt|n.|吸睛奇招，制造轰动的营销事件",
+    "milestone": "ˈmaɪlstoʊn|n.|里程碑，关键阶段节点",
+    "commitment": "kəˈmɪtmənt|n.|时间或精力的投入承诺",
+    "timestamp": "ˈtaɪmstæmp|n.|时间戳，视频或播客的精确时间节点",
+    "misleading": "ˌmɪsˈliːdɪŋ|adj.|具有误导性的",
+    "pretrained": "ˌpriːˈtreɪnd|adj.|预训练的（人工智能模型术语）",
+    "props": "prɑːps|n.|致敬，点赞，高度认可（口语）",
+    "post facto": "ˌpoʊst ˈfæktoʊ|adv.|事后地，追溯性地",
+    "co-sign": "ˈkoʊsaɪn|v.|附和背书，公开表示赞同支持",
+    "trigger": "ˈtrɪɡər|n.|触发器，情绪开关",
+    "validation": "ˌvælɪˈdeɪʃən|n.|认同，肯定，证实",
+    "signaling": "ˈsɪɡnəlɪŋ|n.|信号传递（通过外在行为向他人展示自身身份或实力）",
+    "outright": "ˈaʊtraɪt|adv.|直白地，毫无保留地",
+    "burnout": "ˈbɜːrnaʊt|n.|职业倦怠，身心耗竭",
+    "vendor": "ˈvɛndər|n.|供应商，卖方",
+    "tribal": "ˈtraɪbəl|adj.|部落的，圈层的，阵营归属的",
+    "async": "ˈeɪsɪŋk|adj.|异步的（无需全员实时在线同步的工作模式）",
+    "unscalable": "ʌnˈskeɪləbəl|adj.|难以规模化复制的（重人工、重投入的笨功夫）",
+    "ngmi": "ˌɛndʒiːɛmˈaɪ|abbr.|注定没戏、成不了气候（Not Gonna Make It 的网络缩写）",
+    "dissonance": "ˈdɪsənəns|n.|失调，心理冲突感（尤指认知失调 cognitive dissonance）",
+    "sling": "slɪŋ|v.|随手乱扔，批量海投",
+    "extracurriculars": "ˌɛkstrəkəˈrɪkjələrz|n.|课外活动，校园社团经历",
+    "elbow grease": "ˈɛlboʊ ɡriːs|n.|实打实的苦功夫，下死力气干活",
+    "compelled": "kəmˈpɛld|adj.|迫不得已的，情不自禁受驱使的",
+    "paycheck": "ˈpeɪtʃɛk|n.|薪水，工资单",
+    "monetize": "ˈmɑːnətaɪz|v.|变现，将技能或流量转化为收入",
+    "aspiration": "ˌæspəˈreɪʃən|n.|向往，抱负，向上攀登的渴望",
+    "rage bait": "reɪdʒ beɪt|n.|引战钓鱼帖（刻意挑起愤怒以骗取流量的内容）",
+    "gatekeeping": "ˈɡeɪtkiːpɪŋ|n.|居高临下设门槛，排斥圈外新人",
+    "underclass": "ˈʌndərklæs|n.|底层群体，社会最底端阶层",
+    "fomo": "ˈfoʊmoʊ|n.|错失恐惧症，怕掉队的焦虑（Fear Of Missing Out 缩写）",
+    "resurface": "ˌriːˈsɜːrfɪs|v.|重新挖出并抛到台前，让旧素材重见天日",
+    "rendering": "ˈrɛndərɪŋ|n.|建筑效果图，视觉渲染图",
+    "longevity": "lɑːnˈdʒɛvəti|n.|长久活力，持久续航力，长寿",
+    "bottleneck": "ˈbɑːtəlnɛk|n.|瓶颈，制约全局的关键卡点",
+    "maniacal": "məˈnaɪəkəl|adj.|狂热的，近乎偏执疯狂的",
+    "standalone": "ˈstændəloʊn|adj.|独立运营的，单拆出来的",
+    "fentanyl": "ˈfɛntənɪl|n.|芬太尼（强效合成阿片类药物）",
+    "flyover states": "ˈflaɪoʊvər steɪts|n.|“飞越州”（美国东西海岸精英对中部腹地各州的轻蔑戏称）",
+    "memeable": "ˈmiːməbəl|adj.|易玩梗传播的，适合被二创与疯转的",
+    "additive": "ˈædətɪv|adj.|有信息增量的，带来新价值的",
+    "talkable": "ˈtɔːkəbəl|adj.|自带谈资的，能自然引发讨论分享的",
+    "fall flat": "fɔːl flæt|v.|哑火，毫无反响，效果彻底垮掉",
+    "curate": "kjʊˈreɪt|v.|精心筛选整理，策展式打理",
+    "writer's block": "ˈraɪtərz blɑːk|n.|写作卡壳，文思枯竭期"
+  },
+  "LEVELS": {
+    "lv1": {
+      "audioDir": "assets/audio/44-lv1",
+      "P": [
+        [
+          "h",
+          "1. Treat X Like a Party",
+          "一、把 X 当作一场聚会"
+        ],
+        [
+          "p",
+          "A writer says he reached millions of views on X in three months. His advice is not simply to post more. First, think of X as a huge party. At a party, people do not enjoy hearing one person talk only about themselves. Online, readers also want a reason to stop and join in.",
+          "一位写作者说，他在三个月内通过 X 获得了数百万次浏览。他的建议并不只是多发帖子。首先，要把 X 想成一场大型聚会。在聚会上，人们不喜欢只听一个人谈论自己。在网上，读者也需要一个停下脚步、参与讨论的理由。"
+        ],
+        [
+          "p",
+          "Before posting, ask: “Why would someone care about this?” A post about your day may matter to your friends, but it may not help new readers. Try to give people a useful idea, a funny moment, or a question they can answer. Think of readers as the main people in the conversation, not you.",
+          "发帖前，先问自己：“别人为什么会在意这件事？”关于自己一天生活的帖子，也许朋友会感兴趣，却不一定能帮助新读者。试着给大家一个有用的想法、一个有趣的瞬间，或一个可以回答的问题。要把读者当作对话中的主角，而不是自己。"
+        ],
+        [
+          "h",
+          "2. Join the Talk, Then Add More",
+          "二、加入正在进行的话题，再往深处走"
+        ],
+        [
+          "p",
+          "A popular post can help your idea travel farther. Look at what people are already discussing, then add something new. If people share a surprising number, find out where it came from and explain it. If a joke is spreading, add a fresh detail. You are joining the talk, not merely copying it.",
+          "热门帖子能帮助你的想法传得更远。看看大家正在讨论什么，再补充新的内容。如果人们都在转发一个令人惊讶的数字，就找出它的来源并解释清楚。如果一个笑话正在流行，就添上一个新鲜的细节。你是在加入讨论，而不是单纯照搬。"
+        ],
+        [
+          "p",
+          "The writer gives an example of a heated public argument. Many people were already talking about it, and someone made a funny video that pushed the argument one step further. The post spread quickly because readers understood the joke at once. The larger conversation did some of the work of bringing people to it.",
+          "作者举了一个例子：一次公开争论引起了激烈讨论。许多人本来就在谈这件事，有人便制作了一段有趣的视频，把争论又往前推进了一步。这条帖子很快传开，因为读者立刻明白了笑点。原本的大讨论，也帮忙把人们带到了这条帖子面前。"
+        ],
+        [
+          "h",
+          "3. Make Ideas Easy to Notice",
+          "三、让想法一目了然"
+        ],
+        [
+          "p",
+          "Sometimes your idea is not part of the biggest topic. Then you can catch attention by questioning what many people believe. For example, most people may think that trying not to look foolish is always wise. A writer might say that being willing to look foolish can help people create new things. A fresh idea can make readers pause.",
+          "有时，你的想法并不属于最热门的话题。这时，你可以质疑许多人相信的事情来吸引注意。比如，大多数人也许觉得尽量不出丑总是明智的。写作者却可能说，敢于显得有点傻，有助于人们创造新东西。新鲜的观点能让读者停下来想一想。"
+        ],
+        [
+          "p",
+          "But do not disagree just to seem special. A useful challenge gives people a new way to think; an empty opposite view only makes them tired. Also, make your point easy to understand quickly. If you share a long talk, add a short summary, a useful clip, or time marks so readers can find the part they want.",
+          "但不要为了显得特别而故意唱反调。有用的挑战能给人新的思考方式；毫无内容的反对，只会让人厌烦。此外，要让自己的观点容易被迅速看懂。如果你分享一段很长的谈话，可以加上简短总结、有用的片段或时间标记，让读者找到想看的部分。"
+        ],
+        [
+          "h",
+          "4. Give Readers a Reason to Join",
+          "四、给读者参与的理由"
+        ],
+        [
+          "p",
+          "The writer once found a long video about how a company planned its launch. Instead of sharing only a link, he made a short clip and listed the main lessons. More people liked and saved his post than the original one. The information was similar, but his version made the value easier to see.",
+          "作者曾发现一段介绍某家公司如何规划发布活动的长视频。他没有只分享链接，而是剪出一段短片，并列出主要经验。他的帖子获得的点赞和收藏都比原帖更多。内容差不多，但他的版本让其中的价值更容易被看见。"
+        ],
+        [
+          "p",
+          "Good posts can also make readers feel understood, proud, or part of a group. A founder may share a post about the hard parts of leading a team because it feels true to their life. Someone else may share an idea that shows what kind of person they want to be. Strong writing meets a real feeling.",
+          "好帖子也能让读者感到被理解、感到自豪，或觉得自己属于某个群体。创业者可能会转发一条谈领导团队困难之处的帖子，因为那和自己的生活很贴近。其他人也可能分享一个能体现自己理想形象的观点。好的文字能触碰真实的感受。"
+        ],
+        [
+          "p",
+          "Try these steps before your next post. Choose a topic people care about, then add a clear example or a fresh idea. Put the main value near the beginning, and make long material easier to use. Most of all, respect your readers’ time. Attention is not something you can demand; you earn it by being worth a pause.",
+          "下次发帖前，不妨试试这些步骤。选一个大家关心的话题，再加上清楚的例子或新鲜的想法。把最重要的内容放在开头，并让较长的材料更方便阅读。最重要的是尊重读者的时间。注意力不是可以强求的；只有内容值得一看，才能赢得它。"
+        ]
+      ],
+      "GRAMMAR": {
+        "1": {
+          "trunk": "His advice is not simply to post more. → 他的建议不只是多发帖子。",
+          "parts": [
+            "“not simply to do”表示“不只是做某事”。这里的 to post 是“发帖”，说明 advice 的内容。"
+          ]
+        },
+        "4": {
+          "trunk": "A popular post can help your idea travel farther. → 一条热门帖子能帮助你的想法传得更远。",
+          "parts": [
+            "“help + 人或事 + 动词原形”表示“帮助……做……”。这里 help 后面接 your idea，再接 travel。"
+          ]
+        },
+        "8": {
+          "trunk": "A useful challenge gives people a new way to think. → 有用的挑战能给人新的思考方式。",
+          "parts": [
+            "句子开头的 A useful challenge 是“谁”，gives 是“做什么”，people a new way 是“给谁什么”。to think 说明这种方式是用来思考的。"
+          ]
+        },
+        "11": {
+          "trunk": "Good posts can also make readers feel understood. → 好帖子也能让读者感到被理解。",
+          "parts": [
+            "“make + 人 + 动词原形”表示“让某人做某事”或“使某人处于某种感受中”。这里 feel 是动词原形，意思是“感到”。"
+          ]
+        }
+      },
+      "QUIZ": [
+        {
+          "qEn": "What should you do before posting, according to the article?",
+          "qZh": "根据文章，发帖前应该做什么？",
+          "options": [
+            "Ask why other people would care.",
+            "Write only about your own day.",
+            "Copy a popular post exactly.",
+            "Make every post very long."
+          ],
+          "answer": 0,
+          "explainZh": "文章建议先想一想别人为什么会在意这条帖子，并给读者一个参与的理由。"
+        },
+        {
+          "qEn": "How did the writer make the long video easier for readers?",
+          "qZh": "作者怎样让长视频更方便读者观看？",
+          "options": [
+            "He shared only its title.",
+            "He made a short clip and listed key lessons.",
+            "He asked readers to watch it twice.",
+            "He removed all the useful details."
+          ],
+          "answer": 1,
+          "explainZh": "作者剪出短片并列出主要经验，让读者更容易看见内容的价值。"
+        },
+        {
+          "qEn": "What is the article’s main advice about attention?",
+          "qZh": "文章关于注意力的主要建议是什么？",
+          "options": [
+            "Demand attention from readers.",
+            "Post as often as possible.",
+            "Earn attention by making useful posts.",
+            "Always disagree with other people."
+          ],
+          "answer": 2,
+          "explainZh": "文章强调，注意力不能强求；要尊重读者的时间，提供值得一看的内容。"
+        }
+      ]
+    },
+    "lv2": {
+      "audioDir": "assets/audio/44-lv2",
+      "P": [
+        [
+          "h",
+          "1. Attention Begins with the Audience",
+          "一、注意力始于读者"
+        ],
+        [
+          "p",
+          "In three months, one writer says, posts across his own and several company accounts earned more than seven million views on X. That result may sound like a secret trick, but his guide points to a more useful idea: attention is earned by serving readers. X is like a crowded party. If someone talks only about themselves, people soon look elsewhere. Online, where no one needs to pretend to listen, the cost of self-focused posting is even clearer.",
+          "一位作者称，在三个月里，他自己的账号以及几个公司账号发布的内容，在 X 上获得了超过七百万次浏览。这个成绩听起来像是靠什么秘诀得来的，但他的指南指出了一个更有用的道理：注意力要靠服务读者来赢得。X 就像一场热闹的聚会。如果有人只谈自己，别人很快就会把目光移开。在网上，人们不必假装倾听，因此只顾自说自话的代价更加明显。"
+        ],
+        [
+          "p",
+          "This does not mean that personal stories or company news have no place. Rather, a post should give other people a reason to join in. A useful test is to ask, “What can readers add, learn, or feel here?” A story about a conference, for example, becomes more inviting when it offers a surprising lesson or asks a question that others can answer. The writer’s experience starts the conversation; it should not take up the whole room.",
+          "这并不意味着个人故事或公司动态毫无用处。更重要的是，帖子应当给别人参与的理由。可以用一个简单的问题来检验：“读者能在这里补充什么、学到什么，或产生什么感受？”比如，一篇关于会议的帖子，如果能分享意外的收获，或提出一个别人可以回答的问题，就会更吸引人。作者的经历可以开启对话，却不该占满整个空间。"
+        ],
+        [
+          "p",
+          "A second principle is to enter conversations that already matter to people, then add something new. If a widely shared joke appears, a writer might extend it with a vivid example. If a statistic is attracting attention, the writer can find its source, explain its limits, and show what it means. This approach works because readers already care about the topic. The post does not merely repeat the discussion; it gives that discussion a useful next step.",
+          "第二条原则是，加入人们已经关注的话题，再补充新的内容。如果一个笑话广为流传，作者可以用生动的例子把它再推进一步。如果某项统计数据引人关注，作者可以找到数据来源，说明它的局限，并解释它意味着什么。这种做法有效，是因为读者本来就关心这个话题。帖子并非只是重复讨论，而是为讨论提供了有价值的下一步。"
+        ],
+        [
+          "h",
+          "2. Add Depth, Not Empty Opposition",
+          "二、增加深度，而非刻意唱反调"
+        ],
+        [
+          "p",
+          "Joining a popular topic does not require copying the most common opinion. In fact, an idea often becomes interesting when it challenges an assumption that readers take for granted. A 1971 study by Murray Davis argued that engaging ideas can make people reconsider what they believe to be true. Instead of offering an unfamiliar fact and hoping readers care, a writer can begin with a familiar belief, then explain why it may be incomplete or wrong.",
+          "加入热门话题，并不意味着照搬最常见的观点。事实上，当一个观点挑战读者习以为常的看法时，它往往会变得有趣。穆雷·戴维斯在 1971 年的一项研究中指出，引人入胜的观点能够促使人们重新审视自己认为理所当然的事。作者不必先抛出陌生事实，再期待读者产生兴趣；他可以从熟悉的信念入手，进而解释它为何可能并不完整，甚至并不正确。"
+        ],
+        [
+          "p",
+          "Consider the claim that a technology company gains a lasting advantage only by owning its own artificial-intelligence model. A more challenging post might argue that models are easy to replace, so a company needs other strengths as well. The value lies not in sounding shocking, but in showing a reasoned gap between what people expect and what the evidence suggests. Readers are more likely to pause when an argument changes how they understand a problem.",
+          "以“科技公司只有拥有自己的人工智能模型，才能获得持久优势”这一说法为例。一篇更有挑战性的帖子可能会指出，模型很容易被替换，因此公司还需要其他优势。关键不在于故意说出惊人之语，而在于有理有据地揭示人们的预期与事实之间的差距。当一个论点改变了读者理解问题的方式，他们就更可能停下来细想。"
+        ],
+        [
+          "p",
+          "Still, disagreement is not valuable by itself. If someone opposes every popular view simply to appear clever, readers may see performance rather than thought. A strong argument respects the audience enough to explain its evidence and limits. It can challenge a belief without insulting people who hold it. This balance matters: a little tension invites attention, while careless provocation can destroy trust. Long-term influence depends not only on being noticed, but also on being taken seriously.",
+          "不过，反对本身并没有价值。如果有人只是为了显得聪明，就反对每一种流行观点，读者看到的可能只是表演，而非思考。有力的论证会尊重读者，解释证据及其局限；它可以挑战某种信念，却不必侮辱持有这种信念的人。这种平衡十分重要：适度的张力能吸引注意，轻率的挑衅却会破坏信任。长期影响力不仅取决于是否被看见，也取决于是否值得认真对待。"
+        ],
+        [
+          "h",
+          "3. Make the Value Easy to Reach",
+          "三、让价值触手可及"
+        ],
+        [
+          "p",
+          "People often decide within seconds whether to keep reading. Therefore, writers should do some of the hard work before asking for attention. A two-hour interview may contain excellent advice, but a stranger may not want to commit two hours just because someone recommends it. One writer solved this problem by cutting out a useful seven-minute section, posting it directly, and summarizing its main lessons. Readers could judge the value before choosing to watch.",
+          "人们往往只用几秒钟，就决定是否继续阅读。因此，作者在争取注意之前，应先替读者完成一部分费力的工作。一场两小时的访谈或许包含出色的建议，但陌生人仅凭别人的推荐，未必愿意投入整整两小时。一位作者用这样的方式解决了问题：剪出七分钟的精彩片段，直接发布，并概括其中的要点。读者可以先判断内容是否有价值，再决定要不要观看。"
+        ],
+        [
+          "p",
+          "This example shows that the same source material can perform very differently when presented with less friction. A clear opening tells readers who the content is for and what they will gain. Short summaries, direct video uploads, chapter titles, and timestamps all help people find what matters to them. Making a reader’s choice easier is not “dumbing down” an idea. It is respecting limited time, while still allowing interested people to explore the full argument.",
+          "这个例子说明，同一份素材采用更省力的呈现方式，效果可能大不相同。清晰的开头能告诉读者内容适合谁，以及他们能获得什么。简短摘要、直接上传的视频、章节标题和时间标记，都能帮助人们迅速找到自己关心的部分。让读者更容易作出选择，并不等于把观点“简单化”。这既是尊重读者有限的时间，也让感兴趣的人仍有机会深入了解完整论述。"
+        ],
+        [
+          "p",
+          "The same rule applies when sharing an article or a useful idea. Simply saying “This is great” makes readers do the work of discovering why. A stronger post explains who would benefit, shows the most important passage, or names the problem it helps solve. In one comparison from the guide, a post that clearly pointed to an article’s value received far more likes than a bare endorsement. Small acts of explanation can therefore produce a large difference in engagement.",
+          "分享文章或有用观点时，同样的原则也适用。只说一句“这篇很棒”，等于把发现它为何有价值的工作留给读者。更有力的帖子会说明谁能从中受益，展示最重要的段落，或指出它能解决什么问题。指南中的一组对比显示，清楚点明文章价值的帖子，比单纯表示赞同的帖子获得了多得多的点赞。因此，看似微小的说明，也可能大幅提升互动。"
+        ],
+        [
+          "h",
+          "4. Connect with Human Motives",
+          "四、连接人的内在动机"
+        ],
+        [
+          "p",
+          "The guide also describes five psychological triggers that often help content travel: identity, status, belonging, productive discomfort, and aspiration. Identity matters when a post puts a reader’s private thought into clear words. A person may respond, “That is exactly how I feel.” For instance, a short observation about using one AI tool for personal life and another for work can make readers feel recognized, even though the idea is simple.",
+          "指南还提到了五种常能推动内容传播的心理触发点：身份认同、地位表达、群体归属、建设性不适和向往。身份认同之所以重要，是因为帖子能把读者心里有、嘴上未必说得出的想法清楚地表达出来。读者可能会回应：“我就是这么想的。”比如，一句关于个人生活用一种人工智能工具、工作中用另一种工具的观察，虽然简单，却能让读者感到被理解。"
+        ],
+        [
+          "p",
+          "Status and belonging also shape what people share. Readers may pass along a post because it expresses what they value, such as careful writing or responsible leadership. A post aimed at a clear group—say, founders facing a difficult launch—can help readers feel that they are part of a community. At the same time, writers should avoid making groups feel superior by putting others down. Lasting connection comes from shared purpose, not from creating enemies for easy attention.",
+          "地位表达和群体归属也会影响人们分享什么。读者可能转发一篇帖子，因为它表达了他们重视的东西，例如认真写作或负责任的领导力。面向明确群体的帖子——比如面向正在艰难筹备产品发布的创业者——能让读者感到自己属于一个共同体。同时，作者不应通过贬低他人来抬高某个群体。持久的连接来自共同目标，而不是为了博取注意力而树立敌人。"
+        ],
+        [
+          "p",
+          "Finally, productive discomfort and aspiration can move readers to act. A post may gently reveal that a person’s habits do not match the capable image they hold of themselves; that tension can lead them to reflect or save the post for later. Another post may show a future worth working toward. These tools work best when they are honest and specific. Attention is only the beginning: useful ideas, clear presentation, and respect for readers are what turn a passing view into lasting trust.",
+          "最后，建设性的不适感和对未来的向往也能推动读者采取行动。一篇帖子可以温和地指出，一个人的习惯与他自认为能干的形象并不相符；这种张力会促使他反思，或先把帖子收藏起来。另一篇帖子则可能展现一个值得努力追求的未来。只有在诚实、具体的前提下，这些方法才最有效。注意力只是起点；有用的观点、清晰的呈现和对读者的尊重，才能把一时的浏览转化为长久的信任。"
+        ]
+      ],
+      "GRAMMAR": {
+        "1": {
+          "trunk": "That result may sound like a secret trick, but his guide points to a more useful idea. → 这个成绩听起来像是靠秘诀得来的，但他的指南指出了一个更有用的道理。",
+          "parts": [
+            "In three months 是时间状语，说明浏览量产生的时间范围。",
+            "posts across his own and several company accounts 是句子主语的核心名词短语；earned more than seven million views 是主干谓语部分。"
+          ]
+        },
+        "2": {
+          "trunk": "A post should give other people a reason to join in. → 帖子应当给别人参与的理由。",
+          "parts": [
+            "This does not mean that personal stories or company news have no place：that 引导宾语从句，作 mean 的宾语。",
+            "when 引导时间状语从句；主句 A story about a conference becomes more inviting，后接 when 从句说明何时更吸引人。",
+            "that others can answer 是定语从句，修饰 a question。"
+          ]
+        },
+        "5": {
+          "trunk": "An idea often becomes interesting when it challenges an assumption. → 当一个观点挑战某种假设时，它往往会变得有趣。",
+          "parts": [
+            "when 引导时间状语从句，说明观点变得有趣的条件或情境。",
+            "that readers take for granted 是定语从句，修饰 an assumption。",
+            "Beginning with a familiar belief 是动名词短语作主语；then explain why... 表示随后要进行的解释。"
+          ]
+        },
+        "9": {
+          "trunk": "Writers should do some of the hard work before asking for attention. → 作者在争取注意之前，应先完成一部分费力的工作。",
+          "parts": [
+            "before asking for attention 是由 before 引导的时间状语结构，asking 的逻辑主语是 writers。",
+            "that someone recommends it 是定语从句，修饰 two hours，说明读者为何可能不愿投入这么长时间。",
+            "by cutting out..., posting..., and summarizing... 是由三个并列动名词构成的方式状语。"
+          ]
+        },
+        "14": {
+          "trunk": "What they value can shape what people share. → 人们重视的东西会影响他们分享什么。",
+          "parts": [
+            "what they value 是 what 引导的名词性从句，整体作介词 such as 后举例说明的内容。",
+            "because it expresses what they value 是原因状语从句；其中 what they value 作 expresses 的宾语。",
+            "that they are part of a community 是 feel 的宾语从句。"
+          ]
+        }
+      },
+      "QUIZ": [
+        {
+          "qEn": "According to the article, why can a post that joins an existing discussion gain attention?",
+          "qZh": "根据文章，加入已有讨论的帖子为什么可能获得关注？",
+          "options": [
+            "It avoids giving readers any new information.",
+            "Readers already care about the topic, and the post adds a useful next step.",
+            "It guarantees that every reader will agree with the writer.",
+            "It replaces the need to explain the writer’s point."
+          ],
+          "answer": 1,
+          "explainZh": "文章指出，读者已经关心正在讨论的话题；如果帖子进一步补充背景、解释数据或推进笑点，就能为讨论带来新的价值。"
+        },
+        {
+          "qEn": "What does the seven-minute clip example mainly show?",
+          "qZh": "七分钟视频片段的例子主要说明了什么？",
+          "options": [
+            "Long interviews are rarely worth watching.",
+            "Readers prefer entertainment to useful information.",
+            "Reducing the effort needed to judge content can increase engagement.",
+            "A short video always performs better than an article."
+          ],
+          "answer": 2,
+          "explainZh": "作者剪出重点片段并概括内容，让读者更容易判断是否值得观看。这说明减少读者接触内容的阻力，有助于提升互动。文章并没有断言短视频总比文章效果好。"
+        },
+        {
+          "qEn": "Which statement best matches the article’s view of challenging popular beliefs?",
+          "qZh": "哪一项最符合文章对挑战流行观点的看法？",
+          "options": [
+            "A writer should oppose popular views whenever possible.",
+            "A surprising claim matters more than evidence.",
+            "Writers should challenge assumptions with reasons while avoiding empty provocation.",
+            "Readers only trust ideas that repeat familiar beliefs."
+          ],
+          "answer": 2,
+          "explainZh": "文章认为，挑战既有假设可以使观点更引人注意，但必须有理有据。为了显得特别而一味唱反调，只会削弱信任。"
+        }
+      ]
+    }
+  },
+  "PHRASES": [
+    {
+      "phrase": "reach out",
+      "zh": "主动联系",
+      "tip": "reach out to someone 表示主动联系某人。"
+    },
+    {
+      "phrase": "put everything in one place",
+      "zh": "把所有东西汇总到一处",
+      "tip": "put ... in one place 表示把零散内容集中整理到一起。"
+    },
+    {
+      "phrase": "walks through",
+      "zh": "逐步讲解",
+      "tip": "walk someone through 表示带着某人一步步了解。"
+    },
+    {
+      "phrase": "talking about",
+      "zh": "谈论",
+      "tip": "talk about 后接谈论的主题。"
+    },
+    {
+      "phrase": "reply to",
+      "zh": "回复",
+      "tip": "reply to 后接被回复的人或内容。"
+    },
+    {
+      "phrase": "get into",
+      "zh": "开始深入讨论",
+      "tip": "get into a topic 表示开始认真谈某个话题。"
+    },
+    {
+      "phrase": "tap into",
+      "zh": "借助；利用",
+      "tip": "tap into 常指利用已有的资源或趋势。"
+    },
+    {
+      "phrase": "go viral",
+      "zh": "迅速走红；广泛传播",
+      "tip": "viral 原指病毒式传播，常形容内容爆红。"
+    },
+    {
+      "phrase": "dress up",
+      "zh": "包装；装点",
+      "tip": "dress up an argument 表示把论点包装得更吸引人。"
+    },
+    {
+      "phrase": "plug yourself into",
+      "zh": "把自己接入；融入（讨论）",
+      "tip": "plug yourself into a conversation 意为顺势切入一场正在进行的热议。"
+    },
+    {
+      "phrase": "one step further",
+      "zh": "再往前推进一步",
+      "tip": "take something one step further 表示在原有基础上再推进一层。"
+    },
+    {
+      "phrase": "find out",
+      "zh": "弄清楚；查明",
+      "tip": "find out 强调经过查找后获得信息。"
+    },
+    {
+      "phrase": "show up",
+      "zh": "出现；到场",
+      "tip": "show up 常表示人或事物出现。"
+    },
+    {
+      "phrase": "in practice",
+      "zh": "在实际操作中",
+      "tip": "常用来引出某件事实际会是什么样。"
+    },
+    {
+      "phrase": "believed to be",
+      "zh": "被认为是；一直被相信是",
+      "tip": "be believed to be 后接被认为的情况。"
+    },
+    {
+      "phrase": "skip that step",
+      "zh": "跳过那一步",
+      "tip": "skip 表示省去某个步骤或环节。"
+    },
+    {
+      "phrase": "a fine line",
+      "zh": "一线之差；微妙界限",
+      "tip": "a fine line between A and B 指两者界限很难分清。"
+    },
+    {
+      "phrase": "for its own sake",
+      "zh": "为了它本身而做",
+      "tip": "being contrarian for its own sake 指为了唱反调而刻意唱反调。"
+    }
+  ],
+  "GRAMMAR": {
+    "4": {
+      "trunk": "This guide walks through the principles, tactics, and patterns. → 这份指南讲解相关原则、策略和规律。",
+      "parts": [
+        "【主干】主语是 This guide，谓语是 walks through，后面的三个名词 principles、tactics、patterns 是它讲解的内容。",
+        "【修饰】I’ve practiced 修饰 principles，I’ve used 修饰 tactics，I’ve learned to recognize 修饰 patterns；三个部分分别说明这些原则、策略和规律是怎样来的。",
+        "【句首从句】I figured 后面接的是“我觉得”的内容；it would be easier to put everything I know in one place 意为“把我知道的都放在一处会更容易”。"
+      ]
+    },
+    "14": {
+      "trunk": "I know how tempting it is. → 我知道这有多么诱人。",
+      "parts": [
+        "【主干】I know 后面接 how tempting it is，意思是“我知道这有多诱人”。",
+        "【it 指什么】it 是形式主语，真正的内容是后面列出的三种做法：分享刚参加的活动、回复说自己也遇到过同样的事、宣传手头的新项目。",
+        "【不定式】to share、reply、or promote 并列，分别表示“分享、回复或宣传”；reply 后面的 by saying 表示“通过说……来回复”。"
+      ]
+    },
+    "31": {
+      "trunk": "You have to understand the meta. → 你必须理解当下讨论的大局。",
+      "parts": [
+        "【前两句】Posting is not time consuming 是“发帖不费时间”；What is time consuming 是“真正费时间的事情”。",
+        "【what 从句】What is time consuming 整体表示“耗时的事情”；它后面的内容说明这件事是什么：understanding the larger debate，即弄清更大的争论主题。",
+        "【原因和方法】because 引出原因；the way to go viral is to dress up your argument... 表示走红的方法，是把自己的论点或世界观包装进当下的讨论中。"
+      ]
+    },
+    "69": {
+      "trunk": "This post took it one level deeper and let attention carry half the distribution. → 这条帖子把话题再推进一层，并让现有关注度承担一半传播。",
+      "parts": [
+        "【背景句】The conversation was already happening 表示相关讨论在这条帖子出现前就已经存在。",
+        "【并列谓语】This post 后面接 took 和 let 两个并列动作：把话题推进一层，并让关注度承担传播。",
+        "【let 结构】let the existing attention carry... 是“让现有关注度去承担……”；with very little extra effort 补充说明几乎没多花额外力气。"
+      ]
+    },
+    "78": {
+      "trunk": "You skip that step entirely. → 你就完全省掉了那一步。",
+      "parts": [
+        "【条件句】If you give someone a fact they didn’t know 是“如果你告诉某人一个他原本不知道的事实”。",
+        "【定语从句】they didn’t know 修饰 fact，说明这是“他们不知道的事实”。",
+        "【动作顺序】Start with... then show... 是先从对方一直相信的事情入手，再证明那件事不是真的；这样就省去了先说服对方在乎新事实的步骤。"
+      ]
+    },
+    "83": {
+      "trunk": "LLMs are hard to create a moat around. → 很难围绕大语言模型建立护城河。",
+      "parts": [
+        "【主干】LLMs 是主语，are hard to create... 表示“很难建立……”；a moat 是比喻，指能保护公司的竞争优势。",
+        "【原因说明】it’s stateless compute 是对模型特征的补充说明；that you can switch overnight 修饰 stateless compute，表示这种算力可以一夜之间换掉。",
+        "【后半句】as companies flail around... 表示“随着公司忙乱地试图对抗这一点”；all the commotion is downstream of this fact 意为眼前的喧闹都由这个事实引起。"
+      ]
+    },
+    "94": {
+      "trunk": "There’s a fine line between challenging an accepted truth and chasing fake alpha. → 质疑公认观点和追逐虚假的独特见解之间只有一线之差。",
+      "parts": [
+        "【句首提示】A quick note, though 表示“不过，先补充提醒一句”。",
+        "【between 两端】between 后面并列两件事：challenging an accepted truth（质疑公认观点）和 chasing fake alpha（追逐虚假的独特见解）。",
+        "【后面几句】A little tension is useful 和 Too much of it... 形成对比：适度的张力有用，太过则让人烦；who says... 修饰 the person，说明不要变成哪种人。"
+      ]
+    },
+    "106": {
+      "trunk": "I decided it was probably time to learn something. → 我觉得大概该学点东西了。",
+      "parts": [
+        "【时间背景】Then, on a Sunday 是“后来，在一个星期天”；after spending... 说明这个决定发生在刷 TikTok 五小时之后。",
+        "【after 的结构】after spending... 中 spending 表示“花时间做某事”；dissolving my attention span 是夸张说法，指刷视频刷到注意力变得很差。",
+        "【宾语从句】I decided 后面接 it was probably time...，意思是“我觉得大概是时候……了”；So I gave it a shot 表示“于是我试了一下”。"
+      ]
+    },
+    "129": {
+      "trunk": "Remove as much friction as possible. → 尽可能减少观看阻力。",
+      "parts": [
+        "【时间状语】When sharing a full podcast episode 表示“分享完整播客时”；sharing 是在 when 后面省略主语 you 的说法。",
+        "【并列祈使句】Upload、break、add 三个动词开头的祈使句，给出三条做法：直接上传、分成章节、加上时间戳。",
+        "【so 引目的】so people can jump... 表示这样做的目的：让人们能迅速跳到感兴趣的话题。"
+      ]
+    },
+    "145": {
+      "trunk": "There are hidden patterns. → 其中存在一些隐藏规律。",
+      "parts": [
+        "【让步开头】While going viral is more art than science 表示“虽然走红更像艺术而不是科学”；while 在这里表示“尽管”。",
+        "【主干】主句是 there are hidden patterns that have worked time and time again，意思是“存在一些一次又一次奏效的隐藏规律”。",
+        "【后两句】These unwritten rules 指前面的 hidden patterns；nearly every viral post... pulls on at least one of them 表示几乎每条爆款都利用了其中至少一条。"
+      ]
+    },
+    "168": {
+      "trunk": "Writers share posts. Founders share posts. → 写作者会分享帖子，创始人也会分享帖子。",
+      "parts": [
+        "【两个主干】这段有两个并列句：Writers share posts 和 Founders share posts，分别说写作者、创始人会分享什么内容。",
+        "【that 从句】that explain... 修饰 posts，说明这些帖子解释了什么；that reinforce... 也修饰 posts，说明帖子会强化什么。",
+        "【why/how 从句】why writing is... 表示“为什么写作是……”；how they think about... 表示“他们如何看待……”"
+      ]
+    },
+    "179": {
+      "trunk": "They give people a side to choose and a group to identify with. → 它们给人们一个可选择的立场和一个可认同的群体。",
+      "parts": [
+        "【That’s why】开头表示“这就是为什么”；posts like... 指像引文中这种帖子。",
+        "【引号内容】If you’re not doing X, you’re ngmi 是帖子举例，大意是“如果你没做 X，就不会成功”。",
+        "【不定式修饰】to choose 修饰 a side，to identify with 修饰 a group；下一句的 because 解释人们互动的原因：赞同帖子也在表达自己的身份。"
+      ]
+    },
+    "187": {
+      "trunk": "This creates a strong emotional reaction and gets people to engage. → 这会激起强烈情绪，并促使人们互动。",
+      "parts": [
+        "【原因从句】This works because... 意思是“这一招有效，因为……”；because 后列出人们可能产生的反应。",
+        "【并列动词】feel 后面接三个并列动作：为自己的行为辩护、解释你错在哪里，或重新考虑自己正在做什么。",
+        "【Either way】表示“不管是哪一种结果”；it 指前面这种做法，后面的 and 连接它带来的两个效果。"
+      ]
+    },
+    "197": {
+      "trunk": "You can grow on this platform from joy, aesthetic sensitivity, and connection. → 你可以凭借喜悦、审美感受和联结在这个平台上成长。",
+      "parts": [
+        "【前两句】I started tracking... 表示开始记录粉丝数；后面重复的 I don’t do 用来列举作者不采用的内容或做法。",
+        "【并列清单】rage bait、take downs、negative sentiment 等是并列项目，说明作者不靠引战、抨击或负面情绪获取关注。",
+        "【结尾转折】you can grow... 表示另一种可能：可以从积极、重视审美和建立联结的方式发展账号。"
+      ]
+    }
+  },
+  "QUIZ": [
+    {
+      "qEn": "According to the article, what makes a post more likely to spread widely?",
+      "qZh": "根据文章，什么做法更可能让帖子广泛传播？",
+      "options": [
+        "Talking mainly about yourself",
+        "Joining a conversation people already care about and taking it further",
+        "Posting as often as possible without considering the topic",
+        "Sharing facts without explaining why they matter"
+      ],
+      "answer": 1,
+      "explainZh": "文章建议找到大家已经在讨论的话题，再把讨论推进一步，让现有关注度帮助传播。"
+    },
+    {
+      "qEn": "Why should a creator make useful information easy to understand and access?",
+      "qZh": "为什么创作者要让有用信息更容易理解和获取？",
+      "options": [
+        "People decide quickly whether something deserves their attention",
+        "Longer posts always receive fewer likes",
+        "Audiences do not want to learn anything new",
+        "Easy access guarantees that every post goes viral"
+      ],
+      "answer": 0,
+      "explainZh": "文章指出，人们几秒内就会判断内容值不值得关注；减少理解和观看的阻力，有助于他们继续看下去。"
+    },
+    {
+      "qEn": "What is the article’s advice about disagreeing with a widely accepted idea?",
+      "qZh": "文章对质疑广泛接受的观点有什么建议？",
+      "options": [
+        "Always take the opposite side to attract attention",
+        "Avoid challenging accepted ideas altogether",
+        "Challenge an assumption thoughtfully, without being contrary just for its own sake",
+        "Make every post provoke an argument"
+      ],
+      "answer": 2,
+      "explainZh": "文章认为适度质疑能引发兴趣，但单纯为了唱反调而反对别人，容易让人觉得讨厌。"
+    }
+  ]
+}
