@@ -1,0 +1,957 @@
+{
+  "num": "45",
+  "slug": "how-i-used-ai-to-help-my-kid-get-better-grades",
+  "file": "45-how-i-used-ai-to-help-my-kid-get-better-grades.html",
+  "titleZh": "我如何用 AI 帮孩子提分：每天只需 15 分钟的 9 条实战提示词",
+  "titleEn": "How I Used AI to Help My Kid Get Better Grades - Only 15 Minutes a Day (9 Prompts)",
+  "author": "Antonio Margheriti（@0xAMargheriti）",
+  "metaAuthor": "作者：Antonio Margheriti（@0xAMargheriti） · 发布于 2026年12月23日 17:59（北京时间，UTC+8） · ",
+  "origUrl": "https://x.com/0xAMargheriti/status/2135676651614667105",
+  "linkText": "查看 X 原文",
+  "tag": "AI 家庭教育 · 15 分钟私教体系与 9 套提示词",
+  "cover": {
+    "src": "assets/45/cover.png",
+    "alt": "文章封面：浅米白底色，顶部标有“A PRIVATE AI TUTOR”与 OpenAI、Claude 图标，左侧深蓝大字写着“My son’s grades went up.”配红圈手写“A+”及“15 min a day | $20 a month”，右侧是一张持续攀升的柱状成绩走势图，末端三根砖红色柱子配向上红色箭头"
+  },
+  "tokenMinLen": 2,
+  "audioDir": "assets/audio/45",
+  "P": [
+    [
+      "li",
+      "1. I set up an AI tutor for my son.",
+      "1. 我给儿子搭了一套 AI 私人辅导老师。",
+      ""
+    ],
+    [
+      "li",
+      "2. I gave him two short tests at home.",
+      "2. 我先在家给他做了两份简短摸底测试。",
+      ""
+    ],
+    [
+      "li",
+      "3. I sent the AI a photo or scan of his work.",
+      "3. 我把他的作业拍照或扫描后发给 AI。",
+      ""
+    ],
+    [
+      "li",
+      "4. I logged his scores, mistakes and the hints he needed.",
+      "4. 我系统记录下他的分数、错题，以及做题时需要过的提示。",
+      ""
+    ],
+    [
+      "li",
+      "5. I kept lessons to 15 minutes and printed two sheets.",
+      "5. 我把每节课控制在 15 分钟，每次打印两张纸。",
+      ""
+    ],
+    [
+      "li",
+      "6. I checked whether he could do the math without hints.",
+      "6. 我专门核验他离开提示后，还能不能独立算出这道数学题。",
+      ""
+    ],
+    [
+      "li",
+      "7. I turned the letters he mixed up into handwriting practice.",
+      "7. 我把他容易写混的字母，编成了专门的书写练习。",
+      ""
+    ],
+    [
+      "li",
+      "8. I used a weekly quiz to decide what to practice next.",
+      "8. 我靠每周一次小测，决定接下来该练什么。",
+      ""
+    ],
+    [
+      "li",
+      "9. I compared his first tests with his latest ones.",
+      "9. 我把最初的测验成绩和最近的成绩拿来做对比。",
+      ""
+    ],
+    [
+      "h",
+      "1. How I set up a private tutor",
+      "一、我是怎么搭起这位私人辅导老师的",
+      ""
+    ],
+    [
+      "p",
+      "You can get started with one $20 monthly plan and a desktop app. In the US, that gets you either OpenAI’s Codex with ChatGPT Plus or Anthropic’s Claude Code with Claude Pro. To try the prompts in your browser first, you can use ChatGPT Free or Gemini.",
+      "只要订阅一个每月 20 美元的会员套餐，再配上一款桌面端应用，就能立刻上手。在美国，这个预算足以用上 ChatGPT Plus 附带的 OpenAI Codex，或者 Claude Pro 附带的 Anthropic Claude Code。如果你想先在浏览器里试跑这些提示词，用免费版的 ChatGPT 或 Gemini 也完全可行。",
+      ""
+    ],
+    [
+      "cap",
+      "Prompt:",
+      "实战提示词：",
+      ""
+    ],
+    [
+      "p",
+      "Help me set up a place to keep my child’s schoolwork. If you have access to the folder I’ve selected, create a student profile, a progress log and a folder for worksheets. If we’re just chatting, give me templates I can copy. Start by asking what my child is practicing and where they’re getting stuck.",
+      "请帮我搭建一套整理孩子功课的档案区。如果你能访问我选定的文件夹，请直接创建一份学生档案、一份学习进度日志，以及一个专门存放练习卷的文件夹。如果我们只是在聊天窗口对话，就给我几份方便直接复制的模板。先从询问我孩子目前在练什么内容、卡在哪些地方开始吧。",
+      ""
+    ],
+    [
+      "h",
+      "2. What the first two tests showed",
+      "二、最初两份摸底测试暴露了什么",
+      ""
+    ],
+    [
+      "p",
+      "I asked the AI for a math test, a test in our native language and a separate answer key for each. My son did well on the section with numbers up to 20, yet he lost points on some of the easier addition and subtraction problems. In the writing exercises, he sometimes wrote letters backward.",
+      "我让 AI 出了一份数学卷、一份母语卷，并分别附上独立的参考答案。儿子在 20 以内数的认知部分发挥得不错，反倒在一些更基础的加减法上丢了分；而在书写练习中，他偶尔还会把字母写反。",
+      ""
+    ],
+    [
+      "cap",
+      "Prompt:",
+      "实战提示词：",
+      ""
+    ],
+    [
+      "p",
+      "Be my child’s private tutor. Ask me what they’ve been working on in math and handwriting at school. Use my answers to make two short printable tests. Give me a separate answer key for each one. Tell me what each question tests and what to watch for as my child works.",
+      "请担任我孩子的私人辅导老师。先问我孩子近期在学校学了哪些数学和书写内容，然后根据我的回答，出两份简短的、适合打印的摸底测试卷，并为每份试卷单独配一份参考答案。同时请注明每道题考查的核心能力，以及孩子做题时我需要留意哪些细节。",
+      ""
+    ],
+    [
+      "img",
+      "assets/45/figure-01.jpg",
+      "流程图（摸底诊断三步法）：1. 他学了什么？（What has he covered?）向 AI 说明儿子在学校的近期进度 → 2. 他卡在哪里？（Where does he get stuck?）布置几道简短练习并观察他停顿的地方 → 3. 下次练什么？（What should we practice?）挑出一个典型错处作为下节课重点",
+      "1080/1080"
+    ],
+    [
+      "h",
+      "3. How I sent the AI his work",
+      "三、我是怎么把作业发给 AI 批改的",
+      ""
+    ],
+    [
+      "p",
+      "I took a photo of the completed worksheet or scanned it, whichever was quicker. With handwriting, it’s worth checking the transcript before you let the AI grade anything. If your kid writes a “g” and the AI reads it as a “d,” guess who gets marked down?",
+      "孩子写完练习卷后，拍照还是扫描，哪个省事我用哪个。不过碰到手写作业，在让 AI 正式批改打分前，一定要先核对它的识别转录稿——万一孩子明明写了“g”，AI 却认成了“d”，你猜最后谁会白白挨扣分？",
+      ""
+    ],
+    [
+      "cap",
+      "Prompt:",
+      "实战提示词：",
+      ""
+    ],
+    [
+      "p",
+      "Transcribe my child’s answers from this photo or scan exactly as written. Keep the original spelling. If a character is hard to read, give me the question number and ask me what it says. Wait for me to confirm the transcript. Then compare it with the answer key and list any mistakes.",
+      "请把这张照片或扫描件里孩子的作答原封不动地转录出来，完整保留原本的拼写。如果有哪个字迹难以辨认，请报出题号并向我确认写了什么。等我核对确认完转录内容后，再对照参考答案逐题核查，列出所有错误。",
+      ""
+    ],
+    [
+      "img",
+      "assets/45/figure-02.jpg",
+      "流程图（手写作业先核再批三步法）：1. 拍照还是扫描？（Photo or scan?）选更快的方式，先确保自己能看清纸面 → 2. AI 认出了什么？（What did the AI read?）对照原卷检查 AI 的转录稿，补齐歧义处 → 3. 错在哪里？（Where are the mistakes?）确认无误后再让 AI 对照答案批改",
+      "1080/1080"
+    ],
+    [
+      "h",
+      "4. What I kept in his progress log",
+      "四、我在他的进度日志里记了些什么",
+      ""
+    ],
+    [
+      "p",
+      "I set up a simple database on my computer to see where my son was improving and where he still needed help. The AI recorded his scores, mistakes and my notes in his profile. That let me pull up an earlier worksheet and check whether he still needed a hint for the same kind of problem. In a separate file, I told the AI to read his profile before planning each lesson.",
+      "我在电脑上建了一个简洁的数据库，用来追踪儿子哪些地方有了长进、哪些地方还需要拉一把。AI 会把他的分数、错题和我的观察笔记一并录入他的学习档案。这样一来，我随时能调出早先的练习卷，看看面对同一类题，他现在是不是还要靠提示才能做出来。我还在另一份指令文件里给 AI 立了规矩：每次备课前，必须先通读他的学生档案。",
+      ""
+    ],
+    [
+      "cap",
+      "Prompt:",
+      "实战提示词：",
+      ""
+    ],
+    [
+      "p",
+      "Add the date, score, questions, answers and my notes about any hints to the student profile. Keep the previous attempts. Compare similar tasks from different days. Show me specific examples of what my child can now do independently and which mistakes keep coming up. If there isn’t enough information to compare, suggest a quick check for next time.",
+      "请把日期、得分、题目、作答记录，以及我关于提示情况的备注全部写入学生档案，同时保留过往所有做题记录。请横向对比不同日期里的同类题型，举出具体例子告诉我：哪些题孩子现在已经能独立拿下，哪些错处还在反复出现。如果现有数据还不足以对比，就帮我设计一项下次顺手就能做的快速检验。",
+      ""
+    ],
+    [
+      "img",
+      "assets/45/figure-03.jpg",
+      "流程图（学习档案追踪三步法）：1. 记录什么？（What do I record?）日期、题目、孩子答案与给过的提示 → 2. 对比什么？（What do I compare?）不同日期的同类任务 → 3. 怎么判断在进步？（How can I tell he’s improving?）他现在能独立完成吗？哪些错误还在反复冒头？",
+      "1080/1080"
+    ],
+    [
+      "h",
+      "5. One sheet for him, one cheat sheet for me",
+      "五、给他一张练习卷，给我一张“陪学小抄”",
+      ""
+    ],
+    [
+      "p",
+      "My son got the exercises. I got the answers and questions I could ask if he got stuck. Even when I asked for ten pages of math problems, each page was a separate lesson. After 15 minutes, whatever was left could wait until tomorrow.",
+      "儿子拿到的是练习题，我手里拿的是标准答案，以及他卡壳时我能顺手抛出的引导问题。哪怕我一口气让 AI 生成了十页数学题，每一页也是一堂独立的课。15 分钟时间一到，没做完的统统留到明天。",
+      ""
+    ],
+    [
+      "cap",
+      "Prompt:",
+      "实战提示词：",
+      ""
+    ],
+    [
+      "p",
+      "Pick one skill from the student profile. Make two separate printable A4 PDFs. Give my child a worksheet with room for answers. Give me a lesson plan with 3 minutes for a worked example, 8 minutes of guided practice and 4 minutes for my child to try a problem alone and check the answer. Include the answers and one guiding question per exercise on my sheet.",
+      "请从学生档案里挑出一项核心技能，生成两份各自独立、适合 A4 打印的 PDF。给孩子的那份是留足答题空白的练习卷；给我的那份是 15 分钟教案——3 分钟讲透一道例题、8 分钟陪伴引导练习、4 分钟让孩子独立试做并核对答案。我这张纸上还要附上标准答案，以及每道题配套的一句启发式提问。",
+      ""
+    ],
+    [
+      "img",
+      "assets/45/figure-04.jpg",
+      "15 分钟课堂节奏拆解图（How we spend 15 minutes）：顶部色条按 3 min / 8 min / 4 min 切分；下方依次列明——3 分钟：我示范一道例题（从哪一步下手？）；8 分钟：我们一起练（卡在哪里时给提示最有效？）；4 分钟：他独自尝试（怎么自己检查答案对不对？）",
+      "1080/1080"
+    ],
+    [
+      "h",
+      "6. What “27” didn’t tell me",
+      "六、纸上那个“27”，藏住了什么真相",
+      ""
+    ],
+    [
+      "p",
+      "There were 35 people on a train. Eight got off. How many were left? My cheat sheet gave me two questions to ask if he got stuck. “How many people need to get off to leave exactly 30? How many of the eight still need to get off?” He could work it out on his own or he could need both hints. Either way, the paper would say 27.",
+      "火车上原本有 35 个人，下去了 8 个，车上还剩多少人？我手里的“小抄”早就备好了两句救场提示：“得先下去几个人，才能刚好凑成整数 30？这 8 个人里，还剩几个没下完？”这题他既可能是自己独立算出来的，也可能是听完我这两句提示才凑出来的——可不管是哪一种，卷面上写着的，都同样只是一个“27”。",
+      ""
+    ],
+    [
+      "cap",
+      "Prompt:",
+      "实战提示词：",
+      ""
+    ],
+    [
+      "p",
+      "My child just solved 35 − 8. Ask me whether they did it independently. If they did, give me a question that gets them to explain their method. If they needed help, write a similar problem with different numbers that still requires subtracting across a multiple of ten. Keep the hints and answer on a separate sheet for me.",
+      "我孩子刚算完 35 − 8 这道题。请先问我他是不是独立解出来的：如果是独立完成的，给我一个能引导他讲出解题思路的追问；如果需要借助提示，就换一组数字出一道同类型的题，确保依然考查“退位破十减法”。记得把提示话术和答案单独放进给我的那张纸里。",
+      ""
+    ],
+    [
+      "img",
+      "assets/45/figure-05.jpg",
+      "决策分流图（He got it right. How did he get there? 他做对了，但他是怎么做出来的？）：向左分支“独立完成（On his own）”→ 让他把思路讲给我听；向右分支“靠提示完成（With a hint）”→ 让 AI 出一道新题，这一次先忍住不给提示",
+      "1080/1080"
+    ],
+    [
+      "h",
+      "7. Could he write the letters without a model?",
+      "七、离开字帖范例，他还能写对吗？",
+      ""
+    ],
+    [
+      "p",
+      "When I noticed my son mixing up lowercase “g” and “d,” I asked the AI for sentences using both. One of them translates to “Daga gives Gabi blueberries.” First, I wanted him to point to the letter that reaches the top line and the one that dips below the baseline. The next day I added “p.” In December, all three letters came back in a dictation exercise.",
+      "发现儿子老把小写字母“g”和“d”搞混后，我让 AI 编了几个同时包含这两个字母的句子，其中一句译成中文是“达加送给加比一些蓝莓”。第一步，我让他用手指出来：哪个字母往上升到了顶线，哪个字母往下探出了底线。第二天，我又把容易混淆的“p”加了进来。到了 12 月，这三个字母在一次听写练习里全员返场，接受检验。",
+      ""
+    ],
+    [
+      "cap",
+      "Prompt:",
+      "实战提示词：",
+      ""
+    ],
+    [
+      "p",
+      "My child mixes up lowercase “g” and “d.” Show both in handwriting on three guide lines, like a school notebook. Include faint letters to trace, space to write independently and three short sentences to copy. On a separate sheet for me, add two new sentences to read aloud and a question that helps my child spot their own mistakes.",
+      "我孩子容易把小写字母“g”和“d”混在一起。请像学校练字本那样，在三线格里展示这两个字母的手写规范，内容包括可供描红的浅色范字、留给孩子独立书写的空白格，以及三句供抄写的短句。再单独给我准备一张纸，附上两句我用来念给他听写的新句子，以及一句能帮孩子自己揪出错字的引导提问。",
+      ""
+    ],
+    [
+      "img",
+      "assets/45/figure-06.jpg",
+      "流程图（易混字母纠错三步法）：1. 反复出什么错？（What keeps happening?）把“g”和“d”混用记入档案 → 2. 让 AI 准备什么？（What do I ask the AI for?）生成同时含这两个字母的句子，先照着抄写 → 3. 脱稿能写对吗？（Can he do it from memory?）口头朗读新句子听写，再由孩子自查",
+      "1080/1080"
+    ],
+    [
+      "h",
+      "8. When to review and when to move on",
+      "八、什么时候该复习，什么时候该进阶",
+      ""
+    ],
+    [
+      "p",
+      "The AI built a searchable calendar from his profile and progress log. I planned a short Saturday quiz on the week’s lessons, with one harder question scored separately. That way I could see how he handled something new without lowering his score on the material we’d practiced.",
+      "AI 根据儿子的学生档案和进度日志，整理出了一份可检索的学习日历。我每周六都会安排一场简短小测，只考这一周刚练过的内容，同时额外附带一道更难的拓展题并单独计分。这样一来，我既能摸清他面对陌生难题时的表现，又不会因此拉低他在已学知识上的成绩与信心。",
+      ""
+    ],
+    [
+      "cap",
+      "Prompt:",
+      "实战提示词：",
+      ""
+    ],
+    [
+      "p",
+      "Read the student profile and make a short quiz covering the latest lessons. Add one harder question and score it separately. Wait for me to send my child’s answers. If a mistake comes up again, change the example and keep the difficulty the same. If my child manages independently, suggest one small step up. Record the result in the profile.",
+      "请阅读学生档案，围绕最近几节课的内容出一份简短小测，再附加一道拔高题并单独计分，等我发来孩子的作答。如果某个老毛病再次冒头，就换道例题、维持当前难度继续巩固；如果孩子已经能独立拿下，就建议往前迈出一小步。最后记得把本次测验结果归档。",
+      ""
+    ],
+    [
+      "img",
+      "assets/45/figure-07.png",
+      "决策分流图（What comes after the test? 测完之后怎么办？）：复盘刚练过的技能——向左分支“老错再犯（Same mistake）”→ 更换例题，保持原有难度；向右分支“已经掌握（He’s got it）”→ 增加一项新挑战，观察他的应对表现",
+      "1080/1080"
+    ],
+    [
+      "h",
+      "9. What changed in his results",
+      "九、成绩到底发生了怎样的变化",
+      ""
+    ],
+    [
+      "p",
+      "At first, my son was losing points even on simple sums. He’s made hardly any mistakes on his latest tests at home. His grades at school used to be poor. Now they’re very good, sometimes excellent. If you’re keeping a progress log, you can use this prompt to plot your own child’s results.",
+      "一开始，儿子连最简单的加法都会丢分；而如今在家做的最近几次小测里，他几乎已经不出什么错。他在学校的成绩过去一直偏弱，现在稳稳迈进了优秀行列，时不时还能拿个特优。如果你也在持续维护学习进度日志，不妨直接拿下面这条提示词，把自家孩子的成长曲线画出来。",
+      ""
+    ],
+    [
+      "cap",
+      "Prompt:",
+      "实战提示词：",
+      ""
+    ],
+    [
+      "p",
+      "Use the recorded scores to make a bar chart. Put the tests in date order and convert each score to a percentage. Show math and handwriting separately. Mark any increase in difficulty. Leave out missing scores. If there isn’t enough information for a fair comparison, tell me what else you need.",
+      "请用记录在案的测验分数绘制一张柱状图：按测验日期先后排序，把每次得分统一换算成百分比，将数学和书写分图展示，并在难度提升的节点做好标注，缺失的分数直接略过不画。如果现有记录还不够做出公平对比，请告诉我还需要补充哪些信息。",
+      ""
+    ],
+    [
+      "img",
+      "assets/45/figure-08.png",
+      "家庭小测成绩示例柱状图（Sample at-home test scores）：纵轴为 0% 到 100%，横轴从左向右由“最初测验（First tests）”过渡到“最近测验（Latest tests）”；深蓝色柱体从 45% 左右一路波动攀升至 90% 以上，最右侧三根砖红色柱体稳定逼近 100%",
+      "1080/1080"
+    ]
+  ],
+  "G": {
+    "tutor": "ˈtuːtər|n.|私人辅导老师，家教",
+    "log": "lɔːɡ|v./n.|系统记录；进度日志",
+    "hint": "hɪnt|n.|提示，点拨线索",
+    "sheet": "ʃiːt|n.|一张纸，练习纸",
+    "handwriting": "ˈhændraɪtɪŋ|n.|书写，手写字迹",
+    "quiz": "kwɪz|n.|简短小测验",
+    "prompt": "prɑːmpt|n.|提示词，发给 AI 的指令",
+    "schoolwork": "ˈskuːlwɜːrk|n.|功课，学校作业",
+    "profile": "ˈproʊfaɪl|n.|学习档案，个人资料",
+    "worksheet": "ˈwɜːrkʃiːt|n.|练习卷，活页习题纸",
+    "template": "ˈtɛmplət|n.|模板，范本",
+    "stuck": "stʌk|adj.|卡壳的，遇到难题动不了的",
+    "native": "ˈneɪtɪv|adj.|母语的，本族的",
+    "separate": "ˈsɛprət|adj.|单独的，分开的",
+    "addition": "əˈdɪʃən|n.|加法运算",
+    "subtraction": "səbˈtrækʃən|n.|减法运算",
+    "backward": "ˈbækwərd|adv.|反向地，倒着地",
+    "printable": "ˈprɪntəbəl|adj.|适合打印的，可打印的",
+    "scan": "skæn|v./n.|扫描；扫描件",
+    "transcript": "ˈtrænskrɪpt|n.|文字转录稿，识别文本",
+    "grade": "ɡreɪd|v./n.|批改打分；学业成绩",
+    "transcribe": "trænˈskraɪb|v.|如实转录，誊写下来",
+    "spelling": "ˈspɛlɪŋ|n.|拼写",
+    "confirm": "kənˈfɜːrm|v.|核实确认",
+    "database": "ˈdeɪtəbeɪs|n.|数据库，资料库",
+    "attempt": "əˈtɛmpt|n.|尝试，做题记录",
+    "independently": "ˌɪndɪˈpɛndəntli|adv.|独立自主地，不靠外力地",
+    "cheat sheet": "tʃiːt ʃiːt|n.|小抄，速查参考单（文中指家长陪学指南）",
+    "worked example": "wɜːrkt ɪɡˈzæmpəl|n.|带完整解答步骤的示范例题",
+    "guided": "ˈɡaɪdɪd|adj.|有引导陪伴的",
+    "multiple": "ˈmʌltəpəl|n.|倍数（multiple of ten 指整十数）",
+    "lowercase": "ˈloʊərkeɪs|adj.|小写的",
+    "daga": "ˈdɑːɡɑː|n.|达加（波兰语常见人名，文中练字例句角色）",
+    "gabi": "ˈɡɑːbi|n.|加比（常见昵称，文中练字例句角色）",
+    "blueberry": "ˈbluːbɛri|n.|蓝莓",
+    "dip": "dɪp|v.|向下探出，下沉",
+    "baseline": "ˈbeɪslaɪn|n.|基线，四线三格中的基准底线",
+    "dictation": "dɪkˈteɪʃən|n.|听写练习",
+    "faint": "feɪnt|adj.|浅淡的，微弱的（适合描红）",
+    "trace": "treɪs|v.|描红，临摹描摹",
+    "aloud": "əˈlaʊd|adv.|出声地，朗读地",
+    "spot": "spɑːt|v.|发现，揪出",
+    "searchable": "ˈsɜːrtʃəbəl|adj.|可检索查询的",
+    "separately": "ˈsɛprətli|adv.|单独地，分开地",
+    "sum": "sʌm|n.|算术题，加法求和",
+    "hardly": "ˈhɑːrdli|adv.|几乎不",
+    "plot": "plɑːt|v.|绘制图表，标出曲线",
+    "bar chart": "bɑːr tʃɑːrt|n.|柱状图",
+    "convert": "kənˈvɜːrt|v.|换算，转换",
+    "percentage": "pərˈsɛntɪdʒ|n.|百分比，百分率"
+  },
+  "LEVELS": {
+    "lv1": {
+      "audioDir": "assets/audio/45-lv1",
+      "P": [
+        [
+          "h",
+          "1. Start with a Clear Picture",
+          "一、先看清孩子的情况"
+        ],
+        [
+          "p",
+          "A parent does not need to guess what a child finds hard. I began by asking an AI tutor to help with my son's schoolwork. First, we made two short tests: one for math and one for handwriting. The tests showed both what he knew and where he needed more practice.",
+          "家长不必猜孩子究竟哪里觉得困难。我先请一位 AI 家教帮忙辅导儿子的功课。我们先做了两份简短测试，一份考数学，一份练书写。测试既能看出他已经掌握了什么，也能发现哪些地方还需要练习。"
+        ],
+        [
+          "p",
+          "The results were not all the same. My son could work with numbers up to 20, but he still missed some easy addition and subtraction questions. In writing, he sometimes made lowercase letters backward. These small details gave us a useful starting point. We could practice real needs, not just do more work.",
+          "测试结果并不都是一样的。儿子会处理 20 以内的数字，但仍会做错一些简单的加减法。写字时，他有时会把小写字母写反。这些细节为我们提供了有用的起点。我们可以针对真正需要改进的地方练习，而不是只增加作业量。"
+        ],
+        [
+          "p",
+          "I took a photo of each finished worksheet and sent it to the AI. But I checked the words first. A computer might read a child's “g” as a “d.” If it does, it could mark a right answer as wrong. So the AI had to ask me about unclear letters before it checked the work.",
+          "我把每张做完的练习纸拍下来，发给 AI。不过，我会先检查它读出的文字。电脑可能把孩子写的 g 看成 d。这样一来，正确答案也可能被判错。因此，遇到看不清的字母时，AI 得先问我，再检查答案。"
+        ],
+        [
+          "h",
+          "2. Keep Practice Short and Useful",
+          "二、练习要短，也要有用"
+        ],
+        [
+          "p",
+          "A simple progress log helped us remember what happened each day. I saved the date, score, mistakes, and any hints my son needed. Later, we could compare similar questions from different days. This showed whether he could now solve a problem alone, or whether the same mistake still came back.",
+          "一份简单的进步记录，帮我们记住每天的练习情况。我记录日期、分数、错误，以及儿子需要过哪些提示。之后，我们可以比较不同日期里相似的题目。这样就能看出，他现在能否独立解题，还是同一种错误又出现了。"
+        ],
+        [
+          "p",
+          "Each lesson lasted only 15 minutes. My son used one sheet with room to write, and I used another with answers and helpful questions. We spent three minutes on an example, eight minutes practicing together, and four minutes on a problem he tried alone. Any unfinished work could wait until tomorrow.",
+          "每次练习只持续 15 分钟。儿子用一张留有作答空间的练习纸，我则用另一张，上面有答案和引导问题。我们花三分钟看例题，八分钟一起练习，再用四分钟让他独立试做一道题。没做完的内容可以留到第二天。"
+        ],
+        [
+          "p",
+          "A score alone does not tell the whole story. For example, my son worked out 35 minus 8, and the answer was 27. But I also wanted to know if he did it alone. If he needed help, I wrote down the hints. Next time, we could try a new problem and see what he could do.",
+          "光看分数，并不能了解全部情况。比如，儿子算出了 35 减 8，答案是 27。但我还想知道，他是不是独立完成的。如果他需要帮助，我就把提示记录下来。下次，我们可以换一道新题，看看他能做到哪一步。"
+        ],
+        [
+          "h",
+          "3. Review, Then Choose the Next Step",
+          "三、复习之后，再决定下一步"
+        ],
+        [
+          "p",
+          "We also practiced letters he often mixed up. When he confused “g” and “d,” the AI made short sentences with both letters. First, he looked for which letter went above the writing line and which went below it. Later, we added “p.” He traced letters, wrote some himself, and copied sentences.",
+          "我们还练习了他经常弄混的字母。儿子分不清 g 和 d 时，AI 就用这两个字母编了简短的句子。首先，他要找出哪个字母写到书写线的上方，哪个字母会伸到线的下方。后来，我们又加入 p。他先描字母，再自己写，最后抄写句子。"
+        ],
+        [
+          "p",
+          "Each Saturday, we used a short quiz to review the week's lessons. It included one harder question, but we scored that question separately. If he made a familiar mistake, we tried a different example at the same level. If he worked alone, we could make the next lesson just a little harder.",
+          "每周六，我们会用一份简短测验复习本周的内容。测验中有一道较难的题，但我们单独计算这题的分数。如果他又犯了熟悉的错误，我们就换一道难度相同的题。如果他能独立完成，我们便可以让下一课稍微难一点。"
+        ],
+        [
+          "p",
+          "Over time, my son's home tests showed far fewer mistakes on simple sums. His school grades also improved. A progress chart helped us compare math and handwriting over time. This approach worked because we watched the details, practiced briefly, and checked again. Families can start small, keep clear notes, and choose one next step together.",
+          "一段时间后，儿子在家测验中做错简单加法的次数少多了，学校成绩也有了进步。进步图表能帮助我们长期比较数学和书写情况。这种方法之所以有效，是因为我们留意细节、短时间练习，并再次检查。家长可以从小处开始，做好记录，再一起选定下一步。"
+        ]
+      ],
+      "GRAMMAR": {
+        "1": {
+          "trunk": "I began by asking an AI tutor → 我先请一位 AI 家教帮忙",
+          "parts": [
+            "“begin by doing”表示“先做某事”。by 后面的动词要加 ing。"
+          ]
+        },
+        "3": {
+          "trunk": "I took a photo and sent it to the AI → 我拍了照片并把它发给 AI",
+          "parts": [
+            "句子里有两个动作时，可以用 and 连接。it 指前面提到的练习纸。"
+          ]
+        },
+        "6": {
+          "trunk": "If he needed help, I wrote down the hints → 如果他需要帮助，我就记下提示",
+          "parts": [
+            "If 表示“如果”。前半句说条件，后半句说在这种情况下会做什么。"
+          ]
+        },
+        "9": {
+          "trunk": "Families can start small → 家长可以从小处开始",
+          "parts": [
+            "can 后面要接动词原形，表示“能够”或“可以”。start small 是“从小处开始”。"
+          ]
+        }
+      },
+      "QUIZ": [
+        {
+          "qEn": "Why did the parent check the AI's reading of the worksheet?",
+          "qZh": "家长为什么要检查 AI 对练习纸的识读？",
+          "options": [
+            "The AI might read a letter incorrectly.",
+            "The worksheet had no answers.",
+            "The child wrote too slowly.",
+            "The photo was always too dark."
+          ],
+          "answer": 0,
+          "explainZh": "文章提到，AI 可能把孩子写的 g 看成 d，所以家长要先检查识读结果。"
+        },
+        {
+          "qEn": "How long did each lesson last?",
+          "qZh": "每次练习持续多久？",
+          "options": [
+            "Eight minutes",
+            "Ten minutes",
+            "Fifteen minutes",
+            "Thirty minutes"
+          ],
+          "answer": 2,
+          "explainZh": "文章说每次练习持续 15 分钟。"
+        },
+        {
+          "qEn": "What did the family do if the child made a familiar mistake?",
+          "qZh": "如果孩子又犯了熟悉的错误，家人会怎么做？",
+          "options": [
+            "Stop all practice",
+            "Try a different example at the same level",
+            "Give a much harder test",
+            "Forget the mistake"
+          ],
+          "answer": 1,
+          "explainZh": "文章说他们会换一道难度相同的题，继续练习这个知识点。"
+        }
+      ]
+    },
+    "lv2": {
+      "audioDir": "assets/audio/45-lv2",
+      "P": [
+        [
+          "h",
+          "1. Begin With Evidence, Not Guesswork",
+          "一、从证据出发，而非凭感觉"
+        ],
+        [
+          "p",
+          "When a child’s grades fall, adults may quickly add more homework or repeat the same explanations. Yet extra practice does not always solve the real problem: a learner may understand the idea but make careless errors, or may be unsure how to begin. In this case, a parent used an AI tutor to organize short tests, record mistakes and plan brief lessons. The useful starting point was not a promise of instant success, but a closer look at what the child could actually do.",
+          "孩子成绩下滑时，大人可能会立刻增加作业，或重复讲解同一内容。然而，更多练习未必能解决真正的问题：孩子可能理解了概念，却常因粗心出错；也可能根本不知道如何下手。在这个案例中，一位家长借助人工智能辅导工具安排小测、记录错误，并规划简短课程。有效的起点并非承诺立竿见影，而是仔细了解孩子究竟会做什么。"
+        ],
+        [
+          "p",
+          "The parent first created a simple place to keep schoolwork, test results and notes. Then the AI asked which skills the child was studying and where he felt stuck. This order matters. A tool that begins by asking questions can help a parent focus on a real learning need, while a tool that immediately produces pages of exercises may only create more work. The adult still chooses the goals and checks whether the suggestions fit the child’s class.",
+          "家长首先建立了一个简单的空间，用来保存学校作业、测验结果和观察笔记。随后，人工智能询问孩子正在学习哪些技能，以及他在哪些地方感到困难。这样的顺序很重要。先提问的工具能帮助家长聚焦真实的学习需求；若工具一上来就生成大量练习，可能只会增加负担。学习目标仍由成年人决定，建议是否符合孩子的课程，也需要家长把关。"
+        ],
+        [
+          "p",
+          "Two short tests offered a more useful picture than a general statement such as “math is hard.” The child handled numbers up to 20, but missed some basic addition and subtraction questions. He also sometimes reversed letters when writing. These details pointed to different kinds of support: careful practice with familiar sums and handwriting work that focused on letter shape. A small test does not diagnose a learning difficulty, but it can show what to examine next.",
+          "两份简短测验，比“数学很难”这样的笼统说法更能呈现实际情况。孩子能处理 20 以内的数字，却在一些基础加减题上丢分；写字时，他有时还会把字母写反。这些细节指向不同的支持方式：仔细练习熟悉的算式，并针对字母形状进行书写训练。小测验不能诊断学习障碍，但能提示家长下一步该观察什么。"
+        ],
+        [
+          "h",
+          "2. Make Practice Short, Clear, and Fair",
+          "二、让练习简短、清晰且公平"
+        ],
+        [
+          "p",
+          "The parent kept each lesson to 15 minutes and printed two sheets: one for the child and one for the adult. The child’s page had room to work, while the adult’s page included answers and questions to ask when he got stuck. This division helped the parent guide rather than simply give away answers. A worked example, guided practice and an independent attempt also gave the lesson a clear shape, so the child knew what to expect.",
+          "家长把每节课控制在 15 分钟，并打印两张纸：一张给孩子，一张给成年人。孩子的练习纸留出了演算空间；家长的讲义则附有答案，以及孩子卡住时可以提出的问题。这样的分工让家长能够引导，而不是直接公布答案。示范例题、引导练习和独立尝试也让课程结构清晰，孩子知道接下来会做什么。"
+        ],
+        [
+          "p",
+          "A correct answer alone, however, cannot show how much a child understands. In one problem, 35 people were on a train and eight got off. The answer was 27, but that number did not reveal whether the child worked independently or needed hints. The parent therefore recorded the help given. If the child solved the problem alone, he could explain his method; if not, he could try a similar question with new numbers.",
+          "然而，仅凭答案正确与否，无法看出孩子理解了多少。一道题说，火车上有 35 人，后来 8 人下车，答案是 27。但这个数字并不能说明孩子是独立算出的，还是依靠提示才完成。因此，家长也记录了提供过哪些帮助。若孩子独立解题，他可以讲述自己的方法；若需要帮助，则可以尝试一道数字不同、结构相似的新题。"
+        ],
+        [
+          "p",
+          "Recording hints makes progress easier to judge, although it takes more care than simply counting right answers. A child who completes a problem after two prompts has made an effort, but has not yet shown the same independence as a child who solves it alone. Over time, the parent can compare similar tasks from different days. If the same mistake keeps appearing, practice can target it; if the child works independently, the next lesson can move one small step forward.",
+          "记录提示情况，比单纯统计答对题目要细致，但也更有助于判断进步。孩子在两次提示后完成了题目，说明他付出了努力，却还不能算与独立解题同样熟练。随着记录累积，家长可以比较孩子在不同日期完成的相似任务。如果同类错误反复出现，练习就能针对它；如果孩子已能独立完成，下一节课便可小幅提升难度。"
+        ],
+        [
+          "p",
+          "Handwriting offered another example of focused practice. When the child mixed up lowercase “g” and “d,” the parent used short sentences containing both letters. First, the child identified which letter rose toward the top line and which dropped below the baseline. Later, another letter was added, and the parent checked whether the distinction remained clear in dictation. This approach connected recognition, copying and independent writing instead of asking the child to repeat one isolated shape.",
+          "书写训练也体现了有针对性的练习。孩子混淆小写字母“g”和“d”时，家长安排了同时包含这两个字母的短句。孩子先辨认哪个字母向上伸展至顶线，哪个字母向下探出基线。之后，家长又加入另一个字母，并检查孩子在听写中能否继续分辨。这种方法把识别、抄写和独立书写连在一起，而不是只让孩子机械重复单个字形。"
+        ],
+        [
+          "h",
+          "3. Let Results Guide the Next Step",
+          "三、让结果引导下一步"
+        ],
+        [
+          "p",
+          "A weekly quiz helped the parent decide whether to review or move on. The quiz covered recent lessons and included one harder question, which was scored separately. Keeping that challenge apart mattered: a child could show strong progress on practiced skills without being marked down for a new task. When an old mistake returned, the parent could change the example but keep its difficulty steady. When the child succeeded independently, the next lesson could introduce a modest new challenge.",
+          "每周一次的小测验帮助家长判断该复习还是继续前进。测验涵盖近期课程，并包含一道单独计分的较难题。把挑战题分开处理很重要：孩子可以在练过的技能上展现明显进步，而不必因为一道新题而被扣分。如果旧错误再次出现，家长可以更换例题，同时保持难度不变；如果孩子能独立完成，则可在下一节课加入适度的新挑战。"
+        ],
+        [
+          "p",
+          "A progress log also made it possible to compare early and recent results. The parent reported that the child had once lost points on simple sums but later made very few mistakes on home tests; school grades also improved. Such changes are encouraging, yet they do not prove that AI alone caused the improvement. Practice, adult attention, school teaching and growing confidence may all have played a part. A fair comparison needs dates, scores and notes about whether the tests had similar difficulty.",
+          "进步记录也让家长得以比较早期与近期的成绩。家长说，孩子起初连简单加法也会丢分，后来在家庭测验中几乎不再出错；学校成绩也有所提升。这些变化令人鼓舞，但不能证明进步完全由人工智能带来。持续练习、成人关注、学校教学和信心增长，都可能发挥了作用。要进行公平比较，就需要记录日期、分数，以及测验难度是否相近。"
+        ],
+        [
+          "p",
+          "There are practical limits to this method. AI may misread handwriting, misunderstand a child’s answer or create a question that does not match the school’s teaching. The parent should check any uncertain transcription before grading and avoid treating a generated score as a professional judgment. Family files should also be kept private, with identifying details removed when possible. Used carefully, AI can save preparation time and organize evidence, but the relationship between an adult and child remains central to learning.",
+          "这种方法也有实际局限。人工智能可能看错笔迹、误解孩子的答案，或生成与学校教法不一致的题目。批改之前，家长应核实有疑问的文字识别结果，也不该把机器给出的分数当作专业判断。家庭文件同样需要妥善保管，并尽可能删去身份信息。谨慎使用时，人工智能能够节省备课时间、整理学习证据；但学习的核心，仍是成人与孩子之间的互动。"
+        ],
+        [
+          "p",
+          "The strongest lesson, then, is not that every family needs a sophisticated system or a paid subscription. It is that steady, brief practice works best when adults notice specific needs, give help without taking over and review evidence before choosing what comes next. AI can support each step by drafting worksheets or organizing results, while the parent checks accuracy and the child explains his thinking. Fifteen minutes can be useful when those minutes are focused, humane and connected to a clear goal.",
+          "因此，最重要的启示并非每个家庭都需要复杂系统或付费订阅，而是：当成年人留意具体需求、提供帮助却不包办，并在决定下一步前回顾证据时，持续而简短的练习最有成效。人工智能可以协助拟练习题、整理结果；家长则负责核查准确性，孩子负责讲清思路。只要目标明确、方式体贴且注意力集中，15 分钟也能发挥作用。"
+        ],
+        [
+          "h",
+          "4. Keep the Human at the Center",
+          "四、始终以人为本"
+        ]
+      ],
+      "GRAMMAR": {
+        "1": {
+          "trunk": "The useful starting point was not a promise of instant success, but a closer look at what the child could actually do. → 有效的起点并非承诺立竿见影，而是仔细了解孩子究竟会做什么。",
+          "parts": [
+            "主干：The useful starting point was not ..., but ...（有效的起点不是……而是……）",
+            "宾语从句：what the child could actually do，作介词 at 的宾语。"
+          ]
+        },
+        "2": {
+          "trunk": "A tool that begins by asking questions can help a parent focus on a real learning need. → 先提问的工具能帮助家长聚焦真实的学习需求。",
+          "parts": [
+            "主干：A tool can help a parent focus on a real learning need。",
+            "定语从句：that begins by asking questions，修饰 tool。",
+            "动名词短语：asking questions，作介词 by 的宾语。"
+          ]
+        },
+        "5": {
+          "trunk": "The parent therefore recorded the help given. → 因此，家长也记录了提供过哪些帮助。",
+          "parts": [
+            "主干：The parent recorded the help。",
+            "过去分词短语：given，后置修饰 help，表示“所提供的”。",
+            "宾语从句：whether the child worked independently or needed hints，作 reveal 的宾语（见本段前句）。"
+          ]
+        },
+        "8": {
+          "trunk": "Keeping that challenge apart mattered. → 把挑战题分开处理很重要。",
+          "parts": [
+            "主干：Keeping that challenge apart mattered。",
+            "动名词短语 Keeping that challenge apart 作主语。",
+            "定语从句：which was scored separately，修饰 one harder question（见本段前句）。"
+          ]
+        },
+        "10": {
+          "trunk": "Used carefully, AI can save preparation time and organize evidence. → 谨慎使用时，人工智能能够节省备课时间并整理证据。",
+          "parts": [
+            "主干：AI can save preparation time and organize evidence。",
+            "省略主语和 be 动词的条件状语结构：Used carefully = If it is used carefully。",
+            "并列谓语：can save ... and organize ...。"
+          ]
+        }
+      },
+      "QUIZ": [
+        {
+          "qEn": "Why did the parent record the hints the child needed, as well as his scores?",
+          "qZh": "家长为什么既记录分数，也记录孩子需要的提示？",
+          "options": [
+            "To make every lesson longer",
+            "To judge whether later success showed greater independence",
+            "To replace the school’s own tests",
+            "To prove that AI caused the child’s improvement"
+          ],
+          "answer": 1,
+          "explainZh": "记录提示能区分“在帮助下完成”和“独立完成”，从而更准确地比较孩子是否进步。文章也明确指出，成绩变化不能证明进步完全由人工智能造成。"
+        },
+        {
+          "qEn": "What was the purpose of scoring the harder quiz question separately?",
+          "qZh": "较难的测验题单独计分，目的是什么？",
+          "options": [
+            "To keep new challenges from lowering the score for practiced skills",
+            "To make the weekly quiz easier to grade",
+            "To show that the child had mastered every lesson",
+            "To avoid reviewing earlier mistakes"
+          ],
+          "answer": 0,
+          "explainZh": "较难题代表新的挑战，单独计分可以避免它拉低孩子在已练习内容上的成绩，也让家长更清楚地看到两类表现。"
+        },
+        {
+          "qEn": "Which conclusion best matches the article’s view of AI tutoring?",
+          "qZh": "哪一项最符合文章对人工智能辅导的看法？",
+          "options": [
+            "AI should decide a child’s learning goals without adult input.",
+            "AI is reliable enough to grade unclear handwriting automatically.",
+            "AI can organize practice, but adults must check its work and guide the child.",
+            "A paid AI plan is necessary for meaningful progress."
+          ],
+          "answer": 2,
+          "explainZh": "文章认为人工智能可以帮助准备练习和整理记录，但可能误读笔迹或生成不合适的题目，因此成年人仍须核查并引导学习。付费订阅并非必要条件。"
+        }
+      ]
+    }
+  },
+  "PHRASES": [
+    {
+      "phrase": "get started",
+      "zh": "开始着手",
+      "tip": "常用 get started with，表示开始使用某物。"
+    },
+    {
+      "phrase": "have access to",
+      "zh": "能够访问、使用",
+      "tip": "access 作名词时，后面常接 to。"
+    },
+    {
+      "phrase": "set up",
+      "zh": "建立、搭建",
+      "tip": "可指搭建系统，也可指安排或创办。"
+    },
+    {
+      "phrase": "keep my child’s schoolwork",
+      "zh": "保存、整理孩子的功课",
+      "tip": "keep 可表示保存，也可表示妥善整理。"
+    },
+    {
+      "phrase": "get stuck",
+      "zh": "遇到困难、卡住",
+      "tip": "常说 get stuck on a problem，表示解题卡住。"
+    },
+    {
+      "phrase": "do well on",
+      "zh": "在……方面表现好",
+      "tip": "on 后接考试、题目或任务。"
+    },
+    {
+      "phrase": "lose points",
+      "zh": "丢分",
+      "tip": "考试语境中指因错误而失分。"
+    },
+    {
+      "phrase": "watch for",
+      "zh": "留意、注意",
+      "tip": "watch for 后接需要观察的情况。"
+    },
+    {
+      "phrase": "write backward",
+      "zh": "把字写反",
+      "tip": "backward 在这里表示方向或形状颠倒。"
+    },
+    {
+      "phrase": "exactly as written",
+      "zh": "完全照原样写的",
+      "tip": "exactly 强调一字不改地照原文。"
+    },
+    {
+      "phrase": "read as",
+      "zh": "把……读成",
+      "tip": "这里指 AI 把手写字母识别成另一个字母。"
+    },
+    {
+      "phrase": "mark down",
+      "zh": "扣分",
+      "tip": "常用于因错误或表现不佳而扣分。"
+    },
+    {
+      "phrase": "pull up",
+      "zh": "调出、打开",
+      "tip": "在电脑语境中常指调出文件或资料。"
+    },
+    {
+      "phrase": "keep coming up",
+      "zh": "反复出现",
+      "tip": "常用于问题、错误等一再出现。"
+    },
+    {
+      "phrase": "on his own",
+      "zh": "靠他自己、独立地",
+      "tip": "on one’s own 表示没有他人帮助。"
+    },
+    {
+      "phrase": "work it out",
+      "zh": "想出办法、算出答案",
+      "tip": "可表示通过思考解决问题或算出结果。"
+    },
+    {
+      "phrase": "mix up",
+      "zh": "混淆、弄混",
+      "tip": "mix up A and B 表示把两者搞混。"
+    },
+    {
+      "phrase": "move on",
+      "zh": "继续往前、进入下一步",
+      "tip": "学习语境中常指掌握后继续学新内容。"
+    }
+  ],
+  "GRAMMAR": {
+    "12": {
+      "trunk": "Help me set up a place. → 帮我搭建一个地方。",
+      "parts": [
+        "【主干】Help me 是“帮帮我”；set up a place 说明要帮忙做什么：搭建一个存放功课的地方。",
+        "【if 条件句】If you have access to the folder I’ve selected 表示“如果你能访问我选定的文件夹”。",
+        "【which 修饰】I’ve selected 修饰 folder，说明是“我选定的那个文件夹”；后面 create... 是满足条件后要做的事。",
+        "【两种情况】If we’re just chatting 表示“如果我们只是在聊天”；give me templates 是这种情况下的要求。Start by asking 表示先从提问开始。"
+      ]
+    },
+    "14": {
+      "trunk": "I asked the AI for a math test, a test in our native language and a separate answer key for each. → 我让 AI 提供数学卷、母语卷和各自独立的答案。",
+      "parts": [
+        "【主干】I asked the AI for... 是“我向 AI 要……”；for 后面列出要的东西。",
+        "【并列内容】a math test、a test in our native language 和 a separate answer key 是并列的三项；for each 表示每份试卷各有一份答案。",
+        "【转折】yet 表示“然而”，把儿子在 20 以内数的部分表现好，与简单加减法丢分形成对比。",
+        "【后两句】In the writing exercises 表示“在书写练习中”；he sometimes wrote letters backward 是“他有时会把字母写反”。"
+      ]
+    },
+    "16": {
+      "trunk": "Be my child’s private tutor. → 做我孩子的私人辅导老师。",
+      "parts": [
+        "【主干】Be 是祈使句，省略了主语 you，意思是“请做……”；my child’s private tutor 是“我孩子的私人辅导老师”。",
+        "【Ask me what...】what they’ve been working on 是 Ask me 的内容，意思是“问我他们一直在学什么”。",
+        "【Use my answers...】Use my answers to make... 表示“用我的回答来制作……”；to make 说明使用回答的目的。",
+        "【Tell me what...】what each question tests 和 what to watch for 都是 Tell me 的具体内容：告诉我每题考什么、孩子做题时要留意什么。"
+      ]
+    },
+    "19": {
+      "trunk": "I took a photo or scanned it. → 我拍了照片或扫描了它。",
+      "parts": [
+        "【主干】I took... or scanned it 是两个并列动作：拍照，或者扫描。",
+        "【which 引导的补充】whichever was quicker 表示“哪种更快就用哪种”，补充说明前面两种做法如何选择。",
+        "【it’s worth doing】it’s worth checking... 意为“值得检查……”；before you let the AI grade anything 表示“在你让 AI 批改任何东西之前”。",
+        "【条件和结果】If your kid writes... and the AI reads... 是“如果孩子写了……而 AI 读成……”；guess who gets marked down 是反问式提醒：猜猜最后谁被扣分。"
+      ]
+    },
+    "21": {
+      "trunk": "Transcribe my child’s answers exactly as written. → 请完全照孩子写的样子转录答案。",
+      "parts": [
+        "【主干】Transcribe 是祈使句，省略了 you；my child’s answers 是转录的内容。",
+        "【介词短语】from this photo or scan 说明从哪里转录；exactly as written 表示“完全按原样写的”，强调不能擅自改正。",
+        "【if 条件句】If a character is hard to read，意思是“如果某个字迹难以辨认”；后面的 give... and ask... 是需要采取的做法。",
+        "【先后顺序】Wait for me to confirm... 要先等我确认；Then compare... 表示确认之后再对照答案并列出错误。"
+      ]
+    },
+    "24": {
+      "trunk": "I set up a simple database. → 我建立了一个简单的数据库。",
+      "parts": [
+        "【目的】to see where... 是目的，说明建数据库是为了查看儿子哪些方面在进步、哪些方面仍需帮助。",
+        "【并列对比】where my son was improving 和 where he still needed help 并列，分别表示“在哪些方面进步”和“在哪些方面还需要帮助”。",
+        "【That 指代前文】That let me... 中的 That 指前面 AI 记录信息这件事；pull up an earlier worksheet 是“调出以前的练习卷”。",
+        "【whether 从句】check whether he still needed a hint... 表示“检查他是否仍需要提示”；for the same kind of problem 修饰 hint 的需要，说明是同类题。",
+        "【before 时间关系】I told the AI to read his profile before planning each lesson，意思是我要求 AI 每次备课前先读档案。"
+      ]
+    },
+    "26": {
+      "trunk": "Add the date, score, questions, answers and my notes to the student profile. → 把日期、分数、题目、答案和我的备注加入学生档案。",
+      "parts": [
+        "【主干】Add... to... 是“把……加到……”；句首是祈使句，省略了 you。",
+        "【about any hints】about any hints 修饰 my notes，表示“关于孩子得到哪些提示的备注”。",
+        "【并列指令】Keep、Compare、Show 和 suggest 都是连续的祈使动词，分别要求保留记录、比较题目、举例说明和提出检查建议。",
+        "【what 和 which 从句】what my child can now do independently 与 which mistakes keep coming up 是 Show me 的内容：孩子现在能独立做什么，以及哪些错误反复出现。",
+        "【If 条件句】If there isn’t enough information to compare 是“如果信息不足以比较”；suggest a quick check 是这种情况下的处理办法。"
+      ]
+    },
+    "29": {
+      "trunk": "My son got the exercises. I got the answers and questions. → 儿子拿到练习题，我拿到答案和提示问题。",
+      "parts": [
+        "【对照结构】My son... I... 两句并列对照，强调孩子做练习，家长准备答案和引导问题。",
+        "【省略关系】questions I could ask 相当于 questions that I could ask，意思是“我可以提出的问题”。",
+        "【if 条件句】if he got stuck 修饰 could ask，表示只有在孩子卡住时才可以问这些问题。",
+        "【Even when】Even when I asked... 表示“即使我要求出十页题”；each page was a separate lesson 说明每页仍是一堂独立的课。",
+        "【whatever 从句】whatever was left 指“剩下没做的部分”；could wait until tomorrow 表示可以留到明天。"
+      ]
+    },
+    "31": {
+      "trunk": "Pick one skill. Make two separate printable A4 PDFs. → 选一项技能，制作两份独立的可打印 A4 PDF。",
+      "parts": [
+        "【祈使句】Pick、Make、Give、Include 都是指令，主语 you 省略了。",
+        "【from the student profile】from... 表示从学生档案中挑选技能；with room for answers 修饰 worksheet，表示练习卷上要留答题空间。",
+        "【时间分配】with 3 minutes...、8 minutes... 和 4 minutes... 说明教案中三段活动各用多久。",
+        "【for my child to try】for my child to try a problem alone 表示“留时间让孩子独立试做一道题”；check the answer 与 try 并列。",
+        "【on my sheet】Include... on my sheet 表示把答案和每题的一句引导问题放在家长那张纸上。"
+      ]
+    },
+    "34": {
+      "trunk": "There were 35 people on a train. Eight got off. → 火车上原有 35 人，有 8 人下车。",
+      "parts": [
+        "【主干】There were... 是“有……”的句型；Eight got off 接着说明有八个人下了车。",
+        "【不定式目的】to leave exactly 30 表示“为了让人数正好剩 30”；How many people need to get off 是询问要下去几个人。",
+        "【if 条件句】if he got stuck 表示“如果他卡住了”；to ask 说明小抄给家长准备了可问的问题。",
+        "【could...or...】He could work it out on his own or he could need both hints，表示他可能独立算出，也可能需要两条提示。",
+        "【Either way】意思是“无论哪种情况”；the paper would say 27 指最终答案仍是 27，但单看答卷看不出他是否独立完成。"
+      ]
+    },
+    "36": {
+      "trunk": "Ask me whether they did it independently. → 问我孩子是不是独立完成的。",
+      "parts": [
+        "【第一句】My child just solved... 说明孩子刚做完这道题；just 在这里表示“刚刚”。",
+        "【whether 从句】whether they did it independently 是 Ask me 的提问内容，即“他们是不是独立做出来的”。",
+        "【条件分支】If they did 指“如果他们是独立做的”；If they needed help 指“如果他们需要帮助”。",
+        "【that 修饰 problem】a similar problem... that still requires... 中，that 从句修饰 problem，说明新题虽然数字不同，仍要考查跨过整十数的减法。",
+        "【separate sheet】Keep the hints and answer on a separate sheet for me，表示把提示和答案另放在家长用的纸上。"
+      ]
+    },
+    "39": {
+      "trunk": "I asked the AI for sentences. → 我让 AI 提供一些句子。",
+      "parts": [
+        "【时间从句】When I noticed... 表示“当我注意到……”；后面主句是 I asked the AI，说明发现问题后采取的做法。",
+        "【mixing up】mixing up lowercase “g” and “d” 补充说明儿子容易把哪两个字母弄混。",
+        "【using both】using both 修饰 sentences，意思是“句子中同时用到这两个字母”。",
+        "【关系代词 that】the letter that reaches the top line 中，that 指 letter，说明哪一个字母会到达顶线；后面 the one that dips below... 是并列的另一种描述。",
+        "【时间顺序】The next day、In December 标出后续时间；all three letters came back 表示三个字母后来又在听写中出现。"
+      ]
+    },
+    "44": {
+      "trunk": "The AI built a searchable calendar. I planned a short Saturday quiz. → AI 建立了可搜索的日历，我安排了周六小测。",
+      "parts": [
+        "【from 短语】from his profile and progress log 表示日历依据他的学生档案和进度日志建立。",
+        "【with 补充内容】with one harder question scored separately 补充说明小测的安排：加一道难题，并单独计分。",
+        "【That way】That way 表示“这样一来”，后面说明这种安排带来的效果。",
+        "【how 从句】how he handled something new 是 see 的内容，表示“看他如何应对新题”。",
+        "【without doing】without lowering... 表示“同时不降低……”；on the material we’d practiced 说明被保护的是已练习内容的分数。"
+      ]
+    },
+    "46": {
+      "trunk": "Read the student profile and make a short quiz. → 阅读学生档案并制作一份小测。",
+      "parts": [
+        "【并列指令】Read、make、Add、Wait 和 Record 是连续的祈使动词，主语 you 省略。",
+        "【covering 短语】covering the latest lessons 修饰 quiz，说明小测要覆盖最近学过的内容。",
+        "【if 条件句】If a mistake comes up again，表示“如果同一个错误再次出现”；change... and keep... 是对应的处理要求。",
+        "【If my child manages independently】意思是“如果孩子能独立完成”；suggest one small step up 表示建议小幅增加难度。",
+        "【Wait for me to send】意为“等我发送”；my child’s answers 是 send 的内容。"
+      ]
+    },
+    "51": {
+      "trunk": "Use the recorded scores to make a bar chart. → 用记录的分数制作柱状图。",
+      "parts": [
+        "【to make】表示目的：使用记录分数是为了制作柱状图。",
+        "【连续指令】Put、convert、Show、Mark 和 Leave out 都是祈使句，依次说明图表要怎样整理。",
+        "【date order】Put the tests in date order 表示按日期排列测验；convert each score to a percentage 表示把每个分数换算成百分比。",
+        "【If 条件句】If there isn’t enough information... 表示如果信息不足以公平比较；tell me what else you need 是此时要做的事。",
+        "【what 从句】what else you need 作 tell me 的内容，意思是告诉我还需要什么信息。"
+      ]
+    }
+  },
+  "QUIZ": [
+    {
+      "qEn": "Why did the parent check the AI’s transcript before grading the handwriting?",
+      "qZh": "为什么家长要在 AI 批改手写作业前检查转录稿？",
+      "options": [
+        "To make sure the AI had read the child’s handwriting correctly",
+        "To make the worksheet shorter",
+        "To change the child’s original spelling",
+        "To avoid saving the answers"
+      ],
+      "answer": 0,
+      "explainZh": "原文提醒，AI 可能把孩子写的“g”识别成“d”，造成不该有的扣分，所以要先核对转录稿。"
+    },
+    {
+      "qEn": "What did the example of the answer “27” show?",
+      "qZh": "“27”这个例子说明了什么？",
+      "options": [
+        "A correct answer always proves the child understood the method.",
+        "The written answer alone cannot show whether the child solved it independently.",
+        "The child should always receive both hints.",
+        "The parent should give harder questions every day."
+      ],
+      "answer": 1,
+      "explainZh": "孩子可能独立算出 27，也可能靠两条提示算出；只看卷面答案无法判断他是否独立完成。"
+    },
+    {
+      "qEn": "How did the parent decide when to change the practice or make it harder?",
+      "qZh": "家长怎样决定继续巩固还是增加难度？",
+      "options": [
+        "Change the example at random and always increase the difficulty.",
+        "Stop reviewing after one correct answer.",
+        "If a mistake returned, use a different example at the same difficulty; if the child managed alone, move up a little.",
+        "Use only the hardest question to judge progress."
+      ],
+      "answer": 2,
+      "explainZh": "原文的做法是：错误再次出现时换例题并保持难度；若孩子能独立完成，就小幅提高一步。"
+    }
+  ]
+}

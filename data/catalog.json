@@ -262,5 +262,17 @@
     "slug": "the-mechanics-of-attention",
     "file": "44-the-mechanics-of-attention.html",
     "dataFile": "44-the-mechanics-of-attention.json"
+  },
+  {
+    "num": "45",
+    "slug": "how-i-used-ai-to-help-my-kid-get-better-grades",
+    "file": "45-how-i-used-ai-to-help-my-kid-get-better-grades.html",
+    "dataFile": "45-how-i-used-ai-to-help-my-kid-get-better-grades.json"
+  },
+  {
+    "num": "46",
+    "slug": "how-to-1000x-your-2027",
+    "file": "46-how-to-1000x-your-2027.html",
+    "dataFile": "46-how-to-1000x-your-2027.json"
   }
 ]
