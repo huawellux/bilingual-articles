@@ -1,0 +1,756 @@
+{
+  "num": "49",
+  "slug": "a-golden-age-for-the-living",
+  "file": "49-a-golden-age-for-the-living.html",
+  "titleZh": "为活在当下的人缔造黄金时代：文艺复兴给 AI 时代的五条启示",
+  "titleEn": "A Golden Age for the Living",
+  "author": "Satya Nadella（@satyanadella）",
+  "metaAuthor": "作者：Satya Nadella（@satyanadella） · 发布于 2026年12月27日 23:39（北京时间，UTC+8） · ",
+  "origUrl": "https://x.com/satyanadella/status/2137211713187713495",
+  "linkText": "查看 X 原文",
+  "tag": "AI 思辨 · 微软 CEO 从文艺复兴汲取的五条时代启示",
+  "tokenMinLen": 2,
+  "audioDir": "assets/audio/49",
+  "P": [
+    [
+      "lead",
+      "I've been reading Ada Palmer's Inventing the Renaissance: The Myth of a Golden Age. It has me reflecting on how the age of AI will be remembered and, more importantly, how it is being lived.",
+      "最近我一直在读历史学者艾达·帕尔默（Ada Palmer）的《发明文艺复兴：黄金时代的神话》。这本书促使我反复思索：人工智能时代将来会被历史如何铭记；更要紧的是，身处其中的人们眼下究竟活得怎样。",
+      ""
+    ],
+    [
+      "p",
+      "Palmer recounts how, in 1506, a friend wrote to Machiavelli urging him to keep writing his history of the decade they had just lived through so those who came after would know how bad it had been. As a reminder, this was the decade of Michelangelo's David and Leonardo's Mona Lisa! But plague kept returning, and wars kept getting bloodier.",
+      "帕尔默在书中记述了这样一件事：1506 年，一位友人致信马基雅维利，力劝他继续把两人刚刚熬过的那十年写进史书，好让后来人知道那段岁月究竟有多糟糕。顺带一提，那恰恰是米开朗琪罗雕出《大卫》、达·芬奇绘就《蒙娜丽莎》的十年！可现实里，瘟疫卷土重来，战火也愈发惨烈。",
+      ""
+    ],
+    [
+      "lead",
+      "In Palmer’s words, \"a time that left us golden treasures was not necessarily a golden time to be alive.\"",
+      "用帕尔默的话说：“一个为我们留下璀璨瑰宝的时代，对活在当时的人来说，未必就是黄金时代。”",
+      ""
+    ],
+    [
+      "p",
+      "Petrarch, the fourteenth-century poet who helped set the Renaissance movement in motion, wrote of his own age:",
+      "十四世纪诗人彼特拉克曾一手推开了文艺复兴的序幕，可他写到自己所处的年代时，却如此感叹：",
+      ""
+    ],
+    [
+      "p",
+      "\"My fate is to live amid varied and confusing storms. But for you perhaps, if as I hope and wish you will live long after me, there will follow a better age. This sleep of forgetfulness will not last for ever. When the darkness has been dispersed, our descendants can come again in the former pure radiance.\"",
+      "“我的宿命，便是活在纷乱莫测的风暴之中。但于你而言——倘若如我所期盼祝愿的那样，你能在我身后长久存世——或许会迎来一个更好的时代。这场遗忘的沉睡不会永远持续。待阴霾散尽，我们的后人终将重返往昔那片纯粹的光辉。”",
+      ""
+    ],
+    [
+      "lead",
+      "The man often credited with starting the Renaissance believed he was living in the dark.",
+      "这位常被尊为文艺复兴先驱的人物，当年却深信自己正身处漫漫长夜。",
+      ""
+    ],
+    [
+      "p",
+      "Palmer writes that whether the Renaissance looked like a golden age very much depended on whose account you read. I'll admit now that my own account of this AI moment changes by the day. While often the scaling laws feel like they're handing us superpowers, I sometimes catch myself wondering whether any of this will actually leave people better off.",
+      "帕尔默写道，文艺复兴看上去究竟算不算黄金时代，很大程度上取决于你读的是谁的记述。如今我也坦承，就连我自己对当下这个 AI 时代的感受，也在日日变化。很多时候，规模定律（Scaling Laws）仿佛正把超能力亲手递到我们掌中；可有时我也会猛然自问：这一切究竟能不能让普通人的生活真正变得更好？",
+      ""
+    ],
+    [
+      "p",
+      "Historians may one day look back and call this the golden age of AI. But what good is it to build the technological equivalents of the David and the Mona Lisa if people living through this era write letters like the one to Machiavelli?",
+      "历史学家有朝一日或许会回望今天，称之为人工智能的黄金时代。可如果活在这个时代里的人们，写下的却尽是寄给马基雅维利那样的叹息之信，哪怕我们造出了科技版的《大卫》与《蒙娜丽莎》，又有什么意义呢？",
+      ""
+    ],
+    [
+      "lead",
+      "Our ambition should be not simply to create things that future generations marvel at, but to improve the lives of the people who are here now.",
+      "我们的抱负，不该仅仅是创造令后世叹为观止的杰作，更在于切实改善此时此刻活在世间之人的生活。",
+      ""
+    ],
+    [
+      "p",
+      "There are lessons in the Renaissance that can inform the choices we make today:",
+      "文艺复兴的历史中蕴含着诸多镜鉴，足以为我们今天的抉择指明方向：",
+      ""
+    ],
+    [
+      "h",
+      "Shorten the lag from invention to impact.",
+      "一、缩短从技术发明到现实影响的时滞",
+      ""
+    ],
+    [
+      "p",
+      "Gutenberg pioneered printing with movable metal type in Europe. But as Palmer explains, the economics of printing only began to work decades later, once printers found ways to reach readers scattered across Europe, from the merchant ships leaving Venice to the book fairs of Frankfurt. With AI, we have an opportunity to compress that lag. Unlike Gutenberg, we inherit the distribution: the cloud, the PC, the phone. What we have to rethink is how work gets done. AI's equivalent of those shipping routes and book fairs is the skills to use AI well, and products that will give us agency to change the work artifacts and workflows and reorganize our firms and economy. This is why I keep returning to the two frontiers – the frontier of building intelligence and the frontier of building with intelligence. How quickly we advance the second will determine how widely the benefits of the first are felt.",
+      "古腾堡率先在欧洲开创了金属活字印刷术。但正如帕尔默所阐释的，印刷业的商业闭环直到几十年后才真正跑通——那是在印刷商摸索出如何触达散落全欧的读者之后，靠的正是从威尼斯扬帆起航的商船，以及法兰克福的图书博览会。到了 AI 时代，我们有机会大幅压缩这段时滞。与古腾堡不同，我们天生就继承了现成的分发网络：云计算、个人电脑与智能手机。我们真正需要重新构想的，是工作本身该如何开展。对 AI 而言，当年那些海运商道与书展的当代对应物，就是善用 AI 的能力，以及能够赋予我们自主权的产品——让人们得以重塑工作产出与流程，进而重组企业乃至整个经济体系。正因如此，我反复强调“两条前沿”：一是打造智能的前沿，二是借助智能来创造的前沿。我们在第二条前沿上推进得有多快，将决定第一条前沿的红利能惠及多广的人群。",
+      ""
+    ],
+    [
+      "h",
+      "Measure progress by outcomes, not benchmarks.",
+      "二、用真实成效衡量进步，而非基准跑分",
+      ""
+    ],
+    [
+      "p",
+      "Petrarch and his friends believed that the classical education that had shaped Cicero could produce a generation of rulers who would put the public good first. The hope was that they would become \"virtuous by osmosis,\" Palmer explains. It’s why Europe invested in manuscripts, libraries, and tutors, but among the beneficiaries of that education was Cesare Borgia, who grew up reading Cicero and Plato but nonetheless became one of the most ruthless figures of the Renaissance. We have our own version of the osmosis theory today in the belief that pouring fortunes into more capable models alone will produce better societies. It won't! That’s why we need to measure progress not just against model benchmarks of intelligence but against the real challenges facing people and planet.",
+      "彼特拉克和他的朋友们曾深信，当年塑造出西塞罗的那套古典教育，同样能培养出一代将公共福祉置于首位的统治者。帕尔默解释说，他们指望这些人在耳濡目染中自然修成美德。欧洲为此斥巨资搜集手稿、兴建图书馆、礼聘名师；可这套教育的受益者之中，却走出了切萨雷·博尔贾——他自幼研读西塞罗与柏拉图，最终却成了文艺复兴时期最心狠手辣的人物之一。今天的我们也有一套如出一辙的“耳濡目染论”，以为只要把巨额财富一股脑砸向更强大的模型，就能自动催生更美好的社会。绝不会如此！正因如此，衡量进步不能只盯着模型的智能基准跑分，更要对照人类与地球眼下面临的真实难题。",
+      ""
+    ],
+    [
+      "h",
+      "Keep authority with people.",
+      "三、把主导权牢牢留在人手中",
+      ""
+    ],
+    [
+      "p",
+      "Renaissance city-states hired condottieri, mercenary captains who sold their skill by contract. Machiavelli warned such forces were dangerous because their loyalty was never guaranteed. Francesco Sforza was hired to defend Milan and ended up ruling it. As we deploy AI, we should treat models and agents as insider risks, because any sufficiently capable actor with access to important systems can make mistakes or be compromised. We need to separate the supply of intelligence from the authority over it, with controls that sit outside the model, as well as every agent with its own identity, access limited to what the task requires, a human-readable record of what it did, and an emergency brake anyone authorized can pull. We can't outsource responsibility for what intelligence does on our behalf.",
+      "文艺复兴时期的意大利城邦惯于雇佣“雇佣兵队长”（condottieri）——靠一纸契约出卖武艺的职业军阀。马基雅维利曾警告，这股力量极其危险，因为他们的忠诚从来没有保障。弗朗切斯科·斯福尔扎起初受雇保卫米兰，结果反客为主，成了米兰的统治者。如今在部署 AI 时，我们也应当把模型与智能体视作“内部风险”，因为只要某个行动者能力足够强、又能接入核心系统，就难免犯错或遭人劫持。我们必须将“智能的供给”与“对智能的支配权”彻底分离：把管控机制设在模型外部，同时为每个智能体配备独立身份、将权限严格限定在任务所需范围内、保留人类可读的操作记录，并装上一道凡获授权者皆可拉下的紧急制动闸。对于智能代我们所行之事，人类绝不能把责任外包出去。",
+      ""
+    ],
+    [
+      "h",
+      "Build institutions that learn.",
+      "四、打造具备持续学习能力的制度与机构",
+      ""
+    ],
+    [
+      "p",
+      "Print was the general-purpose technology of its time, and it brought its own anxieties, many of them justified. One response was to restrict knowledge, as the Church did with its Index of Prohibited Books. Francis Bacon, on the other hand, encouraged people to test ideas and share what they found so others could build on them. Palmer describes how Bacon’s ideas helped inspire the founding of the Royal Society in London in 1660, a scientific academy whose members conducted experiments, debated the results, and shared their findings. A few years later, the Society adopted a motto I particularly like: Nullius in verba. \"Take nobody’s word for it.\" We can’t govern by prophecy or panic. We need the same spirit of systematic inquiry and learning that motivated Bacon. That's what was behind the five steps we laid out earlier this month, including a proposal to apply the lessons from AI incidents to how we evaluate and safeguard future systems. We won't get everything right the first time. We need institutions whose capacity to learn grows alongside the capabilities of the technology itself.",
+      "印刷术是那个时代的通用技术，同样引发了诸多焦虑，其中不少确有道理。一种应对方式是封锁知识，就像教会颁布《禁书目录》所做的那样。弗朗西斯·培根则走了另一条路：他鼓励人们检验各种设想，并将发现公之于众，让后来者得以在此基础上继续攀登。帕尔默讲述道，正是培根的思想，促成了 1660 年伦敦英国皇家学会的诞生——在这座科学殿堂里，学者们动手实验、辩论结果、共享发现。几年后，学会采纳了一句我格外喜爱的格言：Nullius in verba，意为“不轻信一家之言”。我们不能靠预言或恐慌来治理技术，而需要像培根那样秉持系统探究与持续学习的精神。这也是我们本月初提出五项举措的初衷，其中包括提议将 AI 安全事件的教训，直接沉淀到未来系统的评估与防护机制之中。我们不可能第一次就把所有事做对；我们真正需要的，是学习能力能与技术能力同步成长的制度与机构。",
+      ""
+    ],
+    [
+      "h",
+      "Collaborate across borders.",
+      "五、跨越国界，坚持对话与协作",
+      ""
+    ],
+    [
+      "p",
+      "In 1479, Lorenzo de’ Medici traveled to Naples to negotiate with the very king who had been waging war against Florence. The king’s daughter-in-law, Ippolita Maria Sforza (also Francesco’s daughter), helped make those negotiations possible. Palmer credits her with helping preserve a fragile peace among the Italian states. The value of diplomacy is often measured in what never happens. Even as nations compete to realize the benefits of AI, we need to always keep talking so we can agree on how to manage cross-border risks before a crisis forces us to, similar to how we approach aviation and incident data.",
+      "1479 年，洛伦佐·德·美第奇亲赴那不勒斯，与那个一直对佛罗伦萨大动干戈的国王展开谈判。国王的儿媳伊波利塔·玛丽亚·斯福尔扎（也是弗朗切斯科的女儿）从中斡旋，促成了这场和谈。帕尔默高度赞誉她为维系意大利各邦之间脆弱的和平立下大功。外交的价值，往往体现在那些最终“没有发生”的灾祸之中。即便各国正竞相争夺 AI 带来的发展红利，我们也必须始终保持对话，在危机倒逼之前就跨境风险的管控达成共识——就像国际社会在航空安全与事故数据共享上所做的那样。",
+      ""
+    ],
+    [
+      "p",
+      "Around 1490, about a decade after his journey to Naples, Medici wrote a carnival song that is still quoted today:",
+      "大约在 1490 年，也就是那不勒斯之行十年后，美第奇写下一首至今仍被人频频引用的狂欢节歌谣：",
+      ""
+    ],
+    [
+      "p",
+      "How lovely youth is, and how fast it flies. Whoever would be happy, be happy now. Of tomorrow there is no certainty.",
+      "“青春何其美好，又何其转瞬即逝。凡愿得欢愉者，此刻便当尽兴；至于明日，一切皆无定数。”",
+      ""
+    ],
+    [
+      "lead",
+      "Medici's answer to an uncertain tomorrow was to seize today. Ours should be to give people more say over their tomorrows. Golden ages feel golden to the people who have agency in them.",
+      "面对充满变数的明天，美第奇给出的答案是及时行乐、抓住当下；而我们的答案，应当是赋予人们对自身明天更多的话语权。只有对掌握了自主权的人来说，黄金时代才会真正熠熠生辉。",
+      ""
+    ],
+    [
+      "cap",
+      "I’ve drawn extensively on Palmer’s book for the historical examples in this essay. Her conversation with Dwarkesh Patel is well worth a listen, and you can find the book itself here.",
+      "注：本文的历史案例大量取材自帕尔默的这本著作。她与 Dwarkesh Patel 的播客对谈非常值得一听，芝加哥大学出版社的原书页面亦见原文链接。",
+      ""
+    ]
+  ],
+  "G": {
+    "renaissance": "ˌrɛnəˈsɑːns|n.|文艺复兴（14至17世纪欧洲思想文化革新运动）",
+    "myth": "mɪθ|n.|神话，广为流传的迷思",
+    "recount": "rɪˈkaʊnt|v.|记述，娓娓道来",
+    "decade": "ˈdɛkeɪd|n.|十年",
+    "plague": "pleɪɡ|n.|瘟疫，鼠疫",
+    "treasure": "ˈtrɛʒər|n.|瑰宝，珍宝",
+    "amid": "əˈmɪd|prep.|在……之中，身处……当中",
+    "forgetfulness": "fərˈɡɛtfəlnəs|n.|遗忘，沉睡般的蒙昧",
+    "disperse": "dɪˈspɜːrs|v.|驱散，消散",
+    "descendant": "dɪˈsɛndənt|n.|后代，后人",
+    "radiance": "ˈreɪdiəns|n.|光辉，灿烂光芒",
+    "credit": "ˈkrɛdɪt|v.|把（功绩）归于，尊为",
+    "account": "əˈkaʊnt|n.|记述，叙述，视角",
+    "scaling": "ˈskeɪlɪŋ|n.|规模扩张（scaling laws 指大模型规模定律）",
+    "equivalent": "ɪˈkwɪvələnt|n.|对应物，同等事物",
+    "ambition": "æmˈbɪʃən|n.|抱负，宏愿",
+    "marvel": "ˈmɑːrvəl|v.|惊叹，叹为观止",
+    "inform": "ɪnˈfɔːrm|v.|启迪，为……提供决策依据",
+    "lag": "læɡ|n.|时滞，滞后期",
+    "pioneer": "ˌpaɪəˈnɪr|v.|开创，率先探索",
+    "movable": "ˈmuːvəbəl|adj.|可移动的（movable type 指活字）",
+    "scattered": "ˈskætərd|adj.|散落各处的，分散的",
+    "merchant": "ˈmɜːrtʃənt|n./adj.|商人；商用的（merchant ship 指商船）",
+    "compress": "kəmˈprɛs|v.|压缩，缩短",
+    "inherit": "ɪnˈhɛrɪt|v.|继承，承接",
+    "distribution": "ˌdɪstrəˈbjuːʃən|n.|分发网络，传播渠道",
+    "agency": "ˈeɪdʒənsi|n.|自主权，能动性，掌控感",
+    "artifact": "ˈɑːrtəfækt|n.|工作产出物，人工制品",
+    "workflow": "ˈwɜːrkfloʊ|n.|工作流程",
+    "frontier": "frʌnˈtɪr|n.|前沿，疆界",
+    "outcome": "ˈaʊtkʌm|n.|真实成效，实际结果",
+    "benchmark": "ˈbɛntʃmɑːrk|n.|基准测试，跑分标尺",
+    "virtuous": "ˈvɜːrtʃuəs|adj.|有美德的，品德高尚的",
+    "osmosis": "ɑːzˈmoʊsɪs|n.|渗透作用；耳濡目染、潜移默化",
+    "manuscript": "ˈmænjuskrɪpt|n.|手稿，古抄本",
+    "beneficiary": "ˌbɛnəˈfɪʃiˌɛri|n.|受益者",
+    "ruthless": "ˈruːθləs|adj.|冷酷无情的，心狠手辣的",
+    "authority": "əˈθɔːrəti|n.|支配权，主导权，权威",
+    "city-state": "ˈsɪti steɪt|n.|城邦",
+    "condottieri": "ˌkɑːndɒtˈjɛəri|n.|雇佣兵队长（文艺复兴时期意大利职业雇佣军首领）",
+    "mercenary": "ˈmɜːrsəˌnɛri|adj./n.|雇佣兵的；唯利是图者",
+    "loyalty": "ˈlɔɪəlti|n.|忠诚，忠心",
+    "deploy": "dɪˈplɔɪ|v.|部署，投入使用",
+    "insider": "ɪnˈsaɪdər|n./adj.|内部人员；内部（风险）",
+    "compromise": "ˈkɑːmprəmaɪz|v.|使受损，遭劫持或攻破",
+    "brake": "breɪk|n.|制动闸，刹车",
+    "outsource": "ˈaʊtsɔːrs|v.|外包，转嫁给外部",
+    "general-purpose": "ˌdʒɛnərəl ˈpɜːrpəs|adj.|通用的，跨行业赋能的",
+    "anxiety": "æŋˈzaɪəti|n.|焦虑，忧虑",
+    "justified": "ˈdʒʌstəfaɪd|adj.|有正当理由的，确有道理的",
+    "prohibited": "proʊˈhɪbɪtɪd|adj.|被禁止的，查禁的",
+    "motto": "ˈmɑːtoʊ|n.|格言，座右铭",
+    "prophecy": "ˈprɑːfəsi|n.|预言，臆断",
+    "panic": "ˈpænɪk|n.|恐慌，惊慌",
+    "systematic": "ˌsɪstəˈmætɪk|adj.|系统性的，有条理的",
+    "inquiry": "ɪnˈkwaɪəri|n.|探究，调查研究",
+    "safeguard": "ˈseɪfɡɑːrd|v.|防护，保障安全",
+    "negotiate": "nɪˈɡoʊʃieɪt|v.|谈判，磋商",
+    "wage": "weɪdʒ|v.|发动，开展（战争等）",
+    "fragile": "ˈfrædʒəl|adj.|脆弱的，易碎的",
+    "diplomacy": "dɪˈploʊməsi|n.|外交，外交斡旋",
+    "aviation": "ˌeɪviˈeɪʃən|n.|航空，民航业",
+    "incident": "ˈɪnsɪdənt|n.|安全事件，事故",
+    "carnival": "ˈkɑːrnɪvəl|n.|狂欢节，嘉年华",
+    "certainty": "ˈsɜːrtənti|n.|确定性，必然性",
+    "seize": "siːz|v.|抓住，把握",
+    "extensively": "ɪkˈstɛnsɪvli|adv.|广泛地，大量地"
+  },
+  "LEVELS": {
+    "lv1": {
+      "audioDir": "assets/audio/49-lv1",
+      "P": [
+        [
+          "h",
+          "1. A Golden Age for Whom?",
+          "一、谁的黄金时代？"
+        ],
+        [
+          "p",
+          "Today, people often speak of artificial intelligence, or AI, as a new age of wonder. It can help us do things that once seemed impossible. But a time that creates great works is not always a good time to live through. The important question is not only what we build, but how people feel today.",
+          "如今，人们常把人工智能称为一个充满奇迹的新时代。它能帮助我们完成过去看似不可能的事。但一个能创造伟大成果的时代，不一定是生活其中的好时代。重要的不只是我们创造了什么，还有今天的人们过得怎么样。"
+        ],
+        [
+          "p",
+          "During the Renaissance, artists made famous works like Michelangelo’s David and Leonardo’s Mona Lisa. Yet people also faced sickness and bloody wars. The poet Petrarch thought his own time was dark, even though later people praised it. A golden age, then, may look bright to future readers but feel hard to those living in it.",
+          "文艺复兴时期，艺术家创作了米开朗基罗的《大卫》和达·芬奇的《蒙娜丽莎》等名作。然而，人们也要面对疾病和残酷的战争。诗人彼特拉克觉得自己的时代很黑暗，尽管后人赞美那个时代。所以，黄金时代在未来读者眼中也许光彩夺目，对身处其中的人来说却可能十分艰难。"
+        ],
+        [
+          "h",
+          "2. Make New Ideas Help Sooner",
+          "二、让新想法更快造福人们"
+        ],
+        [
+          "p",
+          "The printing press changed Europe, but its benefits took many years to reach people. Printers had to find ways to send books to readers in different cities. AI already has a fast path into homes and workplaces through phones and computers. The harder task is helping people learn to use it in useful, everyday work.",
+          "印刷机改变了欧洲，但它的好处过了许多年才传到人们身边。印刷商必须找到办法，把书送到不同城市的读者手中。如今，人工智能能通过手机和电脑快速进入家庭和工作场所。更难的是帮助人们学会在日常工作中用好它。"
+        ],
+        [
+          "p",
+          "We should also ask whether AI makes life better, not only whether it passes a test. Long ago, people hoped that studying wise books would make leaders good. But a ruler named Cesare Borgia read famous writers and still treated people cruelly. Learning and powerful tools do not make a society fair by themselves. We must check real results.",
+          "我们还应该问，人工智能是否让生活变好，而不只是问它能不能通过测试。很久以前，人们希望学习先贤著作能让统治者变好。但一位名叫切萨雷·博尔吉亚的统治者读过名家作品，待人仍然残酷。学习和强大的工具不会自动让社会公平。我们必须检查真实的结果。"
+        ],
+        [
+          "h",
+          "3. Keep People in Charge",
+          "三、让人们掌握决定权"
+        ],
+        [
+          "p",
+          "In Renaissance Italy, cities paid soldiers to protect them. But one soldier, Francesco Sforza, was hired to defend Milan and later took control of it. This story reminds us that a helper can gain too much power. AI tools can also make mistakes or be used in harmful ways if they can reach important systems.",
+          "文艺复兴时期的意大利城邦会雇用士兵保护自己。但有个名叫弗朗切斯科·斯福尔扎的士兵，受雇保卫米兰，后来却控制了这座城市。这个故事提醒我们，帮手可能会获得过多权力。如果人工智能工具能够接触重要系统，也可能犯错或被用来做坏事。"
+        ],
+        [
+          "p",
+          "People should decide what AI is allowed to do. Each tool needs only the access it needs for its job, and people should be able to read a record of its actions. There should also be a stop button for trusted workers. We cannot hand over our duty to machines; people must stay responsible for their choices.",
+          "人工智能能做什么，应该由人来决定。每个工具只需要获得完成任务所需的权限，人们也应该能看懂它的行动记录。还要有一个停止按钮，供受信任的工作人员使用。我们不能把责任交给机器；人们必须继续为自己的选择负责。"
+        ],
+        [
+          "h",
+          "4. Learn Together, Across Borders",
+          "四、跨越边界，共同学习"
+        ],
+        [
+          "p",
+          "When printing spread, some people wanted to block books they feared. Francis Bacon offered another way: test ideas, share what you learn, and let others build on it. This spirit helped inspire a group of scientists in London. Their motto meant, “Do not just believe someone; check the facts.” We need groups that learn from AI mistakes, too.",
+          "印刷术传播时，有些人想封锁自己害怕的书籍。弗朗西斯·培根提出了另一种办法：检验想法，分享所得，让其他人接着探索。这种精神启发了伦敦的一群科学家。他们的格言意思是：“不要只听别人说，要亲自查证。”我们也需要能从人工智能错误中学习的团体。"
+        ],
+        [
+          "p",
+          "AI can affect people in many countries, so countries need to keep talking. In the past, Lorenzo de’ Medici met a rival king to help protect peace. Today, talks can help nations share safety lessons before a crisis. We cannot know exactly what tomorrow will bring. We can give people more power to shape it, starting now.",
+          "人工智能会影响许多国家的人，因此各国需要保持沟通。过去，洛伦佐·德·美第奇曾会见敌对国王，努力维护和平。今天，各国可以在危机发生前通过对话分享安全经验。我们无法确知明天会带来什么，但可以从现在开始，让人们更有能力塑造未来。"
+        ]
+      ],
+      "GRAMMAR": {
+        "1": {
+          "trunk": "The important question is not only what we build → 重要的问题不只是我们创造什么",
+          "parts": [
+            "not only...but...表示“不仅……而且……”，这里后面接 how people feel，说明还要关心人们的感受。"
+          ]
+        },
+        "4": {
+          "trunk": "Printers had to find ways → 印刷商必须想办法",
+          "parts": [
+            "had to 后面接动词原形，表示过去“不得不”或“必须”做某事。"
+          ]
+        },
+        "8": {
+          "trunk": "People should decide → 人们应该决定",
+          "parts": [
+            "should 后面接动词原形，表示“应该”。what AI is allowed to do 是 decide 的内容，也就是“人工智能可以做什么”。"
+          ]
+        },
+        "10": {
+          "trunk": "We need groups → 我们需要一些团体",
+          "parts": [
+            "that learn from AI mistakes 是修饰 groups 的部分，意思是“从人工智能错误中学习的团体”。"
+          ]
+        }
+      },
+      "QUIZ": [
+        {
+          "qEn": "Why did printing take time to help many people?",
+          "qZh": "为什么印刷术过了许多年才惠及许多人？",
+          "options": [
+            "Printers had to find ways to send books to readers.",
+            "People did not want to read books.",
+            "Books could only be made in Italy.",
+            "The phones were too slow."
+          ],
+          "answer": 0,
+          "explainZh": "文章说，印刷商需要找到把书送到不同城市读者手中的办法。"
+        },
+        {
+          "qEn": "What lesson does the story of Francesco Sforza teach?",
+          "qZh": "弗朗切斯科·斯福尔扎的故事说明了什么？",
+          "options": [
+            "Soldiers should write books.",
+            "A helper may gain too much power.",
+            "Cities should stop talking.",
+            "AI tools never make mistakes."
+          ],
+          "answer": 1,
+          "explainZh": "斯福尔扎受雇保卫米兰，后来却控制了这座城市，说明帮手可能获得过多权力。"
+        },
+        {
+          "qEn": "What should countries do about AI safety?",
+          "qZh": "各国应该如何应对人工智能安全问题？",
+          "options": [
+            "Wait until a crisis happens.",
+            "Stop all talks about AI.",
+            "Share safety lessons before a crisis.",
+            "Let machines make every choice."
+          ],
+          "answer": 2,
+          "explainZh": "文章建议各国在危机发生前保持沟通并分享安全经验。"
+        }
+      ]
+    },
+    "lv2": {
+      "audioDir": "assets/audio/49-lv2",
+      "P": [
+        [
+          "h",
+          "1. A Golden Age for Whom?",
+          "一、黄金时代属于谁？"
+        ],
+        [
+          "p",
+          "When people imagine the Renaissance, they often picture Michelangelo’s David or Leonardo’s Mona Lisa. Yet Ada Palmer’s book reminds us that great art does not prove that ordinary life was good. In 1506, a friend urged Machiavelli to record the troubled decade they had just lived through. Plague returned, and wars grew more violent, even as remarkable works were being made. A time can leave golden treasures without feeling golden to its people.",
+          "人们想象文艺复兴时，常会想到米开朗琪罗的《大卫》或达·芬奇的《蒙娜丽莎》。然而，艾达·帕尔默的书提醒我们，伟大的艺术并不能证明普通人的生活美好。1506年，一位朋友敦促马基雅维利记录他们刚刚经历的动荡十年。瘟疫卷土重来，战争愈演愈烈，杰出的艺术作品却也在此时诞生。一个时代可以留下黄金般的珍宝，却未必让身处其中的人觉得它美好。"
+        ],
+        [
+          "p",
+          "Petrarch, the poet who helped inspire the Renaissance, also thought his own age was dark. He hoped that people living after him would see a brighter future, once the “sleep of forgetfulness” had passed. His words offer a useful warning for the age of artificial intelligence. Future historians may praise our inventions, but we should also ask a harder question: are these changes making life better for the people who are living through them now?",
+          "推动文艺复兴兴起的诗人彼特拉克，也认为自己的时代一片黑暗。他盼望后人能迎来更光明的未来，等“遗忘的沉睡”结束后，重新看见清澈的光亮。他的话为人工智能时代提供了有益的警示。未来的历史学家或许会赞美我们的发明，但我们还应追问一个更难的问题：这些变化是否正在改善当下人们的生活？"
+        ],
+        [
+          "h",
+          "2. Turn Inventions into Real Benefits",
+          "二、让发明转化为真实益处"
+        ],
+        [
+          "p",
+          "The first lesson is to shorten the time between invention and impact. Gutenberg’s movable-type printing press changed how books could be made, but its business only grew when printers learned to reach readers across Europe. Ships, book fairs, and new ways of selling connected the technology with people who could use it. An invention, however powerful, cannot improve many lives if it stays distant from daily work and ordinary users.",
+          "第一条启示，是缩短发明问世与它产生实际影响之间的时间。古腾堡的活字印刷术改变了书籍的生产方式，但直到印刷商学会将书送到欧洲各地的读者手中，这门生意才真正发展起来。船只、书展和新的销售方式，让技术与使用者连接起来。无论一项发明多么强大，如果它远离日常工作和普通用户，就难以改善许多人的生活。"
+        ],
+        [
+          "p",
+          "AI begins with an advantage that Gutenberg did not have: the cloud, personal computers, and phones already form a vast delivery network. The remaining challenge is helping people use the technology well and redesigning the tasks they do. Useful tools should give workers a real say in changing their workflows, rather than simply adding another screen. The faster we learn to build with intelligence, not only to build intelligence, the wider its benefits can spread.",
+          "人工智能拥有古腾堡当年没有的优势：云服务、个人电脑和手机已经构成庞大的传播网络。剩下的挑战，是帮助人们善用技术，并重新设计日常任务。实用工具应让劳动者真正参与工作流程的调整，而不是只多添一块屏幕。我们越快学会运用智能来创造，而不只是制造智能，它的益处就越有可能广泛传播。"
+        ],
+        [
+          "p",
+          "A second lesson is to judge progress by outcomes, not only by test scores. Renaissance thinkers hoped that studying classical writers such as Cicero would make future leaders wise and public-spirited. But education alone could not guarantee good choices. Cesare Borgia read Cicero and Plato, yet became known for ruthless rule. Knowledge may shape people, but it does not automatically make them fair, careful, or willing to serve others.",
+          "第二条启示，是依据实际成效而非单看测试分数来判断进步。文艺复兴时期的思想家希望，研读西塞罗等古典作家的作品，能使未来的统治者更有智慧、更关心公共利益。然而，教育本身并不能保证人们作出好的选择。切萨雷·博吉亚读过西塞罗和柏拉图，却以冷酷的统治方式闻名。知识或许会影响一个人，却不会自动让他变得公正、谨慎或乐于服务他人。"
+        ],
+        [
+          "p",
+          "Today, people sometimes make a similar claim about AI: if models become more capable, society will naturally become better. That hope is not enough. We should ask whether a tool helps patients receive care, makes learning more effective, or reduces dangerous and exhausting work. Benchmarks can show what a model can do in a test, while real-world evidence shows whether people and the planet actually benefit. Measuring the difference keeps ambition connected to human needs.",
+          "今天，人们有时也会对人工智能作出类似的判断：只要模型能力更强，社会自然就会变得更好。这种期待还远远不够。我们应当追问，工具是否帮助患者获得照护、提升学习效果，或减少危险而劳累的工作。基准测试能显示模型在测试中会做什么，而现实证据才能说明人类与地球是否真正受益。看清两者的差别，才能让雄心始终与人的需求相连。"
+        ],
+        [
+          "h",
+          "3. Keep People in Charge",
+          "三、让人类掌握主导权"
+        ],
+        [
+          "p",
+          "A third lesson concerns authority. Italian city-states hired condottieri, military leaders who offered their services for payment. Machiavelli warned that hired soldiers could not always be trusted. Francesco Sforza was employed to defend Milan, but later took control of the city. The story shows why skill and loyalty are different things: a powerful helper may have access to important decisions without sharing the aims of the people who hired it.",
+          "第三条启示关乎权力。意大利城邦会雇用佣兵队长，也就是收钱提供军事服务的将领。马基雅维利警告说，受雇的士兵并非总是可靠。弗朗切斯科·斯福尔扎原本受雇保卫米兰，后来却掌控了这座城市。这个故事说明，能力和忠诚并非一回事：一个强大的帮手可能有权接触重要决策，却未必认同雇用者的目标。"
+        ],
+        [
+          "p",
+          "AI agents also need careful limits, especially when they can enter important systems or act on a person’s behalf. A safe design gives each agent its own identity and only the access needed for its task. It also keeps a clear record that people can read, with an emergency brake that an authorized person can use. These protections do not mean rejecting AI. They mean keeping responsibility with people, who must remain able to question and stop it.",
+          "人工智能代理也需要受到谨慎的限制，尤其是在它们能够进入重要系统，或代表人采取行动时。安全的设计会为每个代理设置独立身份，并只给予它完成任务所需的权限；同时留下人们看得懂的清晰记录，并设置授权人员可以使用的紧急停止机制。这些保护措施并不意味着拒绝人工智能，而是意味着责任仍须由人承担，人们必须始终能够质疑它、叫停它。"
+        ],
+        [
+          "h",
+          "4. Learn Together, Across Borders",
+          "四、跨越边界，共同学习"
+        ],
+        [
+          "p",
+          "A fourth lesson is to build institutions that learn. When printing spread, some people tried to control knowledge by banning books. Francis Bacon offered a different response: test ideas, share the results, and let others improve on them. His thinking helped inspire the Royal Society, whose members conducted experiments and debated what they found. Its motto, “Take nobody’s word for it,” captures a lasting principle: careful inquiry is better than either blind trust or panic.",
+          "第四条启示，是建立能够不断学习的机构。印刷术传播时，有些人试图通过禁书来控制知识。弗朗西斯·培根提出了不同的应对方式：检验想法、分享结果，并让他人继续完善。他的思想影响了英国皇家学会的创立。学会成员开展实验、讨论发现；其格言“不要轻信任何人的说法”，道出了历久弥新的原则：审慎求证胜过盲目相信，也胜过惊慌失措。"
+        ],
+        [
+          "p",
+          "AI systems will make mistakes, and their effects may change as the technology improves. For that reason, rules should grow from evidence, including lessons from real incidents, instead of predictions alone. Institutions need ways to review what went wrong, update safeguards, and share useful findings. No one will get every decision right at first. What matters is building a society whose ability to learn grows along with the power of the tools it creates.",
+          "人工智能系统会犯错，而且随着技术进步，它造成的影响也可能改变。因此，规则应以证据为依据，包括从真实事件中吸取教训，而不能只依赖预测。机构需要有办法复盘问题、更新防护措施，并分享有用的发现。没有人能一开始就作出所有正确决策。关键在于建立一个社会，让它的学习能力随着自身创造的工具日益强大而同步提升。"
+        ],
+        [
+          "p",
+          "A fifth lesson is to keep talking across borders. In 1479, Lorenzo de’ Medici traveled to Naples to negotiate with a king who had been fighting Florence. Ippolita Maria Sforza helped make the talks possible, and the discussions helped protect a fragile peace. Diplomacy is often measured by what does not happen: a conflict avoided, or a crisis managed before it grows. AI risks also cross national borders, so countries need channels for sharing concerns and incident information.",
+          "第五条启示，是保持跨越国界的对话。1479年，洛伦佐·德·美第奇前往那不勒斯，与一位曾同佛罗伦萨交战的国王谈判。伊波利塔·玛丽亚·斯福尔扎促成了会谈，而谈判有助于维护脆弱的和平。外交的价值，往往体现在那些没有发生的事情上：一场冲突得以避免，或一场危机在扩大之前得到处理。人工智能风险也会跨越国界，因此各国需要渠道来交流忧虑与事故信息。"
+        ],
+        [
+          "p",
+          "This history does not promise that AI will bring a golden age. It asks us to choose what kind of age we are making. Lorenzo’s carnival song celebrated youth because tomorrow was uncertain; his answer was to enjoy today. Our answer should go further: people need a voice in shaping the tomorrows that new technology will bring. Future generations may admire our inventions, but an age is truly golden only when those living in it have agency and a better life.",
+          "这段历史并不承诺人工智能必将带来黄金时代，而是要求我们选择自己要创造怎样的时代。洛伦佐的狂欢节歌曲赞美青春，因为明日难以预料；他的回答是珍惜当下。我们的回应还应更进一步：人们需要有发言权，共同塑造新技术所带来的未来。后人或许会赞叹我们的发明，但只有当身处其中的人拥有自主权、生活有所改善时，一个时代才真正称得上黄金时代。"
+        ]
+      ],
+      "GRAMMAR": {
+        "1": {
+          "trunk": "Great art does not prove that ordinary life was good. → 伟大的艺术并不能证明普通人的生活美好。",
+          "parts": [
+            "【主干】Ada Palmer’s book reminds us 后接 that 引导的宾语从句，说明这本书提醒我们的核心观点。",
+            "【时间与对比】even as remarkable works were being made 表示“就在杰出艺术品不断诞生的同时”，与前面的瘟疫和战乱形成反差。"
+          ]
+        },
+        "5": {
+          "trunk": "The faster we learn to build with intelligence, the wider its benefits can spread. → 我们越快学会借助智能来创造，它的益处就越能广泛传播。",
+          "parts": [
+            "【经典句型】the + 比较级..., the + 比较级... 表示“越……，就越……”。",
+            "【对比结构】not only to build intelligence 与 to build with intelligence 对照，强调重点在“用智能创造”。"
+          ]
+        },
+        "9": {
+          "trunk": "A powerful helper may have access without sharing the aims. → 强大的帮手可能接触重要决策，却未必认同雇用者的目标。",
+          "parts": [
+            "【介词短语】without sharing the aims 表示“却没有共同目标”，构成转折。",
+            "【定语从句】who hired it 修饰 the people，指雇用它的人。"
+          ]
+        },
+        "15": {
+          "trunk": "An age is truly golden only when those living in it have agency. → 只有当身处其中的人拥有自主权时，一个时代才真正称得上黄金时代。",
+          "parts": [
+            "【条件强调】only when... 强调“唯有当……之时”。",
+            "【分词后置定语】living in it 修饰 those，意为“生活在这个时代里的人们”。"
+          ]
+        }
+      },
+      "QUIZ": [
+        {
+          "qEn": "Why does the article use Gutenberg’s printing press as an example?",
+          "qZh": "文章为什么以古腾堡的印刷术为例？",
+          "options": [
+            "To show that an invention needs ways to reach people before its benefits can spread.",
+            "To prove that printed books immediately made life easier for everyone.",
+            "To argue that modern technology should avoid using existing networks.",
+            "To show that business success matters more than human needs."
+          ],
+          "answer": 0,
+          "explainZh": "文章指出，印刷术的经济效益要等到印刷商找到跨地区触达读者的方式后才显现。发明本身并不足够，还需要传播渠道和实际应用。"
+        },
+        {
+          "qEn": "What is the main warning in the comparison between AI agents and condottieri?",
+          "qZh": "将人工智能代理与佣兵队长作比较，主要是在警示什么？",
+          "options": [
+            "Skilled helpers should always be given greater authority.",
+            "A capable actor with access to important systems may not remain safe or aligned with its users’ aims.",
+            "Military history can predict exactly how AI systems will behave.",
+            "People should never allow technology to perform tasks for them."
+          ],
+          "answer": 1,
+          "explainZh": "文章借佣兵队长的故事说明，能力不等于忠诚。人工智能代理若能接触重要系统，就需要限制权限、保留记录，并确保人类可以叫停。"
+        },
+        {
+          "qEn": "According to the article, what would make an age genuinely golden?",
+          "qZh": "根据文章，怎样的时代才真正称得上黄金时代？",
+          "options": [
+            "An age that future historians describe as technologically impressive.",
+            "An age in which every new invention becomes popular.",
+            "An age in which people living through it have agency and experience a better life.",
+            "An age that avoids all disagreement between countries."
+          ],
+          "answer": 2,
+          "explainZh": "文章强调，历史后人是否赞叹技术成就并非唯一标准。当下的人能够参与塑造未来，并实际过得更好，一个时代才真正称得上黄金时代。"
+        }
+      ]
+    }
+  },
+  "PHRASES": [
+    {
+      "phrase": "reflecting on",
+      "zh": "思索、反思",
+      "tip": "reflect on 后接思考的主题。"
+    },
+    {
+      "phrase": "live through",
+      "zh": "经历、熬过",
+      "tip": "常指亲身经历艰难时期。"
+    },
+    {
+      "phrase": "keep writing",
+      "zh": "继续写作",
+      "tip": "keep 后接动词-ing，表示继续做。"
+    },
+    {
+      "phrase": "come after",
+      "zh": "后来到来；后世的",
+      "tip": "文中 who came after 指后世之人。"
+    },
+    {
+      "phrase": "set in motion",
+      "zh": "推动……开始；使……启动",
+      "tip": "常用于事情或进程由此启动。"
+    },
+    {
+      "phrase": "by the day",
+      "zh": "一天天地；每天都在变化",
+      "tip": "强调变化频繁，近似 day by day。"
+    },
+    {
+      "phrase": "catch myself",
+      "zh": "发现自己不知不觉在做",
+      "tip": "后面常接动词-ing或 wondering。"
+    },
+    {
+      "phrase": "better off",
+      "zh": "境况更好；生活更好",
+      "tip": "常用 leave someone better off。"
+    },
+    {
+      "phrase": "look back",
+      "zh": "回顾；回望",
+      "tip": "look back 常与 on 或 at 连用。"
+    },
+    {
+      "phrase": "on our behalf",
+      "zh": "代表我们；替我们",
+      "tip": "on someone's behalf 表示代表某人行事，如 what intelligence does on our behalf。"
+    },
+    {
+      "phrase": "marvel at",
+      "zh": "对……感到惊叹",
+      "tip": "marvel at 后接令人惊叹的事物。"
+    },
+    {
+      "phrase": "begin to work",
+      "zh": "开始奏效；开始运转",
+      "tip": "work 不只表示“工作”，也可指“奏效”。"
+    },
+    {
+      "phrase": "reach readers",
+      "zh": "触达读者",
+      "tip": "reach 在此表示“接触到、覆盖到”。"
+    },
+    {
+      "phrase": "work gets done",
+      "zh": "工作如何完成",
+      "tip": "get done 表示事情被做完。"
+    },
+    {
+      "phrase": "put first",
+      "zh": "把……放在首位",
+      "tip": "常见结构是 put the public good first。"
+    },
+    {
+      "phrase": "grow up",
+      "zh": "长大；成长",
+      "tip": "grow up 后常接成长环境或经历。"
+    },
+    {
+      "phrase": "end up",
+      "zh": "最终成为；结果变成",
+      "tip": "end up 后可接名词或动词-ing。"
+    },
+    {
+      "phrase": "build on",
+      "zh": "在……基础上继续发展",
+      "tip": "常指利用已有发现或成果继续推进。"
+    },
+    {
+      "phrase": "keep talking",
+      "zh": "持续对话",
+      "tip": "keep 后接动词-ing，表示持续进行。"
+    },
+    {
+      "phrase": "more say",
+      "zh": "更多发言权、决定权",
+      "tip": "have more say 表示有更大决定权。"
+    }
+  ],
+  "GRAMMAR": {
+    "0": {
+      "trunk": "It has me reflecting on the age of AI. → 这让我思考人工智能时代。",
+      "parts": [
+        "【主干】It 指前面提到的那本书；has me reflecting 表示“使我开始思考”。",
+        "【宾语从句】reflecting on 后面接思考的内容：人工智能时代将如何被记住、又是如何被人们经历的。",
+        "【并列与强调】how the age of AI will be remembered 和 how it is being lived 是两个并列的 how 从句；more importantly 表示“更重要的是”。"
+      ]
+    },
+    "1": {
+      "trunk": "A friend wrote to Machiavelli, urging him to keep writing. → 一位朋友写信给马基雅维利，催促他继续写作。",
+      "parts": [
+        "【主干】a friend wrote to Machiavelli；后面的 urging him 是补充说明朋友写信时在做什么。",
+        "【 urging 的内容】urge someone to do 是“力劝某人做某事”；keep writing his history 表示“继续写他的历史记述”。",
+        "【目的与定语】so 后面说明目的：让后来的人知道那段日子有多糟；they had just lived through 修饰 the decade，表示“他们刚刚经历过的十年”。"
+      ]
+    },
+    "4": {
+      "trunk": "There will follow a better age. → 随后会迎来一个更好的时代。",
+      "parts": [
+        "【主干】there will follow a better age 是倒装表达，意思是“一个更好的时代将会到来”。",
+        "【插入条件】if as I hope and wish you will live long after me 插在句中，意思是“如果你能如我所希望的那样，在我之后长久生活”。",
+        "【其他句子】This sleep of forgetfulness 指“遗忘的沉睡”；When the darkness has been dispersed 是时间背景，表示“阴霾散去之后”。"
+      ]
+    },
+    "6": {
+      "trunk": "Whether the Renaissance looked like a golden age depended on whose account you read. → 文艺复兴是否像黄金时代，取决于你读谁的记述。",
+      "parts": [
+        "【主干】Palmer writes that 后面接她写的内容；that 从句里的 whether 引出“是否像黄金时代”这个问题。",
+        "【关键搭配】depended on 后面接 whose account you read，意思是“取决于你读的是谁的记述”。",
+        "【让步与宾语从句】While often... 表示“虽然很多时候……”；wondering 后面的 whether 从句是在问这一切是否真能让人们境况更好。"
+      ]
+    },
+    "7": {
+      "trunk": "Historians may call this the golden age of AI. → 历史学家或许会称今天为人工智能的黄金时代。",
+      "parts": [
+        "【主干】Historians may one day look back and call this...，意思是历史学家将来或许会回顾并这样评价今天。",
+        "【反问句】But what good is it to build...? 是反问，意思是“如果……，造出这些又有什么意义？”",
+        "【if 条件】if 后面说条件：活在这个时代的人却写下类似那封信的信；people living through this era 中，living through 修饰 people。"
+      ]
+    },
+    "8": {
+      "trunk": "Our ambition should be to improve people's lives. → 我们的抱负应该是改善人们的生活。",
+      "parts": [
+        "【主干】Our ambition should be...，意思是“我们的抱负应该是……”。",
+        "【not simply... but...】不是“仅仅创造……”而是“更要改善……”，but 后面的内容是作者着重强调的方向。",
+        "【修饰关系】that future generations marvel at 修饰 things，意思是“让后世惊叹的事物”；who are here now 修饰 people，指“此刻生活在这里的人们”。"
+      ]
+    },
+    "11": {
+      "trunk": "We have to rethink how work gets done. → 我们必须重新思考工作该如何完成。",
+      "parts": [
+        "【背景句】the economics of printing only began to work decades later 表示印刷业的经济模式几十年后才开始奏效；once 引出原因背景：印刷商找到了触达读者的方法。",
+        "【主干与宾语从句】What we have to rethink 是“我们必须重新思考的事”；how work gets done 是“工作如何完成”。",
+        "【长并列结构】AI's equivalent... 的主语是 skills 和 products 两项；products 后的 that 从句说明产品能赋予人们改变工作的自主权。",
+        "【收束句】How quickly... 是主语从句，表示“我们推进第二条前沿的速度”；will determine 后说明它将决定第一条前沿的好处能多广泛地被人们感受到。"
+      ]
+    },
+    "13": {
+      "trunk": "Petrarch and his friends believed that classical education could produce good rulers. → 彼特拉克和朋友们相信古典教育能培养出贤明的统治者。",
+      "parts": [
+        "【主干与定语】believed 后面接他们相信的内容；that had shaped Cicero 修饰 classical education，意思是“曾塑造西塞罗的那种教育”。",
+        "【修饰关系】who would put the public good first 修饰 rulers；among the beneficiaries... was Cesare Borgia 是倒装，意思是“受益者中有切萨雷·博尔贾”。",
+        "【转折与类比】who grew up... 修饰博尔贾；but nonetheless 表示“但尽管如此”。后面把过去的“耳濡目染论”类比为今天只靠投入更强模型就能改善社会的想法。"
+      ]
+    },
+    "15": {
+      "trunk": "We should treat models and agents as insider risks. → 我们应该把模型和智能体视作内部风险。",
+      "parts": [
+        "【背景与因果】because 引出原因：任何能力足够强、又能接触重要系统的行动者，都可能犯错或遭到入侵。",
+        "【主干】We need to separate the supply of intelligence from the authority over it，意思是要把智能的供给与对它的支配权分开。",
+        "【并列措施】with controls... 引出配套管理措施；后面列出独立身份、按任务限制权限、可读记录和紧急制动闸。",
+        "【修饰关系】access limited to what the task requires 表示权限仅限任务所需；anyone authorized can pull 修饰 emergency brake，说明获授权的人都能拉下制动闸。"
+      ]
+    },
+    "17": {
+      "trunk": "We need institutions whose capacity to learn grows alongside the technology. → 我们需要能与技术同步提升学习能力的制度与机构。",
+      "parts": [
+        "【转折对比】One response... 是限制知识；on the other hand 引出相反做法：培根鼓励人们检验想法并分享发现。",
+        "【目的】so others could build on them 表示分享发现的目的，是让后来者能在这些发现的基础上继续发展。",
+        "【插入说明】Palmer describes how... 中，how 后面说明培根的思想如何促成皇家学会的建立；whose members 修饰 academy，介绍学会成员做的事。",
+        "【复杂主干】That's what was behind... 意思是“这就是……背后的原因”；including 后面举出五项举措中的一项。",
+        "【定语从句】whose capacity to learn... 修饰 institutions；alongside 表示“与……同步”，不是单纯“在旁边”。"
+      ]
+    },
+    "19": {
+      "trunk": "We need to keep talking so we can agree on managing cross-border risks. → 我们需要持续对话，以便就如何管理跨境风险达成一致。",
+      "parts": [
+        "【修饰关系】who had been waging war against Florence 修饰 the very king，说明谈判对象正是那个一直与佛罗伦萨交战的国王。",
+        "【主干】The value of diplomacy is often measured in what never happens，意思是外交的价值常体现在那些没有发生的事上；what 引出“没有发生的事情”。",
+        "【让步与目的】Even as nations compete... 表示“即便各国正在竞争”；so 后面说明持续对话的目的：在危机迫使行动之前先达成共识。",
+        "【类比】similar to how we approach aviation and incident data 补充说明这种做法类似于航空安全及事故数据方面的做法。"
+      ]
+    },
+    "22": {
+      "trunk": "Ours should be to give people more say over their tomorrows. → 我们的做法应该是让人们对自己的未来有更多决定权。",
+      "parts": [
+        "【对照】Medici's answer... 和 Ours... 对比两种回应：美第奇选择抓住今天，而我们应让人们更能决定自己的未来。",
+        "【省略】Ours 是 our answer 的简略说法；should be to give... 表示“应该是赋予……”。",
+        "【最后一句】Golden ages feel golden to the people who have agency in them 意思是，只有能在黄金时代中掌握自主权的人，才会真正觉得它美好；who have agency 修饰 people。"
+      ]
+    }
+  },
+  "QUIZ": [
+    {
+      "qEn": "What does the essay say should be the main ambition of the AI age?",
+      "qZh": "文章认为，人工智能时代的主要抱负应该是什么？",
+      "options": [
+        "Only creating technological wonders that future generations marvel at.",
+        "Improving the lives of the people who are living right now.",
+        "Making everyone rely on a single AI model.",
+        "Accelerating model development without worrying about real-world impact."
+      ],
+      "answer": 1,
+      "explainZh": "第8段强调，目标不该只是创造令后世惊叹的事物，更要切实改善此时此刻活在世间之人的生活。"
+    },
+    {
+      "qEn": "Why does the essay say AI progress should be measured by real-world outcomes, not only model benchmarks?",
+      "qZh": "为什么文章认为衡量人工智能进步不能只看模型基准测试？",
+      "options": [
+        "Because stronger models alone do not automatically solve real challenges facing people and the planet.",
+        "Because AI models can no longer improve on benchmarks.",
+        "Because classical education had no value during the Renaissance.",
+        "Because pouring money into benchmarks always solves social problems."
+      ],
+      "answer": 0,
+      "explainZh": "第13段指出，只投入巨资打造更强模型，并不会自动带来更好的社会；衡量进步还要对照人类与地球面临的真实难题。"
+    },
+    {
+      "qEn": "According to the essay, what makes a golden age feel golden to people living in it?",
+      "qZh": "根据文章，什么会让身处其中的人觉得黄金时代真正美好？",
+      "options": [
+        "Whether future historians praise the era.",
+        "Whether the era leaves behind famous works of art.",
+        "Whether the people living in it have real agency and a say over their tomorrows.",
+        "Whether technology is kept completely out of reach of ordinary people."
+      ],
+      "answer": 2,
+      "explainZh": "第22段指出，只有对掌握自主权、能对自己的明天拥有更多话语权的人来说，黄金时代才会真正熠熠生辉。"
+    }
+  ]
+}
